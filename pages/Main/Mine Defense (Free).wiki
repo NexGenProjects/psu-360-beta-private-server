@@ -1,0 +1,408 @@
+{{Nav}}
+{{Banner|1=A mission in Galenigare Mine. Creatures from level 20 to 95.|colour=moatoob}}
+''An outbreak of violent creatures near the entrance of a prominent mine has put miners at risk. Exterminate the creatures and defend the mine!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Galenigare Mine<br>'''Start:''' [[Mission Counters|Dagora City Flyer Base]], or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 76 to 80<br>'''Boxes:''' 43<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 4</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 100% || 100% || 100% || 1,100 / 12 || 725 / 7 || 350 / 3
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 125% || 125% || 100% || 2,300 / 21 || 1,525 / 14 || 750 / 7
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 150% || 150% || 100% || 3,450 / 31 || 2,300 / 20 || 1,150 / 10
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 200% || 200% || 100% || 4,650 / 41 || 3,100 / 27 || 1,550 / 13
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Metasilica|Metasilica]] x10
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Metacarbon|Metacarbon]] x7
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Metaresin|Metaresin]] x5
+* <span class="psu-rank psu-rank-s">S</span> Metaceran x3
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Jaggo.gif|120px|link=Enemies and Bosses#Jaggo|alt=Jaggo]] || '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || 0 to 3 || 2 || [[Enemy Drops#Jaggo|What it drops]]
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 0 to 61 || 1, 2 || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Kog Nadd.gif|120px|link=Enemies and Bosses#Kog Nadd|alt=Kog Nadd]] || '''[[Enemies and Bosses#Kog Nadd|Kog Nadd]]''' || 0 to 4 || 2 || [[Enemy Drops#Kog Nadd|What it drops]]
+|-
+| [[File:Enemy Lapucha.gif|120px|link=Enemies and Bosses#Lapucha|alt=Lapucha]] || '''[[Enemies and Bosses#Lapucha|Lapucha]]''' || 0 to 25 || 1 || [[Enemy Drops#Lapucha|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 0 to 61 || 1, 2 || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 20 || 188 || 142 || 43 || 61 || 81 || 49
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 20 || 314 || 204 || 62 || 102 || 68 || 93
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 20 || 1,256 || 265 || 74 || 68 || 102 || 248
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 45 || 475 || 288 || 88 || 116 || 154 || 168
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 45 || 792 || 412 || 126 || 193 || 129 || 315
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 45 || 3,170 || 535 || 151 || 129 || 193 || 840
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 45 || 553 || 309 || 100 || 116 || 103 || 126
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 70 || 856 || 432 || 133 || 161 || 214 || 415
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 70 || 1,428 || 618 || 190 || 268 || 179 || 778
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 70 || 5,712 || 803 || 228 || 179 || 268 || 2,076
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 70 || 999 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 70 || 1,428 || 618 || 190 || 268 || 179 || 519
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 95 || 1,370 || 519 || 159 || 210 || 280 || 752
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 95 || 2,284 || 742 || 228 || 351 || 234 || 1,411
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 95 || 9,136 || 964 || 273 || 234 || 351 || 3,764
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 95 || 1,598 || 556 || 182 || 210 || 187 || 564
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 95 || 2,284 || 742 || 228 || 351 || 234 || 941
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+16 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 3 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 1 [[Enemies and Bosses#Lapucha|Lapucha]] and 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]] and 1 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 5 [[Enemies and Bosses#Lapucha|Lapucha]] and 1 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]], then 6 [[Enemies and Bosses#Vanda|Vanda]]
+
+'''Version 2''' (33%)
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 1 [[Enemies and Bosses#Jishagara|Jishagara]] and 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]] and 1 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]] and 1 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]], then 6 [[Enemies and Bosses#Lapucha|Lapucha]]
+
+'''Version 4''' (33%)
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]] and 1 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]] and 1 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]], then 6 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+=== Block 2 ===
+27 boxes.
+
+'''Versions 1 and 2''' (66%)
+# 6 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+'''Version 3''' (1%)
+# 6 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 3 [[Enemies and Bosses#Jaggo|Jaggo]]
+
+'''Version 4''' (33%)
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Kog Nadd|Kog Nadd]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 20% || 24% || 28% || 32%
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 7.2% ||  ||  || 
+|-
+| '''[[Spears#Mukrudi|Mukrudi]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 5.2% ||  || 
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 4% || 
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 4%
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 3.6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 3.6% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 3.04% ||  || 
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.04% ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 2.4% || 2%
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 2.4% || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 2.4% || 
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 2%
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 2%
+|-
+| '''[[Find Shields and Units#Perpa / Hit|Perpa / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 25% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  || 20% ||  || 
+|-
+| '''[[Find Shields and Units#Tero / Hit|Tero / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  || 15% || 
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  ||  || 10%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 2.5% || 3% || 3.5% || 4%
+|-
+| '''[[Find Boards and Room Goods#Moatoob Kazla|Moatoob Kazla]]''' || Boxes || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]''' || Boxes || 6% || 10% || 12% || 14%
+|-
+| '''[[Synthesis Boards#Gudda Brana|[B] Gudda Brana]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 3.6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 3.04% ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 62% || 56%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 3% || 1.8% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 24% || 28% || 32% || 36%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 35% || 35% || 35% || 35%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 22% || 26%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 2.1% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 16% || 18%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 1.2% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Metacarbon|Metacarbon]]''' || Boxes || 32% || 56% || 38% || 20%
+|-
+| '''[[Find Items and Materials#Mot Ash|Mot Ash]]''' || Boxes || 32% || 56% || 38% || 20%
+|-
+| '''[[Find Items and Materials#Metaresin|Metaresin]]''' || Boxes || 20% || 28% || 38% || 48%
+|-
+| '''[[Find Items and Materials#Metasilica|Metasilica]]''' || Boxes || 48% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Mot Ebon|Mot Ebon]]''' || Boxes || 20% || 28% || 38% || 48%
+|-
+| '''[[Find Items and Materials#Mot Wood|Mot Wood]]''' || Boxes || 48% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 32% || 32% || 32% || 32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Metapolymer|Metapolymer]]''' || Boxes ||  || 16% || 24% || 32%
+|-
+| '''[[Find Items and Materials#Mot Walna|Mot Walna]]''' || Boxes ||  || 16% || 24% || 32%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 16% || 28% || 19% || 10%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 27% || 25% || 24% || 23%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || Boxes || 24% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 1.98% ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 10% || 14% || 19% || 24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 16.2% || 15% || 14.4% || 13.8%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes ||  || 8% || 12% || 16%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 10.8% || 10% || 9.6% || 9.2%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.32% || 1.12% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.24% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.24% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (250 to 39,980)''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (250 to 39,980)''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (250 to 39,980)''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (250 to 39,980)''' || [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Mine Defense (Infinity)]], [[Mine Defense 2]], [[Mine Defense 3]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

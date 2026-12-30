@@ -1,0 +1,707 @@
+{{Nav}}
+{{Banner|1=A mission in Il Cabo Base. Creatures from level 20 to 190.|colour=moatoob}}
+''Experimental work at the main labs of the Il Cabo Base have created aggressive creatures that are out of control. Stop them!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Il Cabo Base<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 91<br>'''Boxes:''' 41<br>'''Keys:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bafal Blagga.gif|120px|link=Enemies and Bosses#Bafal Bragga|alt=Bafal Bragga]] || '''[[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 4 ||  || [[Enemy Drops#Bafal Bragga|What it drops]]
+|-
+| [[File:Enemy Bal Soza.gif|120px|link=Enemies and Bosses#Bal Soza|alt=Bal Soza]] || '''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Bal Soza|What it drops]]
+|-
+| [[File:Enemy Naval (AOTI).gif|120px|link=Enemies and Bosses#Nava Ludda|alt=Nava Ludda]] || '''[[Enemies and Bosses#Nava Ludda|Nava Ludda]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 4 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Nava Ludda|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 47 || 1, 2, 3, 4 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Ubakurada.gif|120px|link=Enemies and Bosses#Ubakrada|alt=Ubakrada]] || '''[[Enemies and Bosses#Ubakrada|Ubakrada]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 6 || 2, 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Ubakrada|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 28 || 1, 2, 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 24 || 1,171 || 355 || 86 || 70 || 78 || 297
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 20 || 722 || 163 || 62 || 81 || 61 || 124
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 20 || 188 || 142 || 43 || 57 || 54 || 37
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 20 || 942 || 244 || 49 || 68 || 68 || 248
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 69 || 3,751 || 913 || 223 || 159 || 177 || 2,277
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 65 || 2,546 || 460 || 176 || 202 || 152 || 910
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 65 || 663 || 402 || 123 || 143 || 135 || 273
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 65 || 3,322 || 690 || 140 || 169 || 169 || 1,820
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 455
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 119 || 6,172 || 1,252 || 307 || 276 || 307 || 13,086
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 115 || 4,353 || 656 || 252 || 352 || 264 || 4,772
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 115 || 1,135 || 574 || 176 || 249 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 115 || 5,679 || 984 || 201 || 294 || 294 || 9,544
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 169 || 10,790 || 1,642 || 403 || 393 || 437 || 55,800
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 165 || 7,608 || 860 || 330 || 514 || 386 || 22,850
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 165 || 1,984 || 752 || 231 || 364 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 165 || 9,924 || 1,290 || 264 || 429 || 429 || 45,700
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 194 || 14,767 || 1,798 || 441 || 443 || 493 || 189,315
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 190 || 10,522 || 951 || 366 || 577 || 432 || 57,300
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 190 || 3,202 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 190 || 2,745 || 832 || 256 || 408 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 190 || 13,725 || 1,426 || 292 || 481 || 481 || 114,600
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 190 || 4,575 || 1,189 || 366 || 721 || 481 || 28,650
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+15 boxes, 2 keys.
+
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] <span class="psu-el psu-el-fire">Fire</span>
+# 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 2: Sector 2 ===
+8 boxes, 2 keys.
+
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 3: Sector 3 ===
+10 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 4: Sector 4 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 3 [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Handguns#B'duki Magana|B'duki Magana]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Swords#Claymaud|Claymaud]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 6% ||  ||  ||  || 
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Mysterious Meter|Mysterious Meter]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Synthesis Boards#Okanoh|[B] Okanoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Synthesis Boards#Matohonoh|[B] Matohonoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.96% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.28% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.96% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% || 0.04% ||  || 0.04%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.09% || 0.07% || 0.06%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.04% ||  ||  || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.03% || 
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (125 to 5,031)''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (125 to 5,031)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Bladed Legacy (Packs)]], [[Bladed Legacy 2]], [[Bladed Legacy 3]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,296 @@
+{{Nav}}
+{{Banner|1=A mission in Inside the HIVE. Creatures from level 70 to 150.|colour=colony}}
+''The SEED have hijacked a satellite that is home to an A-Photon plant, and have built a giant nest on it.''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Inside the HIVE<br>'''Start:''' [[Mission Counters|Space Dock]], or Rykros, Falz Memoria<br>'''Ends in:''' HIVE #3<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 67<br>'''Boxes:''' 18<br>'''[[Speed Runs|Time]]:''' full points up to '''14:00'''<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]], [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 18</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 70 || 100% || 100% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 75 || 85 || 125% || 125% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 100 || 150% || 150% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 110 || 120 || 200% || 200% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 140 || 150 || 250% || 250% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> [[Find Boards and Room Goods#HIVE|HIVE]]
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 43 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gaozoran.gif|120px|link=Enemies and Bosses#Gaozoran|alt=Gaozoran]] || '''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || 3 || 2 ||  || [[Enemy Drops#Gaozoran|What it drops]]
+|-
+| [[File:Enemy Jusnagun.gif|120px|link=Enemies and Bosses#Jusnagun|alt=Jusnagun]] || '''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || 6 || 1, 2 ||  || [[Enemy Drops#Jusnagun|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 15 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 77 || 1,018 || 661 || 202 || 289 || 193 || 616
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 77 || 2,341 || 627 || 202 || 193 || 183 || 1,540
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 82 || 4,240 || 1,378 || 254 || 182 || 162 || 2,898
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 77 || 712 || 495 || 161 || 173 || 154 || 369
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 75 || 11,350 || 795 || 380 || 245 || 245 || 19,720
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]]''' (boss) || 75 || 25,000 || 715 || 306 || 224 || 224 || 11,760
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 92 || 1,405 || 730 || 224 || 337 || 225 || 871
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 92 || 3,231 || 693 || 224 || 225 || 213 || 2,177
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 97 || 5,770 || 1,500 || 276 || 216 || 192 || 4,170
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 92 || 982 || 547 || 179 || 202 || 180 || 522
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 90 || 16,437 || 945 || 440 || 290 || 290 || 19,720
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]]''' (boss) || 90 || 34,750 || 794 || 339 || 260 || 260 || 16,580
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 107 || 1,821 || 789 || 242 || 405 || 270 || 1,576
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 107 || 4,188 || 749 || 242 || 270 || 256 || 3,940
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 112 || 7,464 || 1,616 || 297 || 256 || 228 || 8,601
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 107 || 1,273 || 591 || 193 || 243 || 216 || 945
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 105 || 22,425 || 1,095 || 500 || 335 || 335 || 19,720
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]]''' (boss) || 105 || 45,075 || 859 || 367 || 314 || 314 || 28,380
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 127 || 2,700 || 877 || 270 || 504 || 336 || 4,145
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 127 || 6,210 || 833 || 270 || 336 || 319 || 10,362
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 132 || 11,120 || 1,806 || 333 || 315 || 280 || 20,874
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 127 || 1,890 || 657 || 216 || 302 || 268 || 2,487
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 125 || 34,700 || 1,295 || 580 || 395 || 395 || 19,720
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]]''' (boss) || 125 || 66,700 || 953 || 406 || 392 || 392 || 76,520
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 157 || 3,975 || 1,033 || 318 || 619 || 413 || 9,659
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 157 || 9,142 || 981 || 318 || 413 || 392 || 24,147
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 162 || 16,300 || 2,118 || 391 || 380 || 338 || 45,108
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 157 || 2,782 || 774 || 254 || 371 || 330 || 5,795
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 155 || 52,375 || 1,595 || 700 || 485 || 485 || 19,720
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]]''' (boss) || 155 || 98,375 || 1,125 || 480 || 486 || 486 || 184,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+9 boxes.
+
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+=== Block 2 ===
+9 boxes.
+
+'''The boss waits here.'''
+
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 1 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+
+=== Block 3: HIVE Core ===
+'''The boss waits here.'''
+
+=== Block 4 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 2% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 2% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.12% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Boards and Room Goods#[B] Cati-senba|[B] Cati-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 4% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 4% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 4% || 4% || 4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 2.7% || 3% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.8% || 2.1% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 7.5% || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  || 1.5% || 6% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 4.5% || 6% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 4.5% || 1.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.5% || 4.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 1.5% || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.24% || 2.4% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 1.12% || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.24% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.24% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.24% || 2.4% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (900 to 6,789)''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (900 to 6,789)''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (900 to 6,789)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

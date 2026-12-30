@@ -1,0 +1,49 @@
+* Start here
+** mainpage|mainpage-description
+** Getting Started|Getting Started
+** Game Launcher|Game Launcher
+** Controls and Basics|Controls and Basics
+** Troubleshooting|Troubleshooting
+** FAQ|FAQ
+** Glossary|Glossary
+* The world
+** Finding Your Way|Finding Your Way
+** Mission Counters|Mission Counters
+** Missions|Missions
+** Story Missions|Story Missions
+** Storyline|Storyline
+** Doors, Traps and Healing Pads|Traps and doors
+** Clad 6|Clad 6
+** Casino Voloyal|Casino Voloyal
+** Shops|Shops
+** People to Meet|People to Meet
+* Your character
+** Classes|Classes
+** Nanoblast|Nanoblast
+** Experience and Levels|Experience and Levels
+** Photon Arts|Photon Arts
+** Synthesis and Grinding|Synthesis and Grinding
+** MAGs|MAGs
+** Partner Cards|Partner Cards
+** My Room|My Room
+* Hunting
+** Weapons|Weapons
+** Drops|Drops
+** Enemies and Bosses|Enemies and Bosses
+** Attacks to Dodge|Attacks to Dodge
+** What Items Do|What Items Do
+** Line Shield Units|Line Shield Units
+** Status Effects|Status Effects
+** Speed Runs|Speed Runs
+* Community
+** Playing Together|Playing Together
+** Hosting a Server|Hosting a Server
+** Making Your Own Missions|Making Your Own Missions
+** Mission Explorer Online|Mission Explorer Online
+** Tools and Extra Maps|Tools and Extra Maps
+** Known Gaps|Known Gaps
+** https://github.com/NexGenProjects/psu-360-beta-private-server|Our GitHub
+** Contributing to this wiki|Contributing
+** recentchanges-url|recentchanges
+* SEARCH
+* TOOLBOX

@@ -1,0 +1,267 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon Meadow. Creatures from level 15 to 95.|colour=parum}}
+''The De Ragan built its nest in Raffon Meadow, fleeing SEED contamination, and making nearby residents uneasy.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon Meadow<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 25<br>'''Boxes:''' 32<br>'''Keys:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''7:00'''<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 15 || 100% || 100% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 125% || 125% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 150% || 150% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 200% || 200% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 85 || 95 || 250% || 250% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> De Ragan
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Koltova.gif|120px|link=Enemies and Bosses#Koltova|alt=Koltova]] || '''[[Enemies and Bosses#Koltova|Koltova]]''' || 10 || 1, 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Koltova|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 2 || 1 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 13 || 1, 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 16 || 266 || 172 || 52 || 87 || 58 || 36
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 15 || 176 || 211 || 50 || 49 || 44 || 46
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 16 || 266 || 172 || 52 || 87 || 58 || 36
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 20 || 6,280 || 244 || 62 || 68 || 34 || 1,860
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 31 || 572 || 297 || 90 || 142 || 95 || 105
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 30 || 387 || 374 || 88 || 83 || 74 || 148
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 31 || 572 || 297 || 90 || 142 || 95 || 105
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 35 || 12,750 || 397 || 102 || 105 || 52 || 3,960
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 46 || 966 || 418 || 128 || 196 || 131 || 219
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 45 || 664 || 535 || 126 || 116 || 103 || 315
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 46 || 966 || 418 || 128 || 196 || 131 || 219
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 50 || 20,760 || 538 || 138 || 139 || 69 || 7,620
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 66 || 1,800 || 585 || 180 || 256 || 171 || 467
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 65 || 1,240 || 747 || 176 || 152 || 135 || 682
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 66 || 1,800 || 585 || 180 || 256 || 171 || 467
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 70 || 38,080 || 741 || 190 || 179 || 89 || 15,570
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 96 || 2,870 || 746 || 228 || 355 || 237 || 966
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 95 || 1,997 || 964 || 228 || 210 || 187 || 1,411
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 96 || 2,870 || 746 || 228 || 355 || 237 || 966
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 100 || 58,600 || 913 || 234 || 249 || 124 || 32,460
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+19 boxes, 2 keys.
+
+# 2 [[Enemies and Bosses#Koltova|Koltova]]
+# 3 [[Enemies and Bosses#Koltova|Koltova]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 2 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 2 ===
+13 boxes, 1 key.
+
+# 4 [[Enemies and Bosses#Vahra|Vahra]]
+# 5 [[Enemies and Bosses#Koltova|Koltova]]
+
+=== Block 3: De Ragan Nest ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Rifles#Shooter|Shooter]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 3.04% || 3.04% ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 3.04% || 3.04% ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 4% || 4% || 4% ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 2.4% || 1.8% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.8% || 2.1% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 0.9% || 1.2% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 4.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 6.4% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 6.4% ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 4.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 3.2% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.49% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.49% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.99% || 0.99% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (100 to 2,380)''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (100 to 2,380)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Burning Plains]], [[Creature Discomfort]], [[Mad Creatures]], [[Mad Creatures 2]], [[Mad Creatures Route 2 (Online)]], [[Plains Overlord]], [[Plains Overlord (Infinity)]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]], [[The Mad Beasts (PSU)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

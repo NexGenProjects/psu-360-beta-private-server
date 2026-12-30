@@ -1,0 +1,486 @@
+{{Nav}}
+{{Banner|1=A mission in Abandoned Mine. Creatures from level 25 to 100.|colour=moatoob}}
+''Remnants of the Endrum Collective have holed up in an old mine and are preparing for a large-scale attack. Destroy the Magas Maggahna to prevent the attack!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Abandoned Mine<br>'''Start:''' [[Mission Counters|Dagora City Flyer Base]], or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 100 to 101<br>'''Boxes:''' 14<br>'''[[Doors, Traps and Healing Pads|Traps and turrets]]:''' 7<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 100% || 100% || 100% || 3,100 / 31 || 2,050 / 20 || 1,025 / 10
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 125% || 125% || 100% || 5,750 / 52 || 3,825 / 34 || 1,900 / 17
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 150% || 150% || 100% || 8,400 / 74 || 5,600 / 49 || 2,800 / 24
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 200% || 200% || 100% || 11,050 / 96 || 7,350 / 64 || 3,675 / 32
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Harnium|Harnium]] x10
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Soldonium|Soldonium]] x7
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Stelnium|Stelnium]] x5
+* <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Catilium|Catilium]] x3
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy AMF Assault.gif|120px|link=Enemies and Bosses#AMF Assault|alt=AMF Assault]] || '''[[Enemies and Bosses#AMF Assault|AMF Assault]]''' || 0 to 21 || 2 || [[Enemy Drops#AMF Assault|What it drops]]
+|-
+| [[File:Enemy AMF Kanohne.gif|120px|link=Enemies and Bosses#AMF Kanohne|alt=AMF Kanohne]] || '''[[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]''' || 0 to 35 || 1, 2 || [[Enemy Drops#AMF Kanohne|What it drops]]
+|-
+| [[File:Enemy AMF Solda.gif|120px|link=Enemies and Bosses#AMF Solda|alt=AMF Solda]] || '''[[Enemies and Bosses#AMF Solda|AMF Solda]]''' || 0 to 33 || 1, 2 || [[Enemy Drops#AMF Solda|What it drops]]
+|-
+| [[File:Enemy Bugge.gif|120px|link=Enemies and Bosses#Bugge|alt=Bugge]] || '''[[Enemies and Bosses#Bugge|Bugge]]''' || 0 to 5 || 1 || [[Enemy Drops#Bugge|What it drops]]
+|-
+| [[File:Enemy Bugges.gif|120px|link=Enemies and Bosses#Bugges|alt=Bugges]] || '''[[Enemies and Bosses#Bugges|Bugges]]''' || 0 to 3 || 2 || [[Enemy Drops#Bugges|What it drops]]
+|-
+| [[File:Enemy Grinna Bete C.gif|120px|link=Enemies and Bosses#Grinna Bete C|alt=Grinna Bete C]] || '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || 0 to 5 || 2 || [[Enemy Drops#Grinna Bete C|What it drops]]
+|-
+| [[File:Enemy GSM05 Seeker.gif|120px|link=Enemies and Bosses#GSM05 Seeker|alt=GSM05 Seeker]] || '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || 0 to 25 || 1 || [[Enemy Drops#GSM05 Seeker|What it drops]]
+|-
+| [[File:Enemy GSM05b Bomalta.gif|120px|link=Enemies and Bosses#GSM05b Bomalta|alt=GSM05b Bomalta]] || '''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || 13 to 25 || 1 || [[Enemy Drops#GSM05b Bomalta|What it drops]]
+|-
+| [[File:Enemy GSM05m Tirentos.gif|120px|link=Enemies and Bosses#GSM05m Tirentos|alt=GSM05m Tirentos]] || '''[[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]''' || 25 to 47 || 1, 2 || [[Enemy Drops#GSM05m Tirentos|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 25 || 380 || 271 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 25 || 684 || 395 || 76 || 64 || 80 || 95
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 25 || 684 || 395 || 76 || 64 || 80 || 95
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 25 || 380 || 247 || 76 || 80 || 160 || 88
+|-
+| [[Enemies and Bosses#Bugges|Bugges]] || 25 || 380 || 247 || 76 || 80 || 160 || 88
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 25 || 760 || 247 || 76 || 80 || 80 || 292
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 25 || 380 || 247 || 76 || 64 || 72 || 102
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 25 || 380 || 247 || 76 || 64 || 72 || 102
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 25 || 380 || 247 || 76 || 64 || 72 || 102
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 30 || 6,800 || 370 || 180 || 110 || 50 || 7,890
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 50 || 865 || 493 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 50 || 865 || 449 || 138 || 139 || 278 || 330
+|-
+| [[Enemies and Bosses#Bugges|Bugges]] || 50 || 865 || 449 || 138 || 139 || 278 || 330
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 50 || 1,730 || 449 || 138 || 139 || 139 || 1,092
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 55 || 14,125 || 620 || 280 || 185 || 75 || 7,890
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 75 || 1,500 || 715 || 200 || 283 || 189 || 588
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 75 || 2,700 || 1,040 || 200 || 151 || 189 || 823
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 75 || 2,700 || 1,040 || 200 || 151 || 189 || 823
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 75 || 1,500 || 650 || 200 || 189 || 378 || 764
+|-
+| [[Enemies and Bosses#Bugges|Bugges]] || 75 || 1,500 || 650 || 200 || 189 || 378 || 764
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 75 || 3,000 || 650 || 200 || 189 || 189 || 2,528
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 75 || 1,500 || 650 || 200 || 151 || 170 || 882
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 75 || 1,500 || 650 || 200 || 151 || 170 || 882
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 75 || 1,500 || 650 || 200 || 151 || 170 || 882
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 80 || 23,700 || 870 || 380 || 260 || 100 || 7,890
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 100 || 2,344 || 837 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 100 || 4,218 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 100 || 4,218 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 100 || 2,344 || 761 || 234 || 249 || 498 || 1,406
+|-
+| [[Enemies and Bosses#Bugges|Bugges]] || 100 || 2,344 || 761 || 234 || 249 || 498 || 1,406
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 100 || 4,688 || 761 || 234 || 249 || 249 || 4,652
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 100 || 2,344 || 761 || 234 || 199 || 224 || 1,623
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 100 || 2,344 || 761 || 234 || 199 || 224 || 1,623
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 100 || 2,344 || 761 || 234 || 199 || 224 || 1,623
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 105 || 40,600 || 1,120 || 480 || 335 || 125 || 7,890
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+9 boxes, 3 traps or turrets.
+
+'''Version 1''' (33%)
+# 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+# 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 4 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], then 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 4 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], then 6 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 5 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 1 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], then 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], then 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 3 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], then 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 1 [[Enemies and Bosses#Bugge|Bugge]] and 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], then 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 1 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] and 2 [[Enemies and Bosses#Bugge|Bugge]], then 1 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], then 2 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], then 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 2 [[Enemies and Bosses#Bugge|Bugge]]
+
+'''Versions 3 and 4''' (34%)
+# 4 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 4 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+# 4 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 6 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], then 5 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 6 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], then 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 1 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 1 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 4 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 2 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+
+=== Block 2 ===
+5 boxes, 4 traps or turrets.
+
+'''Version 1''' (33%)
+# 5 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 4 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 6 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 8 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 2 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+
+'''Version 2''' (33%)
+# 5 [[Enemies and Bosses#AMF Assault|AMF Assault]] and 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Assault|AMF Assault]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 4 [[Enemies and Bosses#AMF Assault|AMF Assault]], then 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 6 [[Enemies and Bosses#AMF Assault|AMF Assault]], then 8 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 2 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+
+'''Version 3''' (1%)
+# 5 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 8 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 6 [[Enemies and Bosses#AMF Solda|AMF Solda]], then 8 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#Bugges|Bugges]] and 2 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+
+'''Version 4''' (33%)
+# 5 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 4 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], then 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 6 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 6 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], then 8 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] and 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+
+=== Block 3 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Cards#Ageha-kikami|Ageha-kikami]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  || 40% || 
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  ||  || 40%
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  || 24% ||  || 
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 5.2% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 4% ||  || 
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 3.2%
+|-
+| '''[[Machineguns#Gatling|Gatling]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 3.04% ||  ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  || 2.4% ||  || 
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 2% || 
+|-
+| '''[[Find Shields and Units#Tero / Rainbow|Tero / Rainbow]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 11.2% || 11.2% || 8% || 8%
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 24% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]]''' || [[Enemies and Bosses#Bugge|Bugge]] ||  || 8% || 8% || 8%
+|-
+| '''[[Synthesis Boards#Fluorescent Bulb|[B] Fluorescent Bulb]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 8% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gatling|[B] Gatling]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.04% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 7.2% || 8.8% || 10.4% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.8% || 2.4% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 1.2% || 1.6% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 11.2% || 11.2% || 11.2% || 11.2%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 7.2% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 1.6% || 0.8% ||  || 
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 0.9% || 1.5% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 0.6% || 1% || 1.4% || 1.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Inverter Circuit|Inverter Circuit]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 44.8% || 44.8% || 32% || 32%
+|-
+| '''[[Find Items and Materials#Inverter Circuit|Inverter Circuit]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 32% || 32% || 32% || 32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 1.4% || 1.4% || 1.4% || 1.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 28% || 19% || 10% || 2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.98% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.98% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] || 3.04% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.84% || 1.2% || 1.8% || 1.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 14% || 19% || 24% || 28%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 2.4% ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 1.12% || 1.6% || 2.4% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.99% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 0.99% || 1.12% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes || 8% || 12% || 16% || 20%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.84% || 1.2% || 1.8% || 1.44%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Mot Ash|Mot Ash]]''' || Boxes || 11.2% || 7.6% || 4% || 0.8%
+|-
+| '''[[Find Items and Materials#Mot Ebon|Mot Ebon]]''' || Boxes || 5.6% || 7.6% || 9.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Ortacarbon|Ortacarbon]]''' || Boxes || 11.2% || 7.6% || 4% || 0.8%
+|-
+| '''[[Find Items and Materials#Ortaresin|Ortaresin]]''' || Boxes || 5.6% || 7.6% || 9.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Mot Walna|Mot Walna]]''' || Boxes || 3.2% || 4.8% || 6.4% || 8%
+|-
+| '''[[Find Items and Materials#Ortapolymer|Ortapolymer]]''' || Boxes || 3.2% || 4.8% || 6.4% || 8%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.5% || 7.5% || 1.5% || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 1% || 5% || 1% || 
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  || 1% || 4%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  || 1.5% || 6% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  || 1% || 4% || 1%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 3% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  || 3% || 3% || 1%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 3% || 3% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  ||  || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  ||  || 4.5% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  || 3% || 2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.98% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.98% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] || 3.04% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 3.04% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 2.4% ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] ||  || 2.4% ||  || 
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bugges|Bugges]] ||  ||  ||  || 1%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 0.4% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bugges|Bugges]] || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''Meseta (360 to 5,229)''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (360 to 5,229)''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (360 to 5,229)''' || [[Enemies and Bosses#Bugge|Bugge]] || 18% || 18% || 18% || 18%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Desert Goliath (Free)]], [[Desert Goliath (Infinity)]], [[Desert Goliath 3]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

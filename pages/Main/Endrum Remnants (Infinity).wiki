@@ -1,0 +1,747 @@
+{{Nav}}
+{{Banner|1=A mission in Seabed Plant. Creatures from level 13 to 185.|colour=parum}}
+''Thought to have been wiped out by the Guardians, remnants of the Endrum Collective continue to operate. Neutralize them!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Seabed Plant<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 56<br>'''Boxes:''' 35<br>'''Keys:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 13 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 185 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy AMF Assault.gif|120px|link=Enemies and Bosses#AMF Assault|alt=AMF Assault]] || '''[[Enemies and Bosses#AMF Assault|AMF Assault]]''' || 4 || 1 || [[Enemy Drops#AMF Assault|What it drops]]
+|-
+| [[File:Enemy AMF Kanohne.gif|120px|link=Enemies and Bosses#AMF Kanohne|alt=AMF Kanohne]] || '''[[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]''' || 13 || 1, 2 || [[Enemy Drops#AMF Kanohne|What it drops]]
+|-
+| [[File:Enemy BUG.gif|120px|link=Enemies and Bosses#BUG|alt=BUG]] || '''[[Enemies and Bosses#BUG|BUG]]''' || 9 || 2, 3 || [[Enemy Drops#BUG|What it drops]]
+|-
+| [[File:Enemy Grinna Bete C.gif|120px|link=Enemies and Bosses#Grinna Bete C|alt=Grinna Bete C]] || '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || 3 || 3 || [[Enemy Drops#Grinna Bete C|What it drops]]
+|-
+| [[File:Enemy GSM05 Seeker.gif|120px|link=Enemies and Bosses#GSM05 Seeker|alt=GSM05 Seeker]] || '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || 7 || 1 || [[Enemy Drops#GSM05 Seeker|What it drops]]
+|-
+| [[File:Enemy GSM05b Bomalta.gif|120px|link=Enemies and Bosses#GSM05b Bomalta|alt=GSM05b Bomalta]] || '''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || 20 || 2, 3 || [[Enemy Drops#GSM05b Bomalta|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 13 || 226 || 160 || 44 || 75 || 50 || 25
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 13 || 406 || 233 || 44 || 40 || 50 || 35
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 13 || 226 || 146 || 44 || 50 || 100 || 32
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 17 || 556 || 180 || 54 || 60 || 60 || 180
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 13 || 226 || 146 || 44 || 40 || 45 || 37
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 13 || 226 || 146 || 44 || 40 || 45 || 37
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 50 || 865 || 493 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 50 || 865 || 449 || 138 || 139 || 278 || 330
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 54 || 1,860 || 483 || 148 || 147 || 147 || 1,259
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 100 || 1,758 || 837 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 100 || 3,163 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 100 || 1,758 || 761 || 234 || 249 || 498 || 1,406
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 104 || 3,588 || 777 || 238 || 261 || 261 || 5,783
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 100 || 1,758 || 761 || 234 || 199 || 224 || 1,623
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 100 || 1,758 || 761 || 234 || 199 || 224 || 1,623
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 150 || 3,068 || 1,096 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 150 || 5,522 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 150 || 3,068 || 997 || 306 || 399 || 798 || 10,725
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 154 || 6,264 || 1,017 || 312 || 407 || 407 || 38,897
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 150 || 3,068 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 150 || 3,068 || 997 || 306 || 319 || 359 || 12,375
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 185 || 4,525 || 1,293 || 362 || 703 || 469 || 19,736
+|-
+| [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 185 || 8,145 || 1,881 || 362 || 375 || 469 || 27,630
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 185 || 4,525 || 1,176 || 362 || 469 || 938 || 25,656
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 189 || 9,130 || 1,186 || 364 || 478 || 478 || 112,969
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 185 || 4,525 || 1,176 || 362 || 375 || 422 || 29,604
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 185 || 4,525 || 1,176 || 362 || 375 || 422 || 29,604
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+12 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] and 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+# 1 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#AMF Assault|AMF Assault]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+
+=== Block 2: Sector 2 ===
+13 boxes, 2 keys.
+
+# 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 1 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#BUG|BUG]]
+# 1 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 1 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+# 1 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] and 2 [[Enemies and Bosses#BUG|BUG]]
+# 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]
+
+=== Block 3: Sector 3 ===
+10 boxes.
+
+# 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 3 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#BUG|BUG]]
+# 3 [[Enemies and Bosses#BUG|BUG]] and 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 3 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 9% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 6% ||  ||  || 
+|-
+| '''[[Machineguns#Greasegun|Greasegun]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Mysterious Meter|Mysterious Meter]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Inverter Circuit|Inverter Circuit]]''' || [[Enemies and Bosses#BUG|BUG]] || 9.6% || 9.6% || 9.6% || 9.6% || 9.6%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#BUG|BUG]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.24% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#BUG|BUG]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.24% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.32% || 1.6% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% || 0.04% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.02% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 0.02% ||  || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 0.02% ||  || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% || 0.09% ||  || 0.07%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (108 to 9,462)''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 32% || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (108 to 9,462)''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (108 to 9,462)''' || [[Enemies and Bosses#BUG|BUG]] || 18% || 18% || 18% || 18% || 18%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Endrum Remnants (Free)]], [[Endrum Remnants 2]], [[Endrum Remnants 3]]
+* '''In the same area:''' [[Seabed Echoes (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

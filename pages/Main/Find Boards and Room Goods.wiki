@@ -1,0 +1,201 @@
+{{Nav}}
+{{Banner|1=Synthesis boards and room goods that drop. Each row shows up to three missions with the best chance, for boxes and for creatures.|colour=hot}}
+
+The letters are the ranks with that chance. How to read the numbers: [[Drops#How drops work|How drops work]].
+
+<!-- pictures: goods -->
+'''What the room goods look like:''' [[Room Goods A to H]] • [[Room Goods J to O]] • [[Room Goods P to Z]]
+<!-- end of pictures: goods -->
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Item !! Kind !! Best boxes !! Best creatures
+|-
+| <span id="A-Photon_Reactor"></span>'''A-Photon Reactor''' || Room goods || [[SEED Express (Packs)]] (C) 3.85%<br>[[SEED Express 2]] (C) 3.85%<br>[[SEED Express 3]] (C) 3.85% || 
+|-
+| <span id="Ano_Relic"></span>'''Ano Relic''' || Room goods || [[Citadel of Sand (Infinity)]] (S2) 6.75%<br>[[Hurricane Subversion (Infinity)]] (S2) 6.75%<br>[[Max Attack Cross I (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Bugeater_Cactus"></span>'''Bugeater Cactus''' || Room goods || [[Awoken Serpent (Infinity)]] (S2) 6.75%<br>[[Burning Snow (Infinity)]] (S2) 6.75%<br>[[Caves of Ice (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Bul_Buna"></span>'''Bul Buna''' || Room goods ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Bul Buna|Bul Buna]], S2) 3.36%<br>[[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Bul Buna|Bul Buna]], S2) 3.36%<br>[[Desert Terror 3]] ([[Enemies and Bosses#Bul Buna|Bul Buna]], A) 1.2%
+|-
+| <span id="Crystal_Skull"></span>'''Crystal Skull''' || Room goods || [[The Black Nest (Packs)]] (C) 3.85%<br>[[The Black Nest 2]] (C) 3.85%<br>[[The Black Nest 3]] (C) 3.85% || 
+|-
+| <span id="Floader"></span>'''Floader''' || Room goods || [[Flower of Flames (Infinity)]] (C) 30.8%<br>[[Rainbow Beast (Infinity)]] (S2) 13.5%<br>[[The Eastern Peril (Infinity)]] (S2) 13.5% || 
+|-
+| <span id="Grinna_Bete_S"></span>'''Grinna Bete S''' || Room goods ||  || [[Endrum Remnants (Free)]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B/A/S) 10.5%<br>[[Endrum Remnants 2]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B/A/S) 10.5%<br>[[Endrum Remnants 3]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B/A/S) 10.5%
+|-
+| <span id="HIVE"></span>'''HIVE''' || Room goods || [[Dark Satellite (Infinity)]] (S2) 8.1%<br>[[Terror Revisited (Infinity)]] (S2) 8.1%<br>[[The Black Nest (Infinity)]] (S2) 8.1% || 
+|-
+| <span id="Hopping_Bel_Pannon"></span>'''Hopping Bel Pannon''' || Room goods ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 2.88%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 2.88%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 2.88%
+|-
+| <span id="Hourglass"></span>'''Hourglass''' || Room goods || [[Ancient Invader (Infinity)]] (S2) 8.1%<br>[[Desert Terror (Infinity)]] (S2) 8.1%<br>[[Galaxy's Demise (Infinity)]] (S2) 8.1% || 
+|-
+| <span id="Kakwane_Doll"></span>'''Kakwane Doll''' || Room goods ||  || [[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%
+|-
+| <span id="Kakwane_Figure"></span>'''Kakwane Figure''' || Room goods ||  || [[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 6.72%
+|-
+| <span id="Lab_Set"></span>'''Lab Set''' || Room goods || [[Lightning Beasts (Infinity)]] (S2) 6.75%<br>[[Scarred Planet (Infinity)]] (S2) 6.75%<br>[[Scarred Planet 2]] (C) 3.05% || 
+|-
+| <span id="Lapucha_Figure"></span>'''Lapucha Figure''' || Room goods ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Lapucha|Lapucha]], S2) 3.36%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Lapucha|Lapucha]], S2) 3.36%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Lapucha|Lapucha]], S2) 3.36%
+|-
+| <span id="Linear_Line"></span>'''Linear Line''' || Room goods || [[AMF HQ Recovery (Infinity)]] (S2) 6.75%<br>[[Fight for Food (Infinity)]] (S2) 6.75%<br>[[Military Subway (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Maiden&#x27;s_Ship"></span>'''Maiden's Ship''' || Room goods || [[Frozen Flowers (Infinity)]] (C) 30.8%<br>[[Demons Above (Infinity)]] (S2) 13.5%<br>[[Festive Brawl (Infinity)]] (S2) 13.5% || 
+|-
+| <span id="Moatoob_Kazla"></span>'''Moatoob Kazla''' || Room goods || [[Mine Defense (Infinity)]] (S2) 8.1%<br>[[Valley of Carnage (Infinity)]] (S2) 8.1%<br>[[Mine Defense (Free)]] (C/B/A/S) 2.4% || 
+|-
+| <span id="Modern_Light_ORN"></span>'''Modern Light ORN''' || Room goods || [[Train Rescue (Free)]] (C/B/A/S) 2.4%<br>[[Train Rescue 2]] (C/B/A/S) 2.4%<br>[[Train Rescue 3]] (C/B/A/S) 2.4% || 
+|-
+| <span id="Mosamosa_Tree"></span>'''Mosamosa Tree''' || Room goods || [[Awoken Serpent (Free)]] (C) 7.7%<br>[[Awoken Serpent 2]] (C) 7.7%<br>[[Awoken Serpent 3]] (C) 7.7% || 
+|-
+| <span id="Mushrooms"></span>'''Mushrooms''' || Room goods || [[Dancing Birds (Infinity)]] (S2) 13.5%<br>[[Jungle Charger (Infinity)]] (S2) 13.5%<br>[[Spore Eaters (Infinity)]] (S2) 13.5% || 
+|-
+| <span id="Mysterious_Meter"></span>'''Mysterious Meter''' || Room goods || [[Bladed Legacy (Infinity)]] (S2) 8.1%<br>[[Endrum Remnants (Infinity)]] (S2) 8.1%<br>[[Lonely Laboratory (Infinity)]] (S2) 8.1% || 
+|-
+| <span id="Petrified_Rappy"></span>'''Petrified Rappy''' || Room goods ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], B) 8.96%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 4.8%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 4.8%
+|-
+| <span id="Stateria_Figure"></span>'''Stateria Figure''' || Room goods || [[Citadel of Sand (Infinity)]] (S2) 6.75%<br>[[Hurricane Subversion (Infinity)]] (S2) 6.75%<br>[[Max Attack Cross I (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Sunflower"></span>'''Sunflower''' || Room goods || [[Crimson Beast (Infinity)]] (S2) 6.75%<br>[[Duel in the Ruins (Infinity)]] (S2) 6.75%<br>[[Plains Overlord (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Touro"></span>'''Touro''' || Room goods || [[Grove of Fanatics (Infinity)]] (S2) 6.75%<br>[[Price of Knowledge (Infinity)]] (S2) 6.75%<br>[[Sacred Stream (Infinity)]] (S2) 6.75% || 
+|-
+| <span id="Tsubo"></span>'''Tsubo''' || Room goods || [[White Beast (Free)]] (C) 4.14%<br>[[White Beast 2]] (C) 4.14%<br>[[White Beast 3]] (C/B/A/S) 2.4% || 
+|-
+| <span id="Vanda"></span>'''Vanda''' || Room goods ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 2.24%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 2.24%<br>[[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 2.24%
+|-
+| <span id="Walking_Pannon"></span>'''Walking Pannon''' || Room goods ||  || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 1.49%<br>[[Distant Dream]] ([[Enemies and Bosses#Pannon|Pannon]], A) 1.2%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#Pannon|Pannon]], C) 1.2%
+|-
+| <span id="White_Mushroom_Log"></span>'''White Mushroom Log''' || Room goods || [[Dancing Birds (Infinity)]] (S2) 13.5%<br>[[Jungle Charger (Infinity)]] (S2) 13.5%<br>[[Spore Eaters (Infinity)]] (S2) 13.5% || 
+|-
+| <span id="Zoona"></span>'''Zoona''' || Room goods ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 3.84%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 3.84%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 3.84%
+|-
+| <span id="[B]_Ank_Tomho"></span>'''[[Synthesis Boards#Ank Tomho|[B] Ank Tomho]]''' || Synthesis board || [[Snowcap Screamer]] (C) 20%<br>[[Snowcap Screamer 2]] (C) 20%<br>[[Snowcap Screamer 3]] (C) 20% || 
+|-
+| <span id="[B]_Asami-zashi"></span>'''[[Synthesis Boards#Asami-zashi|[B] Asami-zashi]]''' || Synthesis board ||  || [[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Goshin|Goshin]], A) 3.5%<br>[[The Cerulean Titan (Infinity)]] ([[Enemies and Bosses#Gol Lily|Gol Lily]], A) 3.5%<br>[[The Shelled Giant (Infinity)]] ([[Enemies and Bosses#Gol Lily|Gol Lily]], A) 3.5%
+|-
+| <span id="[B]_B&#x27;duki_Magana"></span>'''[[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]''' || Synthesis board || [[Mine Defense (Free)]] (S) 14%<br>[[Mine Defense 2]] (S) 14%<br>[[Mine Defense 3]] (S) 14% || 
+|-
+| <span id="[B]_Cati-senba"></span>'''[B] Cati-senba''' || Synthesis board || [[Hill of Spores]] (S) 3%<br>[[Hill of Spores 2]] (S) 3%<br>[[Hill of Spores 3]] (S) 3% || [[Castle of Monsters]] ([[Enemies and Bosses#Jusnagun|Jusnagun]], A) 4%<br>[[Castle of Monsters (Ultimate)]] ([[Enemies and Bosses#Jusnagun|Jusnagun]], C) 4%<br>[[Castle of Monsters 2]] ([[Enemies and Bosses#Jusnagun|Jusnagun]], A) 4%
+|-
+| <span id="[B]_Catiline"></span>'''[B] Catiline''' || Synthesis board || [[Fight for Food (Network)]] (S) 3%<br>[[Fight for Food 2]] (S) 3%<br>[[Fight for Food 3]] (S) 3% || 
+|-
+| <span id="[B]_Coni"></span>'''[[Synthesis Boards#Coni|[B] Coni]]''' || Synthesis board || [[Duel with Ethan Waber]] (S2) 4%<br>[[Electronic Brain (Free)]] (B) 4%<br>[[Electronic Brain 2]] (B) 4% || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], A/S/S2) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], A/S/S2) 9.6%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], S2) 7.2%
+|-
+| <span id="[B]_Crea_Doubles"></span>'''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || Synthesis board ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], S2) 7.2%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], S2) 7.2%<br>[[Fight for Food (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], S2) 7.2%
+|-
+| <span id="[B]_Daga_Rippa"></span>'''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || Synthesis board ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Goshin|Goshin]], B) 9.6%<br>[[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nar Lily|Nar Lily]], B) 9.6%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], C) 3.8%
+|-
+| <span id="[B]_Dimate"></span>'''[B] Dimate''' || Synthesis board || [[Mad Creatures]] (C/B/A/S/S2) 100% || 
+|-
+| <span id="[B]_Dori"></span>'''[[Synthesis Boards#Dori|[B] Dori]]''' || Synthesis board ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 4.8%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 4.8%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], S2) 4.8%
+|-
+| <span id="[B]_Double_Saber"></span>'''[[Synthesis Boards#Double Saber|[B] Double Saber]]''' || Synthesis board ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Carriguine|Carriguine]], C) 9%<br>[[Castle of Monsters]] ([[Enemies and Bosses#Carriguine|Carriguine]], C) 7.2%<br>[[Castle of Monsters 2]] ([[Enemies and Bosses#Carriguine|Carriguine]], C) 7.2%
+|-
+| <span id="[B]_Ebrozike"></span>'''[[Synthesis Boards#Ebrozike|[B] Ebrozike]]''' || Synthesis board ||  || [[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], A) 4.2%<br>[[Distant Dream]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], A) 2.4%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], C) 2.4%
+|-
+| <span id="[B]_Fluorescent_Bulb"></span>'''[[Synthesis Boards#Fluorescent Bulb|[B] Fluorescent Bulb]]''' || Synthesis board ||  || [[Desert Goliath 2]] ([[Enemies and Bosses#Bugge|Bugge]], C) 8%<br>[[Distant Dream]] ([[Enemies and Bosses#Bugge|Bugge]], C/B) 8%<br>[[Endrum Remnants (Free)]] ([[Enemies and Bosses#Bugge|Bugge]], C) 8%
+|-
+| <span id="[B]_Frauduke"></span>'''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || Synthesis board ||  || [[SEED Express (Infinity)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], S2) 4.8%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], S2) 4.8%<br>[[Distant Dream]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], S/S2) 1.6%
+|-
+| <span id="[B]_Gatling"></span>'''[[Synthesis Boards#Gatling|[B] Gatling]]''' || Synthesis board ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], C) 3.04%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], C) 3.04%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], C) 3.04%
+|-
+| <span id="[B]_Gekitsnata"></span>'''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || Synthesis board ||  || [[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], S2) 16.8%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], S2) 16.8%<br>[[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], S2) 16.8%
+|-
+| <span id="[B]_Gi-senba"></span>'''[B] Gi-senba''' || Synthesis board || [[Hill of Spores]] (A) 3.75%<br>[[Hill of Spores 2]] (A) 3.75%<br>[[Hill of Spores 3]] (A) 3.75% || [[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], C) 6.5%<br>[[Castle of Monsters]] ([[Enemies and Bosses#Jusnagun|Jusnagun]], B) 5.2%<br>[[Castle of Monsters 2]] ([[Enemies and Bosses#Jusnagun|Jusnagun]], B) 5.2%
+|-
+| <span id="[B]_Gigaline"></span>'''[B] Gigaline''' || Synthesis board || [[Fight for Food (Network)]] (B) 2.5%<br>[[Fight for Food 2]] (B) 2.5%<br>[[Fight for Food 3]] (B) 2.5% || 
+|-
+| <span id="[B]_Granarod"></span>'''[[Synthesis Boards#Granarod|[B] Granarod]]''' || Synthesis board ||  || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], S2) 16.2%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], S2) 16.2%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], B/A/S) 5.4%
+|-
+| <span id="[B]_Gudda_Brana"></span>'''[[Synthesis Boards#Gudda Brana|[B] Gudda Brana]]''' || Synthesis board ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Jishagara|Jishagara]], C) 4.5%<br>[[Burning Snow (Infinity)]] ([[Enemies and Bosses#Lu Daggo|Lu Daggo]], C) 4.5%<br>[[Polar Rumblings (Infinity)]] ([[Enemies and Bosses#Jishagara|Jishagara]], C) 4.5%
+|-
+| <span id="[B]_Gudda_Ribat"></span>'''[[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]]''' || Synthesis board ||  || [[The Shelled Giant (Infinity)]] ([[Enemies and Bosses#Lu Daggo|Lu Daggo]], B) 4.56%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Jishagara|Jishagara]], C) 3.8%<br>[[Awoken Serpent (Free)]] ([[Enemies and Bosses#Jishagara|Jishagara]], B) 3.04%
+|-
+| <span id="[B]_Gungnata"></span>'''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || Synthesis board ||  || [[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], B) 3.6%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], B) 3.6%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], B) 3.6%
+|-
+| <span id="[B]_Haktsurahoh"></span>'''[[Synthesis Boards#Haktsurahoh|[B] Haktsurahoh]]''' || Synthesis board ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], B) 9.6%<br>[[Sakura Blast (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], B) 3.6%<br>[[White Beast (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], B) 3.6%
+|-
+| <span id="[B]_Har-senba"></span>'''[B] Har-senba''' || Synthesis board || [[Hill of Spores]] (A) 2.5%<br>[[Hill of Spores 2]] (A) 2.5%<br>[[Hill of Spores 3]] (A) 2.5% || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], B) 16%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], B) 6%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], B) 6%
+|-
+| <span id="[B]_Hardline"></span>'''[B] Hardline''' || Synthesis board || [[Fight for Food (Network)]] (S) 4.25%<br>[[Fight for Food 2]] (S) 4.25%<br>[[Fight for Food 3]] (S) 4.25% || 
+|-
+| <span id="[B]_Knife"></span>'''[[Synthesis Boards#Knife|[B] Knife]]''' || Synthesis board ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Goshin|Goshin]], C) 14.4%<br>[[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nar Lily|Nar Lily]], C) 14.4%<br>[[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Mil Lily|Mil Lily]], C) 4.5%
+|-
+| <span id="[B]_Matohonoh"></span>'''[[Synthesis Boards#Matohonoh|[B] Matohonoh]]''' || Synthesis board ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], B) 16%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], A) 7%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], A) 7%
+|-
+| <span id="[B]_Me-senba"></span>'''[B] Me-senba''' || Synthesis board || [[Hill of Spores]] (C) 1.25%<br>[[Hill of Spores 2]] (C) 1.25%<br>[[Hill of Spores 3]] (C) 1.25% || 
+|-
+| <span id="[B]_Megaline"></span>'''[B] Megaline''' || Synthesis board || [[Fight for Food (Network)]] (C) 1.25%<br>[[Fight for Food 2]] (C) 1.25%<br>[[Fight for Food 3]] (C) 1.25% || 
+|-
+| <span id="[B]_Mizurakihoh"></span>'''[[Synthesis Boards#Mizurakihoh|[B] Mizurakihoh]]''' || Synthesis board || [[Castle of Monsters]] (A) 8%<br>[[Castle of Monsters (Ultimate)]] (C) 8%<br>[[Castle of Monsters 2]] (A) 8% || [[White Beast (Free)]] ([[Enemies and Bosses#Komazli|Komazli]], A) 2%<br>[[White Beast 2]] ([[Enemies and Bosses#Komazli|Komazli]], A) 2%<br>[[White Beast 3]] ([[Enemies and Bosses#Komazli|Komazli]], A) 2%
+|-
+| <span id="[B]_Muktrand"></span>'''[[Synthesis Boards#Muktrand|[B] Muktrand]]''' || Synthesis board ||  || [[Bladed Legacy (Infinity)]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], S2) 12%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], S2) 4%<br>[[Duel with Ethan Waber]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], S2) 4%
+|-
+| <span id="[B]_Ohsobra"></span>'''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || Synthesis board ||  || [[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], S2) 14.4%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], S2) 14.4%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Kamatoze|Kamatoze]], S2) 14.4%
+|-
+| <span id="[B]_Okanoh"></span>'''[[Synthesis Boards#Okanoh|[B] Okanoh]]''' || Synthesis board ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], A/S/S2) 16%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], S2) 12%<br>[[Fiery Fugue (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], S2) 12%
+|-
+| <span id="[B]_Orpa-senba"></span>'''[B] Orpa-senba''' || Synthesis board || [[The Holy Ground (Free)]] (S) 1.25%<br>[[The Holy Ground 2]] (S) 1.25%<br>[[The Holy Ground 3]] (S) 1.25% || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], A/S/S2) 16%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], S2) 12%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], S2) 12%
+|-
+| <span id="[B]_Orpaline"></span>'''[B] Orpaline''' || Synthesis board || [[Scarred Planet (Free)]] (B) 1.25%<br>[[Scarred Planet 2]] (B) 1.25%<br>[[Scarred Planet 3]] (B) 1.25% || 
+|-
+| <span id="[B]_Pegi"></span>'''[[Synthesis Boards#Pegi|[B] Pegi]]''' || Synthesis board || [[Duel with Ethan Waber]] (B) 16%<br>[[SEED Express (Packs)]] (B) 16%<br>[[SEED Express 2]] (B) 16% || [[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], B) 4.56%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], B) 3.6%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], B) 3.6%
+|-
+| <span id="[B]_Perpaline"></span>'''[B] Perpaline''' || Synthesis board || [[Fight for Food (Network)]] (C) 3.75%<br>[[Fight for Food 2]] (C) 3.75%<br>[[Fight for Food 3]] (C) 3.75% || 
+|-
+| <span id="[B]_Pit"></span>'''[[Synthesis Boards#Pit|[B] Pit]]''' || Synthesis board || [[Duel with Ethan Waber]] (C) 20%<br>[[SEED Express (Packs)]] (C) 20%<br>[[SEED Express 2]] (C) 20% || 
+|-
+| <span id="[B]_Rabol_Cati"></span>'''[B] Rabol Cati''' || Synthesis board || [[Awoken Serpent (Free)]] (S) 3%<br>[[Awoken Serpent 2]] (S) 3%<br>[[Awoken Serpent 3]] (S) 3% || 
+|-
+| <span id="[B]_Rabol_Giga"></span>'''[B] Rabol Giga''' || Synthesis board || [[Awoken Serpent (Free)]] (B) 2.5%<br>[[Awoken Serpent 2]] (B) 2.5%<br>[[Awoken Serpent 3]] (B) 2.5% || 
+|-
+| <span id="[B]_Rabol_Hard"></span>'''[B] Rabol Hard''' || Synthesis board || [[Awoken Serpent (Free)]] (A) 2.5%<br>[[Awoken Serpent 2]] (A) 2.5%<br>[[Awoken Serpent 3]] (A) 2.5% || 
+|-
+| <span id="[B]_Rabol_Mega"></span>'''[B] Rabol Mega''' || Synthesis board || [[Awoken Serpent (Free)]] (B) 3.75%<br>[[Awoken Serpent 2]] (B) 3.75%<br>[[Awoken Serpent 3]] (B) 3.75% || 
+|-
+| <span id="[B]_Rabol_Orpad"></span>'''[B] Rabol Orpad''' || Synthesis board || [[Awoken Serpent (Free)]] (S) 0.25%<br>[[Awoken Serpent 2]] (S) 0.25%<br>[[Awoken Serpent 3]] (S) 0.25% || 
+|-
+| <span id="[B]_Rabol_Solid"></span>'''[B] Rabol Solid''' || Synthesis board || [[Awoken Serpent (Free)]] (S) 4.25%<br>[[Awoken Serpent 2]] (S) 4.25%<br>[[Awoken Serpent 3]] (S) 4.25% || 
+|-
+| <span id="[B]_Rabol_Stella"></span>'''[B] Rabol Stella''' || Synthesis board || [[Awoken Serpent (Free)]] (C) 7.5%<br>[[Awoken Serpent 2]] (C) 7.5%<br>[[Awoken Serpent 3]] (C) 7.5% || 
+|-
+| <span id="[B]_Rabol_Tero"></span>'''[B] Rabol Tero''' || Synthesis board || [[Awoken Serpent (Free)]] (A) 3.75%<br>[[Awoken Serpent 2]] (A) 3.75%<br>[[Awoken Serpent 3]] (A) 3.75% || 
+|-
+| <span id="[B]_Rapid_Stream"></span>'''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || Synthesis board ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Goshin|Goshin]], A/S/S2) 9.6%<br>[[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nar Lily|Nar Lily]], A/S/S2) 9.6%<br>[[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Mil Lily|Mil Lily]], S2) 7.2%
+|-
+| <span id="[B]_Rayharod"></span>'''[[Synthesis Boards#Rayharod|[B] Rayharod]]''' || Synthesis board ||  || [[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], C) 10.12%<br>[[Sinners' Banquet]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], C) 8.1%<br>[[Sinners' Banquet 2]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], C) 8.1%
+|-
+| <span id="[B]_Slyrod"></span>'''[[Synthesis Boards#Slyrod|[B] Slyrod]]''' || Synthesis board ||  || [[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], B) 10.26%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], C) 8.55%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], C) 6.84%
+|-
+| <span id="[B]_Soda_Caliba"></span>'''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || Synthesis board ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C) 28.8%<br>[[Burning Snow (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C) 9%<br>[[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C) 9%
+|-
+| <span id="[B]_Sori-senba"></span>'''[B] Sori-senba''' || Synthesis board || [[Hill of Spores]] (S) 4.25%<br>[[Hill of Spores 2]] (S) 4.25%<br>[[Hill of Spores 3]] (S) 4.25% || 
+|-
+| <span id="[B]_Sta-senba"></span>'''[B] Sta-senba''' || Synthesis board || [[Hill of Spores]] (C) 6.25%<br>[[Hill of Spores 2]] (C) 6.25%<br>[[Hill of Spores 3]] (C) 6.25% || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], C) 28.8%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Nano Dragon|Nano Dragon]], C) 9%<br>[[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Varialan|Varialan]], C) 9%
+|-
+| <span id="[B]_Stellaline"></span>'''[B] Stellaline''' || Synthesis board || [[Fight for Food (Network)]] (B) 3.75%<br>[[Fight for Food 2]] (B) 3.75%<br>[[Fight for Food 3]] (B) 3.75% || 
+|-
+| <span id="[B]_Stina-zashi"></span>'''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || Synthesis board ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], C) 14.4%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Goshin|Goshin]], B) 4.56%<br>[[The Cerulean Titan (Infinity)]] ([[Enemies and Bosses#Gol Lily|Gol Lily]], B) 4.56%
+|-
+| <span id="[B]_Svaltus_Sword"></span>'''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || Synthesis board ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Dark Belra|Dark Belra]], S2) 30%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Svaltia|Svaltia]], S2) 30%<br>[[Festive Brawl (Infinity)]] ([[Enemies and Bosses#Indi Belra|Indi Belra]], S2) 30%
+|-
+| <span id="[B]_Teroline"></span>'''[B] Teroline''' || Synthesis board || [[Fight for Food (Network)]] (A) 3.75%<br>[[Fight for Food 2]] (A) 3.75%<br>[[Fight for Food 3]] (A) 3.75% || 
+|-
+| <span id="[B]_Twin_Fluor._Bulbs"></span>'''[[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]]''' || Synthesis board ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], C) 24%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], C) 24%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], C) 24%
+|-
+| <span id="[B]_Vahra_Claw"></span>'''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || Synthesis board ||  || [[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 6%<br>[[Plains Overlord (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 6%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 6%
+|-
+| <span id="[B]_Vish"></span>'''[[Synthesis Boards#Vish|[B] Vish]]''' || Synthesis board ||  || [[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], B) 4.56%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 3.8%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], B) 3.6%
+|-
+| <span id="[B]_Vish_Adan"></span>'''[[Synthesis Boards#Vish Adan|[B] Vish Adan]]''' || Synthesis board ||  || [[White Beast (Free)]] ([[Enemies and Bosses#Kakwane|Kakwane]], A) 2%<br>[[White Beast 2]] ([[Enemies and Bosses#Kakwane|Kakwane]], A) 2%<br>[[White Beast 3]] ([[Enemies and Bosses#Kakwane|Kakwane]], A) 2%
+|-
+| <span id="[B]_Vish_Feara"></span>'''[[Synthesis Boards#Vish Feara|[B] Vish Feara]]''' || Synthesis board ||  || [[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 7.2%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 7.2%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 7.2%
+|-
+| <span id="[B]_Yactdike"></span>'''[[Synthesis Boards#Yactdike|[B] Yactdike]]''' || Synthesis board ||  || [[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], B) 4.56%<br>[[Distant Dream]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], B) 3.04%<br>[[SEED Express (Packs)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], B) 3.04%
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

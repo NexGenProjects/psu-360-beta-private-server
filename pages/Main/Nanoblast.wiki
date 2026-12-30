@@ -1,0 +1,49 @@
+{{Nav}}
+{{Banner|1=Beasts can turn into a huge beast for a while and strike with claws and fists alone. There are four of them to choose from.|colour=hot}}
+
+== How to use it ==
+You need a '''Beast''' of level 20 or higher (0.6.467).
+<div class="psu-steps">
+# Fight in a mission. Every hit you deal or take fills a gauge, big hits more than small ones. With normal fighting it is full after about 100 hits, or two to three minutes.
+# When it is full, press '''normal attack and photon art together.'''
+# You change. Fight with the normal attack and the strong attack.
+# When the time is up you change back by yourself.
+</div>
+
+== The four types ==
+Everybody starts with type 1. The numbers are those of Ambition of the Illuminus.
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! !! Type 1 !! Type 2 !! Type 3 !! Type 4
+|-
+| '''Normal attack''' || 250 to 300% of your ATP || 300 to 400% || 250 to 300% || 250 to 300%
+|-
+| '''Strong attack''' || 300 to 350% || 400 to 500% || 250 to 300% || 250 to 300%
+|-
+| '''Accuracy''' || 100% || 200% || 200% || 400%, never misses
+|-
+| '''Defence''' || 100% || 100% || 800% || 200%
+|-
+| '''Evasion''' || 100% || 100% || 400% || 400%
+|-
+| '''Lasts''' || 35 seconds || 55 seconds || 55 seconds || 55 seconds
+|-
+| '''Good for''' || your first tries || the most damage || taking hits for the others || creatures that are hard to hit
+|}
+</div>
+
+=== Choose another type ===
+Talk to a type clerk and pick '''Nanoblast (Beasts only)'''. The clerks stand in Guardians Colony 5, in the GUARDIANS branches of Holtes, Ohtoku and Dagora City, and in [[Clad 6]]. It is free, as often as you like.
+
+== Good to know ==
+* Only '''your own numbers''' count while you are changed. Your weapon, line shield and units do not.
+* No [[Status Effects|status effect]] takes hold of you, and the ones you had are gone when you change.
+* Your attacks cost no PP. They also teach your photon arts nothing.
+* You change back early when you fall, when a scene starts and when you go through a door to the next block. So use it at the start of a fight, not at its end.
+* The gauge stays from block to block. It is emptied when you change, when you fall and when you go back to a city.
+* '''Beast partners do it too:''' Leo, Tonnio, Liina, Alfort and Laia change by themselves when their gauge is full. This only works for the partners of the player who came into the block first.
+* CASTs have [[Line Shield Units#SUV weapons|SUV weapons]] instead.
+{{Notice|testing|2=New, and nobody has seen it in the real game yet. Tell us how the beast looks, whether both attacks hit what is in front of you, and whether you change back with your weapon in hand.}}
+{{Navbox}}
+[[Category:Guides]]

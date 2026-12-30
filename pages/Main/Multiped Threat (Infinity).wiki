@@ -1,0 +1,712 @@
+{{Nav}}
+{{Banner|1=A mission in Inhelt Laboratory. Creatures from level 14 to 200.|colour=parum}}
+''Synths are running wild at an Inhelt lab due to an energy surge, and the Reol Badia poses a particular threat. Get to the control room and stop it!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Inhelt Laboratory<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 49<br>'''Boxes:''' 6<br>'''Keys:''' 2<br>'''Boss:''' Reol Badia (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 14 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 1 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Grabbit S7.gif|120px|link=Enemies and Bosses#Grabbit S7|alt=Grabbit S7]] || '''[[Enemies and Bosses#Grabbit S7|Grabbit S7]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 2 || [[Enemy Drops#Grabbit S7|What it drops]]
+|-
+| [[File:Enemy GSM05b Bomalta.gif|120px|link=Enemies and Bosses#GSM05b Bomalta|alt=GSM05b Bomalta]] || '''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || 6 || 3 || [[Enemy Drops#GSM05b Bomalta|What it drops]]
+|-
+| [[File:Enemy Jellis.gif|120px|link=Enemies and Bosses#Jellis|alt=Jellis]] || '''[[Enemies and Bosses#Jellis|Jellis]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 9 || 1, 2, 3 || [[Enemy Drops#Jellis|What it drops]]
+|-
+| [[File:Enemy Pal Shark.gif|120px|link=Enemies and Bosses#Pal Shark|alt=Pal Shark]] || '''[[Enemies and Bosses#Pal Shark|Pal Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 16 || 1, 2, 3 || [[Enemy Drops#Pal Shark|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 14 || 184 || 156 || 48 || 80 || 26 || 27
+|-
+| [[Enemies and Bosses#Grabbit S7|Grabbit S7]] || 14 || 145 || 104 || 48 || 41 || 53 || 18
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 14 || 240 || 156 || 48 || 42 || 47 || 40
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 14 || 1,152 || 202 || 48 || 53 || 47 || 102
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 14 || 212 || 173 || 48 || 80 || 26 || 32
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 19 || 6,080 || 256 || 117 || 81 || 32 || 1,100
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 55 || 728 || 492 || 150 || 225 || 74 || 337
+|-
+| [[Enemies and Bosses#Grabbit S7|Grabbit S7]] || 55 || 575 || 328 || 150 || 118 || 149 || 233
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 55 || 4,547 || 639 || 150 || 150 || 134 || 1,280
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 55 || 837 || 546 || 150 || 225 || 74 || 404
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 60 || 20,550 || 694 || 319 || 198 || 79 || 7,880
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 105 || 1,386 || 781 || 240 || 399 || 132 || 1,419
+|-
+| [[Enemies and Bosses#Grabbit S7|Grabbit S7]] || 105 || 1,093 || 520 || 240 || 209 || 264 || 982
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 105 || 1,803 || 781 || 240 || 211 || 237 || 2,128
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 105 || 8,653 || 1,015 || 240 || 266 || 237 || 5,392
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 105 || 1,594 || 867 || 240 || 399 || 132 || 1,702
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 110 || 36,960 || 1,040 || 479 || 348 || 139 || 36,920
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 155 || 2,420 || 1,023 || 314 || 619 || 204 || 9,248
+|-
+| [[Enemies and Bosses#Grabbit S7|Grabbit S7]] || 155 || 1,910 || 682 || 314 || 323 || 409 || 6,402
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 155 || 3,148 || 1,023 || 314 || 327 || 368 || 13,872
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 155 || 15,110 || 1,329 || 314 || 413 || 368 || 35,142
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 155 || 2,784 || 1,136 || 314 || 619 || 204 || 11,097
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 160 || 64,560 || 1,363 || 627 || 523 || 209 || 205,980
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Grabbit S7|Grabbit S7]] || 200 || 2,830 || 808 || 372 || 404 || 511 || 43,301
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 200 || 4,665 || 1,212 || 372 || 408 || 459 || 93,822
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 200 || 22,390 || 1,575 || 372 || 516 || 459 || 237,682
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 200 || 4,125 || 1,346 || 372 || 774 || 255 || 75,057
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 200 || 93,300 || 1,575 || 725 || 638 || 255 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+3 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 4 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Jellis|Jellis]]
+# 2 [[Enemies and Bosses#Jellis|Jellis]]
+# 1 [[Enemies and Bosses#Jellis|Jellis]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+
+=== Block 2: Sector 2 ===
+3 boxes, 1 key.
+
+# 4 [[Enemies and Bosses#Grabbit S7|Grabbit S7]]
+# 2 [[Enemies and Bosses#Grabbit S7|Grabbit S7]]
+# 1 [[Enemies and Bosses#Jellis|Jellis]]
+# 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 2 [[Enemies and Bosses#Grabbit S7|Grabbit S7]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 2 [[Enemies and Bosses#Jellis|Jellis]]
+# 4 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+
+=== Block 3: Sector 3 ===
+# 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] and 2 [[Enemies and Bosses#Jellis|Jellis]]
+# 4 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 4 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 1.35% || 1.59% || 1.78% || 2.04% || 3.06%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 8.8% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.24% || 3.18% || 3.06% || 3.06% || 3.06%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 0.32% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 0.24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 0.24% ||  ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.02% || 0.01% || 0.01%
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.01% ||  || 0.01% || 0.01%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.01% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.01% ||  ||  || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.01% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.02% ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.01% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.01% ||  || 0.01% || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.01% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.01% || 0.01% || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.01% ||  || 0.01% || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.01%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.03% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 0.03% ||  || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (114 to 12,259)''' || [[Enemies and Bosses#Jellis|Jellis]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (114 to 12,259)''' || [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (114 to 12,259)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

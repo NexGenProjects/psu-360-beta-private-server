@@ -1,0 +1,738 @@
+{{Nav}}
+{{Banner|1=A mission in Galenigare Canyon. Creatures from level 7 to 180.|colour=moatoob}}
+''A change is taking place in Galenigare Canyon's ecosystem, sending the local creatures into a frenzy. Stop its spread before it reaches the city!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Galenigare Canyon<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 55<br>'''Boxes:''' 27<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 7 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Mog Boggo.gif|120px|link=Enemies and Bosses#Mog Boggo|alt=Mog Boggo]] || '''[[Enemies and Bosses#Mog Boggo|Mog Boggo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 1 || [[Enemy Drops#Mog Boggo|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 14 || 1 || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Poison Lily.gif|120px|link=Enemies and Bosses#Poison Lily|alt=Poison Lily]] || '''[[Enemies and Bosses#Poison Lily|Poison Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 2 || [[Enemy Drops#Poison Lily|What it drops]]
+|-
+| [[File:Enemy Sand Rappy.gif|120px|link=Enemies and Bosses#Sand Rappy|alt=Sand Rappy]] || '''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Sand Rappy|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 10 || 2 || [[Enemy Drops#Vanda|What it drops]]
+|-
+| [[File:Enemy Vanda Orga.gif|120px|link=Enemies and Bosses#Vanda Orga|alt=Vanda Orga]] || '''[[Enemies and Bosses#Vanda Orga|Vanda Orga]]''' || 15 || 2 || [[Enemy Drops#Vanda Orga|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 7 || 88 || 211 || 36 || 26 || 39 || 63
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 7 || 103 || 72 || 22 || 31 || 28 || 8
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 7 || 148 || 97 || 28 || 63 || 17 || 13
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 7 || 53 || 40 || 19 || 31 || 36 || 22
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 7 || 148 || 96 || 28 || 52 || 35 || 14
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 11 || 200 || 130 || 40 || 67 || 45 || 21
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 40 || 430 || 820 || 148 || 89 || 132 || 765
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 40 || 501 || 279 || 91 || 106 || 94 || 102
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 40 || 717 || 379 || 114 || 212 || 59 || 161
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 40 || 257 || 158 || 79 || 107 || 122 || 272
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 40 || 717 || 373 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 44 || 777 || 404 || 124 || 190 || 127 || 202
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 90 || 1,000 || 1,588 || 288 || 165 || 246 || 3,730
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 90 || 1,167 || 541 || 177 || 197 || 175 || 497
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 90 || 1,668 || 735 || 222 || 394 || 109 || 789
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 90 || 600 || 306 || 155 || 199 || 227 || 1,326
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 90 || 1,668 || 722 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 94 || 1,704 || 738 || 226 || 346 || 231 || 916
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 140 || 1,744 || 2,079 || 377 || 284 || 421 || 28,651
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 140 || 2,034 || 708 || 232 || 337 || 300 || 3,820
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 140 || 2,908 || 962 || 290 || 675 || 187 || 6,063
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 140 || 1,046 || 401 || 203 || 340 || 389 || 10,187
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 140 || 2,908 || 945 || 290 || 562 || 375 || 6,367
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 144 || 2,972 || 965 || 296 || 580 || 387 || 7,103
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 180 || 2,660 || 2,536 || 460 || 347 || 516 || 72,247
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 180 || 3,102 || 864 || 283 || 413 || 367 || 9,633
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 180 || 4,435 || 1,174 || 354 || 826 || 229 || 15,290
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 180 || 1,595 || 490 || 247 || 417 || 477 || 25,688
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 180 || 4,435 || 1,153 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 184 || 4,515 || 1,173 || 360 || 700 || 467 || 18,702
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+19 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 1 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 2 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Naval|Naval]] and 2 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+# 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]]
+# 3 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 2 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]]
+# 3 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+# 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]] and 2 [[Enemies and Bosses#Naval|Naval]]
+
+=== Block 2: Sector 2 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 1 [[Enemies and Bosses#Poison Lily|Poison Lily]] and 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda Orga|Vanda Orga]], then 10 [[Enemies and Bosses#Vanda Orga|Vanda Orga]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 25% || 36% || 56% || 71.21% || 71.21%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 8% || 12%
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#W'gacan|W'gacan]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Grenade Launchers#Gur Missal|Gur Missal]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 7% ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 3.5% || 4.8% || 
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Rabol Giga|Rabol Giga]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Stella|Rabol Stella]]''' || [[Enemies and Bosses#Naval|Naval]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Cati|Rabol Cati]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 31.25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Power|Mega / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 30% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Cati / Power|Cati / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 17.5% ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Power|Vijerina / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 9.89% || 9.89%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 3.12% || 4.5% || 7% || 8.9% || 8.9%
+|-
+| '''[[Find Boards and Room Goods#Moatoob Kazla|Moatoob Kazla]]''' || Boxes || 5.78% || 6.21% || 5.57% || 5.4% || 8.1%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.1% || 1.49% || 2.1% || 2.24% || 
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Asami-zashi|[B] Asami-zashi]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 3.5% ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 17.55% || 25.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 8.78% || 12.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.9% || 7.77% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.85% || 53.84% || 41.2% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 9.42% || 7.21% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 6% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 1.98% || 2.4% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 2.4% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.24% || 0.84% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.32% || 1.12% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.24% || 0.84% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% || 0.04% || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  || 0.09% || 0.07% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (120 to 73,963)''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (120 to 73,963)''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 40.62% || 29.5% || 19.5% || 10% || 10%
+|-
+| '''Meseta (120 to 73,963)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20% || 30%
+|-
+| '''Meseta (120 to 73,963)''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (120 to 73,963)''' || [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[The pandemonium]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

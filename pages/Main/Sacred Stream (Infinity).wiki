@@ -1,0 +1,699 @@
+{{Nav}}
+{{Banner|1=A mission in Lower Pavilion of Air. Creatures from level 7 to 180.|colour=neudaiz}}
+''Agents have infiltrated the Communion to bring it down from within. Defeat the Sinow Hidoki to save the Communion!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Lower Pavilion of Air<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 67<br>'''Boxes:''' 34<br>'''Keys:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 7 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Grarl Basta.gif|120px|link=Enemies and Bosses#Armed Servant (Basta)|alt=Armed Servant (Basta)]] || '''[[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 32 || 1, 2 || [[Enemy Drops#Armed Servant (Basta)|What it drops]]
+|-
+| [[File:Enemy Bunari type-Koh3.gif|120px|link=Enemies and Bosses#Bunari type-Koh3|alt=Bunari type-Koh3]] || '''[[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 9 || 1 || [[Enemy Drops#Bunari type-Koh3|What it drops]]
+|-
+| [[File:Enemy Bysha type-Koh21.gif|120px|link=Enemies and Bosses#Bysha type-Koh21|alt=Bysha type-Koh21]] || '''[[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]''' || 13 || 2 || [[Enemy Drops#Bysha type-Koh21|What it drops]]
+|-
+| [[File:Enemy Bysha type-Otsu32.gif|120px|link=Enemies and Bosses#Bysha type-Otsu32|alt=Bysha type-Otsu32]] || '''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || 10 || 1 || [[Enemy Drops#Bysha type-Otsu32|What it drops]]
+|-
+| [[File:Enemy Sinowa Hidoki.gif|120px|link=Enemies and Bosses#Shinowa Hidoki|alt=Shinowa Hidoki]] || '''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 2 || [[Enemy Drops#Shinowa Hidoki|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 7 || 148 || 144 || 28 || 52 || 35 || 14
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 7 || 84 || 60 || 28 || 27 || 35 || 9
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 7 || 148 || 96 || 28 || 28 || 31 || 21
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 7 || 148 || 96 || 28 || 28 || 31 || 21
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 11 || 500 || 130 || 40 || 67 || 54 || 79
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 40 || 717 || 559 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 40 || 408 || 234 || 114 || 93 || 118 || 117
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 40 || 717 || 373 || 114 || 94 || 106 || 255
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 40 || 717 || 373 || 114 || 94 || 106 || 255
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 44 || 1,943 || 404 || 124 || 190 || 152 || 767
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 90 || 1,668 || 1,083 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 90 || 952 || 454 || 222 || 173 || 219 || 573
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 90 || 1,668 || 722 || 222 || 175 || 197 || 1,243
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 90 || 1,668 || 722 || 222 || 175 || 197 || 1,243
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 94 || 4,260 || 738 || 226 || 346 || 277 || 3,480
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 140 || 2,908 || 1,417 || 290 || 562 || 375 || 6,367
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 140 || 1,660 || 594 || 290 || 297 || 375 || 4,407
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 140 || 2,908 || 945 || 290 || 300 || 337 || 9,550
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 140 || 2,908 || 945 || 290 || 300 || 337 || 9,550
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 144 || 7,430 || 965 || 296 || 580 || 464 || 26,991
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 180 || 4,435 || 1,729 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 180 || 2,532 || 725 || 354 || 363 || 459 || 11,114
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 180 || 4,435 || 1,153 || 354 || 367 || 413 || 24,082
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 180 || 4,435 || 1,153 || 354 || 367 || 413 || 24,082
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 184 || 11,287 || 1,173 || 360 || 700 || 560 || 71,067
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+17 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 2 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]
+# 1 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] and 2 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 4 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] and 3 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 5 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 3 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+
+=== Block 2: Sector 2 ===
+17 boxes, 2 keys.
+
+# 4 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 4 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 1 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] and 2 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 1 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 3 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 4 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 1 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], then 1 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Longbows#Ulteri|Ulteri]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 7% ||  || 
+|-
+| '''[[Longbows#Baybari|Baybari]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Longbows#Compadri|Compadri]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Shinowa Line|Shinowa Line]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 11.2% || 16.8%
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 17.62% || 25.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 8.81% || 12.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.92% || 7.81% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 60.98% || 54.04% || 41.38% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 10.13% || 7.76% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 6% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.32% || 1.12% || 1.6% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.01% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.01% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.02% ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.01% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.01% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.01% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 0.01% ||  || 
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.01% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.01% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.05%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 0.05%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 0.05%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.03% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% || 0.03% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% || 0.03% ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (144 to 3,478)''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

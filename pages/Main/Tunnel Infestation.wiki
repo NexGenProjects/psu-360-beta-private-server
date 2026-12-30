@@ -1,0 +1,289 @@
+{{Nav}}
+{{Banner|1=A mission in East Kugu Desert. Creatures from level 40 to 120.|colour=moatoob}}
+''An important tunnel in the East Kugu Desert is becoming a nest for a large number of native creatures.''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' East Kugu Desert<br>'''Start:''' [[Mission Counters|Dagora City Flyer Base]], or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 76<br>'''Boxes:''' 25<br>'''Keys:''' 4<br>'''[[Speed Runs|Time]]:''' full points up to '''8:30'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 13</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 35 || 40 || 100% || 100% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 125% || 125% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 150% || 150% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 200% || 200% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 250% || 250% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> [[Find Boards and Room Goods#Zoona|Zoona]]
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 12 || 1 || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 15 || 2 || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 36 || 1, 2 || [[Enemy Drops#Vanda|What it drops]]
+|-
+| [[File:Enemy Zoona.gif|120px|link=Enemies and Bosses#Zoona|alt=Zoona]] || '''[[Enemies and Bosses#Zoona|Zoona]]''' || 13 || 1, 2 || [[Enemy Drops#Zoona|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 43 || 610 || 396 || 122 || 187 || 125 || 289
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 43 || 427 || 297 || 97 || 112 || 100 || 115
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 43 || 610 || 396 || 122 || 187 || 125 || 193
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 43 || 427 || 514 || 122 || 112 || 100 || 289
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 58 || 995 || 517 || 158 || 232 || 155 || 556
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 58 || 696 || 387 || 126 || 139 || 124 || 222
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 58 || 995 || 517 || 158 || 232 || 155 || 371
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 58 || 696 || 672 || 158 || 139 || 124 || 556
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 73 || 1,470 || 637 || 196 || 277 || 185 || 840
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 73 || 1,029 || 477 || 156 || 166 || 148 || 336
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 73 || 1,470 || 637 || 196 || 277 || 185 || 560
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 73 || 1,029 || 828 || 196 || 166 || 148 || 840
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 93 || 2,260 || 734 || 226 || 342 || 228 || 1,339
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 93 || 1,582 || 550 || 180 || 205 || 182 || 535
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 93 || 2,260 || 734 || 226 || 342 || 228 || 893
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 93 || 1,582 || 954 || 226 || 205 || 182 || 1,339
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 123 || 3,295 || 856 || 262 || 484 || 323 || 5,268
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 123 || 2,305 || 642 || 209 || 290 || 258 || 2,107
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 123 || 3,295 || 856 || 262 || 484 || 323 || 3,512
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 123 || 2,305 || 1,112 || 262 || 290 || 258 || 5,268
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+11 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 1 [[Enemies and Bosses#Zoona|Zoona]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Zoona|Zoona]]
+# 7 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+=== Block 2 ===
+14 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Naval|Naval]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Naval|Naval]], then 3 [[Enemies and Bosses#Zoona|Zoona]]
+# 3 [[Enemies and Bosses#Zoona|Zoona]]
+# 3 [[Enemies and Bosses#Naval|Naval]]
+# 3 [[Enemies and Bosses#Zoona|Zoona]] and 2 [[Enemies and Bosses#Naval|Naval]]
+# 7 [[Enemies and Bosses#Vanda|Vanda]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Wands#W'gacan|W'gacan]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 2.4%
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 2% || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 2% || 
+|-
+| '''[[Find Shields and Units#Rabol Giga|Rabol Giga]]''' || [[Enemies and Bosses#Naval|Naval]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 2.4%
+|-
+| '''[[Find Shields and Units#Rabol Cati|Rabol Cati]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 2% || 
+|-
+| '''[[Find Boards and Room Goods#Zoona|Zoona]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.28%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 2.4% || 2.4% || 2% || 
+|-
+| '''[[Synthesis Boards#Dori|[B] Dori]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 1.6%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.8% || 1.2% || 0.6% ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.1% || 2.4% || 2.7% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.2% || 1.5% || 1.8% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% || 4.5% || 7.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 4.5% || 6%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 1.5% || 6% || 3%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 1.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 1.5% || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.56%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (495 to 2,475)''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Zoona|Zoona]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (495 to 2,475)''' || [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Goliath in the Desert]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

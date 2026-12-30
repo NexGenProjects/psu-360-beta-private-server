@@ -1,0 +1,41 @@
+{{Nav}}
+{{Banner|1=Hoverboards and land bikes. SEGA left them in the beta without a mission that used them. Now you can ride them.|colour=moatoob}}
+<div style="float:right;margin:0 0 1em 1em">[[File:Hoverboard.gif|300px|alt=A rider on a hoverboard]]</div>
+
+== Where to ride ==
+Go to the '''[[Shops#GUARDIANS Dagora Branch|GUARDIANS Dagora Branch]]''' on [[Moatoob]], talk to the clerk behind the round counter and pick '''Missions'''.
+
+{| class="wikitable"
+! Mission !! What you ride !! What it is
+|-
+| '''[[Panther Blitz]]''' || Hoverboard || A race against the clock or against up to five friends
+|-
+| '''Vehicle Test''' || Hoverboard || A free ride: no clock and no creatures
+|-
+| '''Vehicle Test (Bike)''' || Land bike || A free ride on the bike
+|}
+
+== How to ride ==
+* '''A''' beside a board or bike: get on.
+* '''Hold B:''' ride. Let go and you roll to a stop in about 6 seconds.
+* '''Left stick:''' steer.
+* '''A''' while it stands still: get off.
+* The way out of all three missions is the cave beside the start.
+
+== Which is faster? ==
+{| class="wikitable"
+! Vehicle !! Top speed !! Good to know
+|-
+| '''Hoverboard''' || 40 || SEGA's own speed. Twice as fast for 5 seconds with a speed-up
+|-
+| '''Land bike''' || 60 || SEGA's was 40; our players wanted more. It needs more room in bends and to stop
+|}
+
+The number in the corner, 100 of 100, is the health of your board or bike. It cannot be damaged yet.
+
+== What comes later ==
+{{Notice|unfinished|2=We are working on shooting from the hoverboard with a handgun. The beta also holds a water bike, a tank and the Lunga, an animal you can ride. They are in no mission yet.}}
+
+{{Navbox}}
+[[Category:Missions]]
+[[Category:Guides]]

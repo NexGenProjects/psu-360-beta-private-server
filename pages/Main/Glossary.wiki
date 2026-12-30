@@ -1,0 +1,112 @@
+{{Nav}}
+{{Banner|1=The words of Gurhal and of this server, in one line each.}}
+
+== Your character ==
+; Type
+: Your job: Hunter, Ranger, Force and more. Some players say class. See [[Classes]].
+; Human, newman, CAST, beast
+: The four races. Newmans are good with technics, CASTs are androids and shoot well, beasts are strong. Numbers: [[Experience and Levels#Races|Races]].
+; ATP, ATA, TP
+: How hard you hit, how well you hit, and how strong your technics are.
+; DFP, EVP, MST
+: Defence, dodging, and protection from technics.
+; PP
+: Photon points. Every weapon has its own. Photon arts, shots and technics use them up.
+; PA, photon art
+: A learned move. '''Skills''' are for blades and fists, '''bullets''' for guns and bows, '''technics''' for rods and wands. See [[Photon Arts]].
+; EXP and mission points
+: EXP raises your character's level. Mission points raise the level of your type.
+; Lobby action
+: A gesture or a dance from the lobby menu. See [[Lobby Actions]].
+; Stamina
+: The bar under your HP. A roll uses it up. See [[Controls and Basics#Rolling|Rolling]].
+; Meseta
+: The money.
+
+== Things ==
+; Line shield
+: Your armor. '''[[Line Shield Units|Units]]''' go into its slots.
+; Board, written [B]
+: The recipe your MAG needs to make something. See [[Synthesis and Grinding]].
+; Grinder
+: Makes a weapon stronger, or destroys it.
+; Photon
+: A material. It gives a new weapon its element.
+; Element
+: Fire, ice, lightning, ground, light or dark. Opposites hurt more: [[Controls and Basics#Elements|Elements]].
+; MAG
+: The partner machine in your room. The game also says P Machinery. See [[MAGs]].
+; T-Mag and R-Mag
+: Small machines you equip like a weapon. They go in your left hand and float beside you: T-Mags cast, R-Mags shoot. See [[MAG Weapons]].
+; Room goods
+: Decorations for [[My Room]].
+; Vol Coins
+: The coins of [[Casino Voloyal]].
+
+== Places ==
+; Gurhal
+: The solar system with the planets [[Parum]], [[Neudaiz]] and [[Moatoob]].
+; Lobby
+: Any place without fights where you meet others.
+; Field lobby
+: A small lobby out in the wild, between two missions.
+; Counter
+: Where you pick a mission.
+; Lift button and cube
+: Two things that take you to another place. See [[Finding Your Way#The five ways to travel|how to travel]].
+; RELICS
+: Old ruins on the planets.
+; HIVE
+: A nest of the SEED in space.
+
+== Missions ==
+; Rank
+: How hard a mission is: C, B, A, S and S2. The (Infinity) missions on [[Clad 6]] have ∞ instead of S2. It is also the letter for your result.
+; Block
+: One part of a mission. A loading screen lies between two blocks.
+; Free, Extra, Urgent
+: Kinds of missions on the counter of [[Clad 6]].
+; (Infinity)
+: Missions from Portable 2 Infinity. Only on [[Shops#Clad 6|Clad 6]], with better drops.
+; Party
+: Up to six players who go together. One of them is the leader.
+; Partner Card
+: Calls a friend, a story partner or your MAG to your side. See [[Partner Cards]].
+; Stand-in
+: A creature or boss that looks like another one, because its own body is not in this version yet.
+
+== People and enemies ==
+; GUARDIANS
+: The company that keeps the peace. You work for it.
+; SEED
+: The enemy from space. It makes wild creatures sick and angry.
+; Rogues
+: Bandits, most of them on Moatoob.
+; AMF
+: The Alliance Military Force, the army on Parum.
+; GRM, Yohmei, TENORA WORKS, Kubara
+: The makers of weapons. The first three have a shop on Parum, Neudaiz and Moatoob.
+; Nanoblast
+: A Beast's change into a huge beast for a while, from level 20. See [[Nanoblast]].
+; SUV weapon
+: A big weapon a CAST calls down with a full gauge. See [[Line Shield Units#SUV weapons|SUV weapons]].
+; Planet select screen
+: The picture of the planets at the spaceports, where you pick where to fly. See [[Finding Your Way#The planet select screen|Finding Your Way]].
+
+== This server ==
+; Host
+: The player whose PC runs the server.
+; Beta or demo
+: The early Xbox 360 version of the game, from 2006. This server is built on it.
+; AOTI
+: Ambition of the Illuminus, the big add-on the server is growing into. A lobby with "AOTI" and a number is an empty map from it.
+; Xenia
+: The program that lets a PC play the Xbox 360 game. The '''netplay''' version of it can go online.
+; Launcher
+: The [[Game Launcher]], the window you start everything from.
+; 0.6.421 and the like
+: The version of the server. Everybody on a server should have the same one.
+
+{{Notice|players|2=A word you had to ask about. Add it, with one line of explanation.}}
+{{Navbox}}
+[[Category:Guides]]

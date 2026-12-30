@@ -1,0 +1,427 @@
+{{Nav}}
+{{Banner|1=A mission in West Kugu Desert. Creatures from level 30 to 115.|colour=moatoob}}
+''In the West Kugu Desert, the vicious Dimmagolus has become even more ferocious due to the SEED and is terrorizing a nearby energy plant.''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' West Kugu Desert<br>'''Start:''' [[Mission Counters|Dagora City Flyer Base]], or Casino Voloyal, [[Shops#Clad 6|Clad 6]] Control Room<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 58 to 90<br>'''Boxes:''' 49<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 100% || 100% || 100% || 4,500 / 43 || 3,000 / 28 || 1,500 / 14
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 125% || 125% || 100% || 7,800 / 70 || 5,200 / 46 || 2,600 / 23
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 150% || 150% || 100% || 11,100 / 97 || 7,400 / 64 || 3,700 / 32
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 115 || 200% || 200% || 100% || 15,700 / 135 || 10,450 / 90 || 5,225 / 45
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Mot Wood|Mot Wood]] x10
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Mot Ash|Mot Ash]] x7
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5
+* <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Mot Walna|Mot Walna]] x3
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 0 to 6 || 1 || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 0 to 6 || 3 || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Jaggo.gif|120px|link=Enemies and Bosses#Jaggo|alt=Jaggo]] || '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || 0 to 3 || 3 || [[Enemy Drops#Jaggo|What it drops]]
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 0 to 26 || 2, 3 || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 12 to 63 || 1, 2, 3 || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 0 to 44 || 1, 2, 3 || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 30 || 1,776 || 432 || 123 || 93 || 139 || 396
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 30 || 1,776 || 432 || 114 || 83 || 93 || 445
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 30 || 266 || 201 || 61 || 83 || 111 || 79
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 30 || 444 || 288 || 88 || 139 || 93 || 148
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 30 || 310 || 216 || 70 || 83 || 74 || 59
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 30 || 444 || 288 || 88 || 139 || 93 || 99
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 35 || 10,700 || 310 || 265 || 148 || 113 || 11,130
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 55 || 3,790 || 738 || 210 || 149 || 223 || 1,348
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 55 || 3,790 || 738 || 195 || 134 || 149 || 1,516
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 55 || 567 || 344 || 105 || 134 || 178 || 269
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 55 || 947 || 492 || 150 || 223 || 149 || 505
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 55 || 662 || 369 || 120 || 134 || 119 || 202
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 55 || 947 || 492 || 150 || 223 || 149 || 337
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 60 || 20,250 || 460 || 390 || 223 || 163 || 11,130
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 80 || 6,264 || 1,017 || 291 || 199 || 298 || 2,640
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 80 || 6,264 || 1,017 || 270 || 179 || 199 || 2,970
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 80 || 939 || 474 || 145 || 179 || 238 || 528
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 990
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 80 || 1,095 || 508 || 166 || 179 || 159 || 396
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 85 || 32,550 || 610 || 515 || 298 || 213 || 11,130
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 115 || 10,096 || 1,230 || 352 || 294 || 441 || 9,544
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 115 || 10,096 || 1,230 || 327 || 264 || 294 || 10,737
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 115 || 1,514 || 574 || 176 || 264 || 352 || 1,908
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 115 || 2,524 || 820 || 252 || 441 || 294 || 3,579
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 115 || 1,766 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 115 || 2,524 || 820 || 252 || 441 || 294 || 2,386
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 120 || 58,800 || 820 || 690 || 403 || 283 || 11,130
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+17 boxes.
+
+'''Version 1''' (33%)
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]], then 4 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Naval|Naval]]
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+
+'''Version 2''' (33%)
+# 7 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 8 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+
+'''Versions 3 and 4''' (34%)
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Naval|Naval]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 6 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 8 [[Enemies and Bosses#Naval|Naval]]
+# 3 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+
+=== Block 2 ===
+16 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 5 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Naval|Naval]] and 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+
+'''Version 2''' (33%)
+# 5 [[Enemies and Bosses#Naval|Naval]]
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Naval|Naval]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+'''Version 4''' (33%)
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+=== Block 3 ===
+16 boxes.
+
+'''Version 1''' (33%)
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 7 [[Enemies and Bosses#Vanda|Vanda]]
+# 5 [[Enemies and Bosses#Jishagara|Jishagara]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 8 [[Enemies and Bosses#Naval|Naval]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+
+'''Version 3''' (1%)
+# 2 [[Enemies and Bosses#Naval|Naval]]
+# 7 [[Enemies and Bosses#Naval|Naval]]
+# 3 [[Enemies and Bosses#Jaggo|Jaggo]]
+# 4 [[Enemies and Bosses#Naval|Naval]]
+# 8 [[Enemies and Bosses#Naval|Naval]]
+
+'''Version 4''' (33%)
+# 6 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]]
+# 8 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]]
+# 10 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]]
+
+=== Block 4 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 24% || 28% || 32% || 36%
+|-
+| '''[[Wands#W'gacan|W'gacan]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 5.2% ||  ||  || 
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 4.8%
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 4% || 
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 4%
+|-
+| '''[[Grenade Launchers#Gur Missal|Gur Missal]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 4% || 
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 4% ||  || 
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 3.04% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 2.4% ||  || 
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 2.4%
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.4% ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 2% || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 2% || 
+|-
+| '''[[Find Shields and Units#Rabol Giga|Rabol Giga]]''' || [[Enemies and Bosses#Naval|Naval]] || 3.04% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 2.4% ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 2.4%
+|-
+| '''[[Find Shields and Units#Rabol Cati|Rabol Cati]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 2% || 
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 20% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Tero / Hit|Tero / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  || 15% ||  || 
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  || 10% || 
+|-
+| '''[[Find Shields and Units#Vijerina / Hit|Vijerina / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  ||  || 5%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 3% || 3.5% || 4% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 0.99% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 5.2% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 3.04% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 68% || 62% || 56% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 18% || 22% || 26% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.8% || 2.4% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 14% || 16% || 18% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 1.5% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.2% || 1.2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Metacarbon|Metacarbon]]''' || Boxes || 56% || 38% || 20% || 4%
+|-
+| '''[[Find Items and Materials#Metaresin|Metaresin]]''' || Boxes || 28% || 38% || 48% || 56%
+|-
+| '''[[Find Items and Materials#Metapolymer|Metapolymer]]''' || Boxes || 16% || 24% || 32% || 40%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 32% || 32% || 32% || 32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Mot Ash|Mot Ash]]''' || Boxes || 28% || 19% || 10% || 2%
+|-
+| '''[[Find Items and Materials#Mot Ebon|Mot Ebon]]''' || Boxes || 14% || 19% || 24% || 28%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 28% || 19% || 10% || 2%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.84% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 14% || 19% || 24% || 28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.12% || 1.6% || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.84% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.99% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes || 8% || 12% || 16% || 20%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.84% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Mot Walna|Mot Walna]]''' || Boxes || 8% || 12% || 16% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 7.5% || 1.5% || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 6% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.12% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.84% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.99% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (385 to 47,976)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (385 to 47,976)''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (385 to 47,976)''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (385 to 47,976)''' || [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Desert Terror (Infinity)]], [[Desert Terror 2]], [[Desert Terror 3]]
+* '''In the same area:''' [[Absolute Zero]], [[Absolute Zero (Packs)]], [[Absolute Zero (Ultimate)]], [[Citadel of Sand (Infinity)]], [[Citadel of Sand (Packs)]], [[Citadel of Sand 2]], [[Citadel of Sand 3]], [[Stolen Weapon (Infinity)]], [[Terror in the Desert]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

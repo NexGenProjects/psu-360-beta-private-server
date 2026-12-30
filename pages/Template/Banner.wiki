@@ -1,0 +1,2 @@
+<includeonly><div class="psu-banner {{#if:{{{colour|}}}|psu-{{{colour}}}}}">{{{1|}}}</div></includeonly><noinclude>The line or two that open a page: <code><nowiki>{{Banner|1=What this page is about}}</nowiki></code>.
+[[Category:Wiki templates]]</noinclude>

@@ -1,0 +1,146 @@
+{{Nav}}
+{{Banner|1=Keys, turrets, mines, checkpoints and hidden SEED cores: what you meet on the way through a mission, and what to do with it.|colour=hot}}
+
+Most of this came back at the end of 2026, mission by mission, from SEGA's own mission files. Breaking turrets has been seen in the real game. The rest passed our tests, and we would love to hear how it plays.
+
+== Locked doors, keys and terminals ==
+Some doors and laser fences only open with a key.
+<div class="psu-steps">
+# Win the fight that belongs to it. The key comes out where the creatures fell or close by.
+# Pick up the key. It counts for the whole party.
+# Go to the '''terminal''' beside the door or fence. It opens.
+</div>
+'''No creatures and no key?''' Break the ordinary crates around you. In SEGA's missions a certain crate can let the next fight out, and the game gives no hint.
+
+<!-- pictures: keys -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Key"></span><div style="text-align:center;line-height:0">[[File:Object Key.gif|link=|alt=Key]]</div><div class="psu-card-title">Key</div><div class="psu-card-text">Pick it up: it counts for the whole party.</div></div>
+<div class="psu-card"><span id="Terminal"></span><div style="text-align:center;line-height:0">[[File:Object Terminal.gif|link=|alt=Terminal]]</div><div class="psu-card-title">Terminal</div><div class="psu-card-text">Red: it waits for the key. Go to it with the key, and the door or fence opens.</div></div>
+<div class="psu-card"><span id="Laser_fence"></span><div style="text-align:center;line-height:0">[[File:Object Laser fence blue.gif|link=|alt=Laser fence]]</div><div class="psu-card-title">Laser fence</div><div class="psu-card-text">Nobody gets through while it is on. Its terminal or switch turns it off.</div></div>
+<div class="psu-card"><span id="Red_laser_fence"></span><div style="text-align:center;line-height:0">[[File:Object Laser fence red.gif|link=|alt=Red laser fence]]</div><div class="psu-card-title">Red laser fence</div><div class="psu-card-text">Works like the blue one.</div></div>
+<div class="psu-card"><span id="Floor_switch"></span><div style="text-align:center;line-height:0">[[File:Object Floor switch.gif|link=|alt=Floor switch]]</div><div class="psu-card-title">Floor switch</div><div class="psu-card-text">Step on it. It turns green, and something opens or starts.</div></div>
+<div class="psu-card"><span id="Switch"></span><div style="text-align:center;line-height:0">[[File:Object Wall switch.gif|link=|alt=Switch]]</div><div class="psu-card-title">Switch</div><div class="psu-card-text">Go up to it to use it. The light goes out when it is done.</div></div>
+</div>
+<!-- end of pictures: keys -->
+
+Five missions have all of SEGA's own doors, keys and fences since version 0.6.428:
+[[Annihilation]], [[Evacuation]], [[Fight for Food (Network)]], [[Fight for Food 2]] and [[Fight for Food 3]]. The [[Story Missions]] have theirs too. In most other missions the way is still simply open.
+
+== Turrets, mines and other traps ==
+61 missions have SEGA's own traps since version 0.6.429, and so do the [[Story Missions]].
+{| class="wikitable psu-table"
+|-
+! Trap !! What it does !! What to do
+|-
+| '''Turret''' || Turns to you and shoots. A shot mostly takes 1 to 10% of your full health. || Hit it three times, with any weapon.
+|-
+| '''Mines''' || Go off when you come near. || Put on your '''goggles''': most mines cannot be seen without them.
+|-
+| '''Bombs that swing or stick''' || Hurt whoever they reach. || Wait for the right moment, or go around.
+|-
+| '''Burning ground''' || Takes 10% of your full health every 3 seconds. || Go around, or put it out: see [[#SEED cores|SEED cores]].
+|}
+Your defence does not help against traps. They take a share of your full health.
+
+<!-- pictures: traps -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Turret"></span><div style="text-align:center;line-height:0">[[File:Object Turret blue.gif|link=|alt=Turret]]</div><div class="psu-card-title">Turret</div><div class="psu-card-text">Turns to you and shoots. A shot takes 1 to 10%. Three hits break it.</div></div>
+<div class="psu-card"><span id="Moatoob_turret"></span><div style="text-align:center;line-height:0">[[File:Object Turret red.gif|link=|alt=Moatoob turret]]</div><div class="psu-card-title">Moatoob turret</div><div class="psu-card-text">Many hide in the ground and come up when you are near. [[Desert Goliath 2]] has them.</div></div>
+<div class="psu-card"><span id="Neudaiz_turret"></span><div style="text-align:center;line-height:0">[[File:Object Turret green.gif|link=|alt=Neudaiz turret]]</div><div class="psu-card-title">Neudaiz turret</div><div class="psu-card-text">Shoots like the others.</div></div>
+<div class="psu-card"><span id="Small_mine"></span><div style="text-align:center;line-height:0">[[File:Object Small mine.gif|link=|alt=Small mine]]</div><div class="psu-card-title">Small mine</div><div class="psu-card-text">Goes off about a second after you come near: mostly 8%. You need goggles to see most of them. One hit from afar removes it. [[Awoken Serpent 2]]</div></div>
+<div class="psu-card"><span id="Big_mine"></span><div style="text-align:center;line-height:0">[[File:Object Big mine.gif|link=|alt=Big mine]]</div><div class="psu-card-title">Big mine</div><div class="psu-card-text">Reaches further and takes more: mostly 15%. [[Desert Goliath 2]]</div></div>
+<div class="psu-card"><span id="Swinging_bomb"></span><div style="text-align:center;line-height:0">[[File:Object Swinging bomb.gif|link=|alt=Swinging bomb]]</div><div class="psu-card-title">Swinging bomb</div><div class="psu-card-text">Swings from side to side and goes off when it reaches you: mostly 8 to 10%. [[Hill of Spores 2]]</div></div>
+<div class="psu-card"><span id="Falling_ball"></span><div style="text-align:center;line-height:0">[[File:Object Falling ball.gif|link=|alt=Falling ball]]</div><div class="psu-card-title">Falling ball</div><div class="psu-card-text">Hangs above you and drops when you walk under it: mostly 9 to 11%. [[Awoken Serpent 2]]</div></div>
+<div class="psu-card"><span id="Falling_fruit"></span><div style="text-align:center;line-height:0">[[File:Object Falling fruit.gif|link=|alt=Falling fruit]]</div><div class="psu-card-title">Falling fruit</div><div class="psu-card-text">Drops when you come near. It does not hurt, and it may leave an item. [[Hill of Spores 2]]</div></div>
+<div class="psu-card"><span id="Cage_trap"></span><div style="text-align:center;line-height:0">[[File:Object Cage trap white.gif|link=|alt=Cage trap]]</div><div class="psu-card-title">Cage trap</div><div class="psu-card-text">Lies in the ground, shuts around you and goes off: mostly 12 to 15%. [[Scarred Planet 2]]</div></div>
+<div class="psu-card"><span id="Red_cage_trap"></span><div style="text-align:center;line-height:0">[[File:Object Cage trap red.gif|link=|alt=Red cage trap]]</div><div class="psu-card-title">Red cage trap</div><div class="psu-card-text">The same in the desert: 10%. Goggles show it. In some [[Story Missions]].</div></div>
+<div class="psu-card"><span id="Bursting_pod"></span><div style="text-align:center;line-height:0">[[File:Object Bursting pod.gif|link=|alt=Bursting pod]]</div><div class="psu-card-title">Bursting pod</div><div class="psu-card-text">Bursts again and again while you are near: 3 to 8% each time. In some [[Story Missions]].</div></div>
+<div class="psu-card"><span id="Fire_vent"></span><div style="text-align:center;line-height:0">[[File:Object Fire vent.gif|link=|alt=Fire vent]]</div><div class="psu-card-title">Fire vent</div><div class="psu-card-text">Burns whoever stands on it: mostly 10 to 20%. In some [[Story Missions]].</div></div>
+<div class="psu-card"><span id="Hammer"></span><div style="text-align:center;line-height:0">[[File:Object Hammer blue.gif|link=|alt=Hammer]]</div><div class="psu-card-title">Hammer</div><div class="psu-card-text">Comes down again and again: 20 to 50%. Run through while it goes up. In some [[Story Missions]].</div></div>
+<div class="psu-card"><span id="Red_hammer"></span><div style="text-align:center;line-height:0">[[File:Object Hammer red.gif|link=|alt=Red hammer]]</div><div class="psu-card-title">Red hammer</div><div class="psu-card-text">The hammer of the Moatoob maps.</div></div>
+<div class="psu-card"><span id="Green_hammer"></span><div style="text-align:center;line-height:0">[[File:Object Hammer green.gif|link=|alt=Green hammer]]</div><div class="psu-card-title">Green hammer</div><div class="psu-card-text">The hammer of the Neudaiz maps.</div></div>
+<div class="psu-card"><span id="Floating_mine"></span><div style="text-align:center;line-height:0">[[File:Object Floating mine.gif|link=|alt=Floating mine]]</div><div class="psu-card-title">Floating mine</div><div class="psu-card-text">Drifts on the water: mostly 15%. In some [[Story Missions]].</div></div>
+<div class="psu-card"><span id="Burning_ground"></span><div style="text-align:center;line-height:0">[[File:Object Burning ground.gif|link=|alt=Burning ground]]</div><div class="psu-card-title">Burning ground</div><div class="psu-card-text">10% every 3 seconds while you stand in it. [[Burning Plains]]</div></div>
+<div class="psu-card"><span id="Frozen_ground"></span><div style="text-align:center;line-height:0">[[File:Object Freezing ground.gif|link=|alt=Frozen ground]]</div><div class="psu-card-title">Frozen ground</div><div class="psu-card-text">The same with ice: 10% every 3 seconds. [[Frozen Woods]]</div></div>
+</div>
+<!-- end of pictures: traps -->
+
+'''Good missions to see them:''' [[Desert Goliath 2]] has turrets right at the start and mines behind them. [[Hill of Spores 2]] has swinging bombs.
+
+== Healing pads ==
+Stand on one and wait. It gives you '''10% of your full health every 3 seconds''' (since version 0.6.428). Since version 0.6.436 it also takes [[Status Effects]] and lowered stats away, even when your HP is full. It does not help a fallen friend, and it does not refill PP. Your computer partners get nothing from it.
+
+<!-- pictures: healing -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Healing_pad"></span><div style="text-align:center;line-height:0">[[File:Object Healing pad.gif|link=|alt=Healing pad]]</div><div class="psu-card-title">Healing pad</div><div class="psu-card-text">10% of your full health every 3 seconds.</div></div>
+<div class="psu-card"><span id="Photon_charger"></span><div style="text-align:center;line-height:0">[[File:Object Photon charger.gif|link=|alt=Photon charger]]</div><div class="psu-card-title">Photon charger</div><div class="psu-card-text">Fills up the PP of your weapons for Meseta: [[Controls and Basics#Photon chargers|prices]].</div></div>
+</div>
+<!-- end of pictures: healing -->
+
+== Checkpoints ==
+They light up for the whole party when somebody walks through, also for friends who come later.
+
+<!-- pictures: checkpoints -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Checkpoint"></span><div style="text-align:center;line-height:0">[[File:Object Checkpoint.gif|link=|alt=Checkpoint]]</div><div class="psu-card-title">Checkpoint</div><div class="psu-card-text">Dark until somebody walks through. Then it is lit for everybody.</div></div>
+<div class="psu-card"><span id="Warp_pad"></span><div style="text-align:center;line-height:0">[[File:Object Warp pad.gif|link=|alt=Warp pad]]</div><div class="psu-card-title">Warp pad</div><div class="psu-card-text">Step on it and press the action button. It takes you to another spot.</div></div>
+<div class="psu-card"><span id="Warp_pad,_still_off"></span><div style="text-align:center;line-height:0">[[File:Object Warp pad waiting.gif|link=|alt=Warp pad, still off]]</div><div class="psu-card-title">Warp pad, still off</div><div class="psu-card-text">Win the fight first. Then it lights up.</div></div>
+<div class="psu-card"><span id="Party_transporter"></span><div style="text-align:center;line-height:0">[[File:Object Party transporter.gif|link=|alt=Party transporter]]</div><div class="psu-card-title">Party transporter</div><div class="psu-card-text">Waits until the whole party stands on it, then takes everybody on. [[Demons Above]] has one.</div></div>
+</div>
+<!-- end of pictures: checkpoints -->
+
+== SEED cores ==
+{{Notice|testing|2=This is a trial in one mission, [[Burning Plains]] (version 0.6.430). Nobody has told us yet whether the eraser works in the real game. Please write it on [[Known Gaps#Found by players|Known Gaps]].}}
+Big closed plants stand in Burning Plains, and hidden SEED cores around each of them.
+<div class="psu-steps">
+# When you enter, the chat says that you are lent a '''photon eraser''', and which row of your item palette it is on.
+# The first plant is straight ahead of the start. Put on your '''goggles''' and look around it: four cores are hidden about 90 to 100 steps from the plant. Once one of you has seen a core, everybody sees it.
+# Take the eraser and hold the attack button on a core for about 2 seconds. Two players are faster. The burning ground at that core goes out.
+# Take your own weapon again and break the core with one hit. It may drop something.
+# When all four are done, the plant opens. Three hits break it.
+</div>
+There are five plants. None of them blocks the way, so you can always finish the mission without them. The eraser goes back when you leave. It cannot be sold, traded or kept.
+
+<!-- pictures: seed -->
+<div class="psu-grid">
+<div class="psu-card"><span id="SEED_core"></span><div style="text-align:center;line-height:0">[[File:Object SEED core.gif|link=|alt=SEED core]]</div><div class="psu-card-title">SEED core</div><div class="psu-card-text">Hidden: put on your goggles. The eraser makes it pure, then one hit breaks it.</div></div>
+<div class="psu-card"><span id="SEED_plant"></span><div style="text-align:center;line-height:0">[[File:Object SEED plant.gif|link=|alt=SEED plant]]</div><div class="psu-card-title">SEED plant</div><div class="psu-card-text">Opens when its four cores are done. Three hits break it.</div></div>
+</div>
+<!-- end of pictures: seed -->
+
+<!-- pictures: boxes -->
+== Crates ==
+Hit them with any weapon. They leave items, and in some missions a crate lets the next fight or the key out. More: [[Drops]].
+<div class="psu-grid">
+<div class="psu-card"><span id="Capsule_crate"></span><div style="text-align:center;line-height:0">[[File:Object Capsule crate.gif|link=|alt=Capsule crate]]</div><div class="psu-card-title">Capsule crate</div><div class="psu-card-text">Hit it and it breaks.</div></div>
+<div class="psu-card"><span id="Glowing_crate"></span><div style="text-align:center;line-height:0">[[File:Object Glowing crate.gif|link=|alt=Glowing crate]]</div><div class="psu-card-title">Glowing crate</div><div class="psu-card-text">Breaks like the others.</div></div>
+<div class="psu-card"><span id="Plant_crate"></span><div style="text-align:center;line-height:0">[[File:Object Plant crate.gif|link=|alt=Plant crate]]</div><div class="psu-card-title">Plant crate</div><div class="psu-card-text">The crate of the Endrum maps, such as [[Endrum Remnants 2]].</div></div>
+<div class="psu-card"><span id="Hay_bale"></span><div style="text-align:center;line-height:0">[[File:Object Hay bale.gif|link=|alt=Hay bale]]</div><div class="psu-card-title">Hay bale</div><div class="psu-card-text">A crate too: [[Mad Creatures]].</div></div>
+<div class="psu-card"><span id="Hay_stack"></span><div style="text-align:center;line-height:0">[[File:Object Hay stack.gif|link=|alt=Hay stack]]</div><div class="psu-card-title">Hay stack</div><div class="psu-card-text">The big one.</div></div>
+<div class="psu-card"><span id="Tree"></span><div style="text-align:center;line-height:0">[[File:Object Tree.gif|link=|alt=Tree]]</div><div class="psu-card-title">Tree</div><div class="psu-card-text">Some trees of Raffon Meadow break as well.</div></div>
+<div class="psu-card"><span id="Another_tree"></span><div style="text-align:center;line-height:0">[[File:Object Tree 2.gif|link=|alt=Another tree]]</div><div class="psu-card-title">Another tree</div><div class="psu-card-text">Hit it like a crate.</div></div>
+</div>
+<!-- end of pictures: boxes -->
+
+<!-- pictures: doors -->
+== Doors of each place ==
+Red lights: locked. Green lights: it opens when you come near. Each kind of place has its own door.
+<div class="psu-grid">
+<div class="psu-card"><span id="Raffon_door"></span><div style="text-align:center;line-height:0">[[File:Object Door Raffon.gif|link=|alt=Raffon door]]</div><div class="psu-card-title">Raffon door</div><div class="psu-card-text">The door of maps such as [[Plains Overlord]].</div></div>
+<div class="psu-card"><span id="Forest_door"></span><div style="text-align:center;line-height:0">[[File:Object Door forest.gif|link=|alt=Forest door]]</div><div class="psu-card-title">Forest door</div><div class="psu-card-text">The door of maps such as [[Mizuraki Devastation]].</div></div>
+<div class="psu-card"><span id="Islands_door"></span><div style="text-align:center;line-height:0">[[File:Object Door islands.gif|link=|alt=Islands door]]</div><div class="psu-card-title">Islands door</div><div class="psu-card-text">The door of maps such as [[Rainbow Beast 2]].</div></div>
+<div class="psu-card"><span id="Temple_door"></span><div style="text-align:center;line-height:0">[[File:Object Door temple.gif|link=|alt=Temple door]]</div><div class="psu-card-title">Temple door</div><div class="psu-card-text">The door of maps such as [[Sinners' Banquet 2]].</div></div>
+<div class="psu-card"><span id="Desert_door"></span><div style="text-align:center;line-height:0">[[File:Object Door desert.gif|link=|alt=Desert door]]</div><div class="psu-card-title">Desert door</div><div class="psu-card-text">The door of maps such as [[Desert Goliath 2]].</div></div>
+<div class="psu-card"><span id="Sand_cave_door"></span><div style="text-align:center;line-height:0">[[File:Object Door sand cave.gif|link=|alt=Sand cave door]]</div><div class="psu-card-title">Sand cave door</div><div class="psu-card-text">The door of maps such as [[Desert Terror 2]].</div></div>
+<div class="psu-card"><span id="Mine_door"></span><div style="text-align:center;line-height:0">[[File:Object Door mine.gif|link=|alt=Mine door]]</div><div class="psu-card-title">Mine door</div><div class="psu-card-text">The door of maps such as [[Mine Defense 2]].</div></div>
+<div class="psu-card"><span id="Relics_door"></span><div style="text-align:center;line-height:0">[[File:Object Door Relics.gif|link=|alt=Relics door]]</div><div class="psu-card-title">Relics door</div><div class="psu-card-text">The door of maps such as [[Sleeping Warriors 2]].</div></div>
+<div class="psu-card"><span id="Plant_door"></span><div style="text-align:center;line-height:0">[[File:Object Door plant.gif|link=|alt=Plant door]]</div><div class="psu-card-title">Plant door</div><div class="psu-card-text">The door of maps such as [[Endrum Remnants 2]].</div></div>
+<div class="psu-card"><span id="Train_door"></span><div style="text-align:center;line-height:0">[[File:Object Door train.gif|link=|alt=Train door]]</div><div class="psu-card-title">Train door</div><div class="psu-card-text">The door of maps such as [[SEED Express 2]].</div></div>
+<div class="psu-card"><span id="Train_station_door"></span><div style="text-align:center;line-height:0">[[File:Object Door train station.gif|link=|alt=Train station door]]</div><div class="psu-card-title">Train station door</div><div class="psu-card-text">The door of maps such as [[Fight for Food 2]].</div></div>
+<div class="psu-card"><span id="HIVE_door"></span><div style="text-align:center;line-height:0">[[File:Object Door HIVE.gif|link=|alt=HIVE door]]</div><div class="psu-card-title">HIVE door</div><div class="psu-card-text">The door of maps such as [[Dark Satellite 2]].</div></div>
+</div>
+<!-- end of pictures: doors -->
+
+{{Notice|players|2=Which mission has a trap, a key or a pad that does not work as it says here?}}
+{{Navbox}}
+[[Category:Guides]]

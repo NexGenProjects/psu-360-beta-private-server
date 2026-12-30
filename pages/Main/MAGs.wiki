@@ -1,0 +1,279 @@
+{{Nav}}
+{{Banner|1=The partner machine in your room. Feed it and it grows, keeps your things, makes items from boards and may one day fight beside you.}}
+
+== What your MAG does ==
+Talk to it in [[My Room]]:
+* '''Storage:''' up to 300 items and 99,999,999 Meseta. Take off equipped things first.
+* '''Give item:''' feed it. This is how it grows.
+* '''Synthesis:''' see [[Synthesis and Grinding]].
+* '''Jukebox:''' pick the music for your room.
+* '''View status''' and '''Change name'''
+* '''Talk:''' it explains all of this in its own words.
+
+== Feeding ==
+A MAG has four stats: Striking, Ranged, TECHNIC and Armor. Every 100 points of these together is one level, up to 99. The combat level is separate, and decides whether your MAG learns to fight.
+
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Feed it !! Striking !! Ranged !! TECHNIC !! Armor !! Combat level
+|-
+| Striking weapons || +20 ||  ||  || +2 || +3
+|-
+| Ranged weapons ||  || +20 ||  || +2 || +3
+|-
+| TECHNIC weapons ||  ||  || +20 || +2 || +3
+|-
+| Line Shields ||  ||  ||  || +20 || +1
+|-
+| Medicine ||  ||  || +5 || +5 || +1
+|-
+| Other consumables ||  ||  || +3 || +3 || +1
+|-
+| Skill disks || +10 ||  ||  ||  || +2
+|-
+| Bullet disks ||  || +10 ||  ||  || +2
+|-
+| Technic disks ||  ||  || +10 ||  || +2
+|-
+| Materials || +5 || +5 || +5 || +5 || 
+|-
+| Units ||  ||  ||  || +10 || +2
+|-
+| Everything else || +3 || +3 || +3 || +3 || +1
+|}
+</div>
+
+It will not eat synthesis boards or drinks.
+
+{{Notice|tip|2=Weapons are the best food by far: 20 points in one stat plus combat level. Decide early what your MAG should be, and give it only that kind.}}
+
+== Growing up ==
+At certain levels your MAG turns into a new form. Which one depends on its '''highest stat''' and its '''combat level''' at that moment. The first form comes at level 5, the last at level 85.
+
+* '''For a fighter,''' reach combat level 40 before level 35, then 60 by level 50, 80 by level 70 and 100 by level 85.
+* '''Striking''' MAGs fight up close, '''Ranged''' ones shoot, '''TECHNIC''' ones attack and heal with technics.
+* Below the combat level needed at level 35, your MAG becomes a peaceful type that likes one kind of weapon and stays home. It can still turn into a fighter at level 50 with combat level 60.
+* If Armor is the highest stat at level 20, the form stays undecided. At level 35 with combat level 40 it becomes a healer.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! At level !! Becomes !! From !! Highest stat !! Combat level at least !! Also !! Fights with you
+|-
+| 5 || [[#Form 1|Form 1]]<br>[[File:MAG Form 1.gif|90px|link=MAGs#Form 1|alt=MAG Form 1]] || [[#Form 0|New mag]] || Anything ||  ||  || 
+|-
+| 10 || [[#Form 2|Form 2]]<br>[[File:MAG Form 2.gif|90px|link=MAGs#Form 2|alt=MAG Form 2]] || [[#Form 1|Form 1]] || Any weapon stat ||  ||  || 
+|-
+| 10 || [[#Form 3|Form 3]]<br>[[File:MAG Form 3.gif|90px|link=MAGs#Form 3|alt=MAG Form 3]] || [[#Form 1|Form 1]] || Armor ||  ||  || 
+|-
+| 10 || [[#Form 3|Form 3]]<br>[[File:MAG Form 3.gif|90px|link=MAGs#Form 3|alt=MAG Form 3]] || [[#Form 1|Form 1]] || Anything ||  ||  || 
+|-
+| 20 || [[#Form 4|Form 4]]<br>[[File:MAG Form 4.gif|90px|link=MAGs#Form 4|alt=MAG Form 4]] || [[#Form 2|Form 2]] || Striking ||  ||  || 
+|-
+| 20 || [[#Form 5|Form 5]]<br>[[File:MAG Form 5.gif|90px|link=MAGs#Form 5|alt=MAG Form 5]] || [[#Form 2|Form 2]] || Anything ||  ||  || 
+|-
+| 20 || [[#Form 6|Form 6]]<br>[[File:MAG Form 6.gif|90px|link=MAGs#Form 6|alt=MAG Form 6]] || [[#Form 2|Form 2]], [[#Form 3|Form 3]] || Armor ||  ||  || 
+|-
+| 20 || [[#Form 6|Form 6]]<br>[[File:MAG Form 6.gif|90px|link=MAGs#Form 6|alt=MAG Form 6]] || [[#Form 3|Form 3]] || Anything ||  ||  || 
+|-
+| 20 || [[#Form 7|Form 7]]<br>[[File:MAG Form 7.gif|90px|link=MAGs#Form 7|alt=MAG Form 7]] || [[#Form 3|Form 3]] || TECHNIC ||  ||  || 
+|-
+| 35 || [[#Form 8|Form 8]] || [[#Form 4|Form 4]] || Striking || 40 ||  || Yes
+|-
+| 35 || [[#Form 9|Form 9]] || [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || Striking || 40 ||  || Yes
+|-
+| 35 || [[#Form 10|Form 10]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]] || Ranged || 40 ||  || Yes
+|-
+| 35 || [[#Form 11|Form 11]] || [[#Form 6|Form 6]], [[#Form 7|Form 7]] || Ranged || 40 ||  || Yes
+|-
+| 35 || [[#Form 12|Form 12]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || Armor || 40 ||  || Yes
+|-
+| 35 || [[#Form 12|Form 12]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || TECHNIC || 40 ||  || Yes
+|-
+| 35 || [[#Form 13|Form 13]]<br>[[File:MAG Form 13.gif|90px|link=MAGs#Form 13|alt=MAG Form 13]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || Striking ||  ||  || 
+|-
+| 35 || [[#Form 14|Form 14]]<br>[[File:MAG Form 14.gif|90px|link=MAGs#Form 14|alt=MAG Form 14]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || Ranged ||  ||  || 
+|-
+| 35 || [[#Form 15|Form 15]]<br>[[File:MAG Form 15.gif|90px|link=MAGs#Form 15|alt=MAG Form 15]] || [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]], [[#Form 7|Form 7]] || TECHNIC ||  ||  || 
+|-
+| 50 || [[#Form 16|Form 16]] || [[#Form 8|Form 8]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 17|Form 17]] || [[#Form 9|Form 9]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 18|Form 18]] || [[#Form 13|Form 13]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 24|Form 24]] || [[#Form 14|Form 14]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 25|Form 25]] || [[#Form 11|Form 11]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 26|Form 26]] || [[#Form 10|Form 10]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 32|Form 32]] || [[#Form 15|Form 15]] || Anything || 60 ||  || Yes
+|-
+| 50 || [[#Form 35|Form 35]] || [[#Form 12|Form 12]] || Anything || 60 ||  || Yes
+|-
+| 70 || [[#Form 19|Form 19]] || [[#Form 18|Form 18]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 20|Form 20]] || [[#Form 16|Form 16]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 22|Form 22]] || [[#Form 18|Form 18]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 23|Form 23]] || [[#Form 17|Form 17]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 27|Form 27]] || [[#Form 26|Form 26]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 28|Form 28]] || [[#Form 26|Form 26]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 29|Form 29]] || [[#Form 25|Form 25]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 30|Form 30]] || [[#Form 24|Form 24]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 31|Form 31]] || [[#Form 24|Form 24]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 33|Form 33]] || [[#Form 35|Form 35]] || Anything || 80 || Armor must be the highest || Yes
+|-
+| 70 || [[#Form 34|Form 34]] || [[#Form 25|Form 25]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 36|Form 36]] || [[#Form 17|Form 17]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 38|Form 38]] || [[#Form 16|Form 16]] || Anything || 80 ||  || Yes
+|-
+| 70 || [[#Form 39|Form 39]] || [[#Form 35|Form 35]] || Anything || 80 ||  || Yes
+|-
+| 85 || [[#Form 21|Form 21]] || [[#Form 19|Form 19]] || Anything || 100 ||  || Yes
+|-
+| 85 || [[#Form 37|Form 37]] || [[#Form 36|Form 36]] || Anything || 100 ||  || Yes
+|-
+| 85 || [[#Form 40|Form 40]] || [[#Form 34|Form 34]] || Anything || 100 ||  || Yes
+|}
+</div>
+
+The numbers are only labels: the game shows a picture and a description. If no row fits, your MAG stays as it is until the next chance.
+
+<!-- MAG forms: pictures -->
+== What the forms look like ==
+The pictures move: each shows a MAG as it floats in your room. These 11 forms stay home and have no attack.
+<div class="psu-grid">
+<div class="psu-card"><span id="Form_0"></span><div style="text-align:center;line-height:0">[[File:MAG Form 0.gif|link=|alt=MAG Form 0: a red and white ball with two long arms]]</div><div class="psu-card-title">Form 0: new MAG</div><div class="psu-card-text">Your first MAG</div></div>
+<div class="psu-card"><span id="Form_1"></span><div style="text-align:center;line-height:0">[[File:MAG Form 1.gif|link=|alt=MAG Form 1: a round red and white ball]]</div><div class="psu-card-title">Form 1</div><div class="psu-card-text">The first step up<br>From level 5, out of [[#Form 0|a new MAG]]</div></div>
+<div class="psu-card"><span id="Form_2"></span><div style="text-align:center;line-height:0">[[File:MAG Form 2.gif|link=|alt=MAG Form 2: a blue ball with strong arms]]</div><div class="psu-card-title">Form 2</div><div class="psu-card-text">Leans toward weapons<br>From level 10, out of [[#Form 1|Form 1]]</div></div>
+<div class="psu-card"><span id="Form_3"></span><div style="text-align:center;line-height:0">[[File:MAG Form 3.gif|link=|alt=MAG Form 3: a green ball with long arms]]</div><div class="psu-card-title">Form 3</div><div class="psu-card-text">Not yet clear what it will be<br>From level 10, out of [[#Form 1|Form 1]]</div></div>
+<div class="psu-card"><span id="Form_4"></span><div style="text-align:center;line-height:0">[[File:MAG Form 4.gif|link=|alt=MAG Form 4: a small blue machine with wide green wings]]</div><div class="psu-card-title">Form 4</div><div class="psu-card-text">Leans toward Striking<br>From level 20, out of [[#Form 2|Form 2]]</div></div>
+<div class="psu-card"><span id="Form_5"></span><div style="text-align:center;line-height:0">[[File:MAG Form 5.gif|link=|alt=MAG Form 5: a pink machine with two round ears]]</div><div class="psu-card-title">Form 5</div><div class="psu-card-text">No leaning yet<br>From level 20, out of [[#Form 2|Form 2]]</div></div>
+<div class="psu-card"><span id="Form_6"></span><div style="text-align:center;line-height:0">[[File:MAG Form 6.gif|link=|alt=MAG Form 6: a pink machine with a halo and small wings]]</div><div class="psu-card-title">Form 6</div><div class="psu-card-text">No leaning yet<br>From level 20, out of [[#Form 2|Form 2]] or [[#Form 3|Form 3]]</div></div>
+<div class="psu-card"><span id="Form_7"></span><div style="text-align:center;line-height:0">[[File:MAG Form 7.gif|link=|alt=MAG Form 7: a yellow bird machine]]</div><div class="psu-card-title">Form 7</div><div class="psu-card-text">Leans toward TECHNIC<br>From level 20, out of [[#Form 3|Form 3]]</div></div>
+<div class="psu-card"><span id="Form_13"></span><div style="text-align:center;line-height:0">[[File:MAG Form 13.gif|link=|alt=MAG Form 13: a black and white machine with a wide black hat]]</div><div class="psu-card-title">Form 13</div><div class="psu-card-text">Loves striking weapons, stays home<br>From level 35, out of [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+<div class="psu-card"><span id="Form_14"></span><div style="text-align:center;line-height:0">[[File:MAG Form 14.gif|link=|alt=MAG Form 14: a brown machine with a red visor]]</div><div class="psu-card-title">Form 14</div><div class="psu-card-text">Loves guns, stays home<br>From level 35, out of [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+<div class="psu-card"><span id="Form_15"></span><div style="text-align:center;line-height:0">[[File:MAG Form 15.gif|link=|alt=MAG Form 15: a green bird machine with long wing blades]]</div><div class="psu-card-title">Form 15</div><div class="psu-card-text">Loves TECHNIC weapons, stays home<br>From level 35, out of [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+</div>
+
+=== The fighting forms ===
+These 30 forms can come with you: see [[Partner Cards]]. They look like people, and they have no pictures here. What each one is like comes from the description in the game.
+<div class="psu-grid">
+<div class="psu-card"><span id="Form_8"></span><div class="psu-card-title">Form 8</div><div class="psu-card-text">Good at: Striking<br>Stays close to you<br>Carries [[Swords#Hanzo|Hanzo]] and [[Twin Sabers#Dual Durandal|Dual Durandal]]<br>From level 35, out of [[#Form 4|Form 4]]</div></div>
+<div class="psu-card"><span id="Form_9"></span><div class="psu-card-title">Form 9</div><div class="psu-card-text">Good at: Striking<br>Roams and fights on its own<br>Carries [[Claws#Ga-Misaki|Ga-Misaki]] and [[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]<br>From level 35, out of [[#Form 5|Form 5]], [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+<div class="psu-card"><span id="Form_10"></span><div class="psu-card-title">Form 10</div><div class="psu-card-text">Good at: Ranged<br>Fights with the group<br>Carries [[Handguns#Railgun|Railgun]] and [[Rifles#Assasin|Assasin]]<br>From level 35, out of [[#Form 4|Form 4]] or [[#Form 5|Form 5]]</div></div>
+<div class="psu-card"><span id="Form_11"></span><div class="psu-card-title">Form 11</div><div class="psu-card-text">Good at: Ranged<br>Shoots without holding back<br>Carries [[Shotguns#Shigga Boma|Shigga Boma]] and [[Twin Handguns#Dual Railgun|Dual Railgun]]<br>From level 35, out of [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+<div class="psu-card"><span id="Form_12"></span><div class="psu-card-title">Form 12</div><div class="psu-card-text">Good at: TECHNIC, attack and healing technics<br>Supports the party<br>Carries [[Rods#Granarod|Granarod]]<br>From level 35, out of [[#Form 4|Form 4]], [[#Form 5|Form 5]], [[#Form 6|Form 6]] or [[#Form 7|Form 7]]</div></div>
+<div class="psu-card"><span id="Form_16"></span><div class="psu-card-title">Form 16</div><div class="psu-card-text">Good at: Striking<br>Stays close to you<br>Carries [[Swords#Calibur|Calibur]] and [[Twin Sabers#Death Dancer|Death Dancer]]<br>From level 50, out of [[#Form 8|Form 8]]</div></div>
+<div class="psu-card"><span id="Form_17"></span><div class="psu-card-title">Form 17</div><div class="psu-card-text">Good at: Striking<br>Roams and fights on its own<br>Carries [[Sabers#Rapier|Rapier]] and [[Swords#Hanzo|Hanzo]]<br>From level 50, out of [[#Form 9|Form 9]]</div></div>
+<div class="psu-card"><span id="Form_18"></span><div class="psu-card-title">Form 18</div><div class="psu-card-text">Good at: Striking<br>Fights with the group<br>Carries [[Daggers#Deva-zashi|Deva-zashi]] and [[Daggers#Sava-zashi|Sava-zashi]]<br>From level 50, out of [[#Form 13|Form 13]]</div></div>
+<div class="psu-card"><span id="Form_19"></span><div class="psu-card-title">Form 19</div><div class="psu-card-text">Good at: Striking<br>Runs ahead into the fight<br>Carries [[Double Sabers#Double Saber|Double Saber]] and [[Wands#Batnara|Batnara]]<br>From level 70, out of [[#Form 18|Form 18]]</div></div>
+<div class="psu-card"><span id="Form_20"></span><div class="psu-card-title">Form 20</div><div class="psu-card-text">Good at: Striking<br>Supports the party<br>Carries [[Claws#Giza-Misaki|Giza-Misaki]] and [[Twin Claws#Mijin-Misaki|Mijin-Misaki]]<br>From level 70, out of [[#Form 16|Form 16]]</div></div>
+<div class="psu-card"><span id="Form_21"></span><div class="psu-card-title">Form 21</div><div class="psu-card-text">Good at: Striking<br>Runs ahead into the fight<br>Carries [[Knuckles#Gudda Greta|Gudda Greta]] and [[Knuckles#Gudda Breba|Gudda Breba]]<br>From level 85, out of [[#Form 19|Form 19]]</div></div>
+<div class="psu-card"><span id="Form_22"></span><div class="psu-card-title">Form 22</div><div class="psu-card-text">Good at: Striking<br>Fights with the group<br>Carries [[Claws#Giza-Misaki|Giza-Misaki]] and [[Spears#Halbenata|Halbenata]]<br>From level 70, out of [[#Form 18|Form 18]]</div></div>
+<div class="psu-card"><span id="Form_23"></span><div class="psu-card-title">Form 23</div><div class="psu-card-text">Good at: Striking<br>Roams and fights on its own<br>Carries an [[Axes|axe]]<br>From level 70, out of [[#Form 17|Form 17]]</div></div>
+<div class="psu-card"><span id="Form_24"></span><div class="psu-card-title">Form 24</div><div class="psu-card-text">Good at: Ranged<br>Stays close to you<br>From level 50, out of [[#Form 14|Form 14]]</div></div>
+<div class="psu-card"><span id="Form_25"></span><div class="psu-card-title">Form 25</div><div class="psu-card-text">Good at: Ranged<br>Gives you covering fire<br>Carries [[Crossbows#Cubo Dunga|Cubo Dunga]] and [[Wands#Septara|Septara]]<br>From level 50, out of [[#Form 11|Form 11]]</div></div>
+<div class="psu-card"><span id="Form_26"></span><div class="psu-card-title">Form 26</div><div class="psu-card-text">Good at: Ranged<br>Fights with the group<br>Carries [[Twin Handguns#Arb Biga|Arb Biga]] and [[Twin Handguns#Bulletmaster|Bulletmaster]]<br>From level 50, out of [[#Form 10|Form 10]]</div></div>
+<div class="psu-card"><span id="Form_27"></span><div class="psu-card-title">Form 27</div><div class="psu-card-text">Good at: Ranged<br>Supports the party<br>Carries [[Rifles#Blackbull|Blackbull]] and [[Rifles#Assasin|Assasin]]<br>From level 70, out of [[#Form 26|Form 26]]</div></div>
+<div class="psu-card"><span id="Form_28"></span><div class="psu-card-title">Form 28</div><div class="psu-card-text">Good at: Ranged<br>Roams and fights on its own<br>Carries [[Twin Handguns#Dual Railgun|Dual Railgun]] and [[Wands#Canara|Canara]]<br>From level 70, out of [[#Form 26|Form 26]]</div></div>
+<div class="psu-card"><span id="Form_29"></span><div class="psu-card-title">Form 29</div><div class="psu-card-text">Good at: Ranged<br>Gives you covering fire<br>Carries [[Twin Handguns#Bulletmaster|Bulletmaster]] and [[Longbows#Ulteri|Ulteri]]<br>From level 70, out of [[#Form 25|Form 25]]</div></div>
+<div class="psu-card"><span id="Form_30"></span><div class="psu-card-title">Form 30</div><div class="psu-card-text">Good at: Ranged<br>Stays close to you<br>Carries [[Laser Cannons#Thunder Cannon|Thunder Cannon]] and [[Laser Cannons#Laser Cannon|Laser Cannon]]<br>From level 70, out of [[#Form 24|Form 24]]</div></div>
+<div class="psu-card"><span id="Form_31"></span><div class="psu-card-title">Form 31</div><div class="psu-card-text">Good at: Ranged<br>Supports the party<br>Carries [[Laser Cannons#Thunder Cannon|Thunder Cannon]] and [[Laser Cannons#Maser Cannon|Maser Cannon]]<br>From level 70, out of [[#Form 24|Form 24]]</div></div>
+<div class="psu-card"><span id="Form_32"></span><div class="psu-card-title">Form 32</div><div class="psu-card-text">Good at: TECHNIC, ice technics<br>Roams and fights on its own<br>Carries [[Wands#Uransara|Uransara]]<br>From level 50, out of [[#Form 15|Form 15]]</div></div>
+<div class="psu-card"><span id="Form_33"></span><div class="psu-card-title">Form 33</div><div class="psu-card-text">Good at: TECHNIC, lightning and support technics<br>Supports the party<br>Carries [[Rods#Granarod|Granarod]]<br>From level 70, out of [[#Form 35|Form 35]]</div></div>
+<div class="psu-card"><span id="Form_34"></span><div class="psu-card-title">Form 34</div><div class="psu-card-text">Good at: Ranged<br>Gives you covering fire<br>From level 70, out of [[#Form 25|Form 25]]</div></div>
+<div class="psu-card"><span id="Form_35"></span><div class="psu-card-title">Form 35</div><div class="psu-card-text">Good at: TECHNIC, support technics<br>Stays close to you<br>Carries [[Rods#Granarod|Granarod]]<br>From level 50, out of [[#Form 12|Form 12]]</div></div>
+<div class="psu-card"><span id="Form_36"></span><div class="psu-card-title">Form 36</div><div class="psu-card-text">Good at: Striking<br>Roams and fights on its own<br>Carries [[Twin Sabers#Death Dancer|Death Dancer]]<br>From level 70, out of [[#Form 17|Form 17]]</div></div>
+<div class="psu-card"><span id="Form_37"></span><div class="psu-card-title">Form 37</div><div class="psu-card-text">Good at: Striking<br>Runs ahead into the fight<br>Carries [[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]<br>From level 85, out of [[#Form 36|Form 36]]</div></div>
+<div class="psu-card"><span id="Form_38"></span><div class="psu-card-title">Form 38</div><div class="psu-card-text">Good at: Striking<br>Stays close to you<br>Carries [[Twin Claws#Ryo-Misaki|Ryo-Misaki]]<br>From level 70, out of [[#Form 16|Form 16]]</div></div>
+<div class="psu-card"><span id="Form_39"></span><div class="psu-card-title">Form 39</div><div class="psu-card-text">Good at: TECHNIC, attack and boosting technics<br>Runs ahead into the fight<br>Carries [[Wands#Cometara|Cometara]]<br>From level 70, out of [[#Form 35|Form 35]]</div></div>
+<div class="psu-card"><span id="Form_40"></span><div class="psu-card-title">Form 40</div><div class="psu-card-text">Good at: Ranged<br>Gives you covering fire<br>Carries [[Twin Handguns#Bulletmaster|Bulletmaster]]<br>From level 85, out of [[#Form 34|Form 34]]</div></div>
+</div>
+<!-- MAG forms: end -->
+
+== A MAG as a partner ==
+Fighting forms carry several weapons and choose between them. See also [[Partner Cards]].
+
+A fighting form gives you its '''Partner Card'''. Invite it from your card list like a friend, and it takes a place in your party.
+
+These forms fight with blades and guns, each with its own [[Photon Arts|photon art]]. Forms 12, 32 to 35 and 39 attack with technics.
+
+'''Some forms heal''' (0.6.457): a MAG with Resta or Giresta heals every hurt player near it. At level 70 that is roughly 20 to 40% of a Hunter's HP each time. Forms 26, 33 and 34 also cast boosts like Shifta on everybody near them.
+
+'''If your MAG falls, she gets up again''' after 20 seconds with full HP (0.6.472). What is left of her HP goes with her from block to block (0.6.475). Her swings hit as many creatures as yours would with the same weapon.
+
+'''Fighting forms wear a line shield''' (0.6.470): forms 8 to 12 and 16 to 35 have an Orpaline, so creatures hurt them less. Forms 16, 20, 24, 28 and 32 also wear a unit that gives them HP back while they fight.
+
+'''Some forms call a huge weapon''' (0.6.463): forms 17, 19, 21, 23, 25, 27, 29, 31, 33 and 35 have an [[Line Shield Units#SUV weapons|SUV unit]]. From level 20 they call the weapon by themselves when their gauge is full.
+
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Form !! Weapons and their photon arts
+|-
+| <b>Form 8</b> || Hanzo with [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], level 25<br>Dual Durandal with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]], level 15
+|-
+| <b>Form 9</b> || Ga-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]], level 15<br>Shintsuki-zashi with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hishou Jinren-zan|Hishou Jinren-zan]], level 25
+|-
+| <b>Form 10</b> || Railgun with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]], level 25<br>Assasin with [[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]], level 25
+|-
+| <b>Form 11</b> || Shigga Boma with [[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]], level 25<br>Dual Railgun with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Plasma|Twin Plasma]], level 25
+|-
+| <b>Form 16</b> || Calibur with [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]], level 25<br>Death Dancer with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Splendor Crush|Splendor Crush]], level 20
+|-
+| <b>Form 17</b> || Rapier with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], level 25<br>Hanzo with [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], level 25
+|-
+| <b>Form 18</b> || Deva-zashi with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Buten Shuren-zan|Buten Shuren-zan]], level 25<br>Sava-zashi with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hikai Shuha-zan|Hikai Shuha-zan]], level 15
+|-
+| <b>Form 19</b> || Double Saber with [[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]], level 15
+|-
+| <b>Form 20</b> || Giza-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shousen Totsuzan-ga|Shousen Totsuzan-ga]], level 20<br>Mijin-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rensan Senshou-ga|Rensan Senshou-ga]], level 25
+|-
+| <b>Form 21</b> || Gudda Greta with [[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]], level 25<br>Gudda Breba with [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]], level 25
+|-
+| <b>Form 22</b> || Giza-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]], level 15<br>Halbenata with [[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]], level 25<br>Pike with [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]], level 25<br>Mugungri with [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], level 25
+|-
+| <b>Form 23</b> || Axe with [[Skills for Heavy and Long Weapons#Anga Jabroga|Anga Jabroga]], level 1
+|-
+| <b>Form 24</b> || Falchion with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], level 15
+|-
+| <b>Form 25</b> || Cubo Dunga with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]], level 25
+|-
+| <b>Form 26</b> || Bulletmaster with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Freeze|Twin Freeze]], level 25
+|-
+| <b>Form 27</b> || Blackbull with [[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]], level 30<br>Falcon with [[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]], level 25<br>Vullseye with [[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]], level 25<br>Shooter with [[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]], level 25
+|-
+| <b>Form 28</b> || Dual Railgun with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Grav|Twin Grav]], level 25<br>Pike with [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]], level 15
+|-
+| <b>Form 29</b> || Bulletmaster with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Rising|Twin Rising]], level 25<br>Pike with [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]], level 15
+|-
+| <b>Form 30</b> || Thunder Cannon with [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], level 15<br>Laser Cannon with [[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]], level 25
+|-
+| <b>Form 31</b> || Thunder Cannon with [[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]], level 25<br>Maser Cannon with [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], level 25<br>Laser Cannon with [[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]], level 25
+|-
+| <b>Form 36</b> || Death Dancer with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]], level 30
+|-
+| <b>Form 37</b> || Shintsuki-zashi with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renga Chujin-shou|Renga Chujin-shou]], level 30
+|-
+| <b>Form 38</b> || Ryo-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renzan Seidan-ga|Renzan Seidan-ga]], level 30
+|}
+</div>
+
+{{Notice|unfinished|2=Inviting a MAG works, but how well one fights in a mission has not been proven yet.}}
+
+{{Notice|players|2=Pictures and names of all 40 forms, and feeding plans that worked.}}
+{{Navbox}}
+[[Category:Character]]

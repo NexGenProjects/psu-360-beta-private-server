@@ -1,0 +1,494 @@
+{{Nav}}
+{{Banner|1=A mission in Ohtori Castle. Creatures from level 80 to 190.|colour=neudaiz}}
+''The tower of Ohtori Castle is brimming with SEED-Forms, obviously the result of the ex-COG members' research. Purify the tower so the disaster does not spread outside!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Ohtori Castle<br>'''Start:''' [[Mission Counters|Mission Packs 4 and 5]]<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 27 to 47<br>'''Boxes:''' 28<br>'''[[Doors, Traps and Healing Pads|Traps and turrets]]:''' 16<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 7</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 100% || 100% || 100% || 8,250 / 145 || 5,500 / 96 || 2,750 / 48
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 125% || 125% || 100% || 12,225 / 211 || 8,150 / 140 || 4,075 / 70
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 150% || 150% || 100% || 16,650 / 284 || 11,100 / 189 || 5,550 / 94
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 200% || 200% || 100% || 20,300 / 344 || 13,525 / 229 || 6,750 / 114
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 250% || 250% || 100% || 28,875 / 488 || 19,250 / 325 || 9,625 / 162
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Carriguine.gif|120px|link=Enemies and Bosses#Carriguine|alt=Carriguine]] || '''[[Enemies and Bosses#Carriguine|Carriguine]]''' || 0 to 9 || 1, 2 ||  || [[Enemy Drops#Carriguine|What it drops]]
+|-
+| [[File:Enemy Delnadian.gif|120px|link=Enemies and Bosses#Delnadian|alt=Delnadian]] || '''[[Enemies and Bosses#Delnadian|Delnadian]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 4 || 2 ||  || [[Enemy Drops#Delnadian|What it drops]]
+|-
+| [[File:Enemy Delpu Sulamy.gif|120px|link=Enemies and Bosses#Delp Slami|alt=Delp Slami]] || '''[[Enemies and Bosses#Delp Slami|Delp Slami]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 5 to 15 || 1 ||  || [[Enemy Drops#Delp Slami|What it drops]]
+|-
+| [[File:Enemy Dilnazen.gif|120px|link=Enemies and Bosses#Dilnazen|alt=Dilnazen]] || '''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || 0 to 8 || 1, 2 ||  || [[Enemy Drops#Dilnazen|What it drops]]
+|-
+| [[File:Enemy Gaozoran.gif|120px|link=Enemies and Bosses#Gaozoran|alt=Gaozoran]] || '''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || 3 to 6 || 2 ||  || [[Enemy Drops#Gaozoran|What it drops]]
+|-
+| [[File:Enemy Jusnagun.gif|120px|link=Enemies and Bosses#Jusnagun|alt=Jusnagun]] || '''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || 0 to 8 || 1, 2 ||  || [[Enemy Drops#Jusnagun|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 10 || 1, 2 ||  || [[Enemy Drops#SEED-Ardite|What it drops]]
+|-
+| [[File:Enemy SEED-Argine.gif|120px|link=Enemies and Bosses#SEED-Argine|alt=SEED-Argine]] || '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 7 || 1, 2 ||  || [[Enemy Drops#SEED-Argine|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 0 to 9 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|-
+| [[File:Enemy Zasyarogan.gif|120px|link=Enemies and Bosses#Zasharogan|alt=Zasharogan]] || '''[[Enemies and Bosses#Zasharogan|Zasharogan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 1 to 5 || 1 ||  || [[Enemy Drops#Zasharogan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Carriguine|Carriguine]] || 85 || 15,148 || 773 || 324 || 209 || 209 || 3,690
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 85 || 2,164 || 1,054 || 129 || 250 || 313 || 3,690
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 80 || 1,252 || 644 || 208 || 199 || 99 || 792
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 85 || 4,328 || 1,054 || 302 || 209 || 313 || 2,952
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 83 || 2,456 || 659 || 212 || 205 || 194 || 1,765
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 85 || 4,328 || 1,406 || 259 || 188 || 167 || 3,099
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 85 || 3,787 || 1,054 || 216 || 250 || 209 || 2,952
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 85 || 4,328 || 1,054 || 216 || 209 || 209 || 3,690
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 85 || 5,410 || 1,054 || 259 || 167 || 188 || 3,173
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 83 || 3,204 || 1,041 || 254 || 246 || 205 || 2,824
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 85 || 13,741 || 1,335 || 345 || 856 || 355 || 16,605
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Carriguine|Carriguine]] || 115 || 22,085 || 902 || 378 || 294 || 294 || 11,930
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 115 || 3,155 || 1,230 || 151 || 352 || 441 || 11,930
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 110 || 1,847 || 760 || 246 || 279 || 139 || 2,215
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 115 || 6,310 || 1,230 || 352 || 294 || 441 || 9,544
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 113 || 3,593 || 771 || 250 || 288 || 273 || 5,390
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 115 || 6,310 || 1,640 || 302 || 264 || 235 || 10,021
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 115 || 5,521 || 1,230 || 252 || 352 || 294 || 9,544
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 115 || 6,310 || 1,230 || 252 || 294 || 294 || 11,930
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 115 || 7,887 || 1,230 || 302 || 235 || 264 || 10,259
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 113 || 4,687 || 1,218 || 300 || 345 || 288 || 8,624
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 115 || 20,033 || 1,558 || 403 || 1,205 || 499 || 53,685
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Carriguine|Carriguine]] || 155 || 33,054 || 1,125 || 471 || 409 || 409 || 46,240
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 155 || 4,722 || 1,534 || 188 || 490 || 613 || 46,240
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 150 || 2,760 || 947 || 306 || 399 || 199 || 9,900
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 155 || 9,444 || 1,534 || 439 || 409 || 613 || 36,992
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 153 || 5,374 || 961 || 310 || 405 || 384 || 22,110
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 155 || 9,444 || 2,046 || 376 || 368 || 327 || 38,841
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 155 || 8,263 || 1,534 || 314 || 490 || 409 || 36,992
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 155 || 9,444 || 1,534 || 314 || 409 || 409 || 46,240
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 155 || 11,805 || 1,534 || 376 || 327 || 368 || 39,766
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 153 || 7,011 || 1,518 || 372 || 486 || 405 || 35,376
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 155 || 29,983 || 1,943 || 502 || 1,676 || 695 || 208,080
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Carriguine|Carriguine]] || 180 || 49,672 || 1,268 || 531 || 459 || 459 || 80,275
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 180 || 7,096 || 1,729 || 212 || 550 || 688 || 80,275
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 175 || 4,160 || 1,070 || 346 || 449 || 224 || 16,948
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 180 || 14,192 || 1,729 || 495 || 459 || 688 || 64,220
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 178 || 8,086 || 1,084 || 350 || 455 || 432 || 38,017
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 180 || 14,192 || 2,306 || 424 || 413 || 367 || 67,431
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 180 || 12,418 || 1,729 || 354 || 550 || 459 || 64,220
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 180 || 14,192 || 1,729 || 354 || 459 || 459 || 80,275
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 180 || 17,740 || 1,729 || 424 || 367 || 413 || 69,036
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 178 || 10,548 || 1,713 || 420 || 546 || 455 || 60,828
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 180 || 45,058 || 2,190 || 566 || 1,881 || 780 || 361,237
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Carriguine|Carriguine]] || 195 || 64,750 || 1,322 || 555 || 496 || 496 || 287,175
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 195 || 9,250 || 1,803 || 222 || 595 || 744 || 287,175
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 190 || 5,490 || 1,129 || 366 || 481 || 240 || 34,380
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 195 || 18,500 || 1,803 || 518 || 496 || 744 || 229,740
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 193 || 10,590 || 1,137 || 368 || 490 || 465 || 95,167
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 195 || 18,500 || 2,404 || 444 || 446 || 396 || 241,227
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 195 || 16,187 || 1,803 || 370 || 595 || 496 || 229,740
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 195 || 18,500 || 1,803 || 370 || 496 || 496 || 287,175
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 195 || 23,125 || 1,803 || 444 || 396 || 446 || 246,970
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 193 || 13,815 || 1,795 || 441 || 588 || 490 || 152,268
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 195 || 58,737 || 2,283 || 592 || 2,033 || 843 || 1,292,287
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+8 boxes.
+
+'''Version 1''' (30%)
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 5 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]], then 3 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+'''Version 2''' (30%)
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 1 [[Enemies and Bosses#Carriguine|Carriguine]] and 5 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 1 [[Enemies and Bosses#Jusnagun|Jusnagun]], then 3 [[Enemies and Bosses#Carriguine|Carriguine]]
+
+'''Versions 3 and 4''' (40%)
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 5 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 5 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Zasharogan|Zasharogan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 5 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Zasharogan|Zasharogan]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 1 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 3 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+=== Block 2 ===
+8 boxes.
+
+'''Version 1''' (30%)
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 3 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], then 3 [[Enemies and Bosses#Carriguine|Carriguine]]
+
+'''Version 2''' (30%)
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 3 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]], then 3 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+'''Version 3''' (10%)
+# 1 [[Enemies and Bosses#Carriguine|Carriguine]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 3 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 3 [[Enemies and Bosses#Carriguine|Carriguine]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 1 [[Enemies and Bosses#Carriguine|Carriguine]], then 4 [[Enemies and Bosses#Delnadian|Delnadian]]
+
+'''Version 4''' (30%)
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 3 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 3 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]], then 3 [[Enemies and Bosses#Carriguine|Carriguine]]
+
+=== Block 3 ===
+12 boxes, 16 traps or turrets.
+
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 21% || 21% || 21% || 21%
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || Boxes || 8% ||  ||  ||  || 
+|-
+| '''[[Slicers#Shura-hiken|Shura-hiken]]''' || Boxes || 8% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || Boxes || 8% ||  ||  ||  || 
+|-
+| '''[[Double Sabers#Carriguine-Rucar|Carriguine-Rucar]]''' || [[Enemies and Bosses#Carriguine|Carriguine]] || 6.4% || 7.2% || 7.2% || 7.2% || 7.2%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 4% || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 4% || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Slicers#Asura-hiken|Asura-hiken]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Rods#Rutsularod|Rutsularod]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Twin Sabers#Tiga De Ragan|Tiga De Ragan]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4% || 4% || 4% || 4% || 4%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 2% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Dark Wing|Dark Wing]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 7% || 9.8% || 9.8% || 9.8% || 9.8%
+|-
+| '''[[Find Shields and Units#Confuse / Resist|Confuse / Resist]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Shields and Units#Secrit Cross|Secrit Cross]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 2.65% || 2.25% || 2.25% || 2.25% || 2.25%
+|-
+| '''[[Synthesis Boards#Mizurakihoh|[B] Mizurakihoh]]''' || Boxes || 8% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Cati-senba|[B] Cati-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 4% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 4% || 4% || 4% || 4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 36% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 26% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 3% || 3% || 2.7% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.5% || 0.5% || 0.45% || 0.45% || 0.45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.4% || 0.4% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 13% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 2.1% || 2.1% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.35% || 0.35% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 12% || 14% || 14% || 14% || 14%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 7.2% || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Neu Ebon|Neu Ebon]]''' || Boxes || 48% || 56% || 56% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 48% || 56% || 56% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || Boxes || 48% || 56% || 56% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.6% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 39.5% || 43.5% || 43.5% || 43.5% || 43.5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 42.4% || 36% || 36% || 36% || 36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.25% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes || 32% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Neu Walna|Neu Walna]]''' || Boxes || 32% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || Boxes || 32% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.8% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 23.7% || 26.1% || 26.1% || 26.1% || 26.1%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || Boxes || 20% || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.8% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Neu Ash|Neu Ash]]''' || Boxes || 20% || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 20% || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 15.8% || 17.4% || 17.4% || 17.4% || 17.4%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 7.95% || 6.75% || 6.75% || 6.75% || 6.75%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.5% || 6% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 1% || 0.75% || 0.75% || 0.75%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 6% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 1% || 0.25% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% || 0.25% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.75% || 0.75% || 0.75% || 0.75%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4.5% || 3% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% || 0.5% || 0.5% || 0.5% || 0.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.25% || 0.5% || 0.5% || 0.5%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.6% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Carriguine|Carriguine]] || 1.12% || 0.56% || 0.56% || 0.56% || 0.56%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 1.2% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Carriguine|Carriguine]] || 0.48% || 0.24% || 0.24% || 0.24% || 0.24%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''Meseta (1,700 to 13,611)''' || [[Enemies and Bosses#Carriguine|Carriguine]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (1,700 to 13,611)''' || [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (1,700 to 13,611)''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 40% || 40% || 40% || 40% || 40%
+|-
+| '''Meseta (1,700 to 13,611)''' || [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Castle of Monsters]], [[Castle of Monsters (Ultimate)]], [[Castle of Monsters 2]]
+* '''In the same area:''' [[Sinners' Banquet]], [[Sinners' Banquet (Ultimate)]], [[Sinners' Banquet 2]], [[Sinners' Banquet 2 (Ultimate)]], [[Sinners' Banquet 3]], [[Sinners' Banquet 3 (Ultimate)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

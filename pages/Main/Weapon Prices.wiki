@@ -1,0 +1,643 @@
+{{Nav}}
+{{Banner|1=Every weapon you can buy. Check first that your type can hold it: [[Classes#Weapons|who can use what]]. A weapon's name leads to its numbers on [[Weapons]]. The other lists are on [[Shops]].}}
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| <span id="Ank_Tomho"></span>[[Axes#Ank Tomho|Ank Tomho]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Axes.png|link=|alt=Ank Tomho]]</div></div></div> || [[Axes|Axe]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Ank_Barde"></span>[[Axes#Ank Barde|Ank Barde]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Axes.png|link=|alt=Ank Barde]]</div></div></div> || [[Axes|Axe]] || 24,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Ank_Pikor"></span>[[Axes#Ank Pikor|Ank Pikor]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Axes.png|link=|alt=Ank Pikor]]</div></div></div> || [[Axes|Axe]] || 32,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Ank_Buti"></span>[[Axes#Ank Buti|Ank Buti]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Axes.png|link=|alt=Ank Buti]]</div></div></div> || [[Axes|Axe]] || 1,024,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Kikami"></span>[[Cards#Kikami|Kikami]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Cards.png|link=|alt=Kikami]]</div></div></div> || [[Cards|Card]] || 10,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ageha-kikami"></span>[[Cards#Ageha-kikami|Ageha-kikami]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Cards.png|link=|alt=Ageha-kikami]]</div></div></div> || [[Cards|Card]] || 25,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mira-kikami"></span>[[Cards#Mira-kikami|Mira-kikami]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Cards.png|link=|alt=Mira-kikami]]</div></div></div> || [[Cards|Card]] || 32,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Card_Fante"></span>[[Cards#Card Fante|Card Fante]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Cards.png|link=|alt=Card Fante]]</div></div></div> || [[Cards|Card]] || 70,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Kaza-kikami"></span>[[Cards#Kaza-kikami|Kaza-kikami]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Cards.png|link=|alt=Kaza-kikami]]</div></div></div> || [[Cards|Card]] || 1,000,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Misaki"></span>[[Claws#Misaki|Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Claws.png|link=|alt=Misaki]]</div></div></div> || [[Claws|Claw]] || 9,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ga-Misaki"></span>[[Claws#Ga-Misaki|Ga-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Claws.png|link=|alt=Ga-Misaki]]</div></div></div> || [[Claws|Claw]] || 27,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Zaks_Breba"></span>[[Claws#Zaks Breba|Zaks Breba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Claws.png|link=|alt=Zaks Breba]]</div></div></div> || [[Claws|Claw]] || 72,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Giza-Misaki"></span>[[Claws#Giza-Misaki|Giza-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Claws.png|link=|alt=Giza-Misaki]]</div></div></div> || [[Claws|Claw]] || 500,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ohga-Misaki"></span>[[Claws#Ohga-Misaki|Ohga-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Claws.png|link=|alt=Ohga-Misaki]]</div></div></div> || [[Claws|Claw]] || 1,240,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Cubo_Upinde"></span>[[Crossbows#Cubo Upinde|Cubo Upinde]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Crossbows.png|link=|alt=Cubo Upinde]]</div></div></div> || [[Crossbows|Crossbow]] || 8,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Cubo_Dunga"></span>[[Crossbows#Cubo Dunga|Cubo Dunga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Crossbows.png|link=|alt=Cubo Dunga]]</div></div></div> || [[Crossbows|Crossbow]] || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Yurasogi"></span>[[Crossbows#Yurasogi|Yurasogi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Crossbows.png|link=|alt=Yurasogi]]</div></div></div> || [[Crossbows|Crossbow]] || 65,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Cubo_Mamba"></span>[[Crossbows#Cubo Mamba|Cubo Mamba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Crossbows.png|link=|alt=Cubo Mamba]]</div></div></div> || [[Crossbows|Crossbow]] || 500,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Cubo_Simba"></span>[[Crossbows#Cubo Simba|Cubo Simba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Crossbows.png|link=|alt=Cubo Simba]]</div></div></div> || [[Crossbows|Crossbow]] || 1,140,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Dagger"></span>[[Daggers#Dagger|Dagger]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Daggers.png|link=|alt=Dagger]]</div></div></div> || [[Daggers|Dagger]] || 200 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Daga_Daga"></span>[[Daggers#Daga Daga|Daga Daga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -720px">[[File:Weapons Daggers.png|link=|alt=Daga Daga]]</div></div></div> || [[Daggers|Dagger]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Dagan-zashi"></span>[[Daggers#Dagan-zashi|Dagan-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Daggers.png|link=|alt=Dagan-zashi]]</div></div></div> || [[Daggers|Dagger]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Knife"></span>[[Daggers#Knife|Knife]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Daggers.png|link=|alt=Knife]]</div></div></div> || [[Daggers|Dagger]] || 2,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Daga_Naf"></span>[[Daggers#Daga Naf|Daga Naf]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -480px">[[File:Weapons Daggers.png|link=|alt=Daga Naf]]</div></div></div> || [[Daggers|Dagger]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Nafli-zashi"></span>[[Daggers#Nafli-zashi|Nafli-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Daggers.png|link=|alt=Nafli-zashi]]</div></div></div> || [[Daggers|Dagger]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Daga_Steg"></span>[[Daggers#Daga Steg|Daga Steg]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Daggers.png|link=|alt=Daga Steg]]</div></div></div> || [[Daggers|Dagger]] || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Stina-zashi"></span>[[Daggers#Stina-zashi|Stina-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Daggers.png|link=|alt=Stina-zashi]]</div></div></div> || [[Daggers|Dagger]] || 3,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Stinger"></span>[[Daggers#Stinger|Stinger]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Daggers.png|link=|alt=Stinger]]</div></div></div> || [[Daggers|Dagger]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sakano-zashi"></span>[[Daggers#Sakano-zashi|Sakano-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Daggers.png|link=|alt=Sakano-zashi]]</div></div></div> || [[Daggers|Dagger]] || 8,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Daga_Sank"></span>[[Daggers#Daga Sank|Daga Sank]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Daggers.png|link=|alt=Daga Sank]]</div></div></div> || [[Daggers|Dagger]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sucker"></span>[[Daggers#Sucker|Sucker]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Daggers.png|link=|alt=Sucker]]</div></div></div> || [[Daggers|Dagger]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Daga_Rippa"></span>[[Daggers#Daga Rippa|Daga Rippa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Daggers.png|link=|alt=Daga Rippa]]</div></div></div> || [[Daggers|Dagger]] || 24,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ripa-zashi"></span>[[Daggers#Ripa-zashi|Ripa-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Daggers.png|link=|alt=Ripa-zashi]]</div></div></div> || [[Daggers|Dagger]] || 25,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ripper"></span>[[Daggers#Ripper|Ripper]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Daggers.png|link=|alt=Ripper]]</div></div></div> || [[Daggers|Dagger]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Asami-zashi"></span>[[Daggers#Asami-zashi|Asami-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Daggers.png|link=|alt=Asami-zashi]]</div></div></div> || [[Daggers|Dagger]] || 30,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Daga_Sababba"></span>[[Daggers#Daga Sababba|Daga Sababba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -0px">[[File:Weapons Daggers.png|link=|alt=Daga Sababba]]</div></div></div> || [[Daggers|Dagger]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sava-zashi"></span>[[Daggers#Sava-zashi|Sava-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Daggers.png|link=|alt=Sava-zashi]]</div></div></div> || [[Daggers|Dagger]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Survivor"></span>[[Daggers#Survivor|Survivor]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -720px">[[File:Weapons Daggers.png|link=|alt=Survivor]]</div></div></div> || [[Daggers|Dagger]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Deva-zashi"></span>[[Daggers#Deva-zashi|Deva-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Daggers.png|link=|alt=Deva-zashi]]</div></div></div> || [[Daggers|Dagger]] || 490,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Double_Saber"></span>[[Double Sabers#Double Saber|Double Saber]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Double Sabers.png|link=|alt=Double Saber]]</div></div></div> || [[Double Sabers|Double saber]] || 21,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Bone_Dance"></span>[[Double Sabers#Bone Dance|Bone Dance]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Double Sabers.png|link=|alt=Bone Dance]]</div></div></div> || [[Double Sabers|Double saber]] || 27,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Nightwalker"></span>[[Double Sabers#Nightwalker|Nightwalker]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Double Sabers.png|link=|alt=Nightwalker]]</div></div></div> || [[Double Sabers|Double saber]] || 40,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Ohsobra"></span>[[Double Sabers#Ohsobra|Ohsobra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Double Sabers.png|link=|alt=Ohsobra]]</div></div></div> || [[Double Sabers|Double saber]] || 71,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ragan-Ragan"></span>[[Double Sabers#Ragan-Ragan|Ragan-Ragan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Double Sabers.png|link=|alt=Ragan-Ragan]]</div></div></div> || [[Double Sabers|Double saber]] || 1,240,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Gur_Neda"></span>[[Grenade Launchers#Gur Neda|Gur Neda]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Grenade Launchers.png|link=|alt=Gur Neda]]</div></div></div> || [[Grenade Launchers|Grenade launcher]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Gur_Napam"></span>[[Grenade Launchers#Gur Napam|Gur Napam]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Grenade Launchers.png|link=|alt=Gur Napam]]</div></div></div> || [[Grenade Launchers|Grenade launcher]] || 24,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Gur_Missal"></span>[[Grenade Launchers#Gur Missal|Gur Missal]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Grenade Launchers.png|link=|alt=Gur Missal]]</div></div></div> || [[Grenade Launchers|Grenade launcher]] || 32,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Blanc_Grenade"></span>[[Grenade Launchers#Blanc Grenade|Blanc Grenade]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Grenade Launchers.png|link=|alt=Blanc Grenade]]</div></div></div> || [[Grenade Launchers|Grenade launcher]] || 70,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Gur_Hanab"></span>[[Grenade Launchers#Gur Hanab|Gur Hanab]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Grenade Launchers.png|link=|alt=Gur Hanab]]</div></div></div> || [[Grenade Launchers|Grenade launcher]] || 1,120,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="B&#x27;duki_Had"></span>[[Handguns#B'duki Had|B'duki Had]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Handguns.png|link=|alt=B'duki Had]]</div></div></div> || [[Handguns|Handgun]] || 180 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Handgun"></span>[[Handguns#Handgun|Handgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=Handgun]]</div></div></div> || [[Handguns|Handgun]] || 180 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Pistatore"></span>[[Handguns#Pistatore|Pistatore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Handguns.png|link=|alt=Pistatore]]</div></div></div> || [[Handguns|Handgun]] || 180 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Powergun"></span>[[Handguns#Powergun|Powergun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Handguns.png|link=|alt=Powergun]]</div></div></div> || [[Handguns|Handgun]] || 1,350 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="B&#x27;duki_Pam"></span>[[Handguns#B'duki Pam|B'duki Pam]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=B'duki Pam]]</div></div></div> || [[Handguns|Handgun]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Powertore"></span>[[Handguns#Powertore|Powertore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=Powertore]]</div></div></div> || [[Handguns|Handgun]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ortotore"></span>[[Handguns#Ortotore|Ortotore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=Ortotore]]</div></div></div> || [[Handguns|Handgun]] || 2,900 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="B&#x27;duki_Oga"></span>[[Handguns#B'duki Oga|B'duki Oga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=B'duki Oga]]</div></div></div> || [[Handguns|Handgun]] || 3,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Autogun"></span>[[Handguns#Autogun|Autogun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Handguns.png|link=|alt=Autogun]]</div></div></div> || [[Handguns|Handgun]] || 3,900 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Louktore"></span>[[Handguns#Louktore|Louktore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=Louktore]]</div></div></div> || [[Handguns|Handgun]] || 8,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="B&#x27;duki_Roga"></span>[[Handguns#B'duki Roga|B'duki Roga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=B'duki Roga]]</div></div></div> || [[Handguns|Handgun]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Lockgun"></span>[[Handguns#Lockgun|Lockgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Handguns.png|link=|alt=Lockgun]]</div></div></div> || [[Handguns|Handgun]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="B&#x27;duki_Be"></span>[[Handguns#B'duki Be|B'duki Be]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=B'duki Be]]</div></div></div> || [[Handguns|Handgun]] || 24,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Betatore"></span>[[Handguns#Betatore|Betatore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Handguns.png|link=|alt=Betatore]]</div></div></div> || [[Handguns|Handgun]] || 25,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Beatgun"></span>[[Handguns#Beatgun|Beatgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Handguns.png|link=|alt=Beatgun]]</div></div></div> || [[Handguns|Handgun]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Beamgun"></span>[[Handguns#Beamgun|Beamgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=Beamgun]]</div></div></div> || [[Handguns|Handgun]] || 30,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="B&#x27;duki_Re"></span>[[Handguns#B'duki Re|B'duki Re]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=B'duki Re]]</div></div></div> || [[Handguns|Handgun]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Railgun"></span>[[Handguns#Railgun|Railgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=Railgun]]</div></div></div> || [[Handguns|Handgun]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rayratore"></span>[[Handguns#Rayratore|Rayratore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=Rayratore]]</div></div></div> || [[Handguns|Handgun]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Bimtore"></span>[[Handguns#Bimtore|Bimtore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -720px">[[File:Weapons Handguns.png|link=|alt=Bimtore]]</div></div></div> || [[Handguns|Handgun]] || 63,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="B&#x27;duki_Magana"></span>[[Handguns#B'duki Magana|B'duki Magana]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Handguns.png|link=|alt=B'duki Magana]]</div></div></div> || [[Handguns|Handgun]] || 64,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Viper"></span>[[Handguns#Viper|Viper]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Handguns.png|link=|alt=Viper]]</div></div></div> || [[Handguns|Handgun]] || 480,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="De_Ragun"></span>[[Handguns#De Ragun|De Ragun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -480px">[[File:Weapons Handguns.png|link=|alt=De Ragun]]</div></div></div> || [[Handguns|Handgun]] || 1,002,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Gudda_Nukel"></span>[[Knuckles#Gudda Nukel|Gudda Nukel]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Knuckles.png|link=|alt=Gudda Nukel]]</div></div></div> || [[Knuckles|Knuckles]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Neacle"></span>[[Knuckles#Neacle|Neacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -720px">[[File:Weapons Knuckles.png|link=|alt=Neacle]]</div></div></div> || [[Knuckles|Knuckles]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Knuckles"></span>[[Knuckles#Knuckles|Knuckles]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Knuckles.png|link=|alt=Knuckles]]</div></div></div> || [[Knuckles|Knuckles]] || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Fists"></span>[[Knuckles#Fists|Fists]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Fists]]</div></div></div> || [[Knuckles|Knuckles]] || 2,800 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gudda_Fest"></span>[[Knuckles#Gudda Fest|Gudda Fest]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Gudda Fest]]</div></div></div> || [[Knuckles|Knuckles]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Histacle"></span>[[Knuckles#Histacle|Histacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -240px">[[File:Weapons Knuckles.png|link=|alt=Histacle]]</div></div></div> || [[Knuckles|Knuckles]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Brass_Knuckles"></span>[[Knuckles#Brass Knuckles|Brass Knuckles]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -0px">[[File:Weapons Knuckles.png|link=|alt=Brass Knuckles]]</div></div></div> || [[Knuckles|Knuckles]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Brassacle"></span>[[Knuckles#Brassacle|Brassacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Knuckles.png|link=|alt=Brassacle]]</div></div></div> || [[Knuckles|Knuckles]] || 3,600 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gudda_Brana"></span>[[Knuckles#Gudda Brana|Gudda Brana]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Knuckles.png|link=|alt=Gudda Brana]]</div></div></div> || [[Knuckles|Knuckles]] || 5,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gudda_Waya"></span>[[Knuckles#Gudda Waya|Gudda Waya]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Gudda Waya]]</div></div></div> || [[Knuckles|Knuckles]] || 9,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Wire_Gloves"></span>[[Knuckles#Wire Gloves|Wire Gloves]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Knuckles.png|link=|alt=Wire Gloves]]</div></div></div> || [[Knuckles|Knuckles]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Wirecle"></span>[[Knuckles#Wirecle|Wirecle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Knuckles.png|link=|alt=Wirecle]]</div></div></div> || [[Knuckles|Knuckles]] || 10,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gudda_Ribat"></span>[[Knuckles#Gudda Ribat|Gudda Ribat]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Knuckles.png|link=|alt=Gudda Ribat]]</div></div></div> || [[Knuckles|Knuckles]] || 26,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rivet_Gloves"></span>[[Knuckles#Rivet Gloves|Rivet Gloves]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Rivet Gloves]]</div></div></div> || [[Knuckles|Knuckles]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rivetacle"></span>[[Knuckles#Rivetacle|Rivetacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Knuckles.png|link=|alt=Rivetacle]]</div></div></div> || [[Knuckles|Knuckles]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gudda_Breba"></span>[[Knuckles#Gudda Breba|Gudda Breba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Knuckles.png|link=|alt=Gudda Breba]]</div></div></div> || [[Knuckles|Knuckles]] || 30,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Gudda_Greta"></span>[[Knuckles#Gudda Greta|Gudda Greta]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Knuckles.png|link=|alt=Gudda Greta]]</div></div></div> || [[Knuckles|Knuckles]] || 32,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gratacle"></span>[[Knuckles#Gratacle|Gratacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Gratacle]]</div></div></div> || [[Knuckles|Knuckles]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Graters"></span>[[Knuckles#Graters|Graters]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Knuckles.png|link=|alt=Graters]]</div></div></div> || [[Knuckles|Knuckles]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Brebacle"></span>[[Knuckles#Brebacle|Brebacle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Knuckles.png|link=|alt=Brebacle]]</div></div></div> || [[Knuckles|Knuckles]] || 68,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gudda_Skela"></span>[[Knuckles#Gudda Skela|Gudda Skela]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Knuckles.png|link=|alt=Gudda Skela]]</div></div></div> || [[Knuckles|Knuckles]] || 530,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Laser_Cannon"></span>[[Laser Cannons#Laser Cannon|Laser Cannon]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Laser Cannons.png|link=|alt=Laser Cannon]]</div></div></div> || [[Laser Cannons|Laser cannon]] || 21,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Maser_Cannon"></span>[[Laser Cannons#Maser Cannon|Maser Cannon]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Laser Cannons.png|link=|alt=Maser Cannon]]</div></div></div> || [[Laser Cannons|Laser cannon]] || 27,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Thunder_Cannon"></span>[[Laser Cannons#Thunder Cannon|Thunder Cannon]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Laser Cannons.png|link=|alt=Thunder Cannon]]</div></div></div> || [[Laser Cannons|Laser cannon]] || 40,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Kouhakanoh"></span>[[Laser Cannons#Kouhakanoh|Kouhakanoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Laser Cannons.png|link=|alt=Kouhakanoh]]</div></div></div> || [[Laser Cannons|Laser cannon]] || 68,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ryusaikanoh"></span>[[Laser Cannons#Ryusaikanoh|Ryusaikanoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Laser Cannons.png|link=|alt=Ryusaikanoh]]</div></div></div> || [[Laser Cannons|Laser cannon]] || 510,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Alteri"></span>[[Longbows#Alteri|Alteri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -240px">[[File:Weapons Longbows.png|link=|alt=Alteri]]</div></div></div> || [[Longbows|Longbow]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dalteri"></span>[[Longbows#Dalteri|Dalteri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -480px">[[File:Weapons Longbows.png|link=|alt=Dalteri]]</div></div></div> || [[Longbows|Longbow]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Compadri"></span>[[Longbows#Compadri|Compadri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Longbows.png|link=|alt=Compadri]]</div></div></div> || [[Longbows|Longbow]] || 3,550 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rikalbari"></span>[[Longbows#Rikalbari|Rikalbari]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Longbows.png|link=|alt=Rikalbari]]</div></div></div> || [[Longbows|Longbow]] || 9,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Baybari"></span>[[Longbows#Baybari|Baybari]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Longbows.png|link=|alt=Baybari]]</div></div></div> || [[Longbows|Longbow]] || 25,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hanmateri"></span>[[Longbows#Hanmateri|Hanmateri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Longbows.png|link=|alt=Hanmateri]]</div></div></div> || [[Longbows|Longbow]] || 38,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hikauri"></span>[[Longbows#Hikauri|Hikauri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Longbows.png|link=|alt=Hikauri]]</div></div></div> || [[Longbows|Longbow]] || 39,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ulteri"></span>[[Longbows#Ulteri|Ulteri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Longbows.png|link=|alt=Ulteri]]</div></div></div> || [[Longbows|Longbow]] || 530,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Nasuyoteri"></span>[[Longbows#Nasuyoteri|Nasuyoteri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Longbows.png|link=|alt=Nasuyoteri]]</div></div></div> || [[Longbows|Longbow]] || 1,060,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Machinegun"></span>[[Machineguns#Machinegun|Machinegun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Machineguns.png|link=|alt=Machinegun]]</div></div></div> || [[Machineguns|Machinegun]] || 250 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Maggan"></span>[[Machineguns#Maggan|Maggan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Machineguns.png|link=|alt=Maggan]]</div></div></div> || [[Machineguns|Machinegun]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Greasegun"></span>[[Machineguns#Greasegun|Greasegun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Machineguns.png|link=|alt=Greasegun]]</div></div></div> || [[Machineguns|Machinegun]] || 2,800 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Magga_Aza"></span>[[Machineguns#Magga Aza|Magga Aza]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -240px">[[File:Weapons Machineguns.png|link=|alt=Magga Aza]]</div></div></div> || [[Machineguns|Machinegun]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Magga_Gres"></span>[[Machineguns#Magga Gres|Magga Gres]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Machineguns.png|link=|alt=Magga Gres]]</div></div></div> || [[Machineguns|Machinegun]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Repeater"></span>[[Machineguns#Repeater|Repeater]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Machineguns.png|link=|alt=Repeater]]</div></div></div> || [[Machineguns|Machinegun]] || 9,500 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Magga_Rit"></span>[[Machineguns#Magga Rit|Magga Rit]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Machineguns.png|link=|alt=Magga Rit]]</div></div></div> || [[Machineguns|Machinegun]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Magga_Gat"></span>[[Machineguns#Magga Gat|Magga Gat]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -240px">[[File:Weapons Machineguns.png|link=|alt=Magga Gat]]</div></div></div> || [[Machineguns|Machinegun]] || 26,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gatling"></span>[[Machineguns#Gatling|Gatling]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Machineguns.png|link=|alt=Gatling]]</div></div></div> || [[Machineguns|Machinegun]] || 27,500 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Vulcan"></span>[[Machineguns#Vulcan|Vulcan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Machineguns.png|link=|alt=Vulcan]]</div></div></div> || [[Machineguns|Machinegun]] || 31,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Magga_Bar"></span>[[Machineguns#Magga Bar|Magga Bar]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -720px">[[File:Weapons Machineguns.png|link=|alt=Magga Bar]]</div></div></div> || [[Machineguns|Machinegun]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Magga_S&#x27;bina"></span>[[Machineguns#Magga S'bina|Magga S'bina]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Machineguns.png|link=|alt=Magga S'bina]]</div></div></div> || [[Machineguns|Machinegun]] || 68,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Beam_Vulcan"></span>[[Machineguns#Beam Vulcan|Beam Vulcan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Machineguns.png|link=|alt=Beam Vulcan]]</div></div></div> || [[Machineguns|Machinegun]] || 70,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Muzzlefever"></span>[[Machineguns#Muzzlefever|Muzzlefever]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Machineguns.png|link=|alt=Muzzlefever]]</div></div></div> || [[Machineguns|Machinegun]] || 500,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Raihoh"></span>[[Rifles#Raihoh|Raihoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Rifles.png|link=|alt=Raihoh]]</div></div></div> || [[Rifles|Rifle]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rifle"></span>[[Rifles#Rifle|Rifle]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Rifles.png|link=|alt=Rifle]]</div></div></div> || [[Rifles|Rifle]] || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sniper"></span>[[Rifles#Sniper|Sniper]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Rifles.png|link=|alt=Sniper]]</div></div></div> || [[Rifles|Rifle]] || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Snihoh"></span>[[Rifles#Snihoh|Snihoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Rifles.png|link=|alt=Snihoh]]</div></div></div> || [[Rifles|Rifle]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Blaster"></span>[[Rifles#Blaster|Blaster]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Rifles.png|link=|alt=Blaster]]</div></div></div> || [[Rifles|Rifle]] || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Brahoh"></span>[[Rifles#Brahoh|Brahoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Rifles.png|link=|alt=Brahoh]]</div></div></div> || [[Rifles|Rifle]] || 3,600 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shooter"></span>[[Rifles#Shooter|Shooter]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Rifles.png|link=|alt=Shooter]]</div></div></div> || [[Rifles|Rifle]] || 9,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Saiyuhoh"></span>[[Rifles#Saiyuhoh|Saiyuhoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Rifles.png|link=|alt=Saiyuhoh]]</div></div></div> || [[Rifles|Rifle]] || 10,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Burzaihoh"></span>[[Rifles#Burzaihoh|Burzaihoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Rifles.png|link=|alt=Burzaihoh]]</div></div></div> || [[Rifles|Rifle]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Vullseye"></span>[[Rifles#Vullseye|Vullseye]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Rifles.png|link=|alt=Vullseye]]</div></div></div> || [[Rifles|Rifle]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Falcon"></span>[[Rifles#Falcon|Falcon]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Rifles.png|link=|alt=Falcon]]</div></div></div> || [[Rifles|Rifle]] || 31,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Falgohoh"></span>[[Rifles#Falgohoh|Falgohoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Rifles.png|link=|alt=Falgohoh]]</div></div></div> || [[Rifles|Rifle]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Assasin"></span>[[Rifles#Assasin|Assasin]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Rifles.png|link=|alt=Assasin]]</div></div></div> || [[Rifles|Rifle]] || 65,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Haktsurahoh"></span>[[Rifles#Haktsurahoh|Haktsurahoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Rifles.png|link=|alt=Haktsurahoh]]</div></div></div> || [[Rifles|Rifle]] || 72,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Blackbull"></span>[[Rifles#Blackbull|Blackbull]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Rifles.png|link=|alt=Blackbull]]</div></div></div> || [[Rifles|Rifle]] || 500,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Mizurakihoh"></span>[[Rifles#Mizurakihoh|Mizurakihoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Rifles.png|link=|alt=Mizurakihoh]]</div></div></div> || [[Rifles|Rifle]] || 520,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rod_(Yohmei)"></span>[[Rods#Rod (Yohmei)|Rod (Yohmei)]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Rods.png|link=|alt=Rod (Yohmei)]]</div></div></div> || [[Rods|Rod]] || 250 || [[Shops#Synthesis Room|Synthesis Room]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rayharod"></span>[[Rods#Rayharod|Rayharod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Rods.png|link=|alt=Rayharod]]</div></div></div> || [[Rods|Rod]] || 4,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Slyrod"></span>[[Rods#Slyrod|Slyrod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Rods.png|link=|alt=Slyrod]]</div></div></div> || [[Rods|Rod]] || 11,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hajirod"></span>[[Rods#Hajirod|Hajirod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Rods.png|link=|alt=Hajirod]]</div></div></div> || [[Rods|Rod]] || 31,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Tomoirod"></span>[[Rods#Tomoirod|Tomoirod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Rods.png|link=|alt=Tomoirod]]</div></div></div> || [[Rods|Rod]] || 50,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Granarod"></span>[[Rods#Granarod|Granarod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Rods.png|link=|alt=Granarod]]</div></div></div> || [[Rods|Rod]] || 90,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Okarod"></span>[[Rods#Okarod|Okarod]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Rods.png|link=|alt=Okarod]]</div></div></div> || [[Rods|Rod]] || 710,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Saber"></span>[[Sabers#Saber|Saber]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Saber]]</div></div></div> || [[Sabers|Saber]] || 220 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sabra"></span>[[Sabers#Sabra|Sabra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Sabra]]</div></div></div> || [[Sabers|Saber]] || 220 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sevara"></span>[[Sabers#Sevara|Sevara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Sabers.png|link=|alt=Sevara]]</div></div></div> || [[Sabers|Saber]] || 220 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Brand"></span>[[Sabers#Brand|Brand]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Brand]]</div></div></div> || [[Sabers|Saber]] || 1,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Branera"></span>[[Sabers#Branera|Branera]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Branera]]</div></div></div> || [[Sabers|Saber]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Seva_Brada"></span>[[Sabers#Seva Brada|Seva Brada]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Sabers.png|link=|alt=Seva Brada]]</div></div></div> || [[Sabers|Saber]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Bastara"></span>[[Sabers#Bastara|Bastara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Bastara]]</div></div></div> || [[Sabers|Saber]] || 3,200 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Seva_Sata"></span>[[Sabers#Seva Sata|Seva Sata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Seva Sata]]</div></div></div> || [[Sabers|Saber]] || 3,200 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Buster"></span>[[Sabers#Buster|Buster]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Sabers.png|link=|alt=Buster]]</div></div></div> || [[Sabers|Saber]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Palasra"></span>[[Sabers#Palasra|Palasra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Sabers.png|link=|alt=Palasra]]</div></div></div> || [[Sabers|Saber]] || 9,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Pallasch"></span>[[Sabers#Pallasch|Pallasch]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Pallasch]]</div></div></div> || [[Sabers|Saber]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Seva_Palassa"></span>[[Sabers#Seva Palassa|Seva Palassa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Seva Palassa]]</div></div></div> || [[Sabers|Saber]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Seva_Drada"></span>[[Sabers#Seva Drada|Seva Drada]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Seva Drada]]</div></div></div> || [[Sabers|Saber]] || 24,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Derdira"></span>[[Sabers#Derdira|Derdira]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Sabers.png|link=|alt=Derdira]]</div></div></div> || [[Sabers|Saber]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Durandal"></span>[[Sabers#Durandal|Durandal]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Sabers.png|link=|alt=Durandal]]</div></div></div> || [[Sabers|Saber]] || 27,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Jitseen"></span>[[Sabers#Jitseen|Jitseen]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Jitseen]]</div></div></div> || [[Sabers|Saber]] || 30,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Falchion"></span>[[Sabers#Falchion|Falchion]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Sabers.png|link=|alt=Falchion]]</div></div></div> || [[Sabers|Saber]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Falchiora"></span>[[Sabers#Falchiora|Falchiora]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Falchiora]]</div></div></div> || [[Sabers|Saber]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Seva_Falsan"></span>[[Sabers#Seva Falsan|Seva Falsan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Seva Falsan]]</div></div></div> || [[Sabers|Saber]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rapier"></span>[[Sabers#Rapier|Rapier]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Sabers.png|link=|alt=Rapier]]</div></div></div> || [[Sabers|Saber]] || 68,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Murasamera"></span>[[Sabers#Murasamera|Murasamera]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Sabers.png|link=|alt=Murasamera]]</div></div></div> || [[Sabers|Saber]] || 74,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Crimson"></span>[[Sabers#Crimson|Crimson]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Sabers.png|link=|alt=Crimson]]</div></div></div> || [[Sabers|Saber]] || 500,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Blackheart"></span>[[Sabers#Blackheart|Blackheart]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Sabers.png|link=|alt=Blackheart]]</div></div></div> || [[Sabers|Saber]] || 1,000,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Shigga_Damud"></span>[[Shotguns#Shigga Damud|Shigga Damud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -480px">[[File:Weapons Shotguns.png|link=|alt=Shigga Damud]]</div></div></div> || [[Shotguns|Shotgun]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sandanoh"></span>[[Shotguns#Sandanoh|Sandanoh]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Shotguns.png|link=|alt=Sandanoh]]</div></div></div> || [[Shotguns|Shotgun]] || 320 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shigga_Spud"></span>[[Shotguns#Shigga Spud|Shigga Spud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Shotguns.png|link=|alt=Shigga Spud]]</div></div></div> || [[Shotguns|Shotgun]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Shigga_Wadda"></span>[[Shotguns#Shigga Wadda|Shigga Wadda]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Shotguns.png|link=|alt=Shigga Wadda]]</div></div></div> || [[Shotguns|Shotgun]] || 5,700 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Shigga_Bigul"></span>[[Shotguns#Shigga Bigul|Shigga Bigul]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Shotguns.png|link=|alt=Shigga Bigul]]</div></div></div> || [[Shotguns|Shotgun]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Shigga_Amza"></span>[[Shotguns#Shigga Amza|Shigga Amza]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Shotguns.png|link=|alt=Shigga Amza]]</div></div></div> || [[Shotguns|Shotgun]] || 27,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Shigga_Stam"></span>[[Shotguns#Shigga Stam|Shigga Stam]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Shotguns.png|link=|alt=Shigga Stam]]</div></div></div> || [[Shotguns|Shotgun]] || 32,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Shigga_Boma"></span>[[Shotguns#Shigga Boma|Shigga Boma]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Shotguns.png|link=|alt=Shigga Boma]]</div></div></div> || [[Shotguns|Shotgun]] || 65,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Shigga_Desta"></span>[[Shotguns#Shigga Desta|Shigga Desta]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Shotguns.png|link=|alt=Shigga Desta]]</div></div></div> || [[Shotguns|Shotgun]] || 500,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Hiken"></span>[[Slicers#Hiken|Hiken]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Slicers.png|link=|alt=Hiken]]</div></div></div> || [[Slicers|Slicer]] || 64,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shura-hiken"></span>[[Slicers#Shura-hiken|Shura-hiken]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Slicers.png|link=|alt=Shura-hiken]]</div></div></div> || [[Slicers|Slicer]] || 490,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sanzu-hiken"></span>[[Slicers#Sanzu-hiken|Sanzu-hiken]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Slicers.png|link=|alt=Sanzu-hiken]]</div></div></div> || [[Slicers|Slicer]] || 750,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Asura-hiken"></span>[[Slicers#Asura-hiken|Asura-hiken]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Slicers.png|link=|alt=Asura-hiken]]</div></div></div> || [[Slicers|Slicer]] || 1,200,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mukpear"></span>[[Spears#Mukpear|Mukpear]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -0px">[[File:Weapons Spears.png|link=|alt=Mukpear]]</div></div></div> || [[Spears|Spear]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Spear"></span>[[Spears#Spear|Spear]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Spear]]</div></div></div> || [[Spears|Spear]] || 250 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Spinata"></span>[[Spears#Spinata|Spinata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -720px">[[File:Weapons Spears.png|link=|alt=Spinata]]</div></div></div> || [[Spears|Spear]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mukuke"></span>[[Spears#Mukuke|Mukuke]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Mukuke]]</div></div></div> || [[Spears|Spear]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Pike"></span>[[Spears#Pike|Pike]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Spears.png|link=|alt=Pike]]</div></div></div> || [[Spears|Spear]] || 2,800 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Pikenata"></span>[[Spears#Pikenata|Pikenata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Pikenata]]</div></div></div> || [[Spears|Spear]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Lacanata"></span>[[Spears#Lacanata|Lacanata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Lacanata]]</div></div></div> || [[Spears|Spear]] || 3,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mukpat"></span>[[Spears#Mukpat|Mukpat]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Spears.png|link=|alt=Mukpat]]</div></div></div> || [[Spears|Spear]] || 3,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Lance"></span>[[Spears#Lance|Lance]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Spears.png|link=|alt=Lance]]</div></div></div> || [[Spears|Spear]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mukalbe"></span>[[Spears#Mukalbe|Mukalbe]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Mukalbe]]</div></div></div> || [[Spears|Spear]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Partizan"></span>[[Spears#Partizan|Partizan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Partizan]]</div></div></div> || [[Spears|Spear]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Parzanata"></span>[[Spears#Parzanata|Parzanata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Parzanata]]</div></div></div> || [[Spears|Spear]] || 10,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mukrudi"></span>[[Spears#Mukrudi|Mukrudi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Mukrudi]]</div></div></div> || [[Spears|Spear]] || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Halbenata"></span>[[Spears#Halbenata|Halbenata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Spears.png|link=|alt=Halbenata]]</div></div></div> || [[Spears|Spear]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Halbert"></span>[[Spears#Halbert|Halbert]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -0px">[[File:Weapons Spears.png|link=|alt=Halbert]]</div></div></div> || [[Spears|Spear]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mukarad"></span>[[Spears#Mukarad|Mukarad]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Mukarad]]</div></div></div> || [[Spears|Spear]] || 33,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Berdynata"></span>[[Spears#Berdynata|Berdynata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Berdynata]]</div></div></div> || [[Spears|Spear]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Berdys"></span>[[Spears#Berdys|Berdys]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Berdys]]</div></div></div> || [[Spears|Spear]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mugungri"></span>[[Spears#Mugungri|Mugungri]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Spears.png|link=|alt=Mugungri]]</div></div></div> || [[Spears|Spear]] || 70,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Gungnata"></span>[[Spears#Gungnata|Gungnata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Spears.png|link=|alt=Gungnata]]</div></div></div> || [[Spears|Spear]] || 72,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gekitsnata"></span>[[Spears#Gekitsnata|Gekitsnata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Spears.png|link=|alt=Gekitsnata]]</div></div></div> || [[Spears|Spear]] || 540,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Muktrand"></span>[[Spears#Muktrand|Muktrand]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Spears.png|link=|alt=Muktrand]]</div></div></div> || [[Spears|Spear]] || 560,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Sodad"></span>[[Swords#Sodad|Sodad]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=Sodad]]</div></div></div> || [[Swords|Sword]] || 180 || [[Shops#Synthesis Room|Synthesis Room]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Saud"></span>[[Swords#Saud|Saud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Swords.png|link=|alt=Saud]]</div></div></div> || [[Swords|Sword]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sword"></span>[[Swords#Sword|Sword]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=Sword]]</div></div></div> || [[Swords|Sword]] || 250 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gigasaud"></span>[[Swords#Gigasaud|Gigasaud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=Gigasaud]]</div></div></div> || [[Swords|Sword]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Soda_Gigassa"></span>[[Swords#Soda Gigassa|Soda Gigassa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Swords.png|link=|alt=Soda Gigassa]]</div></div></div> || [[Swords|Sword]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Gigush"></span>[[Swords#Gigush|Gigush]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Swords.png|link=|alt=Gigush]]</div></div></div> || [[Swords|Sword]] || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Soda_Brekka"></span>[[Swords#Soda Brekka|Soda Brekka]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Swords.png|link=|alt=Soda Brekka]]</div></div></div> || [[Swords|Sword]] || 3,600 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Brekaud"></span>[[Swords#Brekaud|Brekaud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Swords.png|link=|alt=Brekaud]]</div></div></div> || [[Swords|Sword]] || 3,750 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Breaker"></span>[[Swords#Breaker|Breaker]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Swords.png|link=|alt=Breaker]]</div></div></div> || [[Swords|Sword]] || 3,800 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Claymore"></span>[[Swords#Claymore|Claymore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Swords.png|link=|alt=Claymore]]</div></div></div> || [[Swords|Sword]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Soda_Clayma"></span>[[Swords#Soda Clayma|Soda Clayma]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Swords.png|link=|alt=Soda Clayma]]</div></div></div> || [[Swords|Sword]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Claymaud"></span>[[Swords#Claymaud|Claymaud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Swords.png|link=|alt=Claymaud]]</div></div></div> || [[Swords|Sword]] || 11,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Calaud"></span>[[Swords#Calaud|Calaud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=Calaud]]</div></div></div> || [[Swords|Sword]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Soda_Caliba"></span>[[Swords#Soda Caliba|Soda Caliba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Swords.png|link=|alt=Soda Caliba]]</div></div></div> || [[Swords|Sword]] || 29,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Calibur"></span>[[Swords#Calibur|Calibur]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Swords.png|link=|alt=Calibur]]</div></div></div> || [[Swords|Sword]] || 30,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ascaud"></span>[[Swords#Ascaud|Ascaud]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Swords.png|link=|alt=Ascaud]]</div></div></div> || [[Swords|Sword]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Soda_Accas"></span>[[Swords#Soda Accas|Soda Accas]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Swords.png|link=|alt=Soda Accas]]</div></div></div> || [[Swords|Sword]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ascalon"></span>[[Swords#Ascalon|Ascalon]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=Ascalon]]</div></div></div> || [[Swords|Sword]] || 44,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Hanzo"></span>[[Swords#Hanzo|Hanzo]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Swords.png|link=|alt=Hanzo]]</div></div></div> || [[Swords|Sword]] || 70,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="De_Ragan_Slayer"></span>[[Swords#De Ragan Slayer|De Ragan Slayer]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -0px">[[File:Weapons Swords.png|link=|alt=De Ragan Slayer]]</div></div></div> || [[Swords|Sword]] || 600,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Ryo-Misaki"></span>[[Twin Claws#Ryo-Misaki|Ryo-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Twin Claws.png|link=|alt=Ryo-Misaki]]</div></div></div> || [[Twin Claws|Twin claws]] || 11,500 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Mijin-Misaki"></span>[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Twin Claws.png|link=|alt=Mijin-Misaki]]</div></div></div> || [[Twin Claws|Twin claws]] || 30,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Arza_Breboa"></span>[[Twin Claws#Arza Breboa|Arza Breboa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Twin Claws.png|link=|alt=Arza Breboa]]</div></div></div> || [[Twin Claws|Twin claws]] || 78,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Ran-Misaki"></span>[[Twin Claws#Ran-Misaki|Ran-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Twin Claws.png|link=|alt=Ran-Misaki]]</div></div></div> || [[Twin Claws|Twin claws]] || 480,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shide-Misaki"></span>[[Twin Claws#Shide-Misaki|Shide-Misaki]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Twin Claws.png|link=|alt=Shide-Misaki]]</div></div></div> || [[Twin Claws|Twin claws]] || 1,200,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Al_Daga"></span>[[Twin Daggers#Al Daga|Al Daga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Al Daga]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Dagan"></span>[[Twin Daggers#Ryo-Dagan|Ryo-Dagan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Ryo-Dagan]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Dagger"></span>[[Twin Daggers#Twin Dagger|Twin Dagger]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Twin Dagger]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 280 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Knife"></span>[[Twin Daggers#Twin Knife|Twin Knife]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Twin Knife]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 2,700 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Al_Naf"></span>[[Twin Daggers#Al Naf|Al Naf]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -720px">[[File:Weapons Twin Daggers.png|link=|alt=Al Naf]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Nafli"></span>[[Twin Daggers#Ryo-Nafli|Ryo-Nafli]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -480px">[[File:Weapons Twin Daggers.png|link=|alt=Ryo-Nafli]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ryo-Stizashi"></span>[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Twin Daggers.png|link=|alt=Ryo-Stizashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 3,450 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Stinger"></span>[[Twin Daggers#Twin Stinger|Twin Stinger]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Twin Stinger]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Aldaga_Steg"></span>[[Twin Daggers#Aldaga Steg|Aldaga Steg]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Aldaga Steg]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 3,750 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Sagazashi"></span>[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Twin Daggers.png|link=|alt=Ryo-Sagazashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 9,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Aldaga_Sank"></span>[[Twin Daggers#Aldaga Sank|Aldaga Sank]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Aldaga Sank]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Sucker"></span>[[Twin Daggers#Twin Sucker|Twin Sucker]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Twin Daggers.png|link=|alt=Twin Sucker]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Assino-zashi"></span>[[Twin Daggers#Assino-zashi|Assino-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Assino-zashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 25,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Aldaga_Rippa"></span>[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Aldaga Rippa]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 25,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Ripper"></span>[[Twin Daggers#Twin Ripper|Twin Ripper]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Twin Daggers.png|link=|alt=Twin Ripper]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Aldaga_Sabba"></span>[[Twin Daggers#Aldaga Sabba|Aldaga Sabba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Aldaga Sabba]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Last_Survivor"></span>[[Twin Daggers#Last Survivor|Last Survivor]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -0px">[[File:Weapons Twin Daggers.png|link=|alt=Last Survivor]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 36,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Tsisava-zashi"></span>[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Twin Daggers.png|link=|alt=Tsisava-zashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 39,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shintsuki-zashi"></span>[[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Twin Daggers.png|link=|alt=Shintsuki-zashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 75,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gizaha-zashi"></span>[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Twin Daggers.png|link=|alt=Gizaha-zashi]]</div></div></div> || [[Twin Daggers|Twin daggers]] || 500,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Arb_Had"></span>[[Twin Handguns#Arb Had|Arb Had]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Had]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 180 || [[Shops#Synthesis Room|Synthesis Room]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Pistatore"></span>[[Twin Handguns#Ryo-Pistatore|Ryo-Pistatore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -720px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Pistatore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Handgun"></span>[[Twin Handguns#Twin Handgun|Twin Handgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Twin Handgun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 290 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Powergun"></span>[[Twin Handguns#Twin Powergun|Twin Powergun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Twin Powergun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 2,400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Arb_Pam"></span>[[Twin Handguns#Arb Pam|Arb Pam]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Pam]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Powertore"></span>[[Twin Handguns#Ryo-Powertore|Ryo-Powertore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Powertore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Autogun"></span>[[Twin Handguns#Twin Autogun|Twin Autogun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -480px">[[File:Weapons Twin Handguns.png|link=|alt=Twin Autogun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 3,600 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Arb_Oga"></span>[[Twin Handguns#Arb Oga|Arb Oga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Oga]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 5,400 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Ortotore"></span>[[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Ortotore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 5,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ryo-Louktore"></span>[[Twin Handguns#Ryo-Louktore|Ryo-Louktore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Louktore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 9,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Arb_Roga"></span>[[Twin Handguns#Arb Roga|Arb Roga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Roga]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Lockgun"></span>[[Twin Handguns#Twin Lockgun|Twin Lockgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Twin Lockgun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Betatore"></span>[[Twin Handguns#Ryo-Betatore|Ryo-Betatore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Betatore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 25,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Arb_Biga"></span>[[Twin Handguns#Arb Biga|Arb Biga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Biga]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 25,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Dual_Beatgun"></span>[[Twin Handguns#Dual Beatgun|Dual Beatgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Twin Handguns.png|link=|alt=Dual Beatgun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 26,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Arb_Rega"></span>[[Twin Handguns#Arb Rega|Arb Rega]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Rega]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Rayratore"></span>[[Twin Handguns#Ryo-Rayratore|Ryo-Rayratore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Rayratore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dual_Railgun"></span>[[Twin Handguns#Dual Railgun|Dual Railgun]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Twin Handguns.png|link=|alt=Dual Railgun]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 38,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Bimtore"></span>[[Twin Handguns#Ryo-Bimtore|Ryo-Bimtore]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Twin Handguns.png|link=|alt=Ryo-Bimtore]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 64,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Bulletmaster"></span>[[Twin Handguns#Bulletmaster|Bulletmaster]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Twin Handguns.png|link=|alt=Bulletmaster]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 65,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Arb_Magana"></span>[[Twin Handguns#Arb Magana|Arb Magana]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -0px">[[File:Weapons Twin Handguns.png|link=|alt=Arb Magana]]</div></div></div> || [[Twin Handguns|Twin handguns]] || 66,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Al_Sevara"></span>[[Twin Sabers#Al Sevara|Al Sevara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Al Sevara]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Sabra"></span>[[Twin Sabers#Ryo-Sabra|Ryo-Sabra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Sabra]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Saber"></span>[[Twin Sabers#Twin Saber|Twin Saber]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Twin Saber]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Alseva_Brada"></span>[[Twin Sabers#Alseva Brada|Alseva Brada]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -720px">[[File:Weapons Twin Sabers.png|link=|alt=Alseva Brada]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Branera"></span>[[Twin Sabers#Ryo-Branera|Ryo-Branera]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-720px 0 0 -480px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Branera]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Brand"></span>[[Twin Sabers#Twin Brand|Twin Brand]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Twin Brand]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 2,900 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Twin_Buster"></span>[[Twin Sabers#Twin Buster|Twin Buster]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Twin Sabers.png|link=|alt=Twin Buster]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 3,300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Basta"></span>[[Twin Sabers#Ryo-Basta|Ryo-Basta]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Basta]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 3,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Alseva_Bata"></span>[[Twin Sabers#Alseva Bata|Alseva Bata]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons Twin Sabers.png|link=|alt=Alseva Bata]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 3,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Alseva_Palassa"></span>[[Twin Sabers#Alseva Palassa|Alseva Palassa]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Alseva Palassa]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Dual_Pallasch"></span>[[Twin Sabers#Dual Pallasch|Dual Pallasch]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Dual Pallasch]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Palasra"></span>[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Palasra]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 10,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Alseva_Drada"></span>[[Twin Sabers#Alseva Drada|Alseva Drada]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -720px">[[File:Weapons Twin Sabers.png|link=|alt=Alseva Drada]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 26,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Deran"></span>[[Twin Sabers#Ryo-Deran|Ryo-Deran]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-840px 0 0 -480px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Deran]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 26,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dual_Slasher"></span>[[Twin Sabers#Dual Slasher|Dual Slasher]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Twin Sabers.png|link=|alt=Dual Slasher]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 27,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Alseva_Falsan"></span>[[Twin Sabers#Alseva Falsan|Alseva Falsan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Alseva Falsan]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Slasha"></span>[[Twin Sabers#Ryo-Slasha|Ryo-Slasha]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-960px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Slasha]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 36,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dual_Durandal"></span>[[Twin Sabers#Dual Durandal|Dual Durandal]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Twin Sabers.png|link=|alt=Dual Durandal]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 41,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ryo-Sabed"></span>[[Twin Sabers#Ryo-Sabed|Ryo-Sabed]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-360px 0 0 -720px">[[File:Weapons Twin Sabers.png|link=|alt=Ryo-Sabed]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 67,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Death_Dancer"></span>[[Twin Sabers#Death Dancer|Death Dancer]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Twin Sabers.png|link=|alt=Death Dancer]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 70,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Heavy_Twins"></span>[[Twin Sabers#Heavy Twins|Heavy Twins]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Twin Sabers.png|link=|alt=Heavy Twins]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 270,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Two-headed_Ragnus"></span>[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Twin Sabers.png|link=|alt=Two-headed Ragnus]]</div></div></div> || [[Twin Sabers|Twin sabers]] || 550,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="W&#x27;ganga"></span>[[Wands#W'ganga|W'ganga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -480px">[[File:Weapons Wands.png|link=|alt=W'ganga]]</div></div></div> || [[Wands|Wand]] || 250 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Wand"></span>[[Wands#Wand|Wand]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -0px">[[File:Weapons Wands.png|link=|alt=Wand]]</div></div></div> || [[Wands|Wand]] || 250 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Wandra"></span>[[Wands#Wandra|Wandra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -240px">[[File:Weapons Wands.png|link=|alt=Wandra]]</div></div></div> || [[Wands|Wand]] || 250 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Pit"></span>[[MAG Weapons#Pit|Pit]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons MAG Weapons.png|link=|alt=Pit]]</div></div></div> || [[MAG Weapons|Wand]] || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Staff"></span>[[Wands#Staff|Staff]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Wands.png|link=|alt=Staff]]</div></div></div> || [[Wands|Wand]] || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Starra"></span>[[Wands#Starra|Starra]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-480px 0 0 -720px">[[File:Weapons Wands.png|link=|alt=Starra]]</div></div></div> || [[Wands|Wand]] || 2,800 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="W&#x27;gasta"></span>[[Wands#W'gasta|W'gasta]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -0px">[[File:Weapons Wands.png|link=|alt=W'gasta]]</div></div></div> || [[Wands|Wand]] || 2,800 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="W&#x27;ganba"></span>[[Wands#W'ganba|W'ganba]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -720px">[[File:Weapons Wands.png|link=|alt=W'ganba]]</div></div></div> || [[Wands|Wand]] || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Batnara"></span>[[Wands#Batnara|Batnara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Wands.png|link=|alt=Batnara]]</div></div></div> || [[Wands|Wand]] || 3,400 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Septara"></span>[[Wands#Septara|Septara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Wands.png|link=|alt=Septara]]</div></div></div> || [[Wands|Wand]] || 9,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="W&#x27;gasep"></span>[[Wands#W'gasep|W'gasep]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -240px">[[File:Weapons Wands.png|link=|alt=W'gasep]]</div></div></div> || [[Wands|Wand]] || 10,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="W&#x27;gacan"></span>[[Wands#W'gacan|W'gacan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -0px">[[File:Weapons Wands.png|link=|alt=W'gacan]]</div></div></div> || [[Wands|Wand]] || 25,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Canara"></span>[[Wands#Canara|Canara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Wands.png|link=|alt=Canara]]</div></div></div> || [[Wands|Wand]] || 27,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="W&#x27;gacros"></span>[[Wands#W'gacros|W'gacros]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-600px 0 0 -480px">[[File:Weapons Wands.png|link=|alt=W'gacros]]</div></div></div> || [[Wands|Wand]] || 36,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Crozara"></span>[[Wands#Crozara|Crozara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -0px">[[File:Weapons Wands.png|link=|alt=Crozara]]</div></div></div> || [[Wands|Wand]] || 47,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Pegi"></span>[[MAG Weapons#Pegi|Pegi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons MAG Weapons.png|link=|alt=Pegi]]</div></div></div> || [[MAG Weapons|Wand]] || 64,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| <span id="Prest"></span>[[Wands#Prest|Prest]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -240px">[[File:Weapons Wands.png|link=|alt=Prest]]</div></div></div> || [[Wands|Wand]] || 68,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Cometara"></span>[[Wands#Cometara|Cometara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -240px">[[File:Weapons Wands.png|link=|alt=Cometara]]</div></div></div> || [[Wands|Wand]] || 80,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Uransara"></span>[[Wands#Uransara|Uransara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-120px 0 0 -480px">[[File:Weapons Wands.png|link=|alt=Uransara]]</div></div></div> || [[Wands|Wand]] || 520,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dori"></span>[[MAG Weapons#Dori|Dori]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons MAG Weapons.png|link=|alt=Dori]]</div></div></div> || [[MAG Weapons|Wand]] || 550,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| <span id="Coni"></span>[[MAG Weapons#Coni|Coni]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons MAG Weapons.png|link=|alt=Coni]]</div></div></div> || [[MAG Weapons|Wand]] || 780,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| <span id="Delpi"></span>[[MAG Weapons#Delpi|Delpi]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-240px 0 0 -480px">[[File:Weapons MAG Weapons.png|link=|alt=Delpi]]</div></div></div> || [[MAG Weapons|Wand]] || 1,100,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| <span id="Vish"></span>[[Whips#Vish|Vish]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Whips.png|link=|alt=Vish]]</div></div></div> || [[Whips|Whip]] || 40,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Vish_Adan"></span>[[Whips#Vish Adan|Vish Adan]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Whips.png|link=|alt=Vish Adan]]</div></div></div> || [[Whips|Whip]] || 480,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Vish_Feara"></span>[[Whips#Vish Feara|Vish Feara]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Whips.png|link=|alt=Vish Feara]]</div></div></div> || [[Whips|Whip]] || 720,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Vish_Diraga"></span>[[Whips#Vish Diraga|Vish Diraga]]<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Whips.png|link=|alt=Vish Diraga]]</div></div></div> || [[Whips|Whip]] || 1,160,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|}
+</div>
+{{Navbox}}
+[[Category:Shops]]

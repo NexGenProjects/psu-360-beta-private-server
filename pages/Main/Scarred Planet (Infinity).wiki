@@ -1,0 +1,725 @@
+{{Nav}}
+{{Banner|1=A mission in Old Rozenom City. Creatures from level 5 to 200.|colour=parum}}
+''Several years ago Old Rozenom City was crushed by the Guardians Colony, reducing it to ruins. Protect the ruins from the creatures within!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Old Rozenom City<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 86<br>'''Boxes:''' 35<br>'''Keys:''' 1</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Go Badira.gif|120px|link=Enemies and Bosses#Go Bajilla|alt=Go Bajilla]] || '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 43 || 1, 2, 3 ||  || [[Enemy Drops#Go Bajilla|What it drops]]
+|-
+| [[File:Enemy Grass Assassin.gif|120px|link=Enemies and Bosses#Grass Assassin|alt=Grass Assassin]] || '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 3 ||  || [[Enemy Drops#Grass Assassin|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 10 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 20 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 10 || 1 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 5 || 85 || 59 || 19 || 27 || 24 || 7
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 9 || 522 || 169 || 40 || 48 || 32 || 76
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 5 || 85 || 102 || 24 || 27 || 24 || 18
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 35 || 446 || 248 || 81 || 94 || 84 || 79
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 39 || 2,107 || 547 || 134 || 138 || 92 || 729
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 35 || 446 || 430 || 102 || 94 || 84 || 198
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 35 || 637 || 331 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 35 || 637 || 331 || 102 || 157 || 105 || 132
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 85 || 1,135 || 527 || 172 || 188 || 167 || 442
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 89 || 4,977 || 1,077 || 264 || 260 || 173 || 3,645
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 85 || 1,135 || 913 || 216 || 188 || 167 || 1,107
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 85 || 1,623 || 703 || 216 || 313 || 209 || 738
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 85 || 1,623 || 703 || 216 || 313 || 209 || 738
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 135 || 1,978 || 689 || 225 || 324 || 288 || 3,289
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 139 || 8,676 || 1,408 || 345 || 446 || 297 || 27,846
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 135 || 1,978 || 1,194 || 282 || 324 || 288 || 8,224
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 135 || 2,828 || 919 || 282 || 540 || 360 || 5,483
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 135 || 2,828 || 919 || 282 || 540 || 360 || 5,483
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 200 || 13,995 || 1,818 || 446 || 613 || 408 || 281,466
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 200 || 3,265 || 1,575 || 372 || 459 || 408 || 93,822
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 2: Sector 2 ===
+8 boxes.
+
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+
+=== Block 3: Sector 3 ===
+17 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]], then 2 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 5.6% || 8.4%
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 7% ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Boards and Room Goods#Lab Set|Lab Set]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% || 6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Yactdike|[B] Yactdike]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Ebrozike|[B] Ebrozike]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 4.2% ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 17.62% || 25.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.2% || 1.8% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 8.81% || 12.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.9% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 3.6% || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.92% || 7.81% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.98% || 54.04% || 41.38% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 10.13% || 7.76% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 1.98% || 2.24% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 1.98% || 2.24% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 0.84% || 1.2% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.32% || 1.12% || 1.6% || 2.08% || 2.08%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 0.88% || 0.99% || 1.12% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 0.84% || 1.2% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% || 0.03% || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  || 0.09% || 0.07% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (50 to 6,109)''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (50 to 6,109)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Scarred Planet (Free)]], [[Scarred Planet (Online)]], [[Scarred Planet 2]], [[Scarred Planet 3]]
+* '''In the same area:''' [[Scarred Planet Route 1 (Online)]], [[Scarred Planet Route 3 (Online)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

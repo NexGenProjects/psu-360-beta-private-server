@@ -1,0 +1,57 @@
+{{Nav}}
+{{Banner|1=The CAST planet: big city, big military, and GRM, the largest maker of all. Outside it is plains, a lake shore and old RELICS.|colour=parum}}
+{{Planet|name=Parum|colour=parum|city=Holtes City|travel=West doorway at the south end of Clyez City 4F|counters=Holtes City Flyer Base, Holtes City Linear Train Platform, AMF Headquarters|lift=Parum Central|missions=[[Missions on Parum|70 missions]]}}
+
+== Getting around ==
+* You arrive in '''Parum Central'''. The south ramp is the spaceport: it opens the [[Finding Your Way#The planet select screen|planet select screen]], also back to the Colony.
+* '''West walkway:''' the Shopping District, with the Linear Train Platform and AMF Headquarters counters.
+** North-west end: the '''[[Shops#GRM Shop|GRM Shop]]'''
+** South walkways: '''Shop Row''', with CAST parts, clothes, materials and boards
+* '''East walkway:''' the '''Flyer Base''' and its counter, then the '''GUARDIANS Holtes Branch''', which has a [[Classes|type clerk]].
+* The lift button in Parum Central lists the field lobbies.
+
+== Everything in the city ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Place !! What is there
+|-
+| '''Parum Central''' || Lift button for the field lobbies
+|-
+| '''Holtes City Shopping District''' || '''Mission counter''' (Holtes City Linear Train Platform)<br>'''Mission counter''' (AMF Headquarters)<br>save point<br>PP refill
+|-
+| '''GRM Shop''' || Shops: items, line shields, units, photon art disks, grinding, weapons
+|-
+| '''Holtes City Flyer Base''' || '''Mission counter''' (Holtes City Flyer Base)<br>save point<br>PP refill
+|-
+| '''Holtes City Shop Row''' || Shops: men's parts, women's parts, boards, materials, men's clothes, women's clothes
+|-
+| '''GUARDIANS Holtes Branch''' || Type clerk
+|}
+</div>
+
+== Field lobbies ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Field lobby !! What is there !! Missions that end here
+|-
+| '''Raffon Field Base''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Creature Discomfort]], [[Mad Creatures]], [[Mad Creatures 2]], [[Mad Creatures Route 2 (Online)]], [[Sleeping Warrior S]], [[Sleeping Warriors (Free)]], [[Sleeping Warriors 2]], [[Sleeping Warriors 3]], [[What is in the Ruins]]
+|-
+| '''Paracabana Coast''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Beach Bum Beast]], [[Beach Bum Beast (Ultimate)]], [[Beach Bum Beast 2]], [[Beach Bum Beast 2 (Ultimate)]], [[Beach Bum Beast 3]], [[Beach Bum Beast 3 (Ultimate)]], [[Electronic Brain (Free)]], [[Electronic Brain 2]], [[Electronic Brain 3]]
+|-
+| '''Old Rozenom City''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Scarred Planet (Free)]], [[Scarred Planet (Online)]], [[Scarred Planet 2]], [[Scarred Planet 3]], [[Scarred Planet Route 1 (Online)]], [[Scarred Planet Route 3 (Online)]]
+|-
+| '''AMF Metro Platform''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|-
+| '''AMF Central Command''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[SEED Express (Packs)]], [[SEED Express (Ultimate)]], [[SEED Express 2]], [[SEED Express 2 (Ultimate)]], [[SEED Express 3]], [[SEED Express 3 (Ultimate)]]
+|-
+| '''Raffon Lakeshore''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Plains Overlord]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]], [[Ruler of the Plains]]
+|-
+| '''Foran Waterfall''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[The Dual Sentinel (Free)]], [[The Dual Sentinel 2]], [[The Dual Sentinel 3]], [[Two-Headed Sentinel]]
+|}
+</div>
+
+Raffon Field Base and Paracabana Coast are the two to know first: one is where Mad Creatures ends, the other is a beach with a changing room.
+{{Navbox}}
+[[Category:Places]]

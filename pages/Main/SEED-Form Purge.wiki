@@ -1,0 +1,199 @@
+{{Nav}}
+{{Banner|1=A mission in Linear Line access corridors. Creatures from level 1 to 1.|colour=colony}}
+''Training mission. Eliminate the creatures in the Linear Line access corridors!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Linear Line access corridors<br>'''Start:''' [[Mission Counters|GUARDIANS Counter]]<br>'''Ends in:''' Guardians Colony 5<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 20<br>'''Boxes:''' 5<br>'''[[Speed Runs|Time]]:''' full points up to '''3:00'''</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 30 / 1 || 20 / 1 || 10 / 0
+|-
+| <span class="psu-rank psu-rank-b">B</span> || any || 1 || 125% || 125% || 100% || 30 / 1 || 20 / 1 || 10 / 0
+|-
+| <span class="psu-rank psu-rank-a">A</span> || any || 1 || 150% || 150% || 100% || 30 / 1 || 20 / 1 || 10 / 0
+|-
+| <span class="psu-rank psu-rank-s">S</span> || any || 1 || 200% || 200% || 100% || 30 / 1 || 20 / 1 || 10 / 0
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 10 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 9 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 1 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 1 || 70 || 45 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 49 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 1 || 70 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 1 || 87 || 45 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 61 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 1 || 87 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 1 || 105 || 45 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 73 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 1 || 105 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 1 || 140 || 45 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 98 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 1 || 140 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+2 boxes.
+
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 2 ===
+3 boxes.
+
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 3.6% || 3.6% || 3.6% || 3.6%
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% || 3.6% || 3.6% || 3.6%
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 3.6% || 3.6% || 3.6% || 3.6%
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 3.85% || 3.85% || 3.85% || 3.85%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 0.88% || 0.88% || 0.88% || 0.88%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 14% || 14% || 14%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% || 3.6% || 3.6% || 3.6%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 7% || 7% || 7% || 7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 61.6% || 61.6% || 61.6% || 61.6%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% || 11.55% || 11.55% || 11.55%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 8.4% || 8.4% || 8.4% || 8.4%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 1.76% || 1.76% || 1.76%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.76% || 1.76% || 1.76%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.76% || 1.76% || 1.76%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.32% || 1.32% || 1.32%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.32% || 1.32% || 1.32%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 0.88% || 0.88% || 0.88%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''Meseta (24 to 100)''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (24 to 100)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

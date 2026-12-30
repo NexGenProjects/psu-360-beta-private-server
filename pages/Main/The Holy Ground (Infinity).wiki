@@ -1,0 +1,772 @@
+{{Nav}}
+{{Banner|1=A mission in Agata RELICS Site. Creatures from level 24 to 200.|colour=neudaiz}}
+''The Danoamaz, a fierce creature, has taken up residence in the Agata RELICS site, which is sacred to the Communion. Drive it off to reclaim the holy site!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Agata RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 69<br>'''Boxes:''' 50<br>'''Keys:''' 4</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Ageeta.gif|120px|link=Enemies and Bosses#Ageeta|alt=Ageeta]] || '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || 14 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Ageeta|What it drops]]
+|-
+| [[File:Enemy Danoamaz.gif|120px|link=Enemies and Bosses#Danoamaz|alt=Danoamaz]] || '''[[Enemies and Bosses#Danoamaz|Danoamaz]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 1 || 4 ||  || [[Enemy Drops#Danoamaz|What it drops]]
+|-
+| [[File:Enemy Kamatoze.gif|120px|link=Enemies and Bosses#Kamatoze|alt=Kamatoze]] || '''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || 2 || 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Kamatoze|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 15 || 1, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Ollaka|What it drops]]
+|-
+| [[File:Enemy Tavaras.gif|120px|link=Enemies and Bosses#Tavaras|alt=Tavaras]] || '''[[Enemies and Bosses#Tavaras|Tavaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 14 || 3, 4 ||  || [[Enemy Drops#Tavaras|What it drops]]
+|-
+| [[File:Enemy Tengohg.gif|120px|link=Enemies and Bosses#Tengohg|alt=Tengohg]] || '''[[Enemies and Bosses#Tengohg|Tengohg]]''' || 7 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Tengohg|What it drops]]
+|-
+| [[File:Enemy Valgatas.gif|120px|link=Enemies and Bosses#Valgatas|alt=Valgatas]] || '''[[Enemies and Bosses#Valgatas|Valgatas]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 16 || 2, 4 ||  || [[Enemy Drops#Valgatas|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 24 || 219 || 165 || 50 || 66 || 62 || 39
+|-
+| [[Enemies and Bosses#Danoamaz|Danoamaz]] || 28 || 1,672 || 417 || 89 || 88 || 132 || 344
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 24 || 1,647 || 355 || 86 || 70 || 78 || 297
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 24 || 366 || 237 || 72 || 117 || 78 || 66
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 24 || 261 || 149 || 70 || 59 || 78 || 45
+|-
+| [[Enemies and Bosses#Tengohg|Tengohg]] || 24 || 732 || 355 || 86 || 70 || 62 || 277
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 24 || 366 || 237 || 68 || 118 || 39 || 79
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 70 || 713 || 432 || 133 || 152 || 143 || 311
+|-
+| [[Enemies and Bosses#Danoamaz|Danoamaz]] || 74 || 4,950 || 990 || 215 || 187 || 280 || 2,296
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 70 || 5,355 || 927 || 228 || 161 || 179 || 2,335
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 70 || 850 || 389 || 186 || 136 || 179 || 359
+|-
+| [[Enemies and Bosses#Tengohg|Tengohg]] || 70 || 2,380 || 927 || 228 || 161 || 143 || 2,179
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 70 || 1,190 || 618 || 180 || 271 || 89 || 622
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 120 || 1,164 || 588 || 180 || 264 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Danoamaz|Danoamaz]] || 124 || 7,956 || 1,326 || 287 || 327 || 490 || 14,672
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 120 || 8,734 || 1,261 || 309 || 279 || 311 || 13,738
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 120 || 1,386 || 529 || 252 || 236 || 311 || 2,113
+|-
+| [[Enemies and Bosses#Tengohg|Tengohg]] || 120 || 3,882 || 1,261 || 309 || 279 || 248 || 12,822
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 120 || 1,941 || 841 || 245 || 471 || 155 || 3,663
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 170 || 2,032 || 770 || 236 || 373 || 351 || 7,596
+|-
+| [[Enemies and Bosses#Danoamaz|Danoamaz]] || 174 || 13,808 || 1,727 || 375 || 447 || 670 || 55,216
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 170 || 15,246 || 1,651 || 405 || 395 || 439 || 56,970
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 170 || 3,388 || 1,101 || 338 || 658 || 439 || 12,660
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 170 || 2,420 || 693 || 331 || 333 || 439 || 8,764
+|-
+| [[Enemies and Bosses#Tengohg|Tengohg]] || 170 || 6,776 || 1,651 || 405 || 395 || 351 || 53,172
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 170 || 3,388 || 1,101 || 321 || 665 || 219 || 15,192
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 200 || 2,797 || 848 || 260 || 434 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Danoamaz|Danoamaz]] || 200 || 18,660 || 1,867 || 405 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 200 || 20,992 || 1,818 || 446 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 200 || 3,330 || 763 || 364 || 388 || 511 || 43,301
+|-
+| [[Enemies and Bosses#Tengohg|Tengohg]] || 200 || 9,330 || 1,818 || 446 || 459 || 408 || 262,701
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 200 || 4,665 || 1,212 || 353 || 774 || 255 || 75,057
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+16 boxes, 2 keys.
+
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span> and 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span> and 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>, then 2 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 2: Sector 2 ===
+15 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 1 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Tengohg|Tengohg]] <span class="psu-el psu-el-light">Light</span>, then 3 [[Enemies and Bosses#Valgatas|Valgatas]]
+
+=== Block 3: Sector 3 ===
+11 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]], then 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+
+=== Block 4: Sector 4 ===
+8 boxes.
+
+# 4 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]] and 3 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 1 [[Enemies and Bosses#Danoamaz|Danoamaz]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Brekaud|Brekaud]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 9% ||  ||  ||  || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Baji-senba|Baji-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Synthesis Boards#Okanoh|[B] Okanoh]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Synthesis Boards#Matohonoh|[B] Matohonoh]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  || 6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 67.86% || 52.94% || 38.92% || 38.42% || 36.43%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.56% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Tengohg|Tengohg]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% || 0.06% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.05% || 0.06% ||  || 0.05%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.05% || 0.06% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  || 0.03% || 0.02% ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.03% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.05% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.04%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Tengohg|Tengohg]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Danoamaz|Danoamaz]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (232 to 10,209)''' || [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (232 to 10,209)''' || [[Enemies and Bosses#Tengohg|Tengohg]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (232 to 10,209)''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (232 to 10,209)''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[The Holy Ground (Free)]], [[The Holy Ground 2]], [[The Holy Ground 3]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

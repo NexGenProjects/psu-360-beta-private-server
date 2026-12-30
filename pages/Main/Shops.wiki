@@ -1,0 +1,95 @@
+{{Nav}}
+{{Banner|1=Who sells what, in 41 places. Prices are the same everywhere, so buy from whoever is closest.}}
+
+== Price lists ==
+<div class="psu-grid">
+{{Card|link=Weapon Prices|text=Every weapon in the shops, from sabers to wands.}}
+{{Card|link=Shield and Unit Prices|text=Line shields and the units that go in them.}}
+{{Card|link=Item Prices|text=Medicine, traps, food, grinders, materials and room goods.}}
+{{Card|link=Disk Prices|text=Disks for skills, bullets and technics.}}
+{{Card|link=Clothes and Parts Prices|text=Outfits and CAST parts for both body types.}}
+{{Card|link=Clothes|text=What the clothes look like, from all sides.}}
+{{Card|link=CAST Parts|text=What the parts for CASTs look like, from all sides.}}
+{{Card|link=Board Prices|text=Synthesis boards.}}
+</div>
+
+== Shortcuts ==
+* '''Medicine:''' the item shops all carry the same basics, in the cities and the field lobbies alike.
+* '''Weapons:''' GRM on Parum, Yohmei on Neudaiz, TENORA WORKS on Moatoob, and the Weapon Shop on Clyez City 2F.
+* '''Clothes and CAST parts:''' Clyez City 3F, Shop Row on Parum, and the shopping districts of Ohtoku and Dagora City.
+* '''Materials and boards:''' the Synthesis Room on Clyez City 2F, Shop Row, and the shopping districts of Ohtoku and Dagora City.
+* '''Room goods:''' the Synthesis Room only
+* '''Grinding:''' the Grinder Room on Clyez City 2F, GRM, Yohmei and TENORA WORKS
+
+Some shops have several clerks for the same kind of thing. Check each: their lists can differ.
+
+== Every shop ==
+=== Colony ===
+<div class="psu-grid">
+<div class="psu-card"><span id="Clad_6"></span><div class="psu-card-title">Clad 6</div><div class="psu-card-text">[[Disk Prices|Photon art disks]] (36)<br><small>[[Clad 6#How to get there|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Club_Commune_(Clyez_City_3F)"></span><div style="text-align:center;line-height:0">[[File:Shop Club Commune.jpg|260px|alt=Inside Club Commune (Clyez City 3F)]]</div><div class="psu-card-title">Club Commune (Clyez City 3F)</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Clyez_City_3F_East_Shopping_Area"></span><div style="text-align:center;line-height:0">[[File:Shop Clyez City 3F East Shopping Area.jpg|260px|alt=Inside Clyez City 3F East Shopping Area]]</div><div class="psu-card-title">Clyez City 3F East Shopping Area</div><div class="psu-card-text">[[Clothes and Parts Prices#Men's clothes|Men's clothes]] (69)<br>[[Clothes and Parts Prices#Women's clothes|Women's clothes]] (77)<br>[[Clothes and Parts Prices#Men's CAST parts|Men's parts]] (83)<br>[[Clothes and Parts Prices#Women's CAST parts|Women's parts]] (84)<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Grinder_Room"></span><div style="text-align:center;line-height:0">[[File:Shop Grinder Room.jpg|260px|alt=Inside Grinder Room]]</div><div class="psu-card-title">Grinder Room</div><div class="psu-card-text">[[Synthesis and Grinding#Grinding|Grinding]]<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Guardians_Colony_5"></span><div style="text-align:center;line-height:0">[[File:Shop Guardians Colony 5.jpg|260px|alt=Inside Guardians Colony 5]]</div><div class="psu-card-title">Guardians Colony 5</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Synthesis_Room"></span><div style="text-align:center;line-height:0">[[File:Shop Synthesis Room.jpg|260px|alt=Inside Synthesis Room]]</div><div class="psu-card-title">Synthesis Room</div><div class="psu-card-text">[[Item Prices#Materials|Materials]] (90)<br>[[Item Prices#Room goods|Room goods]] (134)<br>[[Board Prices|Boards]] (229)<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Weapon_Shop"></span><div style="text-align:center;line-height:0">[[File:Shop Weapon Shop.jpg|260px|alt=Inside Weapon Shop]]</div><div class="psu-card-title">Weapon Shop</div><div class="psu-card-text">[[Weapon Prices|Weapons]] (220)<br>[[Shield and Unit Prices#Line shields|Line shields]] (25)<br>[[Shield and Unit Prices#Units|Units]] (54)<br>[[Item Prices|Items]] (48)<br>[[Disk Prices|Photon art disks]] (119)<br><small>[[Guardians Colony#Everything in the city|How to get there]]</small></div></div>
+</div>
+=== Parum ===
+<div class="psu-grid">
+<div class="psu-card"><span id="GRM_Shop"></span><div style="text-align:center;line-height:0">[[File:Shop GRM Shop.jpg|260px|alt=Inside GRM Shop]]</div><div class="psu-card-title">GRM Shop</div><div class="psu-card-text">[[Weapon Prices|Weapons]] (99)<br>[[Shield and Unit Prices#Line shields|Line shields]] (15)<br>[[Shield and Unit Prices#Units|Units]] (28)<br>[[Item Prices|Items]] (48)<br>[[Disk Prices|Photon art disks]] (116)<br>[[Synthesis and Grinding#Grinding|Grinding]]<br><small>[[Parum#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Holtes_City_Shop_Row"></span><div style="text-align:center;line-height:0">[[File:Shop Holtes City Shop Row.jpg|260px|alt=Inside Holtes City Shop Row]]</div><div class="psu-card-title">Holtes City Shop Row</div><div class="psu-card-text">[[Item Prices#Materials|Materials]] (69)<br>[[Board Prices|Boards]] (116)<br>[[Clothes and Parts Prices#Men's clothes|Men's clothes]] (20)<br>[[Clothes and Parts Prices#Women's clothes|Women's clothes]] (18)<br>[[Clothes and Parts Prices#Men's CAST parts|Men's parts]] (83)<br>[[Clothes and Parts Prices#Women's CAST parts|Women's parts]] (84)<br><small>[[Parum#Everything in the city|How to get there]]</small></div></div>
+</div>
+=== Neudaiz ===
+<div class="psu-grid">
+<div class="psu-card"><span id="GUARDIANS_Ohtoku_Branch"></span><div style="text-align:center;line-height:0">[[File:Shop GUARDIANS Ohtoku Branch.jpg|260px|alt=Inside GUARDIANS Ohtoku Branch]]</div><div class="psu-card-title">GUARDIANS Ohtoku Branch</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Ohtoku_City_Shopping_District"></span><div style="text-align:center;line-height:0">[[File:Shop Ohtoku City Shopping District.jpg|260px|alt=Inside Ohtoku City Shopping District]]</div><div class="psu-card-title">Ohtoku City Shopping District</div><div class="psu-card-text">[[Item Prices#Materials|Materials]] (71)<br>[[Board Prices|Boards]] (110)<br>[[Clothes and Parts Prices#Men's clothes|Men's clothes]] (13)<br>[[Clothes and Parts Prices#Women's clothes|Women's clothes]] (17)<br>[[Clothes and Parts Prices#Men's CAST parts|Men's parts]] (83)<br>[[Clothes and Parts Prices#Women's CAST parts|Women's parts]] (84)<br><small>[[Neudaiz#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Yohmei_Shop"></span><div style="text-align:center;line-height:0">[[File:Shop Yohmei Shop.jpg|260px|alt=Inside Yohmei Shop]]</div><div class="psu-card-title">Yohmei Shop</div><div class="psu-card-text">[[Weapon Prices|Weapons]] (118)<br>[[Shield and Unit Prices#Line shields|Line shields]] (12)<br>[[Shield and Unit Prices#Units|Units]] (16)<br>[[Item Prices|Items]] (48)<br>[[Disk Prices|Photon art disks]] (94)<br>[[Synthesis and Grinding#Grinding|Grinding]]<br><small>[[Neudaiz#Everything in the city|How to get there]]</small></div></div>
+</div>
+=== Moatoob ===
+<div class="psu-grid">
+<div class="psu-card"><span id="Dagora_City_Shopping_District"></span><div style="text-align:center;line-height:0">[[File:Shop Dagora City Shopping District.jpg|260px|alt=Inside Dagora City Shopping District]]</div><div class="psu-card-title">Dagora City Shopping District</div><div class="psu-card-text">[[Item Prices#Materials|Materials]] (71)<br>[[Board Prices|Boards]] (96)<br>[[Clothes and Parts Prices#Men's clothes|Men's clothes]] (10)<br>[[Clothes and Parts Prices#Women's clothes|Women's clothes]] (14)<br>[[Clothes and Parts Prices#Men's CAST parts|Men's parts]] (83)<br>[[Clothes and Parts Prices#Women's CAST parts|Women's parts]] (84)<br><small>[[Moatoob#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="GUARDIANS_Dagora_Branch"></span><div style="text-align:center;line-height:0">[[File:Shop GUARDIANS Dagora Branch.jpg|260px|alt=Inside GUARDIANS Dagora Branch]]</div><div class="psu-card-title">GUARDIANS Dagora Branch</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Everything in the city|How to get there]]</small></div></div>
+<div class="psu-card"><span id="TENORA_WORKS_Shop"></span><div style="text-align:center;line-height:0">[[File:Shop TENORA WORKS Shop.jpg|260px|alt=Inside TENORA WORKS Shop]]</div><div class="psu-card-title">TENORA WORKS Shop</div><div class="psu-card-text">[[Weapon Prices|Weapons]] (99)<br>[[Shield and Unit Prices#Line shields|Line shields]] (12)<br>[[Shield and Unit Prices#Units|Units]] (17)<br>[[Item Prices|Items]] (48)<br>[[Disk Prices|Photon art disks]] (126)<br>[[Synthesis and Grinding#Grinding|Grinding]]<br><small>[[Moatoob#Everything in the city|How to get there]]</small></div></div>
+</div>
+=== Colony: field lobbies ===
+<div class="psu-grid">
+<div class="psu-card"><span id="Aurorey_Viewing_Plaza"></span><div style="text-align:center;line-height:0">[[File:Shop Aurorey Viewing Plaza.jpg|260px|alt=Inside Aurorey Viewing Plaza]]</div><div class="psu-card-title">Aurorey Viewing Plaza</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Dallgun_View_Plaza"></span><div style="text-align:center;line-height:0">[[File:Shop Dallgun View Plaza.jpg|260px|alt=Inside Dallgun View Plaza]]</div><div class="psu-card-title">Dallgun View Plaza</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br>[[Board Prices|Boards]] (229)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Falz_Memoria"></span><div style="text-align:center;line-height:0">[[File:Shop Falz Memoria.jpg|260px|alt=Inside Falz Memoria]]</div><div class="psu-card-title">Falz Memoria</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="HIVE_#3"></span><div style="text-align:center;line-height:0">[[File:Shop HIVE 3.jpg|260px|alt=Inside HIVE #3]]</div><div class="psu-card-title">HIVE #3</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Rykros"></span><div style="text-align:center;line-height:0">[[File:Shop Rykros.jpg|260px|alt=Inside Rykros]]</div><div class="psu-card-title">Rykros</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Transfer_Terminal"></span><div style="text-align:center;line-height:0">[[File:Shop Transfer Terminal.jpg|260px|alt=Inside Transfer Terminal]]</div><div class="psu-card-title">Transfer Terminal</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Guardians Colony#Field lobbies|How to get there]]</small></div></div>
+</div>
+=== Parum: field lobbies ===
+<div class="psu-grid">
+<div class="psu-card"><span id="AMF_Central_Command"></span><div style="text-align:center;line-height:0">[[File:Shop AMF Central Command.jpg|260px|alt=Inside AMF Central Command]]</div><div class="psu-card-title">AMF Central Command</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="AMF_Metro_Platform"></span><div style="text-align:center;line-height:0">[[File:Shop AMF Metro Platform.jpg|260px|alt=Inside AMF Metro Platform]]</div><div class="psu-card-title">AMF Metro Platform</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Foran_Waterfall"></span><div style="text-align:center;line-height:0">[[File:Shop Foran Waterfall.jpg|260px|alt=Inside Foran Waterfall]]</div><div class="psu-card-title">Foran Waterfall</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Old_Rozenom_City"></span><div style="text-align:center;line-height:0">[[File:Shop Old Rozenom City.jpg|260px|alt=Inside Old Rozenom City]]</div><div class="psu-card-title">Old Rozenom City</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Paracabana_Coast"></span><div style="text-align:center;line-height:0">[[File:Shop Paracabana Coast.jpg|260px|alt=Inside Paracabana Coast]]</div><div class="psu-card-title">Paracabana Coast</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Raffon_Field_Base"></span><div style="text-align:center;line-height:0">[[File:Shop Raffon Field Base.jpg|260px|alt=Inside Raffon Field Base]]</div><div class="psu-card-title">Raffon Field Base</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Raffon_Lakeshore"></span><div style="text-align:center;line-height:0">[[File:Shop Raffon Lakeshore.jpg|260px|alt=Inside Raffon Lakeshore]]</div><div class="psu-card-title">Raffon Lakeshore</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Parum#Field lobbies|How to get there]]</small></div></div>
+</div>
+=== Neudaiz: field lobbies ===
+<div class="psu-grid">
+<div class="psu-card"><span id="Agata_Islands_Egam"></span><div style="text-align:center;line-height:0">[[File:Shop Agata Islands Egam.jpg|260px|alt=Inside Agata Islands Egam]]</div><div class="psu-card-title">Agata Islands Egam</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Habirao_F.D._Village"></span><div style="text-align:center;line-height:0">[[File:Shop Habirao F.D. Village.jpg|260px|alt=Inside Habirao F.D. Village]]</div><div class="psu-card-title">Habirao F.D. Village</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Kego_Clearing"></span><div style="text-align:center;line-height:0">[[File:Shop Kego Clearing.jpg|260px|alt=Inside Kego Clearing]]</div><div class="psu-card-title">Kego Clearing</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Kugo_Hot_Springs"></span><div style="text-align:center;line-height:0">[[File:Shop Kugo Hot Springs.jpg|260px|alt=Inside Kugo Hot Springs]]</div><div class="psu-card-title">Kugo Hot Springs</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Ohtoku_Shitenkaku"></span><div style="text-align:center;line-height:0">[[File:Shop Ohtoku Shitenkaku.jpg|260px|alt=Inside Ohtoku Shitenkaku]]</div><div class="psu-card-title">Ohtoku Shitenkaku</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Pavilion_of_Air_Top"></span><div style="text-align:center;line-height:0">[[File:Shop Pavilion of Air Top.jpg|260px|alt=Inside Pavilion of Air Top]]</div><div class="psu-card-title">Pavilion of Air Top</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Saguraki_C.D."></span><div style="text-align:center;line-height:0">[[File:Shop Saguraki C.D..jpg|260px|alt=Inside Saguraki C.D.]]</div><div class="psu-card-title">Saguraki C.D.</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Shikon_Tanze_Route"></span><div style="text-align:center;line-height:0">[[File:Shop Shikon Tanze Route.jpg|260px|alt=Inside Shikon Tanze Route]]</div><div class="psu-card-title">Shikon Tanze Route</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Neudaiz#Field lobbies|How to get there]]</small></div></div>
+</div>
+=== Moatoob: field lobbies ===
+<div class="psu-grid">
+<div class="psu-card"><span id="Casino_Voloyal"></span><div style="text-align:center;line-height:0">[[File:Shop Casino Voloyal.jpg|260px|alt=Inside Casino Voloyal]]</div><div class="psu-card-title">Casino Voloyal</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Granigs_Mine"></span><div style="text-align:center;line-height:0">[[File:Shop Granigs Mine.jpg|260px|alt=Inside Granigs Mine]]</div><div class="psu-card-title">Granigs Mine</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="Il_Cabo_Base"></span><div style="text-align:center;line-height:0">[[File:Shop Il Cabo Base.jpg|260px|alt=Inside Il Cabo Base]]</div><div class="psu-card-title">Il Cabo Base</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="N._Cont._Vio_Tonga"></span><div style="text-align:center;line-height:0">[[File:Shop N. Cont. Vio Tonga.jpg|260px|alt=Inside N. Cont. Vio Tonga]]</div><div class="psu-card-title">N. Cont. Vio Tonga</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Field lobbies|How to get there]]</small></div></div>
+<div class="psu-card"><span id="W._Kugu_Ajis_Kugu"></span><div style="text-align:center;line-height:0">[[File:Shop W. Kugu Ajis Kugu.jpg|260px|alt=Inside W. Kugu Ajis Kugu]]</div><div class="psu-card-title">W. Kugu Ajis Kugu</div><div class="psu-card-text">[[Item Prices|Items]] (48)<br><small>[[Moatoob#Field lobbies|How to get there]]</small></div></div>
+</div>
+
+{{Notice|info|2=A host can change lists and prices. These are the ones the server comes with.}}
+{{Navbox}}
+[[Category:Shops]]

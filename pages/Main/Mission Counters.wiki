@@ -1,0 +1,515 @@
+{{Nav}}
+{{Banner|1=Missions start at counters. Step into the doorway, pick a mission, pick a rank. If you are in a party, the leader picks for everyone.}}
+
+== City counters ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Planet !! Counter !! Where it stands !! Missions !! List
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Linear Line Platform''' || Clyez City 4F || 8 || [[#Linear Line Platform|See the list]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Space Dock''' || Clyez City 4F || 7 || [[#Space Dock|See the list]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Mission Packs 1 and 2''' || Club Commune (Clyez City 3F) || 30 || [[#Mission Packs 1 and 2|See the list]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Mission Packs 4 and 5''' || Club Commune (Clyez City 3F) || 18 || [[#Mission Packs 4 and 5|See the list]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''GUARDIANS Counter''' || Guardians Colony 5 || Event: 1, and the Story list || [[#GUARDIANS Counter|See the list]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Holtes City Flyer Base''' || Holtes City Flyer Base || 25 || [[#Holtes City Flyer Base|See the list]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Holtes City Linear Train Platform''' || Holtes City Shopping District || 15 || [[#Holtes City Linear Train Platform|See the list]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''AMF Headquarters''' || Holtes City Shopping District || 15 || [[#AMF Headquarters|See the list]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Ohtoku City Flyer Base''' || Ohtoku City || 30 || [[#Ohtoku City Flyer Base|See the list]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Communion of Gurhal''' || Ohtoku City || 3 || [[#Communion of Gurhal|See the list]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''Dagora City Flyer Base''' || Dagora City || 17 || [[#Dagora City Flyer Base|See the list]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Clad 6 Control Room''' || [[Clad 6]] || 89 || [[Clad 6#The missions|See the list]]
+|}
+</div>
+The [[Clad 6]] counter is the '''end-game''' counter. It stands in the control room, not in the lobby: use the glowing pad. It opens on a list of planets.
+
+The '''GUARDIANS Dagora Branch''' on [[Moatoob]] has a small counter of its own: the clerk there sends you to the hoverboard race [[Panther Blitz]] and lets you try the [[Vehicles|vehicles]].
+
+Missions of the story are at the GUARDIANS Counter: see [[Story Missions]].
+
+== Field lobby counters ==
+Every field lobby has a counter too. Some list a few missions of their own, the others show the same list as their city.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Planet !! Field lobby !! Missions
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Aurorey Viewing Plaza''' || Same list as [[#Linear Line Platform|Linear Line Platform]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Dallgun View Plaza''' || [[The Black Nest (Packs)]], [[The Black Nest (Ultimate)]], [[The Black Nest 2]], [[The Black Nest 2 (Ultimate)]], [[The Black Nest 3]], [[The Black Nest 3 (Ultimate)]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Falz Memoria''' || Same list as [[#Space Dock|Space Dock]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''GRD-DS''' || Same list as [[#Linear Line Platform|Linear Line Platform]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''HIVE #3''' || [[SEED Awakened (Free)]], [[SEED Awakened 2]], [[SEED Awakened 3]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Rykros''' || Same list as [[#Space Dock|Space Dock]]
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Transfer Terminal''' || [[Fight for Food (Network)]], [[Fight for Food 2]], [[Fight for Food 3]], [[Annihilation]], [[Fight For Food]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''AMF Central Command''' || [[Electronic Brain (Free)]], [[Electronic Brain 2]], [[Electronic Brain 3]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''AMF Metro Platform''' || Same list as [[#Holtes City Linear Train Platform|Holtes City Linear Train Platform]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Foran Waterfall''' || Same list as [[#Holtes City Flyer Base|Holtes City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Old Rozenom City''' || Same list as [[#Holtes City Flyer Base|Holtes City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Paracabana Coast''' || [[Beach Bum Beast]], [[Beach Bum Beast (Ultimate)]], [[Beach Bum Beast 2]], [[Beach Bum Beast 2 (Ultimate)]], [[Beach Bum Beast 3]], [[Beach Bum Beast 3 (Ultimate)]], [[SEED Express (Packs)]], [[SEED Express (Ultimate)]], [[SEED Express 2]], [[SEED Express 2 (Ultimate)]], [[SEED Express 3]], [[SEED Express 3 (Ultimate)]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Raffon Field Base''' || [[What is in the Ruins]], [[Sleeping Warrior S]], [[Sleeping Warriors (Free)]], [[Sleeping Warriors 2]], [[Sleeping Warriors 3]], [[Ruler of the Plains]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]], [[Plains Overlord]]
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || '''Raffon Lakeshore''' || [[The Mad Beasts (PSU)]], [[The Mad Beasts (Free)]], [[The Mad Beasts 2]], [[The Mad Beasts 3]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Agata Islands Egam''' || [[Woodland Flames]], [[The Holy Ground (Free)]], [[The Holy Ground 2]], [[The Holy Ground 3]], [[Sinners' Banquet]], [[Sinners' Banquet (Ultimate)]], [[Sinners' Banquet 2]], [[Sinners' Banquet 2 (Ultimate)]], [[Sinners' Banquet 3]], [[Sinners' Banquet 3 (Ultimate)]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Habirao F.D. Village''' || Same list as [[#Ohtoku City Flyer Base|Ohtoku City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Kego Clearing''' || [[The Demons Above]], [[Flying Beast]], [[Flying Beast 2]], [[Flying Beast 3]], [[Moonlight Beast (Free)]], [[Moonlight Beast 2]], [[Moonlight Beast 3]], [[Demons Above]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Kugo Hot Springs''' || [[Frozen Woods]], [[Frozen Woods (Packs)]], [[Frozen Woods (Ultimate)]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Ohtoku Shitenkaku''' || Same list as [[#Ohtoku City Flyer Base|Ohtoku City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Pavilion of Air Top''' || [[White Beast (Free)]], [[White Beast 2]], [[White Beast 3]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Saguraki C.D.''' || Same list as [[#Ohtoku City Flyer Base|Ohtoku City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || '''Shikon Tanze Route''' || [[Rainbow Beast (Free)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]], [[Hill of Spores]], [[Hill of Spores 2]], [[Hill of Spores 3]], [[Grove of Fanatics (PSU)]], [[Grove of Fanatics (Free)]], [[Grove of Fanatics 2]], [[Grove of Fanatics 3]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''Casino Voloyal''' || Same list as [[#Dagora City Flyer Base|Dagora City Flyer Base]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''Granigs Mine''' || [[Awoken Serpent (Free)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''Il Cabo Base''' || [[Bladed Legacy (Packs)]], [[Bladed Legacy 2]], [[Bladed Legacy 3]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''N. Cont. Vio Tonga''' || [[Snowcap Screamer]], [[Snowcap Screamer (Ultimate)]], [[Snowcap Screamer 2]], [[Snowcap Screamer 2 (Ultimate)]], [[Snowcap Screamer 3]], [[Snowcap Screamer 3 (Ultimate)]]
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || '''W. Kugu Ajis Kugu''' || [[Absolute Zero]], [[Absolute Zero (Packs)]], [[Absolute Zero (Ultimate)]]
+|}
+</div>
+
+{{Notice|tip|2=Missions made with the Level Editor can be set to any of these counters, so your host's lists may be longer than the ones here. See [[Making Your Own Missions]] and [[Mission Explorer Online]]. Missions whose maps the host does not have are left out.}}
+
+== What each city counter lists ==
+'''Your level''' is the level you need for each rank, from C upward.
+
+=== Linear Line Platform ===
+''Clyez City 4F, Guardians Colony.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Annihilation]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 30 / 40 / 55 / 75 / 105 || Aurorey Viewing Plaza
+|-
+| [[Evacuation]] || Linear Line Corridor || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 80 || Transfer Terminal
+|-
+| [[Fight for Food (Network)]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 15 / 40 / 50 || Aurorey Viewing Plaza
+|-
+| [[Fight for Food 2]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 15 / 40 / 50 || Aurorey Viewing Plaza
+|-
+| [[Fight for Food 3]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 15 / 40 / 50 || Aurorey Viewing Plaza
+|-
+| [[Plant Recovery]] || Aboard a ship || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Clyez City 4F
+|-
+| [[Unreleased Mission]] || Transfer Terminal || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Clyez City 4F
+|-
+| [[Unsafe Passage]] || Linear Line || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Transfer Terminal
+|}
+</div>
+
+=== Space Dock ===
+''Clyez City 4F, Guardians Colony.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Dark Satellite (Free)]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || HIVE #3
+|-
+| [[Dark Satellite 2]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || HIVE #3
+|-
+| [[Dark Satellite 3]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || HIVE #3
+|-
+| [[SEED Awakened (Free)]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Dallgun View Plaza
+|-
+| [[SEED Awakened 2]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Dallgun View Plaza
+|-
+| [[SEED Awakened 3]] || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Dallgun View Plaza
+|-
+| [[The Dark Satellite]] || Inside the HIVE || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 60 / 75 / 90 / 110 / 140 || HIVE #3
+|}
+</div>
+
+=== Mission Packs 1 and 2 ===
+''Club Commune (Clyez City 3F), Guardians Colony.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Beach Bum Beast]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Paracabana Coast
+|-
+| [[Beach Bum Beast (Ultimate)]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Paracabana Coast
+|-
+| [[Beach Bum Beast 2]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Paracabana Coast
+|-
+| [[Beach Bum Beast 2 (Ultimate)]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Paracabana Coast
+|-
+| [[Beach Bum Beast 3]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Paracabana Coast
+|-
+| [[Beach Bum Beast 3 (Ultimate)]] || Paracabana Coast || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Paracabana Coast
+|-
+| [[Bladed Legacy (Packs)]] || Il Cabo Base || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 30 / 45 / 70 / 100 || Granigs Mine
+|-
+| [[Bladed Legacy 2]] || Il Cabo Base || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 30 / 45 / 70 / 100 || Granigs Mine
+|-
+| [[Bladed Legacy 3]] || Il Cabo Base || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 30 / 45 / 70 / 100 || Granigs Mine
+|-
+| [[Citadel of Sand (Packs)]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 25 / 50 / 80 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Citadel of Sand 2]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 25 / 50 / 80 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Citadel of Sand 3]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 25 / 50 / 80 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[SEED Express (Packs)]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || AMF Central Command
+|-
+| [[SEED Express (Ultimate)]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 60 / 100 / 120 || AMF Central Command
+|-
+| [[SEED Express 2]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || AMF Central Command
+|-
+| [[SEED Express 2 (Ultimate)]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 60 / 100 / 120 || AMF Central Command
+|-
+| [[SEED Express 3]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || AMF Central Command
+|-
+| [[SEED Express 3 (Ultimate)]] || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 60 / 100 / 120 || AMF Central Command
+|-
+| [[Snowcap Screamer]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 80 || Casino Voloyal
+|-
+| [[Snowcap Screamer (Ultimate)]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 30 / 50 / 80 / 120 / 150 || Casino Voloyal
+|-
+| [[Snowcap Screamer 2]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 80 || Casino Voloyal
+|-
+| [[Snowcap Screamer 2 (Ultimate)]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 30 / 50 / 80 / 120 / 150 || Casino Voloyal
+|-
+| [[Snowcap Screamer 3]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 80 || Casino Voloyal
+|-
+| [[Snowcap Screamer 3 (Ultimate)]] || Granigs Peak || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 30 / 50 / 80 / 120 / 150 || Casino Voloyal
+|-
+| [[The Black Nest (Packs)]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 35 / 60 / 75 / 90 || Rykros
+|-
+| [[The Black Nest (Ultimate)]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 60 / 75 / 90 / 120 || Rykros
+|-
+| [[The Black Nest 2]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 35 / 60 / 75 / 90 || Rykros
+|-
+| [[The Black Nest 2 (Ultimate)]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 60 / 75 / 90 / 120 || Rykros
+|-
+| [[The Black Nest 3]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 35 / 60 / 75 / 90 || Rykros
+|-
+| [[The Black Nest 3 (Ultimate)]] || Corrupted Planet Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 60 / 75 / 90 / 120 || Rykros
+|}
+</div>
+
+=== Mission Packs 4 and 5 ===
+''Club Commune (Clyez City 3F), Guardians Colony.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Absolute Zero (Packs)]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 60 / 60 / 60 / 60 / 60 || Club Commune (Clyez City 3F)
+|-
+| [[Absolute Zero (Ultimate)]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 60 / 60 / 60 / 60 || Club Commune (Clyez City 3F)
+|-
+| [[Castle of Monsters]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Agata Islands Egam
+|-
+| [[Castle of Monsters (Ultimate)]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Agata Islands Egam
+|-
+| [[Castle of Monsters 2]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Agata Islands Egam
+|-
+| [[Castle of Monsters 2 (Ultimate)]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Agata Islands Egam
+|-
+| [[Distant Dream]] || Virtual Space || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 40 / 70 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Distant Dream (Ultimate)]] || Virtual Space || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 70 / 100 / 120 / 150 || Club Commune (Clyez City 3F)
+|-
+| [[Frozen Woods (Packs)]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 20 / 20 / 20 / 20 / 20 || Club Commune (Clyez City 3F)
+|-
+| [[Frozen Woods (Ultimate)]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 20 / 20 / 20 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 70 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet (Ultimate)]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 30 / 50 / 70 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet 2]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 70 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet 2 (Ultimate)]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 30 / 50 / 70 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet 3]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 70 || Club Commune (Clyez City 3F)
+|-
+| [[Sinners' Banquet 3 (Ultimate)]] || Ohtori Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 30 / 50 / 70 / 100 || Club Commune (Clyez City 3F)
+|-
+| [[Temple of Ice (Packs)]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 40 / 40 / 40 / 40 || Club Commune (Clyez City 3F)
+|-
+| [[Temple of Ice (Ultimate)]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 40 / 40 / 40 / 40 || Club Commune (Clyez City 3F)
+|}
+</div>
+
+=== GUARDIANS Counter ===
+''Guardians Colony 5, Guardians Colony.''
+Talk to the GUARDIANS clerk in Guardians Colony 5 and pick a list: Story, Event or Trade-in. Story Mode missions are played from the Story list and are kept apart from the multiplayer missions, so this wiki does not list them one by one. The Event list has:
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[SEED-Form Purge]] || Linear Line access corridors || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 0 / 0 / 0 || Guardians Colony 5
+|}
+</div>
+
+=== Holtes City Flyer Base ===
+''Holtes City Flyer Base, Parum.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Burning Plains]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 5 / 15 / 30 / 50 / 80 || Holtes City Flyer Base
+|-
+| [[Creature Discomfort]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 45 / 75 || Raffon Field Base
+|-
+| [[Illusionary Shaft (Online)]] || Illusionary Shaft || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 30 / 45 / 75 || Holtes City Flyer Base
+|-
+| [[Mad Creatures]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 45 / 70 || Raffon Field Base
+|-
+| [[Mad Creatures 2]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 45 / 70 || Raffon Field Base
+|-
+| [[Mad Creatures Route 2 (Online)]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 45 / 70 || Raffon Field Base
+|-
+| [[Plains Overlord (Network)]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Raffon Lakeshore
+|-
+| [[Plains Overlord 2]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Raffon Lakeshore
+|-
+| [[Plains Overlord 3]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Raffon Lakeshore
+|-
+| [[Ruler of the Plains]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 15 / 20 / 35 / 55 / 85 || Raffon Lakeshore
+|-
+| [[Scarred Planet (Free)]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Old Rozenom City
+|-
+| [[Scarred Planet (Online)]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || Old Rozenom City
+|-
+| [[Scarred Planet 2]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Old Rozenom City
+|-
+| [[Scarred Planet 3]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Old Rozenom City
+|-
+| [[Scarred Planet Route 1 (Online)]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || Old Rozenom City
+|-
+| [[Scarred Planet Route 3 (Online)]] || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || Old Rozenom City
+|-
+| [[Sleeping Warrior S]] || Rozenom Relics || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 20 / 35 / 55 || Raffon Field Base
+|-
+| [[Sleeping Warriors (Free)]] || Raffon RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 30 / 40 / 50 || Raffon Field Base
+|-
+| [[Sleeping Warriors 2]] || Raffon RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 30 / 40 / 50 || Raffon Field Base
+|-
+| [[Sleeping Warriors 3]] || Raffon RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 30 / 40 / 50 || Raffon Field Base
+|-
+| [[The Mad Beasts (Free)]] || Raffon Lakeshore || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Holtes City Flyer Base
+|-
+| [[The Mad Beasts (PSU)]] || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 10 / 20 / 35 / 55 / 85 || Holtes City Flyer Base
+|-
+| [[The Mad Beasts 2]] || Raffon Lakeshore || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Holtes City Flyer Base
+|-
+| [[The Mad Beasts 3]] || Raffon Lakeshore || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Holtes City Flyer Base
+|-
+| [[What is in the Ruins]] || Raffon RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 10 / 20 / 35 / 55 / 85 || Raffon Field Base
+|}
+</div>
+
+=== Holtes City Linear Train Platform ===
+''Holtes City Shopping District, Parum.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Cargo Train Rescue]] || Aboard the cargo train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 15 / 25 / 40 / 60 / 90 || Holtes City Shopping District
+|-
+| [[Electronic Brain (Free)]] || AMF Central HQ || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Paracabana Coast
+|-
+| [[Electronic Brain 2]] || AMF Central HQ || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Paracabana Coast
+|-
+| [[Electronic Brain 3]] || AMF Central HQ || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || Paracabana Coast
+|-
+| [[Endrum Remnants (Free)]] || Seabed Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 40 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Endrum Remnants 2]] || Seabed Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 40 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Endrum Remnants 3]] || Seabed Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 40 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Endrum Underground]] || Underground Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 35 / 45 / 60 / 80 / 110 || Holtes City Shopping District
+|-
+| [[The Dual Sentinel (Free)]] || Denes RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Foran Waterfall
+|-
+| [[The Dual Sentinel 2]] || Denes RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Foran Waterfall
+|-
+| [[The Dual Sentinel 3]] || Denes RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Foran Waterfall
+|-
+| [[Train Rescue (Free)]] || Aboard the train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Train Rescue 2]] || Aboard the train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Train Rescue 3]] || Aboard the train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Holtes City Shopping District
+|-
+| [[Two-Headed Sentinel]] || Denes RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 55 / 60 / 75 / 95 / 125 || Foran Waterfall
+|}
+</div>
+
+=== AMF Headquarters ===
+''Holtes City Shopping District, Parum.''
+The same list as the [[#Holtes City Linear Train Platform|Holtes City Linear Train Platform]].
+
+=== Ohtoku City Flyer Base ===
+''Ohtoku City, Neudaiz.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Defend Islands]] || Shikon Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 25 / 35 / 50 / 70 / 100 || Shikon Tanze Route
+|-
+| [[Duel with Ethan Waber]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 15 / 25 / 40 / 60 / 90 || Kego Clearing
+|-
+| [[Flying Beast]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 35 / 40 / 50 || Kugo Hot Springs
+|-
+| [[Flying Beast 2]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 35 / 40 / 50 || Kugo Hot Springs
+|-
+| [[Flying Beast 3]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 35 / 40 / 50 || Kugo Hot Springs
+|-
+| [[Frozen Woods]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 20 / 30 / 45 / 65 / 95 || Ohtoku City
+|-
+| [[Grove of Fanatics (Free)]] || Abandoned Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || Ohtoku City
+|-
+| [[Grove of Fanatics (PSU)]] || Old Hakura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 35 / 40 / 55 / 75 / 105 || Ohtoku City
+|-
+| [[Grove of Fanatics 2]] || Abandoned Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || Ohtoku City
+|-
+| [[Grove of Fanatics 3]] || Abandoned Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || Ohtoku City
+|-
+| [[Hill of Spores]] || Habirao F.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Habirao F.D. Village
+|-
+| [[Hill of Spores 2]] || Habirao F.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Habirao F.D. Village
+|-
+| [[Hill of Spores 3]] || Habirao F.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 25 / 40 / 50 || Habirao F.D. Village
+|-
+| [[Mizuraki Devastation]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Kego Clearing
+|-
+| [[Mizuraki Devastation (PSU)]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 15 / 25 / 40 / 60 / 90 || Kego Clearing
+|-
+| [[Moonlight Beast (Free)]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Agata Islands Egam
+|-
+| [[Moonlight Beast 2]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Agata Islands Egam
+|-
+| [[Moonlight Beast 3]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Agata Islands Egam
+|-
+| [[Rainbow Beast (Free)]] || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 35 / 40 / 50 || Agata Islands Egam
+|-
+| [[Rainbow Beast 2]] || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 35 / 40 / 50 || Agata Islands Egam
+|-
+| [[Rainbow Beast 3]] || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 35 / 40 / 50 || Agata Islands Egam
+|-
+| [[Temple of Ice]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 50 / 65 / 85 / 115 || Ohtoku City
+|-
+| [[The Demons Above]] || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 30 / 35 / 50 / 70 / 100 || Kugo Hot Springs
+|-
+| [[The Holy Ground (Free)]] || Agata RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Agata Islands Egam
+|-
+| [[The Holy Ground 2]] || Agata RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Agata Islands Egam
+|-
+| [[The Holy Ground 3]] || Agata RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Agata Islands Egam
+|-
+| [[White Beast (Free)]] || Pavilion of Air: Top || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 40 / 40 / 50 || Ohtoku Shitenkaku
+|-
+| [[White Beast 2]] || Pavilion of Air: Top || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 40 / 40 / 50 || Ohtoku Shitenkaku
+|-
+| [[White Beast 3]] || Pavilion of Air: Top || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 40 / 40 / 50 || Ohtoku Shitenkaku
+|-
+| [[Woodland Flames]] || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 45 / 55 / 70 / 90 / 120 || Ohtoku City
+|}
+</div>
+
+=== Communion of Gurhal ===
+''Ohtoku City, Neudaiz.''
+This counter shows only these missions:
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Temple of Ice]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 50 / 65 / 85 / 115 || Ohtoku City
+|-
+| [[Temple of Ice (Packs)]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 40 / 40 / 40 / 40 || Club Commune (Clyez City 3F)
+|-
+| [[Temple of Ice (Ultimate)]] || Kokura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 40 / 40 / 40 / 40 || Club Commune (Clyez City 3F)
+|}
+</div>
+
+=== Dagora City Flyer Base ===
+''Dagora City, Moatoob.''
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Area !! Ranks !! Your level !! Ends in
+|-
+| [[Absolute Zero]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 60 / 65 / 80 / 100 / 130 || Dagora City
+|-
+| [[Awoken Serpent (Free)]] || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Casino Voloyal
+|-
+| [[Awoken Serpent 2]] || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Casino Voloyal
+|-
+| [[Awoken Serpent 3]] || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || Casino Voloyal
+|-
+| [[Desert Goliath (Free)]] || Abandoned Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || W. Kugu Ajis Kugu
+|-
+| [[Desert Goliath 2]] || Abandoned Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || W. Kugu Ajis Kugu
+|-
+| [[Desert Goliath 3]] || Abandoned Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 15 / 40 / 40 / 50 || W. Kugu Ajis Kugu
+|-
+| [[Desert Terror (Free)]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Dagora City
+|-
+| [[Desert Terror 2]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Dagora City
+|-
+| [[Desert Terror 3]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || Dagora City
+|-
+| [[Goliath in the Desert]] || East Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 40 / 45 / 60 / 80 / 110 || W. Kugu Ajis Kugu
+|-
+| [[Mine Defense (Free)]] || Galenigare Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Dagora City
+|-
+| [[Mine Defense 2]] || Galenigare Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Dagora City
+|-
+| [[Mine Defense 3]] || Galenigare Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || Dagora City
+|-
+| [[Terror in the Desert]] || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 60 / 65 / 80 / 100 / 130 || Dagora City
+|-
+| [[The pandemonium]] || Galenigare Canyon || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 20 / 30 / 45 / 65 / 95 || Dagora City
+|-
+| [[Tunnel Infestation]] || East Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 35 / 45 / 60 / 80 / 110 || Dagora City
+|}
+</div>
+
+{{Navbox}}
+[[Category:Missions]]

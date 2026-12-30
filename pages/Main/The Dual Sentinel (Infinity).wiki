@@ -1,0 +1,762 @@
+{{Nav}}
+{{Banner|1=A mission in Denes RELICS Site. Creatures from level 8 to 200.|colour=parum}}
+''The Denes RELICS site has been overrun by the De Ragnus. Explore the labyrinthine site and put down the De Ragnus!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Denes RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 65<br>'''Boxes:''' 18<br>'''Keys:''' 4<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 16 || 1, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 3 || 1 ||  || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Mizura.gif|120px|link=Enemies and Bosses#Mizura|alt=Mizura]] || '''[[Enemies and Bosses#Mizura|Mizura]]''' || 22 || 1, 2 ||  || [[Enemy Drops#Mizura|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 6 || 2, 3 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+| [[File:Enemy Valgatas.gif|120px|link=Enemies and Bosses#Valgatas|alt=Valgatas]] || '''[[Enemies and Bosses#Valgatas|Valgatas]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 18 || 2, 3 ||  || [[Enemy Drops#Valgatas|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 8 || 162 || 94 || 32 || 57 || 38 || 15
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 8 || 405 || 157 || 38 || 30 || 34 || 64
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 8 || 162 || 105 || 32 || 38 || 76 || 19
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 8 || 777 || 126 || 32 || 45 || 95 || 64
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 8 || 162 || 105 || 30 || 57 || 19 || 18
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 13 || 3,706 || 124 || 39 || 205 || 145 || 475
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 45 || 792 || 370 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 45 || 1,981 || 618 || 151 || 103 || 116 || 903
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 45 || 792 || 412 || 126 || 129 || 258 || 273
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 45 || 3,803 || 494 || 126 || 154 || 322 || 903
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 45 || 792 || 412 || 119 || 195 || 64 || 252
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 50 || 14,185 || 381 || 124 || 569 || 403 || 4,826
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 90 || 1,668 || 649 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 90 || 4,170 || 1,083 || 266 || 175 || 197 || 3,564
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 90 || 1,668 || 722 || 222 || 219 || 438 || 1,077
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 90 || 8,005 || 866 || 222 || 262 || 547 || 3,564
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 90 || 1,668 || 722 || 210 || 331 || 109 || 994
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 95 || 28,092 || 630 || 205 || 959 || 678 || 17,879
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 140 || 2,908 || 850 || 290 || 562 || 375 || 6,367
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 140 || 7,270 || 1,417 || 348 || 300 || 337 || 27,378
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 140 || 2,908 || 945 || 290 || 375 || 750 || 8,277
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 140 || 13,958 || 1,134 || 290 || 450 || 937 || 27,378
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 140 || 2,908 || 945 || 275 || 568 || 187 || 7,640
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 145 || 49,002 || 825 || 268 || 1,594 || 1,128 || 138,510
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 200 || 4,665 || 1,090 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 200 || 11,662 || 1,818 || 446 || 408 || 459 || 268,956
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 200 || 4,665 || 1,212 || 372 || 511 || 1,022 || 81,312
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 200 || 22,390 || 1,454 || 372 || 613 || 1,277 || 268,956
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 200 || 4,665 || 1,212 || 353 || 774 || 255 || 75,057
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 200 || 76,505 || 1,030 || 334 || 2,095 || 1,481 || 1,188,412
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+9 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Mizura|Mizura]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 3 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+
+=== Block 2: Sector 2 ===
+6 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#Mizura|Mizura]]
+# 4 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 2 [[Enemies and Bosses#Mizura|Mizura]] and 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 3 [[Enemies and Bosses#Valgatas|Valgatas]]
+
+=== Block 3: Sector 3 ===
+3 boxes.
+
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 3 [[Enemies and Bosses#Valgatas|Valgatas]], then 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Rapier|Rapier]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 3.5% || 8% || 12%
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 13.12% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 7% || 11.2% || 16.8%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 17.27% || 24.81% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.2% || 2.1% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 1.17% || 1.98% || 2.82% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 8.64% || 12.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 1.13% || 1.97% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 3.5% || 1.7% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 3.84% || 7.63% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.25% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 67.86% || 59.6% || 45.52% || 38.42% || 36.43%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 15.97% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 6% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 6% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.63% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.23% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.41% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.23% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.25%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.1% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 1.98% || 2.4% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 1.98% || 2.4% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 1.12% || 1.6% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.41% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 0.88% || 0.99% || 1.2% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.59%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.56% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% || 0.04% ||  || 0.04%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.01% || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% || 0.02% || 0.02% || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  || 0.09% || 0.07% || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% || 0.07% || 0.06%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% ||  ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (91 to 9,389)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (91 to 9,389)''' || [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Valgatas|Valgatas]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (91 to 9,389)''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (91 to 9,389)''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.78% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[The Dual Sentinel (Free)]], [[The Dual Sentinel 2]], [[The Dual Sentinel 3]]
+* '''In the same area:''' [[Duel in the Ruins (Infinity)]], [[Hurricane Subversion (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

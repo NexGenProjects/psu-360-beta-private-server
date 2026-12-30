@@ -1,0 +1,747 @@
+{{Nav}}
+{{Banner|1=A mission in West Kugu Desert. Creatures from level 11 to 200.|colour=moatoob}}
+''The terror at the heart of the West Kugu Desert, the Dimmagolus, is ranging into Galenigare Mine. Defeat it before anyone gets hurt!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' West Kugu Desert<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 55<br>'''Boxes:''' 29<br>'''Keys:''' 3<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 11 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bul Buna.gif|120px|link=Enemies and Bosses#Bul Buna|alt=Bul Buna]] || '''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || 16 || 1 || [[Enemy Drops#Bul Buna|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 3 || 1 || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Mog Boggo.gif|120px|link=Enemies and Bosses#Mog Boggo|alt=Mog Boggo]] || '''[[Enemies and Bosses#Mog Boggo|Mog Boggo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 2 || [[Enemy Drops#Mog Boggo|What it drops]]
+|-
+| [[File:Enemy Sand Rappy.gif|120px|link=Enemies and Bosses#Sand Rappy|alt=Sand Rappy]] || '''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 2 || [[Enemy Drops#Sand Rappy|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 17 || 2 || [[Enemy Drops#Vanda|What it drops]]
+|-
+| [[File:Enemy Zoona.gif|120px|link=Enemies and Bosses#Zoona|alt=Zoona]] || '''[[Enemies and Bosses#Zoona|Zoona]]''' || 10 || 1 || [[Enemy Drops#Zoona|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 11 || 180 || 123 || 40 || 45 || 42 || 25
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 11 || 800 || 195 || 52 || 40 || 45 || 94
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 11 || 120 || 286 || 52 || 34 || 50 || 94
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 11 || 72 || 55 || 28 || 40 || 46 || 33
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 11 || 200 || 130 || 40 || 67 || 45 || 21
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 11 || 140 || 169 || 40 || 40 || 36 || 31
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 16 || 6,520 || 196 || 170 || 91 || 75 || 11,130
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 50 || 777 || 426 || 138 || 139 || 132 || 304
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 50 || 3,460 || 673 || 179 || 125 || 139 || 1,143
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 50 || 518 || 987 || 179 || 105 || 156 || 1,143
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 50 || 311 || 190 || 96 || 126 || 144 || 406
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 50 || 605 || 583 || 138 || 125 || 111 || 381
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 55 || 18,875 || 430 || 365 || 208 || 153 || 11,130
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 100 || 1,581 || 722 || 234 || 249 || 236 || 1,298
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 100 || 7,032 || 1,141 || 304 || 224 || 249 || 4,869
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 100 || 1,054 || 1,674 || 304 || 188 || 280 || 4,869
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 100 || 631 || 323 || 163 || 226 || 258 || 1,731
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 100 || 1,758 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 100 || 1,230 || 989 || 234 || 224 || 199 || 1,623
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 105 || 39,150 || 730 || 615 || 358 || 253 || 11,130
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 150 || 2,760 || 947 || 306 || 399 || 379 || 9,900
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 150 || 12,272 || 1,495 || 397 || 359 || 399 || 37,125
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 150 || 1,840 || 2,193 || 397 || 302 || 448 || 37,125
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 150 || 1,104 || 423 || 214 || 362 || 414 || 13,200
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 150 || 3,068 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 150 || 2,146 || 1,296 || 306 || 359 || 319 || 12,375
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 155 || 74,200 || 1,030 || 865 || 508 || 353 || 11,130
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 200 || 18,660 || 1,818 || 483 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 200 || 2,797 || 2,666 || 483 || 387 || 574 || 281,466
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 200 || 1,677 || 515 || 260 || 464 || 531 || 100,076
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 200 || 3,265 || 1,575 || 372 || 459 || 408 || 93,822
+|-
+| '''[[Enemies and Bosses#Dimmagolus|Dimmagolus]]''' (boss) || 200 || 117,500 || 1,300 || 1,090 || 643 || 443 || 11,130
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+16 boxes.
+
+# 2 [[Enemies and Bosses#Bul Buna|Bul Buna]] and 3 [[Enemies and Bosses#Zoona|Zoona]]
+# 2 [[Enemies and Bosses#Zoona|Zoona]], then 2 [[Enemies and Bosses#Bul Buna|Bul Buna]] and 2 [[Enemies and Bosses#Zoona|Zoona]]
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] and 2 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 2 [[Enemies and Bosses#Bul Buna|Bul Buna]] and 2 [[Enemies and Bosses#Zoona|Zoona]], then 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]]
+# 1 [[Enemies and Bosses#Zoona|Zoona]] and 4 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 2 [[Enemies and Bosses#Bul Buna|Bul Buna]], then 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] and 2 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+
+=== Block 2: Sector 2 ===
+13 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]] and 2 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+# 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]] and 2 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+# 8 [[Enemies and Bosses#Vanda|Vanda]]
+# 2 [[Enemies and Bosses#Vanda|Vanda]], then 1 [[Enemies and Bosses#Mog Boggo|Mog Boggo]] and 2 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 25% || 42% || 63% || 71.21% || 71.21%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.2% || 4.8% || 
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 31.25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 22.5% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Power|Vijerina / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 8.75% || 9.89% || 9.89%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 3.12% || 5.25% || 7.88% || 8.9% || 8.9%
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Find Boards and Room Goods#Zoona|Zoona]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.1% || 1.68% || 2.24% || 2.56% || 3.84%
+|-
+| '''[[Find Boards and Room Goods#Bul Buna|Bul Buna]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.1% || 1.68% || 1.96% || 2.24% || 3.36%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.1% || 1.68% || 1.96% || 2.24% || 
+|-
+| '''[[Synthesis Boards#Dori|[B] Dori]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 2.24% || 2.24% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.05% || 0.04% || 0.04% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.04% || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% || 0.04% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% || 0.04% || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.07%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Mog Boggo|Mog Boggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (224 to 81,959)''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (224 to 81,959)''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 40.62% || 30.25% || 20.38% || 10% || 10%
+|-
+| '''Meseta (224 to 81,959)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20% || 30%
+|-
+| '''Meseta (224 to 81,959)''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Zoona|Zoona]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Desert Terror (Free)]], [[Desert Terror 2]], [[Desert Terror 3]]
+* '''In the same area:''' [[Absolute Zero]], [[Absolute Zero (Packs)]], [[Absolute Zero (Ultimate)]], [[Citadel of Sand (Infinity)]], [[Citadel of Sand (Packs)]], [[Citadel of Sand 2]], [[Citadel of Sand 3]], [[Stolen Weapon (Infinity)]], [[Terror in the Desert]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

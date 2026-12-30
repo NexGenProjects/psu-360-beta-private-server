@@ -1,0 +1,113 @@
+{{Nav}}
+{{Banner|1=Four cities, 27 field lobbies, and how to get from any one of them to any other.}}
+
+<div class="psu-grid">
+{{Card|link=Guardians Colony|picture=Planet Guardians Colony.png|text=Clyez City 1F to 4F, Guardians Colony 5, the club, the Transfer Terminal.|colour=colony}}
+{{Card|link=Parum|picture=Planet Parum.png|text=Holtes City, GRM, Shop Row, Flyer Base and Parum's field lobbies.|colour=parum}}
+{{Card|link=Neudaiz|picture=Planet Neudaiz.png|text=Ohtoku City, Yohmei and Neudaiz's field lobbies.|colour=neudaiz}}
+{{Card|link=Moatoob|picture=Planet Moatoob.png|text=Dagora City, Gawik's Pub, TENORA WORKS, the casino and Moatoob's field lobbies.|colour=moatoob}}
+{{Card|link=Clad 6|text=The end-game area and its control room.|colour=hot}}
+</div>
+
+== The five ways to travel ==
+; Walk
+: Doorways and stairs take you to the next place when you step into them.
+; Spaceport gate
+: Walk into it, and the planet select screen opens after a moment. See [[#The planet select screen|below]].
+; Lift button
+: Walk up to it, press the button and pick from the list. One set connects the floors of the Colony. Each planet also has one that lists its field lobbies.
+; Cube
+: The floating cubes work like a lift for faraway places: Guardians Colony, your room, [[Shops#Clad 6|Clad 6]] and the Transfer Terminal. [[Shops#Clad 6|Clad 6]] also has a [[Clad 6#The green door: My Room|green door]] that leads straight into your room.
+; Finish a mission
+: Most missions end in a field lobby near where they take place, not where you started.
+
+{{Notice|tip|2=Lost, or stuck behind something? Write <code>/colony</code> in the chat to stand on Clyez City 1F, or <code>/room</code> to go to your room.}}
+
+== The planet select screen ==
+[[File:Planet select.png|thumb|right|320px|link=|The planets as the screen shows them, here with Parum in front]]
+Every spaceport opens it (0.6.465): the three gates on Clyez City 4F, the south ramp of Parum Central, the gate in Ohtoku City and the door in Dagora City.
+<div class="psu-steps">
+# Walk into the gate. You need no button. The screen takes a moment to load.
+# Pick a planet: '''Guardians Colony''', '''Parum''', '''Neudaiz''' or '''Moatoob'''. The one you picked turns to the front. '''Go back''' puts you in front of the gate again.
+# Pick where in its city you want to arrive. '''Return''' brings you back to the planets.
+</div>
+{| class="wikitable psu-table"
+|-
+! Planet !! Where you can arrive
+|-
+| <span class="psu-pl psu-pl-colony">Guardians Colony</span> || Clyez City 1F to 4F, Guardians Colony 5, or your own room (GUARDIANS Barracks)
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || Central Square, East District, West District, the GRM Shop, the GUARDIANS Branch
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Central District, the Yohmei Shop, the GUARDIANS Branch
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Central District, the TENORA WORKS Shop, the GUARDIANS Branch
+|}
+* '''In a party''' everybody picks for themselves. Nobody is pulled along.
+* From the Colony you see the shuttle fly before you land.
+{{Notice|testing|2=New, and nobody has seen it in the real game yet. Tell us if a planet or a place does not load, or if you cannot move afterwards.}}
+
+== Quick routes ==
+{| class="wikitable psu-table"
+|-
+! I want to go to !! From Clyez City 1F
+|-
+| '''Another Colony floor''' || The lift button at the north end of 1F: 1F, 2F, 3F, 4F and Guardians Colony 5
+|-
+| '''Parum''' || 4F, the west gate at the south end. Pick Parum.
+|-
+| '''Neudaiz''' || 4F, the Neudaiz gate. Pick Neudaiz.
+|-
+| '''Moatoob''' || 4F, west side, the gate between the Parum and Neudaiz gates. Pick Moatoob. Every gate lists all planets.
+|-
+| '''GUARDIANS counter, lessons, type change''' || Guardians Colony 5: by lift, or up 4F's north ramp
+|-
+| '''Weapons''' || 2F, west doorway
+|-
+| '''Grinding''' || 2F, the east end of the cross corridor
+|-
+| '''Synthesis materials, boards, room goods''' || 2F, east doorway
+|-
+| '''Clothes and CAST parts''' || 3F, East Shopping Area
+|-
+| '''Club Commune and the Mission Packs''' || 3F, the lounge door. The two counters are at the back.
+|-
+| '''Transfer Terminal''' || A cube in the back rooms of 1F
+|-
+| '''My Room''' || A cube in the back rooms of 1F
+|-
+| '''[[Clad 6]], the end-game area''' || A cube in the back rooms of 1F. For its missions, step on the glowing pad in the middle of the lobby.
+|-
+| '''[[Casino Voloyal]]''' || Go to Dagora City on Moatoob, then use the lift button there
+|-
+| '''[[Story Missions]]''' || Guardians Colony 5, the GUARDIANS clerk
+|}
+
+== Reaching the field lobbies ==
+Field lobbies are the small places between missions. Each has its own mission counter and an item shop, and nearly all have a PP refill. There are two ways in:
+# '''End a mission there.''' The table on each planet page says which missions do.
+# '''Use the lift button.''' Each network starts at one hub:
+{| class="wikitable psu-table"
+|-
+! Field lobbies of !! Lift button stands in
+|-
+| <span class="psu-pl psu-pl-colony">Colony</span> || Transfer Terminal
+|-
+| <span class="psu-pl psu-pl-parum">Parum</span> || Parum Central
+|-
+| <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtoku City
+|-
+| <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Dagora City
+|}
+Every field lobby has a button of its own that leads to the others on the list and back to the hub. Raffon Field Base and Kego Clearing have cubes instead.
+
+{{Notice|unfinished|2=The lists also show 19 lobbies named "AOTI" with a number, such as "AOTI Parum 5". They are empty maps to look at: no shops, no counters, no people. Places the host's game has no map for do not appear. See [[Tools and Extra Maps]].}}
+
+== Handy spots ==
+* '''Save points:''' Clyez City 4F, Club Commune, Holtes City Shopping District and Flyer Base, Ohtoku City, Dagora City.
+* '''PP refills:''' the same six places, and nearly every field lobby.
+* '''Change clothes:''' the east doorway of [[My Room]]. Paracabana Coast, Kugo Hot Springs and W. Kugu Ajis Kugu have changing rooms too, but nobody has tested those yet.
+* '''Change type:''' the type clerks in Guardians Colony 5 and in the GUARDIANS branches of Holtes, Ohtoku and Dagora City.
+{{Navbox}}
+[[Category:Guides]]
+[[Category:Places]]

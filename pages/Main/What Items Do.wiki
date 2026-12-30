@@ -1,0 +1,226 @@
+{{Nav}}
+{{Banner|1=Everything you can eat, drink or lay down, and what it does.}}
+
+New here? Buy some '''Monomates''' first. They cost little and save your life. You carry items in your bag and use them from your palette or from the menu.
+
+== Healing and getting up again ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Item !! What it does !! Where to get it
+|-
+| <span id="Monomate"></span>'''Monomate''' || Restores 300 HP || [[Item Prices|Shops]], [[Find Items and Materials|Creatures]], [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Dimate"></span>'''Dimate''' || Restores 700 HP || [[Item Prices|Shops]], [[Find Items and Materials|Creatures]], [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Trimate"></span>'''Trimate''' || Restores all HP || [[Item Prices|Shops]], [[Find Items and Materials|Creatures]], [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Star_Atomizer"></span>'''Star Atomizer''' || Restores all HP to everyone nearby || [[Item Prices|Shops]], [[Find Items and Materials|Creatures]]
+|-
+| <span id="Sol_Atomizer"></span>'''Sol Atomizer''' || Cures every [[Status Effects|status effect]] and lowered stat of everyone nearby || [[Item Prices|Shops]], [[Find Items and Materials|Creatures]], [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Moon_Atomizer"></span>'''Moon Atomizer''' || Raises fallen allies nearby with 25% of full HP || [[Item Prices|Shops]], [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Moon_Atomizer_X"></span>'''Moon Atomizer X''' || Raises fallen allies nearby with all HP || [[Item Prices|Shops]]
+|-
+| <span id="Scape_Doll"></span>'''Scape Doll''' || In the bag: raises its owner by itself after a fall in a mission, full HP; one is used up || [[Item Prices|Shops]]
+|}
+</div>
+* A healing item does nothing while your HP is full.
+* '''Keep a Scape Doll in your bag.''' You don't use it yourself: when you fall in a mission, it lifts you up at once. (0.6.440)
+
+== Getting stronger for a while ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Item !! What it does !! Where to get it
+|-
+| <span id="Agtaride"></span>'''Agtaride''' || Raises ATP by 26% for 3 minutes || [[Item Prices|Shops]]
+|-
+| <span id="Defbaride"></span>'''Defbaride''' || Raises DFP by 92% for 3 minutes || [[Item Prices|Shops]]
+|-
+| <span id="Retaride"></span>'''Retaride''' || Raises TP and MST by 23% for 3 minutes || [[Item Prices|Shops]]
+|-
+| <span id="Zodiaride"></span>'''Zodiaride''' || Raises ATA and EVP by 200% for 3 minutes || [[Item Prices|Shops]]
+|-
+| <span id="Megistaride"></span>'''Megistaride''' || Raises ATP, DFP, TP, MST, ATA and EVP for 3 minutes, but takes 7% of full HP every 7 seconds for 35 seconds || [[Casino Voloyal|Casino]], 100 coins
+|-
+| <span id="Knuckles_Gum"></span>'''Knuckles Gum''' || Raises ATP by 24% for 2 minutes || [[Casino Voloyal|Casino]], 30 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Amy_Gum"></span>'''Amy Gum''' || Raises DFP by 88% for 2 minutes || [[Casino Voloyal|Casino]], 30 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Tails_Gum"></span>'''Tails Gum''' || Raises TP and MST by 21% for 2 minutes || [[Casino Voloyal|Casino]], 30 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Sonic_Gum"></span>'''Sonic Gum''' || Raises ATA and EVP by 150% for 2 minutes || [[Casino Voloyal|Casino]], 30 coins
+|}
+</div>
+* ATP is your attack, DFP your defense, TP and MST your technics, ATA your accuracy, EVP your evasion.
+* The gums do the same as the shop items, a little weaker and not as long.
+* Using the same one again starts its time anew. You can have several different ones at once.
+* '''Megistaride''' raises everything, but it eats at your HP for the first half minute. Keep a Monomate ready.
+
+== Food and drinks ==
+Small snacks. Most come from the prize counter in [[Casino Voloyal|the casino]]. (0.6.440)
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Item !! What it does !! Where to get it
+|-
+| <span id="Fruit_Juice"></span>'''Fruit Juice''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Mixed_Juice"></span>'''Mixed Juice''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Koltova_Juice"></span>'''Koltova Juice''' || Restores 30 HP || [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Groovy_Juice"></span>'''Groovy Juice''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Chocolat"></span>'''Chocolat''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Gourmet_Chocolat"></span>'''Gourmet Chocolat''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Fruitcake"></span>'''Fruitcake''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Gourmet_Cake"></span>'''Gourmet Cake''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Homemade_Cake"></span>'''Homemade Cake''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Milkina_Candy"></span>'''Milkina Candy''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Specina_Candy"></span>'''Specina Candy''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Ice_Candy"></span>'''Ice Candy''' || Restores 30 HP || [[Casino Voloyal|Casino]], 50 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Kree_Mpuff"></span>'''Kree Mpuff''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Shield_Gum"></span>'''Shield Gum''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Tear_of_Light"></span>'''Tear of Light''' || Restores 70 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Puyopuyo_Drop"></span>'''Puyopuyo Drop''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Koltova_Sandwich"></span>'''Koltova Sandwich''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Koltova_Noodles"></span>'''Koltova Noodles''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Ollaka_Roll"></span>'''Ollaka Roll''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Grilled_Hot_Dog"></span>'''Grilled Hot Dog''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Spicia"></span>'''Spicia''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Rice_Cake"></span>'''Rice Cake''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins
+|-
+| <span id="Perori_Mate"></span>'''Perori Mate''' || Restores 30 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Star_Drop"></span>'''Star Drop''' || Restores 70 HP || [[Casino Voloyal|Casino]], 20 coins, [[Synthesis Boards|Synthesis]]
+|-
+| <span id="Cosmo_Drop"></span>'''Cosmo Drop''' || Restores 15% of full HP || [[Casino Voloyal|Casino]], 30 coins
+|-
+| <span id="Bruce&#x27;s_Ointment"></span>'''Bruce's Ointment''' || Cures every [[Status Effects|status effect]] and lowered stat || [[Casino Voloyal|Casino]], 100 coins, [[Synthesis Boards|Synthesis]]
+|}
+</div>
+
+== Strange food ==
+SEGA put these in the game too. Read before you eat! They only ever harm the one who eats them.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Item !! What it does !! Where to get it
+|-
+| <span id="Sweet_Smell"></span>'''Sweet Smell''' || Takes 5% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Dogma_Drop"></span>'''Dogma Drop''' || Takes 5% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Killing_Chocolat"></span>'''Killing Chocolat''' || Takes 50% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Bad_Homemade_Cake"></span>'''Homemade Cake''' || Takes 50% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Mayalee_Stick"></span>'''Mayalee Stick''' || Takes 80% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Object_X"></span>'''Object X''' || Takes 80% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Miyage_Mate"></span>'''Miyage Mate''' || Takes 99% of full HP. It can knock you out || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Passion_Night"></span>'''Passion Night''' || [[Status Effects|Burn]] for 11 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Luvluv_Z"></span>'''Luvluv Z''' || [[Status Effects|Poison]] for 15 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Lovemi_Tender"></span>'''Lovemi Tender''' || [[Status Effects|Infection]] for 20 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Corsee"></span>'''Corsee''' || [[Status Effects|Shock]] for 5 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Doldalm"></span>'''Doldalm''' || [[Status Effects|Silence]] for 5 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Blizzard_Pop"></span>'''Blizzard Pop''' || [[Status Effects|Freeze]] for 3 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Steamed_Milk"></span>'''Steamed Milk''' || [[Status Effects|Sleep]] for 4 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Burning_Spicia"></span>'''Burning Spicia''' || [[Status Effects|Stun]] for 3 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|-
+| <span id="Bluefeeter"></span>'''Bluefeeter''' || [[Status Effects|Confusion]] for 5 seconds, but it seldom works || [[Casino Voloyal|Casino]], 10 coins
+|}
+</div>
+* There are '''two Homemade Cakes'''. One heals you, the other takes half your health. The bad one stands under "Strange food" at the prize counter.
+
+== Traps ==
+Lay one down where creatures are.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Trap !! Status effect, always !! It makes creatures !! Where to get it
+|-
+| <span id="Damage_Trap"></span>'''Damage Trap''' ||  || fly up || [[Item Prices|Shops]]
+|-
+| <span id="Burn_Trap"></span>'''Burn Trap''' || [[Status Effects|Burn]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Freeze_Trap"></span>'''Freeze Trap''' || [[Status Effects|Freeze]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Poison_Trap"></span>'''Poison Trap''' || [[Status Effects|Poison]] || fall down || [[Item Prices|Shops]]
+|-
+| <span id="Confusion_Trap"></span>'''Confusion Trap''' || [[Status Effects|Confusion]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Sleep_Trap"></span>'''Sleep Trap''' || [[Status Effects|Sleep]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Virus_Trap"></span>'''Virus Trap''' || [[Status Effects|Infection]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Shock_Trap"></span>'''Shock Trap''' || [[Status Effects|Shock]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Silence_Trap"></span>'''Silence Trap''' || [[Status Effects|Silence]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="De_Ragan&#x27;s_Breath"></span>'''De Ragan's Breath''' ||  || fly back || [[Item Prices|Shops]]
+|-
+| <span id="Fireworks"></span>'''Fireworks''' ||  || fly back || [[Item Prices|Shops]]
+|-
+| <span id="Damage_Trap_G"></span>'''Damage Trap G''' ||  || fly up || [[Item Prices|Shops]]
+|-
+| <span id="Burn_Trap_G"></span>'''Burn Trap G''' || [[Status Effects|Burn]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Freeze_Trap_G"></span>'''Freeze Trap G''' || [[Status Effects|Freeze]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Poison_Trap_G"></span>'''Poison Trap G''' || [[Status Effects|Poison]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Confusion_Trap_G"></span>'''Confusion Trap G''' || [[Status Effects|Confusion]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Sleep_Trap_G"></span>'''Sleep Trap G''' || [[Status Effects|Sleep]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Virus_Trap_G"></span>'''Virus Trap G''' || [[Status Effects|Infection]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Shock_Trap_G"></span>'''Shock Trap G''' || [[Status Effects|Shock]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Silence_Trap_G"></span>'''Silence Trap G''' || [[Status Effects|Silence]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Burn_Trap_EX"></span>'''Burn Trap EX''' || [[Status Effects|Burn]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Freeze_Trap_EX"></span>'''Freeze Trap EX''' || [[Status Effects|Freeze]] || flinch || [[Item Prices|Shops]]
+|-
+| <span id="Stun_Trap_EX"></span>'''Stun Trap EX''' || [[Status Effects|Stun]] || flinch || [[Item Prices|Shops]]
+|}
+</div>
+* The damage is small. The status effect is what counts: a frozen or sleeping creature can't hit you.
+* A trap gets stronger with your level and your LUCK, and a [[Classes#Protranser|Protranser]]'s traps are the strongest.
+* Traps can break boxes too. (0.6.440)
+
+{{Notice|testing|2=All of this passed our tests in version 0.6.440, but nobody has told us yet how it looks in the real game. If an item doesn't do what this page says, please note it on [[Known Gaps]].}}
+
+{{Navbox}}
+[[Category:Guides]]

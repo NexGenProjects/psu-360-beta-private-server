@@ -1,0 +1,407 @@
+{{Nav}}
+{{Banner|1=A mission in Corrupted Planet Rykros. Creatures from level 20 to 145.|colour=colony}}
+''A HIVE the size of a planet has been discovered. An advance unit has set up beacons in danger zones. Follow your radar and destroy the Zasharogan!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Corrupted Planet Rykros<br>'''Start:''' [[Mission Counters|Mission Packs 1 and 2]], or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 96 to 105<br>'''Boxes:''' 45<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 100% || 100% || 100% || 2,450 / 50 || 1,625 / 33 || 800 / 16
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 125% || 125% || 100% || 4,100 / 76 || 2,725 / 50 || 1,350 / 25
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 150% || 150% || 100% || 7,850 / 137 || 5,225 / 91 || 2,600 / 45
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 120 || 200% || 200% || 100% || 9,050 / 156 || 6,025 / 103 || 3,000 / 51
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 145 || 250% || 250% || 100% || 18,650 / 318 || 12,425 / 211 || 6,200 / 105
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delpu Sulamy.gif|120px|link=Enemies and Bosses#Delp Slami|alt=Delp Slami]] || '''[[Enemies and Bosses#Delp Slami|Delp Slami]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 10 to 20 || 1, 2, 3 ||  || [[Enemy Drops#Delp Slami|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 0 to 70 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gardin.gif|120px|link=Enemies and Bosses#Galdeen|alt=Galdeen]] || '''[[Enemies and Bosses#Galdeen|Galdeen]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 78 || 1, 2, 3 ||  || [[Enemy Drops#Galdeen|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 20 || 1, 2, 3 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy Orgdus.gif|120px|link=Enemies and Bosses#Orgdus|alt=Orgdus]] || '''[[Enemies and Bosses#Orgdus|Orgdus]]''' || 0 to 2 || 3 ||  || [[Enemy Drops#Orgdus|What it drops]]
+|-
+| [[File:Enemy Zasyarogan.gif|120px|link=Enemies and Bosses#Zasharogan|alt=Zasharogan]] || '''[[Enemies and Bosses#Zasharogan|Zasharogan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 3 ||  || [[Enemy Drops#Zasharogan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 20 || 376 || 193 || 62 || 68 || 34 || 74
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 20 || 219 || 163 || 49 || 61 || 47 || 49
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Orgdus|Orgdus]] || 20 || 942 || 367 || 124 || 81 || 129 || 514
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 30 || 1,332 || 432 || 105 || 111 || 93 || 396
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 40 || 860 || 354 || 114 || 118 || 59 || 204
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 40 || 717 || 373 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 40 || 501 || 298 || 91 || 106 || 82 || 136
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 40 || 717 || 373 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Orgdus|Orgdus]] || 40 || 2,152 || 671 || 228 || 141 || 224 || 1,411
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 50 || 2,595 || 673 || 165 || 166 || 139 || 1,016
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 90 || 2,001 || 685 || 222 || 219 || 109 || 994
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 90 || 1,668 || 722 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 90 || 1,167 || 577 || 177 || 197 || 153 || 663
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 90 || 1,668 || 722 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Orgdus|Orgdus]] || 90 || 5,004 || 1,299 || 444 || 262 || 416 || 6,880
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 100 || 5,274 || 1,141 || 280 || 298 || 249 || 4,328
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 120 || 3,104 || 798 || 258 || 311 || 155 || 3,663
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 120 || 2,588 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 120 || 1,810 || 672 || 206 || 279 || 217 || 2,442
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 120 || 2,588 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Orgdus|Orgdus]] || 120 || 7,764 || 1,513 || 516 || 373 || 590 || 25,339
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 130 || 8,244 || 1,339 || 328 || 414 || 345 || 18,540
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 145 || 4,480 || 922 || 298 || 389 || 194 || 8,748
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 145 || 3,735 || 971 || 298 || 583 || 389 || 7,290
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 145 || 2,612 || 776 || 238 || 350 || 272 || 5,832
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 145 || 3,735 || 971 || 298 || 583 || 389 || 7,290
+|-
+| [[Enemies and Bosses#Orgdus|Orgdus]] || 145 || 11,205 || 1,747 || 596 || 466 || 739 || 60,507
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 155 || 11,805 || 1,534 || 376 || 490 || 409 || 36,992
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+14 boxes.
+
+'''Version 1''' (25%)
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+'''Version 2''' (25%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+'''Versions 3 and 4''' (50%)
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 5 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+=== Block 2 ===
+12 boxes.
+
+'''Version 1''' (25%)
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 6 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 6 [[Enemies and Bosses#Galdeen|Galdeen]]
+
+'''Version 2''' (25%)
+# 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 5 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 5 [[Enemies and Bosses#Galdeen|Galdeen]] and 3 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+'''Versions 3 and 4''' (50%)
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 2 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 1 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 6 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+=== Block 3 ===
+19 boxes.
+
+'''Version 1''' (25%)
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Delp Slami|Delp Slami]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+
+'''Versions 2 and 4''' (50%)
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+
+'''Version 3''' (25%)
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Orgdus|Orgdus]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Orgdus|Orgdus]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Zasharogan|Zasharogan]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 2% ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] || 32% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Power|Mega / Power]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] ||  || 32% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Orpa / Power Charge|Orpa / Power Charge]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  || 32% || 32% || 32%
+|-
+| '''[[Find Shields and Units#Tero / All Save|Tero / All Save]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Shields and Units#Secrit Cross|Secrit Cross]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Crystal Skull|Crystal Skull]]''' || Boxes || 3.85% || 3.45% || 2.65% || 2.25% || 2.25%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 56% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 3% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 45% || 45% || 45% || 45% || 45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 24% || 28% || 36% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 26% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 1.5% || 2.1% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 18% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 0.6% || 1.2% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 6% || 8% || 12% || 14% || 14%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 50% || 60% || 80% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 61.6% || 55.2% || 42.4% || 36% || 36%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 3% || 3% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 16% || 16% || 16% || 16%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 12% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 4% || 5.6% || 9.6% || 11.2% || 11.2%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 6.4% || 11.2% || 4% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || Boxes || 9.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes ||  || 3.2% || 6.4% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  || 4.5% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  || 6% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 0.99% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.6% || 1.6% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Orgdus|Orgdus]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (150 to 8,370)''' || [[Enemies and Bosses#Orgdus|Orgdus]] || 30% || 30% || 30% || 30% || 30%
+|-
+| '''Meseta (150 to 8,370)''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (150 to 8,370)''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[The Black Nest (Infinity)]], [[The Black Nest (Ultimate)]], [[The Black Nest 2]], [[The Black Nest 2 (Ultimate)]], [[The Black Nest 3]], [[The Black Nest 3 (Ultimate)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

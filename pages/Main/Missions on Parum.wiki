@@ -1,0 +1,1277 @@
+{{Nav}}
+{{Banner|1=Plains, lake shore, RELICS, trains and the sea bed. 70 missions, grouped by area. For loot see [[Mission Drops on Parum]].|colour=parum}}
+
+'''Press a mission's name''' for everything about it: its creatures block by block, their strength and all drops. '''Your level''' is what you need to pick the rank. '''Creatures''' lists what can appear in any of the mission's layouts.
+
+== AMF Central HQ ==
+=== [[Electronic Brain (Free)]] ===
+<div class="psu-facts">'''Area:''' AMF Central HQ<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Central Command, AMF Headquarters, [[Clad 6]] Control Room<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 5<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 25<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Merculine|Merculine]] x3; <span class="psu-rank psu-rank-b">B</span> Uranseline x2<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 65 || 10,900 / 97 || 7,250 / 64 || 3,625 / 32 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 125 || 20,300 / 174 || 13,525 / 116 || 6,750 / 58 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[Electronic Brain 2]] ===
+<div class="psu-facts">'''Area:''' AMF Central HQ<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Central Command, AMF Headquarters<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 5<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 32<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Merculine|Merculine]] x3; <span class="psu-rank psu-rank-b">B</span> Uranseline x2<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 65 || 10,900 / 97 || 7,250 / 64 || 3,625 / 32 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 125 || 20,300 / 174 || 13,525 / 116 || 6,750 / 58 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[Electronic Brain 3]] ===
+<div class="psu-facts">'''Area:''' AMF Central HQ<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Central Command, AMF Headquarters<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 5<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 23<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Merculine|Merculine]] x3; <span class="psu-rank psu-rank-b">B</span> Uranseline x2<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 65 || 10,900 / 97 || 7,250 / 64 || 3,625 / 32 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 125 || 20,300 / 174 || 13,525 / 116 || 6,750 / 58 || 125% || 125% || 100%
+|}
+</div>
+
+== Aboard the cargo train ==
+=== [[Cargo Train Rescue]] ===
+<div class="psu-facts">'''Area:''' Aboard the cargo train<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''6:30'''<br>'''An S also gives:''' Military PPT Shuttle<br>'''Creatures:''' [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 70 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 100 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Aboard the train ==
+=== [[Train Rescue (Free)]] ===
+<div class="psu-facts">'''Area:''' Aboard the train<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yactdike|[B] Yactdike]]<br>'''Creatures:''' [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 10 || 550 / 7 || 350 / 4 || 175 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 35 || 1,550 / 15 || 1,025 / 9 || 500 / 4 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,600 / 23 || 1,725 / 15 || 850 / 7 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,600 / 32 || 2,400 / 21 || 1,200 / 10 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Train Rescue 2]] ===
+<div class="psu-facts">'''Area:''' Aboard the train<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yactdike|[B] Yactdike]]<br>'''Creatures:''' [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 10 || 550 / 7 || 350 / 4 || 175 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 35 || 1,550 / 15 || 1,025 / 9 || 500 / 4 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,600 / 23 || 1,725 / 15 || 850 / 7 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,600 / 32 || 2,400 / 21 || 1,200 / 10 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Train Rescue 3]] ===
+<div class="psu-facts">'''Area:''' Aboard the train<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yactdike|[B] Yactdike]]<br>'''Creatures:''' [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 10 || 550 / 7 || 350 / 4 || 175 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 35 || 1,550 / 15 || 1,025 / 9 || 500 / 4 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,600 / 23 || 1,725 / 15 || 850 / 7 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,600 / 32 || 2,400 / 21 || 1,200 / 10 || 200% || 200% || 100%
+|}
+</div>
+
+== Denes RELICS ==
+=== [[The Dual Sentinel (Free)]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters, Clad 6 Control Room<br>'''Ends in:''' Foran Waterfall<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Marseline|Marseline]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Card Fante|[B] Card Fante]]<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 2,650 / 27 || 1,750 / 17 || 875 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,350 / 49 || 3,550 / 32 || 1,775 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,050 / 71 || 5,350 / 47 || 2,675 / 23 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,750 / 93 || 7,150 / 62 || 3,575 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Dual Sentinel 2]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Foran Waterfall<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Marseline|Marseline]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Card Fante|[B] Card Fante]]<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 2,650 / 27 || 1,750 / 17 || 875 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,350 / 49 || 3,550 / 32 || 1,775 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,050 / 71 || 5,350 / 47 || 2,675 / 23 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,750 / 93 || 7,150 / 62 || 3,575 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Dual Sentinel 3]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Foran Waterfall<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Marseline|Marseline]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Card Fante|[B] Card Fante]]<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 2,650 / 27 || 1,750 / 17 || 875 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,350 / 49 || 3,550 / 32 || 1,775 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,050 / 71 || 5,350 / 47 || 2,675 / 23 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,750 / 93 || 7,150 / 62 || 3,575 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Two-Headed Sentinel]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Foran Waterfall<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''An S also gives:''' Glaring De Ragnus or Baying De Ragnus<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 55 || 55 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 70 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 75 || 85 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 95 || 105 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 125 || 135 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+== Denes RELICS Site ==
+=== [[Duel in the Ruins (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Hurricane Subversion (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Dyla Bravas (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 12 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Dual Sentinel (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Denes RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]<br>'''Creatures:''' [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Valgatas|Valgatas]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Freight Train ==
+=== [[Machinery Mayhem (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Freight Train<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Volna Gravka (played by [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]])<br>'''Creatures:''' [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Train Rescue (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Freight Train<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 195 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Illusionary Shaft ==
+=== [[Illusionary Shaft (Online)]] ===
+<div class="psu-facts">'''Area:''' Illusionary Shaft<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City, Clad 6 Control Room<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 80 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 125 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|}
+</div>
+
+== Inhelt Laboratory ==
+=== [[Multiped Threat (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Inhelt Laboratory<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Reol Badia (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])<br>'''Creatures:''' [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 14 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Mellvore City ==
+=== [[Lightning Beasts (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Mellvore City<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gainozeros|Gainozeros]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Military Metro Linear ==
+=== [[SEED Express (Packs)]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast, Clad 6 Control Room<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,100 / 44 || 1,400 / 29 || 700 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 35 || 3,925 / 74 || 2,600 / 49 || 1,300 / 24 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[SEED Express (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 19,575 / 332 || 13,050 / 221 || 6,525 / 110 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[SEED Express 2]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 14<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,100 / 44 || 1,400 / 29 || 700 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 35 || 3,925 / 74 || 2,600 / 49 || 1,300 / 24 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[SEED Express 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 14<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 19,575 / 332 || 13,050 / 221 || 6,525 / 110 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[SEED Express 3]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,100 / 44 || 1,400 / 29 || 700 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 35 || 3,925 / 74 || 2,600 / 49 || 1,300 / 24 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[SEED Express 3 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Military Metro Linear<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 60 || 8,050 / 144 || 5,350 / 95 || 2,675 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 110 || 12,500 / 215 || 8,325 / 143 || 4,150 / 71 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 160 || 15,075 / 256 || 10,050 / 170 || 5,025 / 85 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 19,575 / 332 || 13,050 / 221 || 6,525 / 110 || 200% || 200% || 100%
+|}
+</div>
+
+== Old Rozenom City ==
+=== [[Scarred Planet (Free)]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 4<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Junaline|Junaline]] x3; <span class="psu-rank psu-rank-b">B</span> Terseline x2<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 60 || 9,050 / 81 || 6,025 / 54 || 3,000 / 27 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 120 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[Scarred Planet (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Scarred Planet (Online)]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Scarred Planet 2]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Junaline|Junaline]] x3; <span class="psu-rank psu-rank-b">B</span> Terseline x2<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 60 || 9,050 / 81 || 6,025 / 54 || 3,000 / 27 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 120 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[Scarred Planet 3]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 4<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Junaline|Junaline]] x3; <span class="psu-rank psu-rank-b">B</span> Terseline x2<br>'''Creatures:''' [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Volfu|Volfu]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 60 || 9,050 / 81 || 6,025 / 54 || 3,000 / 27 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 120 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[Scarred Planet Route 1 (Online)]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Junaline|Junaline]] x3; <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> Terseline x2<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 50 || 9,050 / 81 || 6,025 / 54 || 3,000 / 27 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 100 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Scarred Planet Route 3 (Online)]] ===
+<div class="psu-facts">'''Area:''' Old Rozenom City<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''An S also gives:''' <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Junaline|Junaline]] x3; <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> Terseline x2<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 50 || 9,050 / 81 || 6,025 / 54 || 3,000 / 27 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 100 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 17,550 / 151 || 11,700 / 100 || 5,850 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+== Paracabana Coast ==
+=== [[Beach Bum Beast]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,025 / 43 || 1,350 / 28 || 675 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 4,525 / 83 || 3,000 / 55 || 1,500 / 27 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Beach Bum Beast (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 180 || 14,475 / 245 || 9,650 / 163 || 4,825 / 81 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 18,325 / 310 || 12,200 / 206 || 6,100 / 103 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Beach Bum Beast 2]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,025 / 43 || 1,350 / 28 || 675 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 4,525 / 83 || 3,000 / 55 || 1,500 / 27 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Beach Bum Beast 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 180 || 14,475 / 245 || 9,650 / 163 || 4,825 / 81 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 18,325 / 310 || 12,200 / 206 || 6,100 / 103 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Beach Bum Beast 3]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 2,025 / 43 || 1,350 / 28 || 675 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 4,525 / 83 || 3,000 / 55 || 1,500 / 27 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Beach Bum Beast 3 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Paracabana Coast<br>'''Start:''' Mission Packs 1 and 2, or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 6,950 / 122 || 4,625 / 81 || 2,300 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 8,975 / 155 || 5,975 / 103 || 2,975 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 12,125 / 207 || 8,075 / 137 || 4,025 / 68 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 180 || 14,475 / 245 || 9,650 / 163 || 4,825 / 81 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 18,325 / 310 || 12,200 / 206 || 6,100 / 103 || 250% || 250% || 100%
+|}
+</div>
+
+== Raffon Lakeshore ==
+=== [[The Mad Beasts (Free)]] ===
+<div class="psu-facts">'''Area:''' Raffon Lakeshore<br>'''Start:''' Holtes City Flyer Base, or Raffon Lakeshore, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Dual Stream|[B] Dual Stream]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 900 / 12 || 600 / 8 || 300 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 30 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 55 || 5,800 / 52 || 3,850 / 34 || 1,925 / 17 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 80 || 8,250 / 72 || 5,500 / 48 || 2,750 / 24 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Mad Beasts (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Raffon Lakeshore<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 11 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Mad Beasts 2]] ===
+<div class="psu-facts">'''Area:''' Raffon Lakeshore<br>'''Start:''' Holtes City Flyer Base, or Raffon Lakeshore, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Dual Stream|[B] Dual Stream]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Volfu|Volfu]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 900 / 12 || 600 / 8 || 300 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 30 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 55 || 5,800 / 52 || 3,850 / 34 || 1,925 / 17 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 80 || 8,250 / 72 || 5,500 / 48 || 2,750 / 24 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Mad Beasts 3]] ===
+<div class="psu-facts">'''Area:''' Raffon Lakeshore<br>'''Start:''' Holtes City Flyer Base, or Raffon Lakeshore, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Dual Stream|[B] Dual Stream]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 900 / 12 || 600 / 8 || 300 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 30 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 55 || 5,800 / 52 || 3,850 / 34 || 1,925 / 17 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 80 || 8,250 / 72 || 5,500 / 48 || 2,750 / 24 || 200% || 200% || 100%
+|}
+</div>
+
+== Raffon Meadow ==
+=== [[Burning Plains]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''9:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''An S also gives:''' Beetle<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 10 || 1,000 / 60 || 500 / 30 || 300 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 1,000 / 60 || 500 / 30 || 300 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 40 || 1,000 / 60 || 500 / 30 || 300 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 60 || 1,000 / 60 || 500 / 30 || 300 / 10 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 80 || 90 || 1,000 / 60 || 500 / 30 || 300 / 10 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Creature Discomfort]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 1<br>'''[[Speed Runs|Time]]:''' full points up to '''1:50'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 6<br>'''An S also gives:''' PPT Shuttle<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 300 / 20 || 150 / 10 || 50 / 5 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 20 || 300 / 20 || 150 / 10 || 50 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 35 || 300 / 20 || 150 / 10 || 50 / 5 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 45 || 55 || 300 / 20 || 150 / 10 || 50 / 5 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 75 || 85 || 300 / 20 || 150 / 10 || 50 / 5 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Mad Creatures]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 45 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 95 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Mad Creatures 2]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 45 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 95 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Mad Creatures Route 2 (Online)]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 45 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 95 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Plains Overlord]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Raffon Field Base, or Clad 6 Control Room<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Plains Overlord (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 6 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Plains Overlord (Network)]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Meganite|Meganite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Teranite|Teranite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Petanite|Petanite]] x3<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 600 / 7 || 400 / 4 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,650 / 16 || 1,100 / 10 || 550 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,700 / 24 || 1,800 / 16 || 900 / 8 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,750 / 33 || 2,500 / 22 || 1,250 / 11 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Plains Overlord 2]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Meganite|Meganite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Teranite|Teranite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Petanite|Petanite]] x3<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 600 / 7 || 400 / 4 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,650 / 16 || 1,100 / 10 || 550 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,700 / 24 || 1,800 / 16 || 900 / 8 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,750 / 33 || 2,500 / 22 || 1,250 / 11 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Plains Overlord 3]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 9<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Meganite|Meganite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Giganite|Giganite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Teranite|Teranite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Petanite|Petanite]] x3<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 600 / 7 || 400 / 4 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,650 / 16 || 1,100 / 10 || 550 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 2,700 / 24 || 1,800 / 16 || 900 / 8 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 3,750 / 33 || 2,500 / 22 || 1,250 / 11 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Ruler of the Plains]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Lakeshore<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''7:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' De Ragan<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 15 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 85 || 95 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Mad Beasts (PSU)]] ===
+<div class="psu-facts">'''Area:''' Raffon Meadow<br>'''Start:''' Holtes City Flyer Base, or Raffon Lakeshore, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''8:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 6<br>'''An S also gives:''' Koltova Transport<br>'''Creatures:''' [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 15 || 1,000 / 60 || 500 / 30 || 300 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 1,000 / 60 || 500 / 30 || 300 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 1,000 / 60 || 500 / 30 || 300 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 1,000 / 60 || 500 / 30 || 300 / 10 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 85 || 95 || 1,000 / 60 || 500 / 30 || 300 / 10 || 250% || 250% || 100%
+|}
+</div>
+
+== Raffon RELICS ==
+=== [[Sleeping Warriors (Free)]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Par Wood|Par Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Par Ash|Par Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Par Ebon|Par Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Par Walna|Par Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 950 / 10 || 625 / 6 || 300 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 2,250 / 21 || 1,500 / 13 || 750 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 4,750 / 42 || 3,150 / 27 || 1,575 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Sleeping Warriors 2]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Par Wood|Par Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Par Ash|Par Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Par Ebon|Par Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Par Walna|Par Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 950 / 10 || 625 / 6 || 300 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 2,250 / 21 || 1,500 / 13 || 750 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 4,750 / 42 || 3,150 / 27 || 1,575 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Sleeping Warriors 3]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Par Wood|Par Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Par Ash|Par Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Par Ebon|Par Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Par Walna|Par Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 950 / 10 || 625 / 6 || 300 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 2,250 / 21 || 1,500 / 13 || 750 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 4,750 / 42 || 3,150 / 27 || 1,575 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[What is in the Ruins]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''<br>'''An S also gives:''' [[Find Items and Materials#Svaltus Edge|Svaltus Edge]] and Bruce's Cargo<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 15 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 85 || 95 || 1,500 / 60 || 1,000 / 30 || 700 / 10 || 250% || 250% || 100%
+|}
+</div>
+
+== Raffon RELICS Site ==
+=== [[Crimson Beast (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 12 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sleeping Warriors (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Raffon RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Tavaras|Tavaras]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 4 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 80 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 130 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 175 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Rozenom Relics ==
+=== [[Sleeping Warrior S]] ===
+<div class="psu-facts">'''Area:''' Rozenom Relics<br>'''Start:''' Holtes City Flyer Base, or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Par Wood|Par Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Par Ash|Par Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Par Ebon|Par Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Par Walna|Par Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 15 || 950 / 10 || 625 / 6 || 300 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 2,250 / 21 || 1,500 / 13 || 750 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 4,750 / 42 || 3,150 / 27 || 1,575 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+== Seabed Laboratory ==
+=== [[Twin Demons (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Seabed Laboratory<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Seabed Plant ==
+=== [[Endrum Remnants (Free)]] ===
+<div class="psu-facts">'''Area:''' Seabed Plant<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Nanosilica|Nanosilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Nanoresin|Nanoresin]] x5; <span class="psu-rank psu-rank-s">S</span> Nanoceran x3<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 1,300 / 13 || 850 / 8 || 425 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 2,400 / 22 || 1,600 / 14 || 800 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 4,600 / 40 || 3,050 / 26 || 1,525 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Endrum Remnants (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Seabed Plant<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 13 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 185 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Endrum Remnants 2]] ===
+<div class="psu-facts">'''Area:''' Seabed Plant<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Nanosilica|Nanosilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Nanoresin|Nanoresin]] x5; <span class="psu-rank psu-rank-s">S</span> Nanoceran x3<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 1,300 / 13 || 850 / 8 || 425 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 2,400 / 22 || 1,600 / 14 || 800 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 4,600 / 40 || 3,050 / 26 || 1,525 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Endrum Remnants 3]] ===
+<div class="psu-facts">'''Area:''' Seabed Plant<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Nanosilica|Nanosilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Nanoresin|Nanoresin]] x5; <span class="psu-rank psu-rank-s">S</span> Nanoceran x3<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 1,300 / 13 || 850 / 8 || 425 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 2,400 / 22 || 1,600 / 14 || 800 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 3,500 / 31 || 2,325 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 4,600 / 40 || 3,050 / 26 || 1,525 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Seabed Echoes (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Seabed Plant<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Reol Badia (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])<br>'''Creatures:''' [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Finjer R|Finjer R]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 12 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Seabed RELICS Site ==
+=== [[Undersea Ruins (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Seabed RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 75 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 125 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 175 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Underground Plant ==
+=== [[Endrum Underground]] ===
+<div class="psu-facts">'''Area:''' Underground Plant<br>'''Start:''' Holtes City Linear Train Platform, or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''An S also gives:''' [[Find Boards and Room Goods#Grinna Bete S|Grinna Bete S]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 35 || 40 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Denes RELICS Site ==
+=== [[Roar of Flames (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Denes RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 5<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]<br>'''Creatures:''' [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 140 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 170 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+{{Navbox}}
+[[Category:Missions]]

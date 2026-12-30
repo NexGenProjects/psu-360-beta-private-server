@@ -1,0 +1,692 @@
+{{Nav}}
+{{Banner|1=Fifteen ways to play. The game calls them types. Pick what looks fun: you can change later, as often as you like, and nothing is lost.}}
+
+== Which class is for me? ==
+{| class="wikitable psu-table"
+|-
+! I want to ... !! Start as !! And later
+|-
+| '''hit things with a blade''' || [[#Hunter|Hunter]] || [[#Fortefighter|Fortefighter]], then [[#Fighmaster|Fighmaster]]
+|-
+| '''be fast, with a weapon in each hand''' || [[#Hunter|Hunter]] || [[#Fighgunner|Fighgunner]] or [[#Acrofighter|Acrofighter]]
+|-
+| '''shoot from far away''' || [[#Ranger|Ranger]] || [[#Fortegunner|Fortegunner]], then [[#Gunmaster|Gunmaster]]
+|-
+| '''throw fire and lightning''' || [[#Force|Force]] || [[#Fortetecher|Fortetecher]], then [[#Masterforce|Masterforce]]
+|-
+| '''heal and help my friends''' || [[#Force|Force]] || [[#Acrotecher|Acrotecher]] or [[#Guntecher|Guntecher]]
+|-
+| '''do a bit of everything''' || [[#Hunter|Hunter]] || [[#Wartecher|Wartecher]] or [[#Protranser|Protranser]]
+|}
+
+'''Not sure? Take [[#Hunter|Hunter]].''' SEGA made it for people who are new to the game.
+
+'''How to read this page.''' Under each class you see every weapon it can hold, in moving pictures. The letter is the best rank it can hold: C is the lowest, then B, A and S. The dots compare the classes with each other: five dots is the best of all fifteen. The pictures show the normal attack. '''Click a weapon to see all weapons of its kind and the photon arts you can use with it.'''
+
+== The three you can start with ==
+You pick one of these in your room at the very beginning. You can change later as often as you like.
+
+=== Hunter ===
+<div class="psu-class"><div class="psu-class-text">Walk up to it and hit it. Hunters have the most HP of the three first classes and hit the hardest up close, so mistakes hurt less. A handgun reaches what your blade can't.
+'''Good if you like:''' swords, being in front, an easy start.
+
+'''Pick it in your room''' at the start, or change to it later.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 20, [[Photon Arts#Bullets|bullets]] to 10.
+
+'''Leads to:''' [[#Acrofighter|Acrofighter]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Attack</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Defence</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Aim</b><span class="psu-dots">●<i>●●●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Sabra.gif|link=Twin Sabers|alt=fighting with twin sabers]]<div>[[Twin Sabers]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Misaki.gif|link=Claws|alt=fighting with claws]]<div>[[Claws]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-b">B</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-c">C</span> left hand</small></div>
+</div>
+=== Ranger ===
+<div class="psu-class"><div class="psu-class-text">Shoot from a safe distance. Rangers aim better than anybody at the start, and with a rifle or twin handguns they hurt creatures before those arrive. They have less HP than a Hunter, so keep moving.
+'''Good if you like:''' guns, aiming, staying out of trouble.
+
+'''Pick it in your room''' at the start, or change to it later.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 10, [[Photon Arts#Bullets|bullets]] to 20.
+
+'''Leads to:''' [[#Acrofighter|Acrofighter]], [[#Acrotecher|Acrotecher]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●●<i>●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-c">C</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-c">C</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Raihoh.gif|link=Rifles|alt=fighting with rifles]]<div>[[Rifles]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Shigga Damud.gif|link=Shotguns|alt=fighting with shotguns]]<div>[[Shotguns]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Gur Neda.gif|link=Grenade Launchers|alt=fighting with grenade launchers]]<div>[[Grenade Launchers]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-b">B</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-b">B</span> left hand</small></div>
+</div>
+=== Force ===
+<div class="psu-class"><div class="psu-class-text">Throw fire, ice and lightning, and heal yourself and your friends. Forces can do more than anybody else, but they fall over quickly. SEGA calls this one for players who know the game.
+'''Good if you like:''' magic, helping friends, a challenge.
+
+'''Pick it in your room''' at the start, or change to it later.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 10, [[Photon Arts#Bullets|bullets]] to 10, [[Photon Arts#Technics|attack technics]] to 20, [[Photon Arts#Technics|healing and support technics]] to 20.
+
+'''Leads to:''' [[#Acrotecher|Acrotecher]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Defence</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●●<i></i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-c">C</span> both hands</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Longbow.gif|link=Longbows|alt=fighting with longbows]]<div>[[Longbows]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-b">B</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-c">C</span> left hand</small></div>
+</div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Rod.gif|link=Rods|alt=fighting with rods]]<div>[[Rods]]</div><small><span class="psu-rank psu-rank-b">B</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-b">B</span> right hand</small></div>
+</div>
+== Two styles in one ==
+For players who do not want to decide.
+
+=== Fighgunner ===
+<div class="psu-class"><div class="psu-class-text">A Hunter who is also good with guns. Blades up close, handguns and machineguns for the rest, and almost no weapon type is out of reach.
+'''Good if you like:''' changing weapons all the time.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30, [[Photon Arts#Bullets|bullets]] to 30.
+
+'''Leads to:''' [[#Fighmaster|Fighmaster]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●<i>●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Double Saber.gif|link=Double Sabers|alt=fighting with double sabers]]<div>[[Double Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Sabra.gif|link=Twin Sabers|alt=fighting with twin sabers]]<div>[[Twin Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Misaki.gif|link=Twin Claws|alt=fighting with twin claws]]<div>[[Twin Claws]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Misaki.gif|link=Claws|alt=fighting with claws]]<div>[[Claws]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Hiken.gif|link=Slicers|alt=fighting with slicers]]<div>[[Slicers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Cubo Upinde.gif|link=Crossbows|alt=fighting with crossbows]]<div>[[Crossbows]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+=== Guntecher ===
+<div class="psu-class"><div class="psu-class-text">Guns and technics together. Freeze something, then shoot it. Guntechers heal too, which every party likes.
+'''Good if you like:''' guns, and still being able to heal.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 10, [[Photon Arts#Bullets|bullets]] to 30, [[Photon Arts#Technics|attack technics]] to 30, [[Photon Arts#Technics|healing and support technics]] to 30.
+
+'''Leads to:''' [[#Gunmaster|Gunmaster]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Defence</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●<i>●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Double Saber.gif|link=Double Sabers|alt=fighting with double sabers]]<div>[[Double Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Longbow.gif|link=Longbows|alt=fighting with longbows]]<div>[[Longbows]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Cubo Upinde.gif|link=Crossbows|alt=fighting with crossbows]]<div>[[Crossbows]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Raihoh.gif|link=Rifles|alt=fighting with rifles]]<div>[[Rifles]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Shigga Damud.gif|link=Shotguns|alt=fighting with shotguns]]<div>[[Shotguns]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Laser Cannon.gif|link=Laser Cannons|alt=fighting with laser cannons]]<div>[[Laser Cannons]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Kikami.gif|link=Cards|alt=fighting with cards]]<div>[[Cards]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+=== Wartecher ===
+<div class="psu-class"><div class="psu-class-text">Fists, claws and daggers with technics in the pocket: a front fighter who can heal without waiting for somebody else.
+'''Good if you like:''' fighting up close without needing a healer.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30, [[Photon Arts#Bullets|bullets]] to 20, [[Photon Arts#Technics|attack technics]] to 30, [[Photon Arts#Technics|healing and support technics]] to 30.
+
+'''Leads to:''' [[#Masterforce|Masterforce]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Aim</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●<i>●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Misaki.gif|link=Twin Claws|alt=fighting with twin claws]]<div>[[Twin Claws]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Double Saber.gif|link=Double Sabers|alt=fighting with double sabers]]<div>[[Double Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Sabra.gif|link=Twin Sabers|alt=fighting with twin sabers]]<div>[[Twin Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Misaki.gif|link=Claws|alt=fighting with claws]]<div>[[Claws]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Vish.gif|link=Whips|alt=fighting with whips]]<div>[[Whips]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Longbow.gif|link=Longbows|alt=fighting with longbows]]<div>[[Longbows]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Kikami.gif|link=Cards|alt=fighting with cards]]<div>[[Cards]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+=== Protranser ===
+<div class="psu-class"><div class="psu-class-text">SEGA made this one for traps, with a mixed bag of swords, axes, grenade launchers and laser cannons.
+'''Good if you like:''' traps, tricks and heavy weapons.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30, [[Photon Arts#Bullets|bullets]] to 30.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Defence</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●<i>●●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ank Tomho.gif|link=Axes|alt=fighting with axes]]<div>[[Axes]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Shigga Damud.gif|link=Shotguns|alt=fighting with shotguns]]<div>[[Shotguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Longbow.gif|link=Longbows|alt=fighting with longbows]]<div>[[Longbows]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Gur Neda.gif|link=Grenade Launchers|alt=fighting with grenade launchers]]<div>[[Grenade Launchers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Laser Cannon.gif|link=Laser Cannons|alt=fighting with laser cannons]]<div>[[Laser Cannons]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+</div>
+=== Acrofighter ===
+<div class="psu-class"><div class="psu-class-text">Fast and light. One weapon in each hand: sabers, daggers and claws, with a handgun or cards beside them.
+'''Good if you like:''' speed, and two weapons at once.
+
+'''You need:''' [[#Hunter|Hunter]] level 3 and [[#Ranger|Ranger]] level 5.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30, [[Photon Arts#Bullets|bullets]] to 30.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Aim</b><span class="psu-dots">●●●<i>●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Misaki.gif|link=Claws|alt=fighting with claws]]<div>[[Claws]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Hiken.gif|link=Slicers|alt=fighting with slicers]]<div>[[Slicers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Sabra.gif|link=Twin Sabers|alt=fighting with twin sabers]]<div>[[Twin Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Misaki.gif|link=Twin Claws|alt=fighting with twin claws]]<div>[[Twin Claws]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Kikami.gif|link=Cards|alt=fighting with cards]]<div>[[Cards]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+=== Acrotecher ===
+<div class="psu-class"><div class="psu-class-text">The helper. Healing and strengthening technics come first, and a saber, a whip or a wand is at hand for the rest of the time.
+'''Good if you like:''' keeping a whole party alive.
+
+'''You need:''' [[#Ranger|Ranger]] level 3 and [[#Force|Force]] level 5.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 20, [[Photon Arts#Bullets|bullets]] to 20, [[Photon Arts#Technics|attack technics]] to 30, [[Photon Arts#Technics|healing and support technics]] to 30.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●●<i></i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Vish.gif|link=Whips|alt=fighting with whips]]<div>[[Whips]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Kikami.gif|link=Cards|alt=fighting with cards]]<div>[[Cards]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+== Masters of one thing ==
+Fewer kinds of weapons, but the best ones.
+
+=== Fortefighter ===
+<div class="psu-class"><div class="psu-class-text">The big-weapon class. Swords, axes, spears and claws up to the top rank, and hardly anything else. SEGA made it for standing firm and hitting hard.
+'''Good if you like:''' huge swords and axes, and nothing else.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30, [[Photon Arts#Bullets|bullets]] to 20.
+
+'''Leads to:''' [[#Fighmaster|Fighmaster]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Attack</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Defence</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Aim</b><span class="psu-dots">●●<i>●●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Neacle.gif|link=Knuckles|alt=fighting with knuckles]]<div>[[Knuckles]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ank Tomho.gif|link=Axes|alt=fighting with axes]]<div>[[Axes]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Sabra.gif|link=Twin Sabers|alt=fighting with twin sabers]]<div>[[Twin Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Misaki.gif|link=Twin Claws|alt=fighting with twin claws]]<div>[[Twin Claws]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Misaki.gif|link=Claws|alt=fighting with claws]]<div>[[Claws]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Hiken.gif|link=Slicers|alt=fighting with slicers]]<div>[[Slicers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+=== Fortegunner ===
+<div class="psu-class"><div class="psu-class-text">The big-gun class. Rifles, shotguns, grenade launchers and laser cannons up to the top rank.
+'''Good if you like:''' big guns and big explosions.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 20, [[Photon Arts#Bullets|bullets]] to 30.
+
+'''Leads to:''' [[#Gunmaster|Gunmaster]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●●<i>●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Raihoh.gif|link=Rifles|alt=fighting with rifles]]<div>[[Rifles]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Shigga Damud.gif|link=Shotguns|alt=fighting with shotguns]]<div>[[Shotguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Gur Neda.gif|link=Grenade Launchers|alt=fighting with grenade launchers]]<div>[[Grenade Launchers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Laser Cannon.gif|link=Laser Cannons|alt=fighting with laser cannons]]<div>[[Laser Cannons]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Cubo Upinde.gif|link=Crossbows|alt=fighting with crossbows]]<div>[[Crossbows]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon Machinegun.gif|link=Machineguns|alt=fighting with machineguns]]<div>[[Machineguns]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+=== Fortetecher ===
+<div class="psu-class"><div class="psu-class-text">The technic master: attacks and healing, both to a high level. Little armour, so let others stand in front.
+'''Good if you like:''' casting, all day long.
+
+'''Open to everybody''' right now.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 10, [[Photon Arts#Bullets|bullets]] to 30, [[Photon Arts#Technics|attack technics]] to 30, [[Photon Arts#Technics|healing and support technics]] to 30.
+
+'''Leads to:''' [[#Masterforce|Masterforce]].</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Attack</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Defence</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●●<i></i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Dagan.gif|link=Twin Daggers|alt=fighting with twin daggers]]<div>[[Twin Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Sabra.gif|link=Sabers|alt=fighting with sabers]]<div>[[Sabers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Dagan-zashi.gif|link=Daggers|alt=fighting with daggers]]<div>[[Daggers]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+<div class="psu-w">[[File:Weapon Vish.gif|link=Whips|alt=fighting with whips]]<div>[[Whips]]</div><small><span class="psu-rank psu-rank-a">A</span> right hand</small></div>
+</div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Longbow.gif|link=Longbows|alt=fighting with longbows]]<div>[[Longbows]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Kikami.gif|link=Cards|alt=fighting with cards]]<div>[[Cards]]</div><small><span class="psu-rank psu-rank-s">S</span> left hand</small></div>
+<div class="psu-w">[[File:Weapon B'duki Had.gif|link=Handguns|alt=fighting with handguns]]<div>[[Handguns]]</div><small><span class="psu-rank psu-rank-a">A</span> left hand</small></div>
+</div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Rod.gif|link=Rods|alt=fighting with rods]]<div>[[Rods]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+=== Fighmaster ===
+<div class="psu-class"><div class="psu-class-text">Only the biggest melee weapons: swords, axes, spears and double sabers, all up to the top rank.
+'''Good if you like:''' one hit that counts.
+
+'''You need:''' [[#Fortefighter|Fortefighter]] level 10 and [[#Fighgunner|Fighgunner]] level 10.
+
+'''Photon arts:''' [[Photon Arts#Skills|skills]] to level 30.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Attack</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Defence</b><span class="psu-dots">●●●●●<i></i></span></div><div><b>Aim</b><span class="psu-dots">●●●<i>●●</i></span></div></div></div>
+'''Up close'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Saud.gif|link=Swords|alt=fighting with swords]]<div>[[Swords]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Spinata.gif|link=Spears|alt=fighting with spears]]<div>[[Spears]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Double Saber.gif|link=Double Sabers|alt=fighting with double sabers]]<div>[[Double Sabers]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ank Tomho.gif|link=Axes|alt=fighting with axes]]<div>[[Axes]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+</div>
+=== Gunmaster ===
+<div class="psu-class"><div class="psu-class-text">Only guns, all of them up to the top rank: rifles, shotguns, laser cannons and twin handguns.
+'''Good if you like:''' nothing but guns.
+
+'''You need:''' [[#Fortegunner|Fortegunner]] level 10 and [[#Guntecher|Guntecher]] level 10.
+
+'''Photon arts:''' [[Photon Arts#Bullets|bullets]] to 30.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Attack</b><span class="psu-dots">●●●●<i>●</i></span></div><div><b>Defence</b><span class="psu-dots">●●●<i>●●</i></span></div><div><b>Aim</b><span class="psu-dots">●●●●●<i></i></span></div></div></div>
+'''From a distance'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Raihoh.gif|link=Rifles|alt=fighting with rifles]]<div>[[Rifles]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Shigga Damud.gif|link=Shotguns|alt=fighting with shotguns]]<div>[[Shotguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Laser Cannon.gif|link=Laser Cannons|alt=fighting with laser cannons]]<div>[[Laser Cannons]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Ryo-Pistatore.gif|link=Twin Handguns|alt=fighting with twin handguns]]<div>[[Twin Handguns]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+</div>
+=== Masterforce ===
+<div class="psu-class"><div class="psu-class-text">Only rods and wands, with the strongest attack technics there are.
+'''Good if you like:''' the biggest magic in the game.
+
+'''You need:''' [[#Fortetecher|Fortetecher]] level 10 and [[#Wartecher|Wartecher]] level 10.
+
+'''Photon arts:''' [[Photon Arts#Technics|attack technics]] to 30, [[Photon Arts#Technics|healing and support technics]] to 10.</div>
+
+<div class="psu-class-bars"><div><b>HP</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Attack</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Defence</b><span class="psu-dots">●●<i>●●●</i></span></div><div><b>Aim</b><span class="psu-dots">●<i>●●●●</i></span></div><div><b>Technics</b><span class="psu-dots">●●●●●<i></i></span></div></div></div>
+'''For technics'''
+
+<div class="psu-wgrid">
+<div class="psu-w">[[File:Weapon Rod.gif|link=Rods|alt=fighting with rods]]<div>[[Rods]]</div><small><span class="psu-rank psu-rank-s">S</span> both hands</small></div>
+<div class="psu-w">[[File:Weapon Wandra.gif|link=Wands|alt=fighting with wands]]<div>[[Wands]]</div><small><span class="psu-rank psu-rank-s">S</span> right hand</small></div>
+</div>
+
+== Only in Clad 6 ==
+=== Braver ===
+A class from Phantasy Star Portable 2 Infinity. A Braver can do a bit of everything: less HP and attack than a Hunter, but quicker on their feet and better with technics.
+
+'''A Braver can't hold any weapon yet.''' That is on purpose: this class is not finished. For now it is there to look at.
+
+* '''Where:''' the class clerk in the lobby of [[Clad 6]], near the north gate. You need level 100 to get there. No other clerk offers it, and it costs nothing.
+* '''Your weapons''' go into your bag and stay safe there.
+* '''When you leave Clad 6,''' you are your earlier class again by yourself. Missions from Clad 6's own control room count as Clad 6.
+* '''Going back:''' the same clerk makes you your earlier class again, also for nothing.
+
+== Changing class ==
+Talk to the type clerk in Guardians Colony 5 or in the GUARDIANS branch of Holtes, Ohtoku or Dagora City. It costs 1,000 Meseta. Each class keeps its own level, so you can come back to one later without losing anything. Weapons the new class can't hold go into your bag. '''Beasts''' can also choose their [[Nanoblast]] there, for free.
+
+{{Notice|unfinished|2='''Open to everybody right now''' means the server asks for no other class first. That will probably change.}}
+
+== Class levels ==
+Finishing missions gives mission points to the class you are playing. How many depends on the mission, its rank and your result: from a few in the first missions to over 500 for an S in the hardest. The [[Missions|mission pages]] list them. Points add up to class levels, 30 at most.
+
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Type level !! Basic and advanced types !! Acro and Master types
+|-
+| 1 || 0 || 0
+|-
+| 2 || 250 || 100
+|-
+| 3 || 500 || 200
+|-
+| 4 || 750 || 300
+|-
+| 5 || 1,000 || 400
+|-
+| 6 || 1,250 || 500
+|-
+| 7 || 1,500 || 600
+|-
+| 8 || 1,750 || 700
+|-
+| 9 || 2,000 || 800
+|-
+| 10 || 2,250 || 900
+|-
+| 11 || 2,500 || 2,500
+|-
+| 12 || 2,800 || 2,800
+|-
+| 13 || 3,100 || 3,100
+|-
+| 14 || 3,400 || 3,400
+|-
+| 15 || 3,700 || 3,700
+|-
+| 16 || 4,000 || 4,000
+|-
+| 17 || 4,300 || 4,300
+|-
+| 18 || 4,600 || 4,600
+|-
+| 19 || 4,900 || 4,900
+|-
+| 20 || 5,200 || 5,200
+|-
+| 21 || 5,500 || 5,500
+|-
+| 22 || 6,000 || 6,000
+|-
+| 23 || 6,500 || 6,500
+|-
+| 24 || 7,000 || 7,000
+|-
+| 25 || 7,500 || 7,500
+|-
+| 26 || 8,000 || 8,000
+|-
+| 27 || 8,500 || 8,500
+|-
+| 28 || 9,000 || 9,000
+|-
+| 29 || 9,500 || 9,500
+|-
+| 30 || 10,000 || 10,000
+|}
+</div>
+
+== All numbers side by side ==
+For players who like tables.
+
+=== Photon arts and what you need ===
+The four number columns are the highest level of photon art the class can use. Photon arts stop at level 30 for now, so a cap of 40 or 50 makes no difference yet.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Type !! What you need !! Skills !! Bullets !! Attack technics !! Support technics
+|-
+| '''Hunter''' || First pick || 20 || 10 || none || none
+|-
+| '''Ranger''' || First pick || 10 || 20 || none || none
+|-
+| '''Force''' || First pick || 10 || 10 || 20 || 20
+|-
+| '''Fighgunner''' || No level set yet || 40 || 30 || none || none
+|-
+| '''Guntecher''' || No level set yet || 10 || 40 || 30 || 30
+|-
+| '''Wartecher''' || No level set yet || 30 || 20 || 30 || 30
+|-
+| '''Fortefighter''' || No level set yet || 40 || 20 || none || none
+|-
+| '''Fortegunner''' || No level set yet || 20 || 40 || none || none
+|-
+| '''Fortetecher''' || No level set yet || 10 || 30 || 40 || 40
+|-
+| '''Protranser''' || No level set yet || 30 || 40 || none || none
+|-
+| '''Acrofighter''' || Hunter 3 and Ranger 5 || 40 || 30 || none || none
+|-
+| '''Acrotecher''' || Ranger 3 and Force 5 || 20 || 20 || 30 || 50
+|-
+| '''Fighmaster''' || Fortefighter 10 and Fighgunner 10 || 50 || none || none || none
+|-
+| '''Gunmaster''' || Fortegunner 10 and Guntecher 10 || none || 50 || none || none
+|-
+| '''Masterforce''' || Fortetecher 10 and Wartecher 10 || none || none || 50 || 10
+|}
+</div>
+
+=== Weapons ===
+The letter is the best rank of that weapon the class can hold. Empty means it cannot use the weapon at all. The numbers of every weapon are on [[Weapons]].
+
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-matrix"
+|-
+! Weapon !! Hunter !! Ranger !! Force !! Fighgunner !! Guntecher !! Wartecher !! Fortefighter !! Fortegunner !! Fortetecher !! Protranser !! Acrofighter !! Acrotecher !! Fighmaster !! Gunmaster !! Masterforce
+|-
+| '''[[Swords|Sword]]''' || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || 
+|-
+| '''[[Knuckles|Knuckles]]''' || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  || 
+|-
+| '''[[Spears|Spear]]''' || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-c">C</span> || <span class="psu-rank psu-rank-c">C</span> || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || 
+|-
+| '''[[Double Sabers|Double saber]]''' ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || 
+|-
+| '''[[Axes|Axe]]''' ||  ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || 
+|-
+| '''[[Twin Sabers|Twin sabers]]''' || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  || 
+|-
+| '''[[Twin Daggers|Twin daggers]]''' || <span class="psu-rank psu-rank-b">B</span> ||  || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> ||  ||  || 
+|-
+| '''[[Twin Claws|Twin claws]]''' ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  || 
+|-
+| '''[[Sabers|Saber]]''' || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || 
+|-
+| '''[[Daggers|Dagger]]''' || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-c">C</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || 
+|-
+| '''[[Claws|Claw]]''' || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || 
+|-
+| '''[[Whips|Whip]]''' ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || 
+|-
+| '''[[Slicers|Slicer]]''' ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || 
+|-
+| '''[[Rifles|Rifle]]''' ||  || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> || 
+|-
+| '''[[Shotguns|Shotgun]]''' ||  || <span class="psu-rank psu-rank-b">B</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> || 
+|-
+| '''[[Longbows|Longbow]]''' ||  ||  || <span class="psu-rank psu-rank-b">B</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  ||  || 
+|-
+| '''[[Grenade Launchers|Grenade launcher]]''' ||  || <span class="psu-rank psu-rank-b">B</span> ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  ||  || 
+|-
+| '''[[Laser Cannons|Laser cannon]]''' ||  ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> || 
+|-
+| '''[[Twin Handguns|Twin handguns]]''' ||  || <span class="psu-rank psu-rank-b">B</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> ||  || <span class="psu-rank psu-rank-s">S</span> || 
+|-
+| '''[[Handguns|Handgun]]''' || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || 
+|-
+| '''[[Crossbows|Crossbow]]''' ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  ||  ||  ||  || 
+|-
+| '''[[Cards|Card]]''' ||  ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-a">A</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  || <span class="psu-rank psu-rank-a">A</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || 
+|-
+| '''[[Machineguns|Machinegun]]''' || <span class="psu-rank psu-rank-c">C</span> || <span class="psu-rank psu-rank-b">B</span> || <span class="psu-rank psu-rank-c">C</span> || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  ||  || <span class="psu-rank psu-rank-a">A</span> ||  ||  || 
+|-
+| '''[[Rods|Rod]]''' ||  ||  || <span class="psu-rank psu-rank-b">B</span> ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  ||  ||  ||  || <span class="psu-rank psu-rank-s">S</span>
+|-
+| '''[[Wands|Wand]]''' ||  ||  || <span class="psu-rank psu-rank-b">B</span> ||  || <span class="psu-rank psu-rank-s">S</span> || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span> ||  ||  || <span class="psu-rank psu-rank-s">S</span>
+|}
+</div>
+
+=== How classes change your stats ===
+Each class multiplies the stats of your race and level. The first number is at class level 1, the second at class level 30.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Type !! HP !! ATP !! DFP !! ATA !! EVP !! TP !! MST
+|-
+| '''Hunter''' || 100 to 180% || 110 to 181% || 105 to 155% || 50 to 70% || 50 to 70% || 80% || 80 to 115%
+|-
+| '''Ranger''' || 90 to 140% || 100 to 166% || 90 to 110% || 150 to 254% || 70 to 100% || 60 to 80% || 80 to 115%
+|-
+| '''Force''' || 70 to 120% || 80 to 100% || 60 to 105% || 50% || 60 to 94% || 100 to 172% || 120 to 172%
+|-
+| '''Fighgunner''' || 100 to 136% || 100 to 170% || 80 to 140% || 96 to 146% || 90 to 110% || 75% || 60 to 90%
+|-
+| '''Guntecher''' || 80 to 118% || 80 to 150% || 66 to 110% || 100 to 180% || 120% || 102 to 140% || 76 to 130%
+|-
+| '''Wartecher''' || 100 to 150% || 80 to 160% || 90 to 150% || 60 to 130% || 160 to 200% || 80 to 150% || 84 to 180%
+|-
+| '''Fortefighter''' || 100 to 165% || 130 to 185% || 120 to 180% || 76 to 124% || 50% || 30% || 56 to 86%
+|-
+| '''Fortegunner''' || 84 to 126% || 98 to 140% || 60 to 120% || 156 to 230% || 140% || 75% || 56 to 86%
+|-
+| '''Fortetecher''' || 90 to 112% || 50 to 70% || 50 to 80% || 50 to 80% || 200% || 120 to 170% || 200 to 245%
+|-
+| '''Protranser''' || 50 to 140% || 66 to 130% || 56 to 100% || 50 to 120% || 100% || 30% || 70 to 100%
+|-
+| '''Acrofighter''' || 102 to 144% || 106 to 144% || 122 to 165% || 110 to 150% || 210 to 250% || 122 to 155% || 90 to 120%
+|-
+| '''Acrotecher''' || 92 to 122% || 78 to 136% || 100 to 120% || 122 to 160% || 174 to 230% || 110 to 152% || 162 to 200%
+|-
+| '''Fighmaster''' || 121 to 150% || 144 to 168% || 118 to 166% || 100 to 138% || 20% || 30% || 116 to 135%
+|-
+| '''Gunmaster''' || 100 to 120% || 116 to 136% || 90 to 110% || 200 to 250% || 40% || 30% || 105 to 125%
+|-
+| '''Masterforce''' || 74 to 85% || 50% || 80 to 100% || 50% || 100% || 132 to 152% || 232 to 254%
+|}
+</div>
+
+{{Notice|players|2=Builds, tips and favourite weapons for each class.}}
+{{Navbox}}
+[[Category:Character]]

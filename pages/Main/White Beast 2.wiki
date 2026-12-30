@@ -1,0 +1,492 @@
+{{Nav}}
+{{Banner|1=A mission in Pavilion of Air: Top. Creatures from level 35 to 110.|colour=neudaiz}}
+''An accident in the Pavilion of Air on Ohtoku Mountain has released native creatures into the temple. Purify the creatures, including the Alterazgohg!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Pavilion of Air: Top<br>'''Start:''' [[Mission Counters|Ohtoku City Flyer Base]], or Ohtoku Shitenkaku, Pavilion of Air Top, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku Shitenkaku<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 119 to 142<br>'''Boxes:''' 23<br>'''[[Doors, Traps and Healing Pads|Traps and turrets]]:''' 16<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 16</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 35 || 100% || 100% || 100% || 3,350 / 32 || 2,225 / 21 || 1,100 / 10
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 60 || 125% || 125% || 100% || 5,500 / 49 || 3,650 / 32 || 1,825 / 16
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 85 || 150% || 150% || 100% || 7,650 / 67 || 5,100 / 44 || 2,550 / 22
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 200% || 200% || 100% || 9,800 / 85 || 6,525 / 56 || 3,250 / 28
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Ortasilica|Ortasilica]] x10
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Ortaresin|Ortaresin]] x5
+* <span class="psu-rank psu-rank-s">S</span> Ortaceran x3
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 0 to 100 || 1, 2, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Jaggo.gif|120px|link=Enemies and Bosses#Jaggo|alt=Jaggo]] || '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || 0 to 4 || 3 ||  || [[Enemy Drops#Jaggo|What it drops]]
+|-
+| [[File:Enemy Kakuwane.gif|120px|link=Enemies and Bosses#Kakwane|alt=Kakwane]] || '''[[Enemies and Bosses#Kakwane|Kakwane]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 96 || 1, 2, 3 ||  || [[Enemy Drops#Kakwane|What it drops]]
+|-
+| [[File:Enemy Kohmazri.gif|120px|link=Enemies and Bosses#Komazli|alt=Komazli]] || '''[[Enemies and Bosses#Komazli|Komazli]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 8 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Komazli|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 0 to 37 || 1, 2, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Ollaka|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 78 || 1, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Sinowa Hidoki.gif|120px|link=Enemies and Bosses#Shinowa Hidoki|alt=Shinowa Hidoki]] || '''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 2 || 3 ||  || [[Enemy Drops#Shinowa Hidoki|What it drops]]
+|-
+| [[File:Enemy Ubakurada.gif|120px|link=Enemies and Bosses#Ubakrada|alt=Ubakrada]] || '''[[Enemies and Bosses#Ubakrada|Ubakrada]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 8 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Ubakrada|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 35 || 459 || 314 || 102 || 105 || 99 || 158
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 35 || 306 || 231 || 71 || 94 || 126 || 105
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 35 || 612 || 331 || 81 || 94 || 115 || 132
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 35 || 1,020 || 297 || 91 || 105 || 84 || 264
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 35 || 510 || 331 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 35 || 306 || 231 || 71 || 89 || 84 || 79
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 45 || 1,585 || 412 || 126 || 193 || 154 || 798
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 35 || 1,530 || 397 || 81 || 105 || 105 || 528
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 40 || 7,289 || 708 || 182 || 483 || 200 || 3,825
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 60 || 923 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 60 || 616 || 373 || 114 || 143 || 190 || 315
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 60 || 1,232 || 534 || 131 || 143 || 174 || 394
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 60 || 2,055 || 480 || 147 || 159 || 127 || 788
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 60 || 616 || 373 || 114 || 135 || 127 || 236
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 70 || 2,975 || 618 || 190 || 268 || 214 || 1,972
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 60 || 3,082 || 640 || 131 || 159 || 159 || 1,576
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 65 || 14,065 || 1,092 || 281 || 692 || 287 || 10,237
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 85 || 1,459 || 667 || 216 || 209 || 198 || 885
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 85 || 973 || 492 || 151 || 188 || 250 || 590
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 85 || 1,947 || 703 || 172 || 188 || 229 || 738
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 85 || 3,246 || 632 || 194 || 209 || 167 || 1,476
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 85 || 1,623 || 703 || 216 || 313 || 209 || 738
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 85 || 973 || 492 || 151 || 177 || 167 || 442
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 95 || 4,282 || 742 || 228 || 351 || 280 || 3,575
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 85 || 4,869 || 843 || 172 || 209 || 209 || 2,952
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 90 || 21,183 || 1,371 || 355 || 897 || 372 || 18,652
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 110 || 2,216 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 110 || 1,478 || 560 || 172 || 251 || 334 || 1,476
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 110 || 2,956 || 800 || 196 || 251 || 306 || 1,846
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 110 || 4,928 || 720 || 221 || 279 || 223 || 3,692
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 110 || 1,478 || 560 || 172 || 237 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 120 || 6,470 || 841 || 258 || 466 || 373 || 11,601
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 110 || 7,392 || 960 || 196 || 279 || 279 || 7,384
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 115 || 32,054 || 1,558 || 403 || 1,205 || 499 || 53,685
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+9 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 6 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 2''' (33%)
+# 6 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 6 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 2 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 4''' (33%)
+# 6 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 3 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 2 ===
+8 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 7 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 7 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 6 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 6 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 2 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 2''' (33%)
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 5 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 6 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 6 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 4''' (33%)
+# 6 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 6 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 7 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 2 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 3 ===
+6 boxes.
+
+'''Version 1''' (33%)
+# 8 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 10 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 8 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 7 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 5 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 7 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 2''' (33%)
+# 8 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 9 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 8 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 7 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 3''' (1%)
+# 8 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 10 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 8 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 7 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Jaggo|Jaggo]] and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Jaggo|Jaggo]] and 6 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+
+'''Version 4''' (33%)
+# 7 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 8 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 7 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 6 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-light">Light</span>
+# 7 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 10 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+
+=== Block 4 ===
+16 traps or turrets.
+
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 24% || 28% || 32% || 36%
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 5.2% ||  ||  || 
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 4% || 
+|-
+| '''[[Spears#Gungnata|Gungnata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 4% ||  || 
+|-
+| '''[[Rifles#Mizurakihoh|Mizurakihoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 4%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 3.04% ||  ||  || 
+|-
+| '''[[Wands#Canara|Canara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 3.04% ||  ||  || 
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 3.04% ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 2.4% ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 2.4% ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 2.4% ||  || 
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 2% || 2.4%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 2% || 
+|-
+| '''[[Find Shields and Units#Shinowa Line|Shinowa Line]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 5.6%
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 20% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Tero / Hit|Tero / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  || 15% ||  || 
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  || 10% || 
+|-
+| '''[[Find Shields and Units#Vijerina / Hit|Vijerina / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  ||  || 5%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 3% || 3.5% || 4% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Tsubo|Tsubo]]''' || Boxes || 4.14% || 3.66% || 3.18% || 2.7%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Doll|Kakwane Doll]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Figure|Kakwane Figure]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Synthesis Boards#Matohonoh|[B] Matohonoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 5.2% || 4% ||  || 
+|-
+| '''[[Synthesis Boards#Okanoh|[B] Okanoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 2% || 4%
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 3.04% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vish|[B] Vish]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 3.04% || 2.4% ||  || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 2.4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 1.6%
+|-
+| '''[[Synthesis Boards#Dori|[B] Dori]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.4% || 
+|-
+| '''[[Synthesis Boards#Haktsurahoh|[B] Haktsurahoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 2.4% ||  || 
+|-
+| '''[[Synthesis Boards#Vish Feara|[B] Vish Feara]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 2.4%
+|-
+| '''[[Synthesis Boards#Mizurakihoh|[B] Mizurakihoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 2% || 
+|-
+| '''[[Synthesis Boards#Vish Adan|[B] Vish Adan]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 2% || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 68% || 62% || 56% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 3.39% || 2.32% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 45% || 45% || 45% || 45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 18% || 22% || 26% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.8% || 2.4% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 14% || 16% || 18% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.9% || 1.5% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 4% || 6% || 8% || 10%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || Boxes || 55.2% || 48.8% || 42.4% || 36%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || Boxes || 14% || 19% || 24% || 28%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.99% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.12% || 1.6% || 2.4% || 1.6%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.99% || 1.12% || 1.12% || 1.28%
+|-
+| '''[[Find Items and Materials#Ortacarbon|Ortacarbon]]''' || Boxes || 28% || 19% || 10% || 2%
+|-
+| '''[[Find Items and Materials#Ortaresin|Ortaresin]]''' || Boxes || 14% || 19% || 24% || 28%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || Boxes || 28% || 19% || 10% || 2%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.98% || 2.24% || 2.24% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.84% || 1.2% || 1.8% || 1.2%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Ortapolymer|Ortapolymer]]''' || Boxes || 8% || 12% || 16% || 20%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || Boxes || 8% || 12% || 16% || 20%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.84% || 1.2% || 1.8% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 9.66% || 8.54% || 7.42% || 6.3%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.5% || 7.5% || 1.5% || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 1.5% || 6% || 1.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 4.5% || 3%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.98% || 2.24% || 2.24% || 2.56%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.98% || 2.24% || 2.4% || 1.6%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.84% || 1.2% || 1.2% || 0.72%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.98% || 2.24% || 2.4% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.98% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.12% || 1.6% || 1.6% || 0.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.84% || 1.2% || 1.2% || 0.72%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 0.99% || 1.12% || 1.2% || 0.8%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 0.99% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (360 to 45,977)''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (360 to 45,977)''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (360 to 45,977)''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[White Beast (Free)]], [[White Beast (Infinity)]], [[White Beast 3]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

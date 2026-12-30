@@ -1,0 +1,477 @@
+{{Nav}}
+{{Banner|1=A mission in Denes RELICS. Creatures from level 20 to 95.|colour=parum}}
+''Using the Denes RELICS as a base, the De Ragnus has been obstructing an investigation of the RELICS site. Suppress the De Ragnus!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Denes RELICS<br>'''Start:''' [[Mission Counters|Holtes City Linear Train Platform]], or AMF Metro Platform, AMF Headquarters, [[Shops#Clad 6|Clad 6]] Control Room<br>'''Ends in:''' Foran Waterfall<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 140<br>'''Boxes:''' 18<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 100% || 100% || 100% || 2,650 / 27 || 1,750 / 17 || 875 / 8
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 125% || 125% || 100% || 5,350 / 49 || 3,550 / 32 || 1,775 / 16
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 150% || 150% || 100% || 8,050 / 71 || 5,350 / 47 || 2,675 / 23
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 200% || 200% || 100% || 10,750 / 93 || 7,150 / 62 || 3,575 / 31
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Marseline|Marseline]] x10
+* <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Card Fante|[B] Card Fante]]
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 0 to 70 || 1, 2, 3 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 0 to 42 || 2, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 0 to 14 || 1, 3 ||  || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Mizura.gif|120px|link=Enemies and Bosses#Mizura|alt=Mizura]] || '''[[Enemies and Bosses#Mizura|Mizura]]''' || 0 to 39 || 1, 3 ||  || [[Enemy Drops#Mizura|What it drops]]
+|-
+| [[File:Enemy Polavohra.gif|120px|link=Enemies and Bosses#Polavohra|alt=Polavohra]] || '''[[Enemies and Bosses#Polavohra|Polavohra]]''' || 0 to 15 || 1, 2, 3 ||  || [[Enemy Drops#Polavohra|What it drops]]
+|-
+| [[File:Enemy Rappy.gif|120px|link=Enemies and Bosses#Rappy|alt=Rappy]] || '''[[Enemies and Bosses#Rappy|Rappy]]''' || 0 to 2 || 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Rappy|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 0 to 8 || 2, 3 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 0 to 79 || 1, 2, 3 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 20 || 314 || 183 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 20 || 785 || 306 || 74 || 54 || 61 || 266
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 20 || 314 || 204 || 62 || 68 || 136 || 80
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 20 || 1,099 || 244 || 49 || 68 || 54 || 248
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 20 || 188 || 142 || 43 || 61 || 142 || 310
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 20 || 1,507 || 244 || 62 || 81 || 170 || 266
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 25 || 6,232 || 209 || 68 || 328 || 232 || 1,292
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 45 || 553 || 309 || 100 || 116 || 103 || 126
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 45 || 792 || 370 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 45 || 1,981 || 618 || 151 || 103 || 116 || 903
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 45 || 792 || 412 || 126 || 129 || 258 || 273
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 45 || 2,773 || 494 || 100 || 129 || 103 || 840
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 45 || 475 || 288 || 88 || 116 || 270 || 1,050
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 45 || 3,803 || 494 || 126 || 154 || 322 || 903
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 50 || 14,185 || 381 || 124 || 569 || 403 || 4,826
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 70 || 999 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 70 || 1,428 || 556 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 70 || 3,570 || 927 || 228 || 143 || 161 || 2,231
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 70 || 1,428 || 618 || 190 || 179 || 358 || 674
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 70 || 4,998 || 741 || 152 || 179 || 143 || 2,076
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 70 || 856 || 432 || 133 || 161 || 375 || 2,595
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 70 || 6,853 || 741 || 190 || 214 || 447 || 2,231
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 70 || 1,428 || 618 || 190 || 268 || 179 || 519
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 75 || 24,600 || 552 || 180 || 774 || 548 || 11,172
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 95 || 1,598 || 556 || 182 || 210 || 187 || 564
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 95 || 2,284 || 667 || 228 || 351 || 234 || 941
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 95 || 5,710 || 1,113 || 273 || 187 || 210 || 4,046
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 95 || 2,284 || 742 || 228 || 234 || 468 || 1,223
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 95 || 7,994 || 890 || 182 || 234 || 187 || 3,764
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 95 || 1,370 || 519 || 159 || 210 || 491 || 4,705
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 95 || 10,962 || 890 || 228 || 280 || 585 || 4,046
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 95 || 2,284 || 742 || 228 || 351 || 234 || 941
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 100 || 38,440 || 646 || 210 || 1,020 || 722 || 20,558
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+9 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 7 [[Enemies and Bosses#Mizura|Mizura]]
+# 4 [[Enemies and Bosses#Mizura|Mizura]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 5 [[Enemies and Bosses#Volfu|Volfu]], then 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]], then 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 4 [[Enemies and Bosses#Mizura|Mizura]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Badira|Badira]]
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]] and 4 [[Enemies and Bosses#Badira|Badira]], then 6 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 5 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]] and 2 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 4 [[Enemies and Bosses#Volfu|Volfu]]
+
+'''Version 4''' (33%)
+# 5 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 4 [[Enemies and Bosses#Badira|Badira]], then 3 [[Enemies and Bosses#Mizura|Mizura]]
+# 2 [[Enemies and Bosses#Jarba|Jarba]], then 6 [[Enemies and Bosses#Mizura|Mizura]]
+# 2 [[Enemies and Bosses#Jarba|Jarba]] and 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]], then 5 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Jarba|Jarba]], then 3 [[Enemies and Bosses#Mizura|Mizura]]
+
+=== Block 2 ===
+6 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 6 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 6 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]], then 8 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]], then 8 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]] and 7 [[Enemies and Bosses#Badira|Badira]]
+
+'''Version 2''' (33%)
+# 6 [[Enemies and Bosses#Badira|Badira]]
+# 8 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Svaltus|Svaltus]], then 10 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Svaltus|Svaltus]], then 1 [[Enemies and Bosses#Volfu|Volfu]] and 4 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]], then 6 [[Enemies and Bosses#Volfu|Volfu]]
+
+'''Version 4''' (33%)
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 8 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 4 [[Enemies and Bosses#Volfu|Volfu]], then 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 10 [[Enemies and Bosses#Volfu|Volfu]], then 1 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 2 [[Enemies and Bosses#Golmoro|Golmoro]], then 4 [[Enemies and Bosses#Volfu|Volfu]]
+
+=== Block 3 ===
+3 boxes.
+
+'''Version 1''' (33%)
+# 6 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]], then 6 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]], then 6 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]], then 10 [[Enemies and Bosses#Badira|Badira]], then 2 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+'''Version 2''' (33%)
+# 10 [[Enemies and Bosses#Volfu|Volfu]], then 2 [[Enemies and Bosses#Volfu|Volfu]], then 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Volfu|Volfu]] and 1 [[Enemies and Bosses#Jarba|Jarba]], then 7 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Volfu|Volfu]] and 1 [[Enemies and Bosses#Jarba|Jarba]], then 7 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Jarba|Jarba]], then 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]], then 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]], then 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+'''Version 3''' (1%)
+# 6 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]], then 6 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]], then 6 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]], then 10 [[Enemies and Bosses#Badira|Badira]], then 2 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Rappy|Rappy]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Rappy|Rappy]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+'''Version 4''' (33%)
+# 10 [[Enemies and Bosses#Badira|Badira]], then 2 [[Enemies and Bosses#Badira|Badira]], then 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 1 [[Enemies and Bosses#Polavohra|Polavohra]], then 7 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 1 [[Enemies and Bosses#Polavohra|Polavohra]], then 7 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Polavohra|Polavohra]], then 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 3 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 3 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+
+=== Block 4 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 20% || 24% || 28% || 32%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 10% ||  ||  || 
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 10% ||  || 
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 10% || 
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 7.2% ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 7.2% ||  ||  || 
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 5.2% ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 5.2% ||  || 
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 4% || 
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 4%
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 3.6% ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 3.04% ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 3.04% ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.04% ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 2.4% || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 2.4% || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 2.4% || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 2%
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 2%
+|-
+| '''[[Sabers#Rapier|Rapier]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 2%
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.04% ||  || 
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 2.4% || 
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 2%
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 25% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Power|Mega / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  || 20% ||  || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  ||  || 15% || 
+|-
+| '''[[Find Shields and Units#Cati / Power|Cati / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  ||  ||  || 10%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 2.5% || 3% || 3.5% || 4%
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 7.5%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 4%
+|-
+| '''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 2.4% || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 62% || 56%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 3% || 1.8% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 45% || 45% || 45% || 45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 22% || 26%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 2.1% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 16% || 18%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 0.6% || 1.2% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 36% || 36% || 36% || 36%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 16% || 28% || 19% || 10%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || Boxes || 24% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 10% || 14% || 19% || 24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 16% || 16% || 16% || 17%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes ||  || 8% || 12% || 16%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12% || 12% || 12% || 12.75%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12% || 12% || 12% || 12.75%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 6.4% || 11.2% || 7.6% || 4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.32% || 1.12% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 4% || 5.6% || 7.6% || 9.6%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || Boxes || 9.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes ||  || 3.2% || 4.8% || 6.4%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 1.12% || 2.24% || 1.6%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 1.68% || 1.2%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 1.68% || 1.2%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Mizura|Mizura]] || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (125 to 39,980)''' || [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polavohra|Polavohra]] || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (125 to 39,980)''' || [[Enemies and Bosses#Rappy|Rappy]] || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (125 to 39,980)''' || [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (125 to 39,980)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Svaltus|Svaltus]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[The Dual Sentinel (Infinity)]], [[The Dual Sentinel 2]], [[The Dual Sentinel 3]]
+* '''In the same area:''' [[Two-Headed Sentinel]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

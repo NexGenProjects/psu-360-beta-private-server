@@ -1,0 +1,1170 @@
+{{Nav}}
+{{Banner|1=Forests, islands, temples and an old castle. 63 missions, grouped by area. For loot see [[Mission Drops on Neudaiz]].|colour=neudaiz}}
+
+'''Press a mission's name''' for everything about it: its creatures block by block, their strength and all drops. '''Your level''' is what you need to pick the rank. '''Creatures''' lists what can appear in any of the mission's layouts.
+
+== ??? ==
+=== [[Phantom Fissure (Infinity)]] ===
+<div class="psu-facts">'''Area:''' ???<br>'''Start:''' [[Clad 6]] Control Room<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Boss:''' Infinity's boss 26 (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Abandoned Temple ==
+=== [[Grove of Fanatics (Free)]] ===
+<div class="psu-facts">'''Area:''' Abandoned Temple<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yurasogi|[B] Yurasogi]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,050 / 30 || 2,025 / 20 || 1,000 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,700 / 52 || 3,800 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,300 / 73 || 5,525 / 48 || 2,750 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Grove of Fanatics (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Abandoned Temple<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Grove of Fanatics 2]] ===
+<div class="psu-facts">'''Area:''' Abandoned Temple<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yurasogi|[B] Yurasogi]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,050 / 30 || 2,025 / 20 || 1,000 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,700 / 52 || 3,800 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,300 / 73 || 5,525 / 48 || 2,750 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Grove of Fanatics 3]] ===
+<div class="psu-facts">'''Area:''' Abandoned Temple<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Yurasogi|[B] Yurasogi]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,050 / 30 || 2,025 / 20 || 1,000 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,700 / 52 || 3,800 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,300 / 73 || 5,525 / 48 || 2,750 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+== Agata Islands ==
+=== [[Rainbow Beast (Free)]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neu Wood|Neu Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Neu Ash|Neu Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Neu Walna|Neu Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 1,250 / 13 || 825 / 8 || 400 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 2,850 / 27 || 1,900 / 17 || 950 / 8 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 4,500 / 40 || 3,000 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 6,100 / 53 || 4,050 / 35 || 2,025 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Rainbow Beast (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 19 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 185 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Rainbow Beast 2]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neu Wood|Neu Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Neu Ash|Neu Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Neu Walna|Neu Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 1,250 / 13 || 825 / 8 || 400 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 2,850 / 27 || 1,900 / 17 || 950 / 8 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 4,500 / 40 || 3,000 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 6,100 / 53 || 4,050 / 35 || 2,025 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Rainbow Beast 3]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neu Wood|Neu Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Neu Ash|Neu Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Neu Walna|Neu Walna]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 1,250 / 13 || 825 / 8 || 400 / 4 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 2,850 / 27 || 1,900 / 17 || 950 / 8 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 4,500 / 40 || 3,000 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 6,100 / 53 || 4,050 / 35 || 2,025 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Eastern Peril (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 17 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Woodland Flames]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Ohtoku City Flyer Base, or Agata Islands Egam, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''15:00'''<br>'''An S also gives:''' BR Burning Poster<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 45 || 50 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 55 || 65 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 70 || 80 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 90 || 100 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 120 || 130 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Woodland Raid (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Agata Islands<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 23 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Agata RELICS ==
+=== [[The Holy Ground (Free)]] ===
+<div class="psu-facts">'''Area:''' Agata RELICS<br>'''Start:''' Ohtoku City Flyer Base, or Agata Islands Egam, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Gamotite|Gamotite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Chicotite|Chicotite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Hapotite|Hapotite]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 3,200 / 29 || 2,125 / 19 || 1,050 / 9 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 4,550 / 40 || 3,025 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 105 || 5,900 / 51 || 3,925 / 34 || 1,950 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Holy Ground 2]] ===
+<div class="psu-facts">'''Area:''' Agata RELICS<br>'''Start:''' Ohtoku City Flyer Base, or Agata Islands Egam, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Gamotite|Gamotite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Chicotite|Chicotite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Hapotite|Hapotite]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 3,200 / 29 || 2,125 / 19 || 1,050 / 9 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 4,550 / 40 || 3,025 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 105 || 5,900 / 51 || 3,925 / 34 || 1,950 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Holy Ground 3]] ===
+<div class="psu-facts">'''Area:''' Agata RELICS<br>'''Start:''' Ohtoku City Flyer Base, or Agata Islands Egam, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Gamotite|Gamotite]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Chicotite|Chicotite]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Hapotite|Hapotite]] x3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 3,200 / 29 || 2,125 / 19 || 1,050 / 9 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 4,550 / 40 || 3,025 / 26 || 1,500 / 13 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 105 || 5,900 / 51 || 3,925 / 34 || 1,950 / 17 || 200% || 200% || 100%
+|}
+</div>
+
+== Agata RELICS Site ==
+=== [[The Holy Ground (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Agata RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Valgatas|Valgatas]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Castle ==
+=== [[Festive Brawl (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Castle<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Infinity's boss 34 (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== CoG Laboratory ==
+=== [[Price of Knowledge (Infinity)]] ===
+<div class="psu-facts">'''Area:''' CoG Laboratory<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]<br>'''Creatures:''' [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Shape of Evolution (Infinity)]] ===
+<div class="psu-facts">'''Area:''' CoG Laboratory<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Habirao F.D. ==
+=== [[Dancing Birds (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Habirao F.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Hill of Spores]] ===
+<div class="psu-facts">'''Area:''' Habirao F.D.<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Habirao F.D. Village<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Gungnata|[B] Gungnata]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 650 / 8 || 425 / 5 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 3,050 / 28 || 2,025 / 18 || 1,000 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 4,250 / 37 || 2,825 / 24 || 1,400 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Hill of Spores 2]] ===
+<div class="psu-facts">'''Area:''' Habirao F.D.<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Habirao F.D. Village<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Gungnata|[B] Gungnata]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 650 / 8 || 425 / 5 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 3,050 / 28 || 2,025 / 18 || 1,000 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 4,250 / 37 || 2,825 / 24 || 1,400 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Hill of Spores 3]] ===
+<div class="psu-facts">'''Area:''' Habirao F.D.<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Habirao F.D. Village<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Gungnata|[B] Gungnata]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 650 / 8 || 425 / 5 || 200 / 2 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 1,850 / 18 || 1,225 / 11 || 600 / 5 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 60 || 3,050 / 28 || 2,025 / 18 || 1,000 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 85 || 4,250 / 37 || 2,825 / 24 || 1,400 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Spore Eaters (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Habirao F.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Kokura Temple ==
+=== [[Temple of Ice]] ===
+<div class="psu-facts">'''Area:''' Kokura Temple<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D., Communion of Gurhal<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' COG Limo Shuttle<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 45 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 60 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 65 || 75 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 85 || 95 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 115 || 125 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Temple of Ice (Packs)]] ===
+<div class="psu-facts">'''Area:''' Kokura Temple<br>'''Start:''' Mission Packs 4 and 5, or Communion of Gurhal<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' COG Limo Shuttle<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 15 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 45 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 40 || 110 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 40 || 150 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Temple of Ice (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Kokura Temple<br>'''Start:''' Mission Packs 4 and 5, or Communion of Gurhal<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''An S also gives:''' COG Limo Shuttle<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 110 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 150 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 40 || 180 || 6,000 / 90 || 4,000 / 60 || 2,500 / 40 || 200% || 200% || 100%
+|}
+</div>
+
+== Lower Pavilion of Air ==
+=== [[Sacred Stream (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Lower Pavilion of Air<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 7 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Mizuraki C.D. ==
+=== [[Demons Above]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Kego Clearing, or Clad 6 Control Room<br>'''Ends in:''' Kugo Hot Springs<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Demons Above (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Duel with Ethan Waber]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kego Clearing<br>'''Blocks:''' 1<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Ethan Waber|Ethan Waber]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Flying Beast]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kugo Hot Springs<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 21<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,650 / 27 || 1,750 / 18 || 875 / 9 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,400 / 50 || 3,600 / 33 || 1,800 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,150 / 72 || 5,425 / 48 || 2,700 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Flying Beast 2]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kugo Hot Springs<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 21<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,650 / 27 || 1,750 / 18 || 875 / 9 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,400 / 50 || 3,600 / 33 || 1,800 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,150 / 72 || 5,425 / 48 || 2,700 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Flying Beast 3]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kugo Hot Springs<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 14<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]; <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,650 / 27 || 1,750 / 18 || 875 / 9 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 5,400 / 50 || 3,600 / 33 || 1,800 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 8,150 / 72 || 5,425 / 48 || 2,700 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 10,900 / 95 || 7,250 / 63 || 3,625 / 31 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Frozen Woods]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kugo Hot Springs, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''13:00'''<br>'''An S also gives:''' [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 25 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 55 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 65 || 75 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 95 || 105 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Frozen Woods (Packs)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Mission Packs 4 and 5, or Kugo Hot Springs<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''13:00'''<br>'''An S also gives:''' [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 15 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 80 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 20 || 110 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 20 || 150 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Frozen Woods (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Mission Packs 4 and 5, or Kugo Hot Springs<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''13:00'''<br>'''An S also gives:''' [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 80 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 110 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 150 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 20 || 180 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Mizuraki Devastation]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kego Clearing<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Mizuraki Devastation (PSU)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kego Clearing<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''9:30'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''An S also gives:''' Stag Beetle<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 70 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 100 || 2,500 / 70 || 1,300 / 40 || 1,000 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Moonlight Beast (Free)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D., Clad 6 Control Room<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 26<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Soural|Soural]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Cyral|Cyral]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Ydral|Ydral]] x3<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 3,150 / 33 || 2,100 / 22 || 1,050 / 11 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 7,200 / 67 || 4,800 / 44 || 2,400 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 11,250 / 100 || 7,500 / 66 || 3,750 / 33 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 15,300 / 133 || 10,200 / 88 || 5,100 / 44 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Moonlight Beast (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 9 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 95 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 145 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Moonlight Beast 2]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 15<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Soural|Soural]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Cyral|Cyral]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Ydral|Ydral]] x3<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 3,150 / 33 || 2,100 / 22 || 1,050 / 11 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 7,200 / 67 || 4,800 / 44 || 2,400 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 11,250 / 100 || 7,500 / 66 || 3,750 / 33 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 15,300 / 133 || 10,200 / 88 || 5,100 / 44 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Moonlight Beast 3]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 30<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Soural|Soural]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Speral|Speral]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Cyral|Cyral]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Ydral|Ydral]] x3<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 3,150 / 33 || 2,100 / 22 || 1,050 / 11 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 7,200 / 67 || 4,800 / 44 || 2,400 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 11,250 / 100 || 7,500 / 66 || 3,750 / 33 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 15,300 / 133 || 10,200 / 88 || 5,100 / 44 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Demons Above]] ===
+<div class="psu-facts">'''Area:''' Mizuraki C.D.<br>'''Start:''' Ohtoku City Flyer Base, or Kego Clearing, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kugo Hot Springs<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''11:00'''<br>'''An S also gives:''' Onmagoug<br>'''Boss:''' [[Enemies and Bosses#Onmagoug|Onmagoug]]<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 30 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 60 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 80 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 110 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 250% || 250% || 100%
+|}
+</div>
+
+== Ohtori Castle ==
+=== [[Castle of Monsters]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 2,550 / 58 || 1,700 / 38 || 850 / 19 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 5,375 / 98 || 3,575 / 65 || 1,775 / 32 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 8,250 / 145 || 5,500 / 96 || 2,750 / 48 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 12,225 / 211 || 8,150 / 140 || 4,075 / 70 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 16,650 / 284 || 11,100 / 189 || 5,550 / 94 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Castle of Monsters (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 8,250 / 145 || 5,500 / 96 || 2,750 / 48 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 12,225 / 211 || 8,150 / 140 || 4,075 / 70 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 16,650 / 284 || 11,100 / 189 || 5,550 / 94 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 20,300 / 344 || 13,525 / 229 || 6,750 / 114 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 28,875 / 488 || 19,250 / 325 || 9,625 / 162 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Castle of Monsters 2]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 2,550 / 58 || 1,700 / 38 || 850 / 19 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 5,375 / 98 || 3,575 / 65 || 1,775 / 32 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 8,250 / 145 || 5,500 / 96 || 2,750 / 48 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 12,225 / 211 || 8,150 / 140 || 4,075 / 70 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 16,650 / 284 || 11,100 / 189 || 5,550 / 94 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Castle of Monsters 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Agata Islands Egam<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 8,250 / 145 || 5,500 / 96 || 2,750 / 48 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 12,225 / 211 || 8,150 / 140 || 4,075 / 70 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 16,650 / 284 || 11,100 / 189 || 5,550 / 94 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 20,300 / 344 || 13,525 / 229 || 6,750 / 114 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 28,875 / 488 || 19,250 / 325 || 9,625 / 162 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 1,700 / 39 || 1,125 / 25 || 550 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 45 || 4,675 / 86 || 3,100 / 57 || 1,550 / 28 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 175 || 14,875 / 252 || 9,900 / 168 || 4,950 / 84 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet 2]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 1,700 / 39 || 1,125 / 25 || 550 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 45 || 4,675 / 86 || 3,100 / 57 || 1,550 / 28 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 175 || 14,875 / 252 || 9,900 / 168 || 4,950 / 84 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet 3]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 1,700 / 39 || 1,125 / 25 || 550 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 45 || 4,675 / 86 || 3,100 / 57 || 1,550 / 28 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sinners' Banquet 3 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Ohtori Castle<br>'''Start:''' Mission Packs 4 and 5, or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 80 || 7,800 / 137 || 5,200 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 9,675 / 167 || 6,450 / 111 || 3,225 / 55 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 70 || 150 || 12,325 / 210 || 8,200 / 140 || 4,100 / 70 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 175 || 14,875 / 252 || 9,900 / 168 || 4,950 / 84 || 200% || 200% || 100%
+|}
+</div>
+
+== Old Hakura Temple ==
+=== [[Grove of Fanatics (PSU)]] ===
+<div class="psu-facts">'''Area:''' Old Hakura Temple<br>'''Start:''' Ohtoku City Flyer Base, or Shikon Tanze Route, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D., Clad 6 Control Room<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''An S also gives:''' COG Cargo Shuttle<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 35 || 35 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 55 || 65 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 85 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 105 || 115 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 250% || 250% || 100%
+|}
+</div>
+
+== Pavilion of Air: Top ==
+=== [[White Beast (Free)]] ===
+<div class="psu-facts">'''Area:''' Pavilion of Air: Top<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Pavilion of Air Top, Habirao F.D. Village, Saguraki C.D., Clad 6 Control Room<br>'''Ends in:''' Ohtoku Shitenkaku<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 16<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Ortasilica|Ortasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Ortaresin|Ortaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Ortaceran x3<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 35 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 60 || 5,500 / 49 || 3,650 / 32 || 1,825 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 85 || 7,650 / 67 || 5,100 / 44 || 2,550 / 22 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,800 / 85 || 6,525 / 56 || 3,250 / 28 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[White Beast 2]] ===
+<div class="psu-facts">'''Area:''' Pavilion of Air: Top<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Pavilion of Air Top, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku Shitenkaku<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 16<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Ortasilica|Ortasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Ortaresin|Ortaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Ortaceran x3<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 35 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 60 || 5,500 / 49 || 3,650 / 32 || 1,825 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 85 || 7,650 / 67 || 5,100 / 44 || 2,550 / 22 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,800 / 85 || 6,525 / 56 || 3,250 / 28 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[White Beast 3]] ===
+<div class="psu-facts">'''Area:''' Pavilion of Air: Top<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Pavilion of Air Top, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku Shitenkaku<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 16<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Ortasilica|Ortasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Ortaresin|Ortaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Ortaceran x3<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Ubakrada|Ubakrada]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 35 || 3,350 / 32 || 2,225 / 21 || 1,100 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 60 || 5,500 / 49 || 3,650 / 32 || 1,825 / 16 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 85 || 7,650 / 67 || 5,100 / 44 || 2,550 / 22 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 9,800 / 85 || 6,525 / 56 || 3,250 / 28 || 200% || 200% || 100%
+|}
+</div>
+
+== Saguraki C.D. ==
+=== [[Flowery Pursuit (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Saguraki C.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sakura Blast (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Saguraki C.D.<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Dakamazuri|Dakamazuri]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Shikon Islands ==
+=== [[Defend Islands]] ===
+<div class="psu-facts">'''Area:''' Shikon Islands<br>'''Start:''' Ohtoku City Flyer Base, or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Shikon Tanze Route<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''An S also gives:''' Tornado Throw<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 25 || 30 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 60 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 80 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 110 || 4,000 / 80 || 2,500 / 50 || 1,500 / 30 || 250% || 250% || 100%
+|}
+</div>
+
+== Upper Pavilion of Air ==
+=== [[White Beast (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Upper Pavilion of Air<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 16 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Agata Islands ==
+=== [[Flower of Flames (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Agata Islands<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+{{Navbox}}
+[[Category:Missions]]

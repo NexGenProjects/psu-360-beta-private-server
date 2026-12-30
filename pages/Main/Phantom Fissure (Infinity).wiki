@@ -1,0 +1,799 @@
+{{Nav}}
+{{Banner|1=A mission in an unknown place. Creatures from level 10 to 200.|colour=neudaiz}}
+''Since the discovery of Rykros, a strange cave has been appearing and disappearing across Neudaiz—along with unexplained nano transitor activity.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' ???<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 84<br>'''Boxes:''' 28<br>'''Boss:''' Infinity's boss 26 (played by [[Enemies and Bosses#De Ragan|De Ragan]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 19 || 1, 2 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Grass Assassin.gif|120px|link=Enemies and Bosses#Grass Assassin|alt=Grass Assassin]] || '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 3 || [[Enemy Drops#Grass Assassin|What it drops]]
+|-
+| [[File:Enemy Nano Dragon.gif|120px|link=Enemies and Bosses#Nano Dragon|alt=Nano Dragon]] || '''[[Enemies and Bosses#Nano Dragon|Nano Dragon]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1, 2 || [[Enemy Drops#Nano Dragon|What it drops]]
+|-
+| [[File:Enemy Nar Lily.gif|120px|link=Enemies and Bosses#Nar Lily|alt=Nar Lily]] || '''[[Enemies and Bosses#Nar Lily|Nar Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 3 || [[Enemy Drops#Nar Lily|What it drops]]
+|-
+| [[File:Enemy Naval (AOTI).gif|120px|link=Enemies and Bosses#Nava Ludda|alt=Nava Ludda]] || '''[[Enemies and Bosses#Nava Ludda|Nava Ludda]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 32 || 1, 3 || [[Enemy Drops#Nava Ludda|What it drops]]
+|-
+| [[File:Enemy Pal Shark.gif|120px|link=Enemies and Bosses#Pal Shark|alt=Pal Shark]] || '''[[Enemies and Bosses#Pal Shark|Pal Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 17 || 2 || [[Enemy Drops#Pal Shark|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 10 || 144 || 122 || 36 || 65 || 21 || 19
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 10 || 564 || 183 || 43 || 51 || 34 || 85
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 10 || 752 || 261 || 56 || 38 || 34 || 79
+|-
+| [[Enemies and Bosses#Nar Lily|Nar Lily]] || 10 || 203 || 168 || 36 || 65 || 21 || 19
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 10 || 131 || 91 || 28 || 38 || 34 || 11
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 10 || 166 || 135 || 36 || 65 || 21 || 22
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 15 || 5,040 || 195 || 50 || 55 || 27 || 930
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 50 || 665 || 449 || 138 || 210 || 69 || 254
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 50 || 2,595 || 673 || 165 || 166 || 111 || 1,143
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 50 || 3,460 || 962 || 215 || 125 || 111 || 1,066
+|-
+| [[Enemies and Bosses#Nar Lily|Nar Lily]] || 50 || 936 || 621 || 138 || 210 || 69 || 266
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 50 || 605 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 50 || 765 || 498 || 138 || 210 || 69 || 304
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 55 || 18,950 || 590 || 150 || 149 || 74 || 10,110
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 100 || 1,351 || 761 || 234 || 377 || 124 || 1,082
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 100 || 5,274 || 1,141 || 280 || 298 || 199 || 4,869
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 100 || 7,032 || 1,630 || 365 || 224 || 199 || 4,544
+|-
+| [[Enemies and Bosses#Nar Lily|Nar Lily]] || 100 || 1,903 || 1,054 || 234 || 377 || 124 || 1,133
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 100 || 1,230 || 570 || 187 || 224 || 199 || 649
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 100 || 1,554 || 845 || 234 || 377 || 124 || 1,298
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 105 || 36,060 || 937 || 240 || 264 || 132 || 42,570
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 150 || 2,358 || 997 || 306 || 604 || 199 || 8,250
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 150 || 9,204 || 1,495 || 367 || 478 || 319 || 37,125
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 150 || 12,272 || 2,136 || 477 || 359 || 319 || 34,650
+|-
+| [[Enemies and Bosses#Nar Lily|Nar Lily]] || 150 || 3,322 || 1,381 || 306 || 604 || 199 || 8,642
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 150 || 2,146 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 150 || 2,712 || 1,107 || 306 || 604 || 199 || 9,900
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 155 || 62,960 || 1,227 || 314 || 409 || 204 || 277,440
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 200 || 13,995 || 1,818 || 446 || 613 || 408 || 281,466
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 200 || 18,660 || 2,597 || 580 || 459 || 408 || 262,701
+|-
+| [[Enemies and Bosses#Nar Lily|Nar Lily]] || 200 || 5,052 || 1,678 || 372 || 774 || 255 || 65,525
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 200 || 4,125 || 1,346 || 372 || 774 || 255 || 75,057
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+13 boxes.
+
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 3 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 5 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]]
+# 3 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 4 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+
+=== Block 2: Sector 2 ===
+14 boxes.
+
+# 3 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 4 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 4 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]]
+# 3 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+
+=== Block 3: Sector 3 ===
+1 box.
+
+# 3 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] and 2 [[Enemies and Bosses#Nar Lily|Nar Lily]]
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 3 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 3 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 2 [[Enemies and Bosses#Nar Lily|Nar Lily]] and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]], then 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+# 4 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 28.8% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 16% ||  ||  || 
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 14.4% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 14.4% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 11.2% || 11.2% || 11.2%
+|-
+| '''[[Handguns#B'duki Magana|B'duki Magana]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 9.6% || 9.6% || 9.6% || 9.6%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 9.6% || 9.6% || 9.6%
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 9.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.32% || 4.24% || 4.08% || 4.08% || 4.08%
+|-
+| '''[[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 28.8% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 16% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 16% || 16% || 16%
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] || 14.4% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 9.6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 9.6% || 9.6% || 9.6%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 8.8% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 1.47% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 2.93% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 2.35% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.59% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 2.05% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 7.33% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 4.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 1.47% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 4.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.24% || 3.18% || 3.06% || 3.06% || 3.06%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.23% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.31% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.32% || 1.6% || 2.08% || 2.08% || 2.08%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 1.2% || 1.56% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 1.2% || 1.56% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.23% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 1.17% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.59% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.29% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.29% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.13% ||  || 0.07% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.13% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.13% ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.05% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.05% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.05% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.05% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.04% ||  || 0.02%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.05% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.05% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.05% || 0.04% || 0.03% || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.05% ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.05% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.05% || 0.04% || 0.03% || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.05% ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.04% ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.05% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.04% ||  || 0.02%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.05% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.05% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.04% ||  || 0.02%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.05% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.05% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.05% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.05% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  || 0.2% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.1% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.07% || 0.04%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.2% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.07% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.2% ||  || 0.13% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.07% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  || 0.2% ||  || 0.08%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.1% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.07% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.13% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.13% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.1% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.1% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.07% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.1% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.1% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.07% || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.1% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.1% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  || 0.1% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.1% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.07% || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.1% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  || 0.1% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.1% || 0.07% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.1% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.1% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.1% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.07% || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.07% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.08%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.07% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.08%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.08%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.07% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.08%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  || 0.07% || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.07% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Nar Lily|Nar Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (90 to 6,109)''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 41.08% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (90 to 6,109)''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (90 to 6,109)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

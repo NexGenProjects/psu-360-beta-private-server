@@ -1,0 +1,293 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon RELICS. Creatures from level 15 to 95.|colour=parum}}
+''Teams investigating the Raffon RELICS site have been disappearing one after another.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon RELICS<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Raffon Field Base, Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 82<br>'''Boxes:''' 55<br>'''Keys:''' 7<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 15 || 100% || 100% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 125% || 125% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 35 || 45 || 150% || 150% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 55 || 65 || 200% || 200% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 85 || 95 || 250% || 250% || 100% || 1,500 / 60 || 1,000 / 30 || 700 / 10
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> [[Find Items and Materials#Svaltus Edge|Svaltus Edge]] and Bruce's Cargo
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 40 || 1, 2 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 35 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Polavohra.gif|120px|link=Enemies and Bosses#Polavohra|alt=Polavohra]] || '''[[Enemies and Bosses#Polavohra|Polavohra]]''' || 4 || 1, 2 ||  || [[Enemy Drops#Polavohra|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 3 || 3 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 16 || 186 || 129 || 41 || 52 || 46 || 21
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 16 || 266 || 154 || 52 || 87 || 58 || 36
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 19 || 1,064 || 236 || 48 || 65 || 52 || 220
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 25 || 1,824 || 296 || 76 || 96 || 200 || 292
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 31 || 400 || 222 || 72 || 85 || 76 || 63
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 31 || 572 || 267 || 90 || 142 || 95 || 105
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 34 || 2,170 || 386 || 78 || 103 || 82 || 500
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 40 || 3,443 || 447 || 114 || 141 || 295 || 731
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 46 || 675 || 313 || 102 || 117 || 104 || 131
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 46 || 966 || 376 || 128 || 196 || 131 || 219
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 49 || 3,570 || 530 || 108 || 137 || 109 || 980
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 55 || 5,457 || 590 || 150 || 178 || 372 || 1,449
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 66 || 1,260 || 438 || 144 || 153 || 136 || 280
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 66 || 1,800 || 526 || 180 || 256 || 171 || 467
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 69 || 6,566 || 730 || 148 || 177 || 141 || 2,024
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 75 || 9,600 || 780 || 200 || 226 || 472 || 2,528
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 96 || 2,007 || 559 || 182 || 213 || 189 || 579
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 96 || 2,870 || 671 || 228 || 355 || 237 || 966
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 99 || 10,202 || 908 || 185 || 246 || 196 || 4,204
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 105 || 14,422 || 937 || 240 || 316 || 660 || 6,101
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+24 boxes, 4 keys.
+
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Badira|Badira]]
+# 7 [[Enemies and Bosses#Badira|Badira]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Badira|Badira]], then 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+# 3 [[Enemies and Bosses#Badira|Badira]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+
+=== Block 2 ===
+31 boxes, 3 keys.
+
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]], then 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 7 [[Enemies and Bosses#Badira|Badira]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Polavohra|Polavohra]]
+
+=== Block 3 ===
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]], then 2 [[Enemies and Bosses#Svaltus|Svaltus]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 10% ||  ||  ||  || 
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 10% || 10% ||  || 
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 10% || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 7.2% ||  ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 5.2% || 5.2% ||  || 
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 4% || 
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 4%
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.04% || 3.04% ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.04% || 3.04% ||  || 
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 7.5%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3% || 2.4% || 1.8% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.5% || 1.8% || 2.1% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.6% || 0.9% || 1.2% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 16% || 16% || 16% || 16% || 17%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12% || 12% || 12% || 12% || 12.75%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12% || 12% || 12% || 12% || 12.75%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.5% || 4.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.5% || 4.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.32% || 1.12% || 1.12% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 0.84% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 0.99% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (100 to 4,580)''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (100 to 4,580)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Svaltus|Svaltus]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Sleeping Warriors (Free)]], [[Sleeping Warriors 2]], [[Sleeping Warriors 3]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

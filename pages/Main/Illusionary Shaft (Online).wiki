@@ -1,0 +1,190 @@
+{{Nav}}
+{{Banner|1=A mission in Illusionary Shaft. Creatures from level 20 to 125.|colour=parum}}
+''A strange vanishing mine has been seen in various parts of Parum since Rykros was discovered. It emits strong nano transitor signals, but remains a mystery.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Illusionary Shaft<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Foran Waterfall, Old Rozenom City, [[Shops#Clad 6|Clad 6]] Control Room<br>'''Ends in:''' Holtes City Flyer Base<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 63<br>'''Boxes:''' 22<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 80 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 125 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 45 || 1, 2, 3 ||  || [[Enemy Drops#Ollaka|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 18 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 125 || 2,668 || 867 || 266 || 495 || 330 || 3,826
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 125 || 2,668 || 867 || 266 || 495 || 330 || 3,826
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+9 boxes.
+
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 5 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Ollaka|Ollaka]]
+
+=== Block 2 ===
+12 boxes.
+
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Ollaka|Ollaka]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+=== Block 3 ===
+1 box.
+
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 2% || 2.4%
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 2% || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sendillan|Sendillan]] || 18% || 18% || 18% || 18%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sendillan|Sendillan]] || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sendillan|Sendillan]] || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.68% || 1.8% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.68% || 1.8% || 1.68%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 0.88% || 1.12% || 1.2% || 1.12%
+|-
+| '''Meseta (350 to 2,314)''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

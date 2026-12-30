@@ -1,0 +1,757 @@
+{{Nav}}
+{{Banner|1=A mission in Castle. Creatures from level 24 to 200.|colour=neudaiz}}
+''The Great Light Festival held on Neudaiz celebrates Yaoroz' coming. It is said that those who best the divine being in combat will be granted immeasurable fortune. Take on Yaoroz' challenge and prove''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Castle<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 48<br>'''Boxes:''' 14<br>'''Keys:''' 1<br>'''Boss:''' Infinity's boss 34 (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bunari type-Koh3.gif|120px|link=Enemies and Bosses#Bunari type-Koh3|alt=Bunari type-Koh3]] || '''[[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Bunari type-Koh3|What it drops]]
+|-
+| [[File:Enemy Gorangaran.gif|120px|link=Enemies and Bosses#Gorangaran|alt=Gorangaran]] || '''[[Enemies and Bosses#Gorangaran|Gorangaran]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 || [[Enemy Drops#Gorangaran|What it drops]]
+|-
+| [[File:Enemy Indi Belra.gif|120px|link=Enemies and Bosses#Indi Belra|alt=Indi Belra]] || '''[[Enemies and Bosses#Indi Belra|Indi Belra]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 2 || [[Enemy Drops#Indi Belra|What it drops]]
+|-
+| [[File:Enemy Sinow Beat.gif|120px|link=Enemies and Bosses#Sinow Beat|alt=Sinow Beat]] || '''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 30 || 1, 2 || [[Enemy Drops#Sinow Beat|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 24 || 209 || 149 || 72 || 61 || 78 || 45
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 24 || 1,516 || 237 || 52 || 78 || 81 || 277
+|-
+| [[Enemies and Bosses#Indi Belra|Indi Belra]] || 24 || 1,756 || 379 || 100 || 85 || 58 || 257
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 24 || 351 || 263 || 93 || 117 || 78 || 132
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 29 || 6,825 || 364 || 150 || 126 || 94 || 1,840
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 70 || 678 || 389 || 190 || 141 || 179 || 359
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 70 || 4,931 || 618 || 139 || 180 || 187 || 2,185
+|-
+| [[Enemies and Bosses#Indi Belra|Indi Belra]] || 70 || 5,711 || 988 || 266 || 196 || 134 || 2,024
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 70 || 1,143 || 686 || 247 || 268 || 179 || 1,038
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 75 || 19,750 || 845 || 350 || 264 || 198 || 11,760
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 120 || 1,108 || 529 || 258 || 246 || 311 || 2,113
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 120 || 8,044 || 841 || 189 || 314 || 326 || 12,854
+|-
+| [[Enemies and Bosses#Indi Belra|Indi Belra]] || 120 || 9,316 || 1,345 || 361 || 342 || 233 || 11,906
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 120 || 1,866 || 934 || 335 || 466 || 311 || 6,106
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 125 || 31,615 || 1,127 || 465 || 462 || 346 || 76,520
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 170 || 1,934 || 693 || 338 || 347 || 439 || 8,764
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 170 || 14,042 || 1,101 || 247 || 443 || 460 || 53,304
+|-
+| [[Enemies and Bosses#Indi Belra|Indi Belra]] || 170 || 16,262 || 1,761 || 473 || 482 || 329 || 49,374
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 170 || 3,256 || 1,223 || 439 || 658 || 439 || 25,320
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 175 || 54,794 || 1,465 || 605 || 628 || 471 || 282,480
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 200 || 2,665 || 763 || 372 || 404 || 511 || 43,301
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 200 || 19,335 || 1,212 || 272 || 516 || 536 || 263,358
+|-
+| [[Enemies and Bosses#Indi Belra|Indi Belra]] || 200 || 22,390 || 1,939 || 520 || 562 || 383 || 243,937
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 200 || 4,485 || 1,346 || 483 || 766 || 511 || 125,096
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 200 || 73,705 || 1,575 || 651 || 715 || 536 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+5 boxes.
+
+# 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 2 [[Enemies and Bosses#Sinow Beat|Sinow Beat]] and 2 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]
+# 1 [[Enemies and Bosses#Gorangaran|Gorangaran]] and 2 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]
+# 1 [[Enemies and Bosses#Sinow Beat|Sinow Beat]] and 2 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], then 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+# 4 [[Enemies and Bosses#Sinow Beat|Sinow Beat]] and 2 [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]
+
+=== Block 2: Sector 2 ===
+9 boxes, 1 key.
+
+# 4 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 1 [[Enemies and Bosses#Indi Belra|Indi Belra]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 2 [[Enemies and Bosses#Indi Belra|Indi Belra]]
+# 1 [[Enemies and Bosses#Indi Belra|Indi Belra]] and 2 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 2 [[Enemies and Bosses#Indi Belra|Indi Belra]]
+# 5 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 15% ||  ||  || 
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 0.9% || 1.06% || 1.19% || 1.36% || 2.04%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 17.5% || 20% || 30%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 1.46% || 2.55% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 0.58% || 1.7% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 2.92% || 0.57% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 56.55% || 44.12% || 32.43% || 32.02% || 30.36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 1.75% || 1.7% || 1.65% || 1.6% || 1.4%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.15% || 1.15% || 1.15% || 1.15% || 1.15%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.31% || 8.82% || 6.49% || 6.4% || 6.07%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 9.6% || 9.42% || 9.07% || 9.07% || 9.07%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.91% || 0.91% || 0.91% || 0.91% || 0.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 7.08% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 1.42% || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 1.46% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 1.17% || 1.13% || 1.1% || 1.07% || 0.93%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.07% || 1.07% || 1.07% || 1.07% || 1.07%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.56% || 0.56% || 0.56% || 0.56% || 0.56%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 0.88% || 0.85% || 0.82% || 0.8% || 0.7%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.51% || 0.51% || 0.51% || 0.51% || 0.51%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.01% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.01% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.01% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.01% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.01% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.01% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  || 0.09% || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.04% ||  ||  || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  || 0.03% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (174 to 9,389)''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (174 to 9,389)''' || [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (174 to 9,389)''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (174 to 9,389)''' || [[Enemies and Bosses#Indi Belra|Indi Belra]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

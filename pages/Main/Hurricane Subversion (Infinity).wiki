@@ -1,0 +1,820 @@
+{{Nav}}
+{{Banner|1=A mission in Denes RELICS Site. Creatures from level 12 to 200.|colour=parum}}
+''We've received notice that the Stateria Dyla Bravas is wreaking havoc in a historical RELICS site. Head to the site and take it out before it does irreparable damage!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Denes RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 58<br>'''Boxes:''' 22<br>'''Boss:''' Dyla Bravas (played by [[Enemies and Bosses#De Ragan|De Ragan]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 12 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bora Vrima.gif|120px|link=Enemies and Bosses#Bora Vrima|alt=Bora Vrima]] || '''[[Enemies and Bosses#Bora Vrima|Bora Vrima]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 3 ||  || [[Enemy Drops#Bora Vrima|What it drops]]
+|-
+| [[File:Enemy Flamblume.gif|120px|link=Enemies and Bosses#Flamblume|alt=Flamblume]] || '''[[Enemies and Bosses#Flamblume|Flamblume]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 12 || 1, 3 ||  || [[Enemy Drops#Flamblume|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 2 ||  || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 2 || 3 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+| [[File:Enemy Tavaras.gif|120px|link=Enemies and Bosses#Tavaras|alt=Tavaras]] || '''[[Enemies and Bosses#Tavaras|Tavaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 1 ||  || [[Enemy Drops#Tavaras|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 18 || 1, 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Vahra|What it drops]]
+|-
+| [[File:Enemy Valgatas.gif|120px|link=Enemies and Bosses#Valgatas|alt=Valgatas]] || '''[[Enemies and Bosses#Valgatas|Valgatas]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 9 || 2 ||  || [[Enemy Drops#Valgatas|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 12 || 920 || 214 || 52 || 48 || 57 || 94
+|-
+| [[Enemies and Bosses#Flamblume|Flamblume]] || 12 || 231 || 147 || 42 || 72 || 24 || 21
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 12 || 1,070 || 236 || 42 || 48 || 48 || 87
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 12 || 1,027 || 166 || 42 || 57 || 120 || 98
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 12 || 152 || 87 || 41 || 36 || 48 || 15
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 12 || 214 || 139 || 42 || 72 || 48 || 23
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 12 || 214 || 139 || 39 || 72 || 24 || 27
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 17 || 5,560 || 216 || 54 || 60 || 30 || 1,260
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 50 || 3,718 || 691 || 173 || 141 || 166 || 1,042
+|-
+| [[Enemies and Bosses#Flamblume|Flamblume]] || 50 || 936 || 475 || 138 || 208 || 69 || 241
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 50 || 4,325 || 763 || 138 || 140 || 139 || 965
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 50 || 4,151 || 538 || 138 || 166 || 347 || 1,092
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 50 || 617 || 282 || 135 || 105 || 139 || 175
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 50 || 865 || 449 || 131 || 210 || 69 || 304
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 55 || 18,950 || 590 || 150 || 149 || 74 || 10,110
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 100 || 7,558 || 1,172 || 293 || 253 || 298 || 4,441
+|-
+| [[Enemies and Bosses#Flamblume|Flamblume]] || 100 || 1,903 || 806 || 234 || 373 || 124 || 1,030
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 100 || 8,790 || 1,293 || 234 || 251 || 249 || 4,111
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 100 || 8,437 || 913 || 234 || 298 || 622 || 4,652
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 100 || 1,255 || 479 || 229 || 189 || 249 || 749
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 100 || 1,758 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 100 || 1,758 || 761 || 222 || 377 || 124 || 1,298
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 105 || 36,060 || 937 || 240 || 264 || 132 || 42,570
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 150 || 13,192 || 1,536 || 383 || 406 || 478 || 33,868
+|-
+| [[Enemies and Bosses#Flamblume|Flamblume]] || 150 || 3,322 || 1,056 || 306 || 598 || 199 || 7,857
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 150 || 15,340 || 1,694 || 306 || 402 || 399 || 31,350
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 150 || 14,726 || 1,196 || 306 || 478 || 997 || 35,475
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 150 || 2,190 || 627 || 299 || 303 || 399 || 5,711
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 150 || 3,068 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 150 || 3,068 || 997 || 290 || 604 || 199 || 9,900
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 155 || 62,960 || 1,227 || 314 || 409 || 204 || 277,440
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 200 || 20,057 || 1,867 || 466 || 521 || 613 || 256,778
+|-
+| [[Enemies and Bosses#Flamblume|Flamblume]] || 200 || 5,052 || 1,283 || 372 || 766 || 255 || 59,570
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 200 || 23,325 || 2,060 || 372 || 516 || 511 || 237,682
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 200 || 22,390 || 1,454 || 372 || 613 || 1,277 || 268,956
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 200 || 3,330 || 763 || 364 || 388 || 511 || 43,301
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 200 || 4,665 || 1,212 || 353 || 774 || 255 || 75,057
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 4 [[Enemies and Bosses#Tavaras|Tavaras]] and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Flamblume|Flamblume]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]] and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Flamblume|Flamblume]]
+
+=== Block 2: Sector 2 ===
+6 boxes.
+
+# 5 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 5 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 3 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Svaltia|Svaltia]]
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Flamblume|Flamblume]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Bora Vrima|Bora Vrima]] and 2 [[Enemies and Bosses#Flamblume|Flamblume]]
+# 1 [[Enemies and Bosses#Bora Vrima|Bora Vrima]] and 2 [[Enemies and Bosses#Flamblume|Flamblume]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 2 [[Enemies and Bosses#Flamblume|Flamblume]] and 2 [[Enemies and Bosses#Bora Vrima|Bora Vrima]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 17.5% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 2.27% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 1.42% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.92% || 1.13% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 67.86% || 52.94% || 38.92% || 38.42% || 36.43%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.02% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Flamblume|Flamblume]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 0.03% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.06% || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Flamblume|Flamblume]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (85 to 9,389)''' || [[Enemies and Bosses#Bora Vrima|Bora Vrima]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (85 to 9,389)''' || [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (85 to 9,389)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (85 to 9,389)''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Duel in the Ruins (Infinity)]], [[The Dual Sentinel (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

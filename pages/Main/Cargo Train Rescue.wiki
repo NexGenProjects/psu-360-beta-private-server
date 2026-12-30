@@ -1,0 +1,283 @@
+{{Nav}}
+{{Banner|1=A mission in Aboard the cargo train. Creatures from level 20 to 100.|colour=parum}}
+''There is a request for assistance from a cargo train that is under attack by rogues.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Aboard the cargo train<br>'''Start:''' [[Mission Counters|Holtes City Linear Train Platform]], or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 32<br>'''Boxes:''' 37<br>'''Keys:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''6:30'''</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 100% || 100% || 100% || 2,500 / 70 || 1,300 / 40 || 1,000 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 125% || 125% || 100% || 2,500 / 70 || 1,300 / 40 || 1,000 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 150% || 150% || 100% || 2,500 / 70 || 1,300 / 40 || 1,000 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 70 || 200% || 200% || 100% || 2,500 / 70 || 1,300 / 40 || 1,000 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 100 || 250% || 250% || 100% || 2,500 / 70 || 1,300 / 40 || 1,000 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> Military PPT Shuttle
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy DG.gif|120px|link=Enemies and Bosses#DG|alt=DG]] || '''[[Enemies and Bosses#DG|DG]]''' || 4 || 1, 2, 3 || [[Enemy Drops#DG|What it drops]]
+|-
+| [[File:Enemy Gohma Dilla.gif|120px|link=Enemies and Bosses#Gohma Dilla|alt=Gohma Dilla]] || '''[[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]''' || 8 || 1 || [[Enemy Drops#Gohma Dilla|What it drops]]
+|-
+| [[File:Enemy Rogue (female).gif|120px|link=Enemies and Bosses#Rogue (female)|alt=Rogue (female)]] || '''[[Enemies and Bosses#Rogue (female)|Rogue (female)]]''' || 10 || 2, 3 || [[Enemy Drops#Rogue (female)|What it drops]]
+|-
+| [[File:Enemy Rogue (male).gif|120px|link=Enemies and Bosses#Rogue (male)|alt=Rogue (male)]] || '''[[Enemies and Bosses#Rogue (male)|Rogue (male)]]''' || 10 || 2, 3 || [[Enemy Drops#Rogue (male)|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 21 || 656 || 319 || 64 || 70 || 70 || 270
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 21 || 328 || 213 || 64 || 56 || 63 || 94
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 21 || 590 || 340 || 64 || 56 || 70 || 63
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 21 || 492 || 213 || 64 || 105 || 70 || 63
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 36 || 1,305 || 508 || 104 || 108 || 108 || 597
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 36 || 652 || 339 || 104 || 86 || 97 || 208
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 36 || 1,173 || 542 || 104 || 86 || 108 || 139
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 36 || 978 || 339 || 104 || 162 || 108 || 139
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 51 || 2,112 || 685 || 140 || 141 || 141 || 1,135
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 51 || 1,056 || 457 || 140 || 112 || 126 || 396
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 51 || 1,900 || 731 || 140 || 112 || 141 || 264
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 51 || 1,584 || 457 || 140 || 211 || 141 || 264
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 71 || 3,848 || 937 || 192 || 181 || 181 || 2,291
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 71 || 1,924 || 625 || 192 || 144 || 162 || 799
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 71 || 3,462 || 1,000 || 192 || 144 || 181 || 533
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 71 || 2,886 || 625 || 192 || 271 || 181 || 533
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 101 || 5,890 || 1,147 || 234 || 252 || 252 || 4,914
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 101 || 2,945 || 765 || 234 || 201 || 226 || 1,714
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 101 || 5,300 || 1,224 || 234 || 201 || 252 || 1,143
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 101 || 4,417 || 765 || 234 || 378 || 252 || 1,143
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Forward Cars ===
+19 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#DG|DG]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#DG|DG]]
+
+=== Block 2: Middle Cars ===
+12 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Rogue (male)|Rogue (male)]]
+# 1 [[Enemies and Bosses#DG|DG]] and 2 [[Enemies and Bosses#Rogue (female)|Rogue (female)]]
+# 3 [[Enemies and Bosses#Rogue (male)|Rogue (male)]]
+# 1 [[Enemies and Bosses#Rogue (male)|Rogue (male)]] and 2 [[Enemies and Bosses#Rogue (female)|Rogue (female)]]
+
+=== Block 3: Rear Cars ===
+6 boxes.
+
+# 1 [[Enemies and Bosses#Rogue (male)|Rogue (male)]] and 2 [[Enemies and Bosses#Rogue (female)|Rogue (female)]]
+# 2 [[Enemies and Bosses#Rogue (male)|Rogue (male)]]
+# 2 [[Enemies and Bosses#Rogue (female)|Rogue (female)]]
+# 1 [[Enemies and Bosses#DG|DG]] and 2 [[Enemies and Bosses#Rogue (female)|Rogue (female)]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Aldaga Steg|Aldaga Steg]]''' || [[Enemies and Bosses#DG|DG]] || 7.2% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]''' || [[Enemies and Bosses#DG|DG]] ||  || 5.2% ||  ||  || 
+|-
+| '''[[Handguns#B'duki Be|B'duki Be]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 2.4% || 2.4% || 4.8%
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 4.8%
+|-
+| '''[[Machineguns#Magga S'bina|Magga S'bina]]''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 4% || 4% || 
+|-
+| '''[[Handguns#B'duki Had|B'duki Had]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Sabers#Sevara|Sevara]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Sabers#Seva Sata|Seva Sata]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Sabers#Seva Drada|Seva Drada]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 2.4% || 2.4% || 
+|-
+| '''[[Synthesis Boards#Muktrand|[B] Muktrand]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 3% || 2.4% || 1.2% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 1.5% || 1.8% || 2.4% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.6% || 0.9% || 1.5% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 4.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 4.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  || 1.5% || 7.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 6%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 1.5% || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 2.64% || 2.98% || 3.36% || 3.36% || 1.92%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 2.64% || 2.98% || 3.36% || 3.36% || 2.4%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.32% || 1.12% || 1.6% || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.24% || 0.84% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.24% || 0.84% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 0.88% || 0.99% || 1.12% || 1.12% || 0.64%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.88% || 0.99% || 1.12% || 1.12% || 0.8%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 0.88% || 0.99% || 1.12% || 1.12% || 0.64%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.88% || 0.99% || 1.12% || 1.12% || 0.8%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (250 to 5,229)''' || [[Enemies and Bosses#DG|DG]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (250 to 5,229)''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (250 to 5,229)''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 22% || 22% || 22% || 22% || 22%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

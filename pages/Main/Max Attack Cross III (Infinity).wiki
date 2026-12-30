@@ -1,0 +1,973 @@
+{{Nav}}
+{{Banner|1=A mission in RELICS Site. Creatures from level 15 to 200.|colour=colony}}
+''The research's goin' well, but the local fauna is a pain. Seems like the Ark defense's gotten wind of us, so it's gonna be even more dangerous from here on. Watch yer back. Client: Kraz Muehler''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 5<br>'''Creatures in one run:''' 65<br>'''Boxes:''' 31<br>'''Keys:''' 7<br>'''Boss:''' Infinity's boss 17 (played by [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 190 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delnadian.gif|120px|link=Enemies and Bosses#Delnadian|alt=Delnadian]] || '''[[Enemies and Bosses#Delnadian|Delnadian]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 4 ||  || [[Enemy Drops#Delnadian|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 10 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gaozoran.gif|120px|link=Enemies and Bosses#Gaozoran|alt=Gaozoran]] || '''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || 7 || 3 ||  || [[Enemy Drops#Gaozoran|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 18 || 2, 3 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 16 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 ||  || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 2 || 1 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+|  || '''[[Enemies and Bosses#Vivienne|Vivienne]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 4 ||  || [[Enemy Drops#Vivienne|What it drops]]
+|-
+| [[File:Enemy Zoldillan.gif|120px|link=Enemies and Bosses#Zoldillan|alt=Zoldillan]] || '''[[Enemies and Bosses#Zoldillan|Zoldillan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 3 ||  || [[Enemy Drops#Zoldillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 15 || 504 || 244 || 30 || 66 || 82 || 155
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 15 || 579 || 154 || 50 || 55 || 52 || 77
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 15 || 176 || 122 || 40 || 49 || 44 || 18
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 15 || 1,260 || 277 || 50 || 55 || 55 || 117
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 15 || 1,209 || 195 || 50 || 66 || 137 || 133
+|-
+| [[Enemies and Bosses#Vivienne|Vivienne]] || 15 || 3,024 || 298 || 66 || 44 || 54 || 43
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 15 || 1,209 || 211 || 50 || 66 || 49 || 117
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 20 || 4,750 || 245 || 160 || 80 || 80 || 19,720
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 50 || 1,730 || 673 || 82 || 166 || 208 || 1,270
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 50 || 1,988 || 426 || 138 || 139 || 132 || 635
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 50 || 605 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 50 || 4,325 || 763 || 138 || 140 || 139 || 965
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 50 || 4,151 || 538 || 138 || 166 || 347 || 1,092
+|-
+| [[Enemies and Bosses#Vivienne|Vivienne]] || 50 || 10,380 || 821 || 183 || 111 || 137 || 355
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 50 || 4,151 || 583 || 138 || 166 || 125 || 965
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 55 || 11,187 || 595 || 300 || 185 || 185 || 19,720
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 115 || 3,786 || 1,230 || 151 || 352 || 441 || 11,930
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 115 || 4,353 || 779 || 252 || 294 || 279 || 5,965
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 115 || 9,465 || 1,394 || 252 || 296 || 294 || 9,066
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 115 || 9,085 || 984 || 252 || 352 || 735 || 10,259
+|-
+| [[Enemies and Bosses#Vivienne|Vivienne]] || 115 || 22,716 || 1,499 || 335 || 235 || 291 || 3,340
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 115 || 9,085 || 1,066 || 252 || 352 || 264 || 9,066
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 120 || 25,125 || 1,245 || 560 || 380 || 380 || 19,720
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 190 || 7,320 || 1,783 || 219 || 577 || 721 || 143,250
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 190 || 3,660 || 1,189 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 190 || 8,418 || 1,129 || 366 || 481 || 456 || 71,625
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 190 || 3,660 || 1,189 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 190 || 2,562 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 190 || 18,300 || 2,021 || 366 || 485 || 481 || 108,870
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 190 || 17,568 || 1,426 || 366 || 577 || 1,202 || 123,195
+|-
+| [[Enemies and Bosses#Vivienne|Vivienne]] || 190 || 43,920 || 2,174 || 487 || 384 || 476 || 40,110
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 190 || 17,568 || 1,545 || 366 || 577 || 432 || 108,870
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 195 || 51,500 || 1,995 || 860 || 605 || 605 || 19,720
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 200 || 9,330 || 1,818 || 223 || 613 || 766 || 312,740
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 200 || 10,727 || 1,151 || 372 || 511 || 485 || 156,370
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 200 || 23,325 || 2,060 || 372 || 516 || 511 || 237,682
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 200 || 22,390 || 1,454 || 372 || 613 || 1,277 || 268,956
+|-
+| [[Enemies and Bosses#Vivienne|Vivienne]] || 200 || 55,980 || 2,216 || 495 || 408 || 505 || 87,567
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 200 || 22,390 || 1,575 || 372 || 613 || 459 || 237,682
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 200 || 65,875 || 2,045 || 880 || 620 || 620 || 19,720
+|}
+</div>
+
+== Block by block ==
+=== Block 1: RELICS site: Sector 1 ===
+10 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]], then 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 2 [[Enemies and Bosses#Svaltia|Svaltia]]
+
+=== Block 2: Manifested Space - Rykros: Sector 1 ===
+2 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 3: Manifested Space - Rykros: Sector 2 ===
+13 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 1 [[Enemies and Bosses#Zoldillan|Zoldillan]]
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 2 [[Enemies and Bosses#Zoldillan|Zoldillan]]
+
+=== Block 4: Manifested Space - ???? ===
+6 boxes.
+
+# 1 [[Enemies and Bosses#Vivienne|Vivienne]] and 2 [[Enemies and Bosses#Delnadian|Delnadian]], then 2 [[Enemies and Bosses#Vivienne|Vivienne]]
+
+=== Block 5: Manifested Space - Rykros Core ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 36.75% || 42% || 61.36%
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 3% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Dark Wing|Dark Wing]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 17.5% || 10.5% || 17.15% || 19.6% || 28.64%
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 3.44% || 3.27% || 2.81% || 3.21% || 4.82%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 1.68% || 1.68% || 1.92% || 2.88%
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 1.65% || 1.57% || 1.35% || 1.54% || 2.31%
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 0.56% || 0.66% || 0.74% || 0.85% || 1.27%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 0.56% || 0.66% || 0.74% || 0.85% || 1.27%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.1% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 17.5% || 20% || 30%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.85% || 21.57% || 29.34% || 29.15% || 28.35%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 2.27% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.4% || 0.5% || 0.45% || 0.45%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.78% || 14.67% || 14.57% || 14.18%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 1.42% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.1% || 0.25% || 0.35% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.92% || 1.13% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.5% || 0.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.88% || 9.78% || 9.71% || 9.45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.4% || 0.4% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 43.53% || 34.17% || 25.15% || 24.98% || 24.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.25% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 17.41% || 13.67% || 10.06% || 9.99% || 9.72%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.6% || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.21% || 9.69% || 9.32% || 9.32% || 9.32%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 1.25% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 1.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 1% || 0.75% || 0.75%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.75% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.75% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.75% || 0.75% || 0.75%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.02% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.25% || 0.5% || 0.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.5% || 0.5% || 0.5%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.25% || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Vivienne|Vivienne]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.32% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.24% ||  ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 0.06%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  || 0.03% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.05% || 0.06%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.05% || 0.06%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.03% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  || 0.03% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  || 0.04% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  || 0.03% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.03% || 0.02% || 0.02% || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  || 0.07% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 0.1%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.04% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.07% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.07% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.05% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.04%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.05%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.04% ||  ||  || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vivienne|Vivienne]] ||  ||  ||  || 0.05% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.05% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.05% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (80 to 12,259)''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (80 to 12,259)''' || [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (80 to 12,259)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (80 to 12,259)''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Max Attack Cross I (Infinity)]], [[Max Attack Cross II (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

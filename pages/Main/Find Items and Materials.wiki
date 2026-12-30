@@ -1,0 +1,211 @@
+{{Nav}}
+{{Banner|1=Medicine, traps, food and materials that drop. Each row shows up to three missions with the best chance, for boxes and for creatures.|colour=hot}}
+
+The letters are the ranks with that chance. How to read the numbers: [[Drops#How drops work|How drops work]].
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Item !! Kind !! Best boxes !! Best creatures
+|-
+| <span id="Dimate"></span>'''Dimate''' || Consumable || [[Beach Bum Beast]] (S/S2) 30%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 30%<br>[[Beach Bum Beast 2]] (S/S2) 30% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], A) 3%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], B/A/S) 3%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], A/S) 3%
+|-
+| <span id="Monomate"></span>'''Monomate''' || Consumable || [[Absolute Zero]] (C/B/A/S/S2) 90%<br>[[Annihilation]] (C/B/A/S/S2) 90%<br>[[Burning Plains]] (C/B/A/S/S2) 90% || [[Plains Overlord]] ([[Enemies and Bosses#Distova|Distova]], B/A/S/S2) 95%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 4.48%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 3.88%
+|-
+| <span id="Moon_Atomizer_X"></span>'''Moon Atomizer X''' || Consumable || [[Absolute Zero]] (C/B/A/S/S2) 25%<br>[[Annihilation]] (C/B/A/S/S2) 25%<br>[[Burning Plains]] (C/B/A/S/S2) 25% || 
+|-
+| <span id="Photon_Charge"></span>'''Photon Charge''' || Consumable || [[Absolute Zero]] (C/B/A/S/S2) 100%<br>[[Annihilation]] (C/B/A/S/S2) 100%<br>[[Burning Plains]] (C/B/A/S/S2) 100% || [[Distant Dream]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], A) 6%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C) 6%<br>[[Electronic Brain (Free)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C/B) 5.6%
+|-
+| <span id="Scape_Doll"></span>'''Scape Doll''' || Consumable || [[Absolute Zero]] (C/B/A/S/S2) 15%<br>[[Annihilation]] (C/B/A/S/S2) 15%<br>[[Burning Plains]] (C/B/A/S/S2) 15% || 
+|-
+| <span id="Sol_Atomizer"></span>'''Sol Atomizer''' || Consumable || [[Absolute Zero (Packs)]] (C/B/A/S/S2) 80%<br>[[Absolute Zero (Ultimate)]] (C/B/A/S) 80%<br>[[Dark Satellite (Free)]] (C/B/A/S) 80% || [[Plains Overlord]] ([[Enemies and Bosses#Distova|Distova]], C/B/A/S/S2) 2.4%<br>[[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C/B/A/S/S2) 2.4%<br>[[Mad Creatures]] ([[Enemies and Bosses#Distova|Distova]], C/B/A/S/S2) 2.4%
+|-
+| <span id="Star_Atomizer"></span>'''Star Atomizer''' || Consumable || [[Absolute Zero]] (C/B/A/S/S2) 60%<br>[[Annihilation]] (C/B/A/S/S2) 60%<br>[[Burning Plains]] (C/B/A/S/S2) 60% || 
+|-
+| <span id="Trimate"></span>'''Trimate''' || Consumable || [[Beach Bum Beast]] (S/S2) 20%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 20%<br>[[Beach Bum Beast 2]] (S/S2) 20% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], S/S2) 2.4%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 2.4%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 2.4%
+|-
+| <span id="Acenaline"></span>'''Acenaline''' || Material ||  || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], C) 6%<br>[[Fight For Food]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 6%<br>[[Fight for Food (Network)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 6%
+|-
+| <span id="Altim_Crim"></span>'''Altim Crim''' || Material ||  || [[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C/B/A/S/S2) 10%
+|-
+| <span id="Aporaline"></span>'''Aporaline''' || Material ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], C) 8.4%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Badira|Badira]], C) 8.4%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Badira|Badira]], C) 8.4%
+|-
+| <span id="Ban-photon"></span>'''Ban-photon''' || Material ||  || [[Creature Discomfort]] ([[Enemies and Bosses#Distova|Distova]], C/B/A/S/S2) 1.5%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], C/B/A/S/S2) 1.5%<br>[[Mad Creatures]] ([[Enemies and Bosses#Polty|Polty]], C/B/A/S/S2) 1.5%
+|-
+| <span id="Carlian"></span>'''Carlian''' || Material || [[Castle of Monsters]] (C) 48%<br>[[Castle of Monsters 2]] (C) 48%<br>[[SEED Express (Packs)]] (C) 48% || [[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Polty|Polty]], C) 3.6%<br>[[Burning Plains]] ([[Enemies and Bosses#Polty|Polty]], C) 3.6%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Polty|Polty]], C) 3.6%
+|-
+| <span id="Catilium"></span>'''Catilium''' || Material || [[Bladed Legacy (Packs)]] (S/S2) 40%<br>[[Bladed Legacy 2]] (S/S2) 40%<br>[[Bladed Legacy 3]] (S/S2) 40% || [[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%<br>[[Citadel of Sand 2]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%<br>[[Citadel of Sand 3]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%
+|-
+| <span id="Chicotite"></span>'''Chicotite''' || Material || [[Beach Bum Beast]] (S/S2) 56%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 56%<br>[[Beach Bum Beast 2]] (S/S2) 56% || [[Mad Creatures]] ([[Enemies and Bosses#Distova|Distova]], S2) 2.4%<br>[[Awoken Serpent (Free)]] ([[Enemies and Bosses#Jishagara|Jishagara]], S) 2.4%<br>[[Awoken Serpent 2]] ([[Enemies and Bosses#Jishagara|Jishagara]], S) 2.4%
+|-
+| <span id="Cladorian"></span>'''Cladorian''' || Material || [[Castle of Monsters]] (S/S2) 40%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 40%<br>[[Castle of Monsters 2]] (S/S2) 40% || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B/A/S/S2) 5.04%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B/A/S) 5.04%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], A/S/S2) 5.04%
+|-
+| <span id="Cyral"></span>'''Cyral''' || Material || [[Sinners' Banquet]] (S/S2) 56%<br>[[Sinners' Banquet (Ultimate)]] (B/A/S) 56%<br>[[Sinners' Banquet 2]] (S/S2) 56% || [[Like in a Dream (Infinity)]] ([[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], C) 5.6%<br>[[The Dark God (Infinity)]] ([[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], C) 5.6%<br>[[SEED Express (Packs)]] ([[Enemies and Bosses#Olgohmon|Olgohmon]], C/B) 3.2%
+|-
+| <span id="Di-photon"></span>'''Di-photon''' || Material || [[Awoken Serpent (Infinity)]] (C) 60.98%<br>[[Burning Snow (Infinity)]] (C) 60.98%<br>[[Caves of Ice (Infinity)]] (C) 60.98% || [[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C/B/A/S/S2) 2.1%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C/B/A/S/S2) 2.1%<br>[[Absolute Zero (Ultimate)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C/B/A/S) 2.1%
+|-
+| <span id="Dianaline"></span>'''Dianaline''' || Material ||  || [[Annihilation]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 8.4%<br>[[Evacuation]] ([[Enemies and Bosses#Delsaban|Delsaban]], B) 8.4%<br>[[Fight For Food]] ([[Enemies and Bosses#Delsaban|Delsaban]], A) 8.4%
+|-
+| <span id="El-photon"></span>'''El-photon''' || Material || [[Castle of Monsters]] (C) 61.6%<br>[[Castle of Monsters 2]] (C) 61.6%<br>[[Sinners' Banquet]] (C) 61.6% || [[Machinery Mayhem (Infinity)]] ([[Enemies and Bosses#Finjer G|Finjer G]], C/B/A/S/S2) 6%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C/B/A/S/S2) 6%<br>[[Train Rescue (Infinity)]] ([[Enemies and Bosses#DG|DG]], C/B/A/S/S2) 6%
+|-
+| <span id="Ether_Acid"></span>'''Ether Acid''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 50%<br>[[Awoken Serpent 2]] (C/B/A/S) 50%<br>[[Awoken Serpent 3]] (C/B/A/S) 50% || 
+|-
+| <span id="Gamotite"></span>'''Gamotite''' || Material || [[Beach Bum Beast]] (C) 48%<br>[[Beach Bum Beast 2]] (C) 48%<br>[[Beach Bum Beast 3]] (C) 48% || [[Desert Goliath (Infinity)]] ([[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], C) 3.6%<br>[[Endrum Remnants (Infinity)]] ([[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], C) 3.6%<br>[[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], C) 3.6%
+|-
+| <span id="Giganite"></span>'''Giganite''' || Material || [[Beach Bum Beast]] (B) 56%<br>[[Beach Bum Beast 2]] (B) 56%<br>[[Beach Bum Beast 3]] (B) 56% || [[Desert Goliath (Free)]] ([[Enemies and Bosses#AMF Solda|AMF Solda]], C) 3.04%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#AMF Solda|AMF Solda]], C) 3.04%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#AMF Solda|AMF Solda]], C) 3.04%
+|-
+| <span id="Gra-photon"></span>'''Gra-photon''' || Material ||  || [[Illusionary Shaft (Online)]] ([[Enemies and Bosses#Ollaka|Ollaka]], C/B/A/S) 6%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Begga|Begga]], C/B/A/S/S2) 3.3%<br>[[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], C/B/A/S/S2) 3.3%
+|-
+| <span id="Grinder_Base_A"></span>'''Grinder Base A''' || Material ||  || [[Distant Dream]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], B) 15.2%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], B) 13.32%
+|-
+| <span id="Grinder_Base_B"></span>'''Grinder Base B''' || Material ||  || [[Distant Dream]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C) 18%<br>[[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C) 17.04%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C) 17.04%
+|-
+| <span id="Grinder_Base_C"></span>'''Grinder Base C''' || Material || [[Unsafe Passage]] (C) 1% || 
+|-
+| <span id="Grinder_Base_S"></span>'''Grinder Base S''' || Material ||  || [[Distant Dream]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], S/S2) 12%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], B/A/S/S2) 12%<br>[[Electronic Brain (Free)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C/B) 12%
+|-
+| <span id="Hapotite"></span>'''Hapotite''' || Material || [[Beach Bum Beast]] (S/S2) 40%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 40%<br>[[Beach Bum Beast 2]] (S/S2) 40% || [[Desert Goliath (Free)]] ([[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], A/S) 2.4%<br>[[Desert Goliath (Infinity)]] ([[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], A/S/S2) 2.4%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], A/S) 2.4%
+|-
+| <span id="Harnium"></span>'''Harnium''' || Material || [[Citadel of Sand (Packs)]] (C) 48%<br>[[Citadel of Sand 2]] (C) 48%<br>[[Citadel of Sand 3]] (C) 48% || [[Desert Goliath (Infinity)]] ([[Enemies and Bosses#AMF Assault|AMF Assault]], C) 3.6%<br>[[Distant Dream]] ([[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], C) 3.6%<br>[[Endrum Remnants (Infinity)]] ([[Enemies and Bosses#AMF Assault|AMF Assault]], C) 3.6%
+|-
+| <span id="Hot_Berry"></span>'''Hot Berry''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 25%<br>[[Awoken Serpent 2]] (C/B/A/S) 25%<br>[[Awoken Serpent 3]] (C/B/A/S) 25% || 
+|-
+| <span id="Im-photon"></span>'''Im-photon''' || Material || [[SEED Express (Packs)]] (C) 61.6%<br>[[SEED Express 2]] (C) 61.6%<br>[[SEED Express 3]] (C) 61.6% || [[Illusionary Shaft (Online)]] ([[Enemies and Bosses#Ollaka|Ollaka]], C/B/A/S) 18%<br>[[Machinery Mayhem (Infinity)]] ([[Enemies and Bosses#Finjer G|Finjer G]], C/B/A/S/S2) 6%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C/B/A/S/S2) 6%
+|-
+| <span id="Inverter_Circuit"></span>'''Inverter Circuit''' || Material ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 44.8%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 44.8%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 44.8%
+|-
+| <span id="Junaline"></span>'''Junaline''' || Material ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], A) 6%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S) 6%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S) 6%
+|-
+| <span id="Kerseline"></span>'''Kerseline''' || Material ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], B) 7.5%<br>[[Annihilation]] ([[Enemies and Bosses#Delsaban|Delsaban]], A) 7.5%<br>[[Awoken Serpent (Free)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], A) 7.5%
+|-
+| <span id="Koltova_Gras"></span>'''Koltova Gras''' || Material ||  || [[Plains Overlord]] ([[Enemies and Bosses#Koltova|Koltova]], C) 40%
+|-
+| <span id="Kubara_Wood"></span>'''Kubara Wood''' || Material || [[Electronic Brain (Free)]] (B) 90%<br>[[Electronic Brain 2]] (B) 90%<br>[[Electronic Brain 3]] (B) 90% || 
+|-
+| <span id="Lambda_Acid"></span>'''Lambda Acid''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 30%<br>[[Awoken Serpent 2]] (C/B/A/S) 30%<br>[[Awoken Serpent 3]] (C/B/A/S) 30% || 
+|-
+| <span id="Marseline"></span>'''Marseline''' || Material ||  || [[Beach Bum Beast]] ([[Enemies and Bosses#Badira|Badira]], B) 8.4%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Badira|Badira]], B) 8.4%<br>[[Beach Bum Beast 3]] ([[Enemies and Bosses#Badira|Badira]], B) 8.4%
+|-
+| <span id="Meganite"></span>'''Meganite''' || Material || [[Beach Bum Beast]] (C) 48%<br>[[Beach Bum Beast 2]] (C) 48%<br>[[Beach Bum Beast 3]] (C) 48% || [[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], C) 3.6%<br>[[Distant Dream]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], S/S2) 2.56%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#Go Bajilla|Go Bajilla]], B/A/S/S2) 2.56%
+|-
+| <span id="Megi-photon"></span>'''Megi-photon''' || Material || [[Beach Bum Beast]] (C) 61.6%<br>[[Beach Bum Beast 2]] (C) 61.6%<br>[[Beach Bum Beast 3]] (C) 61.6% || [[Machinery Mayhem (Infinity)]] ([[Enemies and Bosses#Finjer G|Finjer G]], C/B/A/S/S2) 12%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C/B/A/S/S2) 12%<br>[[Train Rescue (Infinity)]] ([[Enemies and Bosses#DG|DG]], C/B/A/S/S2) 12%
+|-
+| <span id="Merculine"></span>'''Merculine''' || Material ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], S/S2) 6%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Badira|Badira]], S2) 6%<br>[[Beach Bum Beast (Ultimate)]] ([[Enemies and Bosses#Badira|Badira]], A/S/S2) 6%
+|-
+| <span id="Metacarbon"></span>'''Metacarbon''' || Material || [[Desert Terror (Free)]] (C) 56%<br>[[Desert Terror 2]] (C) 56%<br>[[Desert Terror 3]] (C) 56% || 
+|-
+| <span id="Metamor_Acid"></span>'''Metamor Acid''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 15%<br>[[Awoken Serpent 2]] (C/B/A/S) 15%<br>[[Awoken Serpent 3]] (C/B/A/S) 15% || 
+|-
+| <span id="Metapolymer"></span>'''Metapolymer''' || Material || [[Citadel of Sand (Packs)]] (S/S2) 40%<br>[[Citadel of Sand 2]] (S/S2) 40%<br>[[Citadel of Sand 3]] (S/S2) 40% || 
+|-
+| <span id="Metaresin"></span>'''Metaresin''' || Material || [[Citadel of Sand (Packs)]] (S/S2) 56%<br>[[Citadel of Sand 2]] (S/S2) 56%<br>[[Citadel of Sand 3]] (S/S2) 56% || 
+|-
+| <span id="Metasilica"></span>'''Metasilica''' || Material || [[Citadel of Sand (Packs)]] (C) 48%<br>[[Citadel of Sand 2]] (C) 48%<br>[[Citadel of Sand 3]] (C) 48% || 
+|-
+| <span id="Mot_Ash"></span>'''Mot Ash''' || Material || [[Mine Defense (Free)]] (B) 56%<br>[[Mine Defense 2]] (B) 56%<br>[[Mine Defense 3]] (B) 56% || 
+|-
+| <span id="Mot_Ebon"></span>'''Mot Ebon''' || Material || [[Snowcap Screamer]] (S/S2) 56%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 56%<br>[[Snowcap Screamer 2]] (S/S2) 56% || 
+|-
+| <span id="Mot_Walna"></span>'''Mot Walna''' || Material || [[Snowcap Screamer]] (S/S2) 40%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 40%<br>[[Snowcap Screamer 2]] (S/S2) 40% || 
+|-
+| <span id="Mot_Wood"></span>'''Mot Wood''' || Material || [[Mine Defense (Free)]] (C) 48%<br>[[Mine Defense 2]] (C) 48%<br>[[Mine Defense 3]] (C) 48% || 
+|-
+| <span id="Nanocarbon"></span>'''Nanocarbon''' || Material || [[Beach Bum Beast]] (B) 56%<br>[[Beach Bum Beast 2]] (B) 56%<br>[[Beach Bum Beast 3]] (B) 56% || 
+|-
+| <span id="Nanopolymer"></span>'''Nanopolymer''' || Material || [[Beach Bum Beast]] (S/S2) 40%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 40%<br>[[Beach Bum Beast 2]] (S/S2) 40% || 
+|-
+| <span id="Nanoresin"></span>'''Nanoresin''' || Material || [[Beach Bum Beast]] (S/S2) 56%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 56%<br>[[Beach Bum Beast 2]] (S/S2) 56% || 
+|-
+| <span id="Nanosilica"></span>'''Nanosilica''' || Material || [[Beach Bum Beast]] (C) 48%<br>[[Beach Bum Beast 2]] (C) 48%<br>[[Beach Bum Beast 3]] (C) 48% || 
+|-
+| <span id="Neptuline"></span>'''Neptuline''' || Material ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], S/S2) 3%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 3%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 3%
+|-
+| <span id="Neu_Ash"></span>'''Neu Ash''' || Material || [[Castle of Monsters]] (B) 56%<br>[[Castle of Monsters 2]] (B) 56%<br>[[Frozen Woods (Packs)]] (B) 56% || 
+|-
+| <span id="Neu_Ebon"></span>'''Neu Ebon''' || Material || [[Castle of Monsters]] (S/S2) 56%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 56%<br>[[Castle of Monsters 2]] (S/S2) 56% || 
+|-
+| <span id="Neu_Walna"></span>'''Neu Walna''' || Material || [[Castle of Monsters]] (S/S2) 40%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 40%<br>[[Castle of Monsters 2]] (S/S2) 40% || 
+|-
+| <span id="Neu_Wood"></span>'''Neu Wood''' || Material || [[Castle of Monsters]] (C) 48%<br>[[Castle of Monsters 2]] (C) 48%<br>[[Frozen Woods (Packs)]] (C) 48% || 
+|-
+| <span id="Omega_Acid"></span>'''Omega Acid''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 20%<br>[[Awoken Serpent 2]] (C/B/A/S) 20%<br>[[Awoken Serpent 3]] (C/B/A/S) 20% || 
+|-
+| <span id="Ortacarbon"></span>'''Ortacarbon''' || Material || [[Burning Plains]] (B/A) 56%<br>[[Sinners' Banquet]] (B) 56%<br>[[Sinners' Banquet 2]] (B) 56% || 
+|-
+| <span id="Ortapolymer"></span>'''Ortapolymer''' || Material || [[Sinners' Banquet]] (S/S2) 40%<br>[[Sinners' Banquet (Ultimate)]] (B/A/S) 40%<br>[[Sinners' Banquet 2]] (S/S2) 40% || 
+|-
+| <span id="Ortaresin"></span>'''Ortaresin''' || Material || [[Sinners' Banquet]] (S/S2) 56%<br>[[Sinners' Banquet (Ultimate)]] (B/A/S) 56%<br>[[Sinners' Banquet 2]] (S/S2) 56% || 
+|-
+| <span id="Ortasilica"></span>'''Ortasilica''' || Material || [[Burning Plains]] (C) 48%<br>[[Sinners' Banquet]] (C) 48%<br>[[Sinners' Banquet 2]] (C) 48% || 
+|-
+| <span id="Par_Ash"></span>'''Par Ash''' || Material || [[Absolute Zero (Packs)]] (B) 56%<br>[[Endrum Remnants (Free)]] (C) 56%<br>[[Endrum Remnants 2]] (C) 56% || 
+|-
+| <span id="Par_Ebon"></span>'''Par Ebon''' || Material || [[Absolute Zero (Packs)]] (S/S2) 56%<br>[[Absolute Zero (Ultimate)]] (B/A/S) 56%<br>[[Endrum Remnants (Free)]] (S) 56% || 
+|-
+| <span id="Par_Walna"></span>'''Par Walna''' || Material || [[Absolute Zero (Packs)]] (S/S2) 40%<br>[[Absolute Zero (Ultimate)]] (B/A/S) 40%<br>[[Endrum Remnants (Free)]] (S) 40% || 
+|-
+| <span id="Par_Wood"></span>'''Par Wood''' || Material || [[Absolute Zero (Packs)]] (C) 48%<br>[[Fight for Food (Network)]] (C) 48%<br>[[Fight for Food 2]] (C) 48% || 
+|-
+| <span id="Peparian"></span>'''Peparian''' || Material || [[Castle of Monsters]] (B) 56%<br>[[Castle of Monsters 2]] (B) 56%<br>[[SEED Express (Packs)]] (B) 56% || [[Burning Plains]] ([[Enemies and Bosses#Polty|Polty]], B/A) 3.04%<br>[[Mad Creatures 2]] ([[Enemies and Bosses#Polty|Polty]], A) 3.04%<br>[[Mad Creatures Route 2 (Online)]] ([[Enemies and Bosses#Polty|Polty]], A) 3.04%
+|-
+| <span id="Petanite"></span>'''Petanite''' || Material || [[Beach Bum Beast]] (S/S2) 40%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 40%<br>[[Beach Bum Beast 2]] (S/S2) 40% || [[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], A/S/S2) 4.08%<br>[[Desert Goliath (Free)]] ([[Enemies and Bosses#AMF Solda|AMF Solda]], A/S) 2.4%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#AMF Solda|AMF Solda]], A/S) 2.4%
+|-
+| <span id="Photon"></span>'''Photon''' || Material || [[Machinery Mayhem (Infinity)]] (C) 47.74%<br>[[Train Rescue (Infinity)]] (C) 47.74%<br>[[Citadel of Sand (Packs)]] (C/B/A/S/S2) 20% || [[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C/B/A/S/S2) 10%<br>[[Machinery Mayhem (Infinity)]] ([[Enemies and Bosses#Finjer G|Finjer G]], C/B/A/S/S2) 6%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C/B/A/S/S2) 6%
+|-
+| <span id="Ray-photon"></span>'''Ray-photon''' || Material || [[Awoken Serpent (Free)]] (C) 57.75%<br>[[Awoken Serpent 2]] (C) 57.75%<br>[[Awoken Serpent 3]] (C) 57.75% || [[Awoken Serpent (Free)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C/B/A/S) 2.7%<br>[[Awoken Serpent 2]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C/B/A/S) 2.7%<br>[[Awoken Serpent 3]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C/B/A/S) 2.7%
+|-
+| <span id="Slaterian"></span>'''Slaterian''' || Material || [[Castle of Monsters]] (S/S2) 56%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 56%<br>[[Castle of Monsters 2]] (S/S2) 56% || [[Mad Creatures]] ([[Enemies and Bosses#Polty|Polty]], S) 2.4%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Polty|Polty]], B) 2.4%<br>[[Burning Plains]] ([[Enemies and Bosses#Polty|Polty]], S) 2.4%
+|-
+| <span id="Soldonium"></span>'''Soldonium''' || Material || [[Bladed Legacy (Packs)]] (C) 56%<br>[[Bladed Legacy 2]] (C) 56%<br>[[Bladed Legacy 3]] (C) 56% || [[Plains Overlord]] ([[Enemies and Bosses#Vahra|Vahra]], C/B/A/S/S2) 6.4%<br>[[Mad Creatures]] ([[Enemies and Bosses#Vahra|Vahra]], C/B/A/S/S2) 6.4%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Vahra|Vahra]], C/B) 6.4%
+|-
+| <span id="Soural"></span>'''Soural''' || Material || [[Rainbow Beast (Free)]] (C) 48%<br>[[Rainbow Beast 2]] (C) 48%<br>[[Rainbow Beast 3]] (C) 48% || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], A/S/S2) 2.56%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], A/S/S2) 2.56%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], A/S/S2) 2.56%
+|-
+| <span id="Speral"></span>'''Speral''' || Material || [[Rainbow Beast (Free)]] (B) 56%<br>[[Rainbow Beast 2]] (B) 56%<br>[[Rainbow Beast 3]] (B) 56% || [[SEED Express (Packs)]] ([[Enemies and Bosses#Olgohmon|Olgohmon]], C/B) 3.2%<br>[[SEED Express 2]] ([[Enemies and Bosses#Olgohmon|Olgohmon]], C/B) 3.2%<br>[[SEED Express 3]] ([[Enemies and Bosses#Olgohmon|Olgohmon]], C/B) 3.2%
+|-
+| <span id="Stamina_Berry"></span>'''Stamina Berry''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 10%<br>[[Awoken Serpent 2]] (C/B/A/S) 10%<br>[[Awoken Serpent 3]] (C/B/A/S) 10% || 
+|-
+| <span id="Stelnium"></span>'''Stelnium''' || Material || [[Bladed Legacy (Packs)]] (S/S2) 56%<br>[[Bladed Legacy 2]] (S/S2) 56%<br>[[Bladed Legacy 3]] (S/S2) 56% || [[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 17%<br>[[Citadel of Sand 2]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 17%<br>[[Citadel of Sand 3]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 17%
+|-
+| <span id="Svaltus_Edge"></span>'''Svaltus Edge''' || Material ||  || [[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%<br>[[Citadel of Sand 2]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%<br>[[Citadel of Sand 3]] ([[Enemies and Bosses#Svaltus|Svaltus]], A) 12.75%
+|-
+| <span id="Sweet_Berry"></span>'''Sweet Berry''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 15%<br>[[Awoken Serpent 2]] (C/B/A/S) 15%<br>[[Awoken Serpent 3]] (C/B/A/S) 15% || 
+|-
+| <span id="Teranite"></span>'''Teranite''' || Material || [[Beach Bum Beast]] (S/S2) 56%<br>[[Beach Bum Beast (Ultimate)]] (B/A/S/S2) 56%<br>[[Beach Bum Beast 2]] (S/S2) 56% || [[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], B) 4.64%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], A/S/S2) 2.56%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Zoona|Zoona]], A/S/S2) 2.56%
+|-
+| <span id="Trans_Acid"></span>'''Trans Acid''' || Material || [[Awoken Serpent (Free)]] (C/B/A/S) 20%<br>[[Awoken Serpent 2]] (C/B/A/S) 20%<br>[[Awoken Serpent 3]] (C/B/A/S) 20% || [[Plains Overlord]] ([[Enemies and Bosses#Polty|Polty]], C) 45%
+|-
+| <span id="Upteline"></span>'''Upteline''' || Material ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], B) 7.5%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C) 7.5%<br>[[Annihilation]] ([[Enemies and Bosses#Delsaban|Delsaban]], B) 7.5%
+|-
+| <span id="Vahra_Nail"></span>'''Vahra Nail''' || Material ||  || [[Plains Overlord]] ([[Enemies and Bosses#Vahra|Vahra]], C) 45%<br>[[Mad Creatures]] ([[Enemies and Bosses#Vahra|Vahra]], C/B/A/S/S2) 6.4%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Vahra|Vahra]], C/B) 6.4%
+|-
+| <span id="Vestaline"></span>'''Vestaline''' || Material ||  || [[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], B) 6%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], A) 6%<br>[[Absolute Zero (Ultimate)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], C) 6%
+|-
+| <span id="Vulcaline"></span>'''Vulcaline''' || Material ||  || [[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], A) 6%<br>[[Awoken Serpent (Free)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], S) 6%<br>[[Awoken Serpent 2]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], S) 6%
+|-
+| <span id="Wenceline"></span>'''Wenceline''' || Material ||  || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], C) 8.4%<br>[[Fight For Food]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 8.4%<br>[[Fight for Food (Network)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 8.4%
+|-
+| <span id="White_Glove"></span>'''White Glove''' || Material ||  || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B/A/S/S2) 5.04%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B/A/S) 5.04%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], A/S/S2) 5.04%
+|-
+| <span id="Ydral"></span>'''Ydral''' || Material || [[Sinners' Banquet]] (S/S2) 40%<br>[[Sinners' Banquet (Ultimate)]] (B/A/S) 40%<br>[[Sinners' Banquet 2]] (S/S2) 40% || [[Bladed Legacy (Packs)]] ([[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]], S/S2) 2.4%<br>[[Bladed Legacy 2]] ([[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]], S/S2) 2.4%<br>[[Bladed Legacy 3]] ([[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]], S/S2) 2.4%
+|-
+| <span id="Zepotite"></span>'''Zepotite''' || Material || [[Beach Bum Beast]] (B) 56%<br>[[Beach Bum Beast 2]] (B) 56%<br>[[Beach Bum Beast 3]] (B) 56% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], C/B/A/S/S2) 3.2%<br>[[Desert Goliath (Free)]] ([[Enemies and Bosses#BUG|BUG]], C/B/A/S) 3.2%<br>[[Desert Goliath (Infinity)]] ([[Enemies and Bosses#BUG|BUG]], C/B/A/S/S2) 3.2%
+|-
+| <span id="Zon-photon"></span>'''Zon-photon''' || Material ||  || [[Illusionary Shaft (Online)]] ([[Enemies and Bosses#Ollaka|Ollaka]], C/B/A/S) 6%<br>[[Distant Dream]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C/B/A/S/S2) 2.1%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], C/B/A/S/S2) 2.1%
+|-
+| <span id="Burn_Trap_EX"></span>'''Burn Trap EX''' || Trap || [[Snowcap Screamer]] (C/B/A/S/S2) 40%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 40%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 40% || 
+|-
+| <span id="Burn_Trap_G"></span>'''Burn Trap G''' || Trap || [[Snowcap Screamer]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 30% || 
+|-
+| <span id="Confusion_Trap_G"></span>'''Confusion Trap G''' || Trap || [[Snowcap Screamer]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 30% || 
+|-
+| <span id="Damage_Trap_G"></span>'''Damage Trap G''' || Trap || [[Snowcap Screamer]] (C/B/A/S/S2) 40%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 40%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 40% || 
+|-
+| <span id="Freeze_Trap_G"></span>'''Freeze Trap G''' || Trap || [[Snowcap Screamer]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 30% || 
+|-
+| <span id="Poison_Trap_G"></span>'''Poison Trap G''' || Trap || [[Snowcap Screamer]] (C/B) 30%<br>[[Snowcap Screamer 2]] (C/B) 30%<br>[[Snowcap Screamer 3]] (C/B) 30% || 
+|-
+| <span id="Virus_Trap_G"></span>'''Virus Trap G''' || Trap || [[Snowcap Screamer]] (A/S/S2) 30%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 30%<br>[[Snowcap Screamer 2]] (A/S/S2) 30% || 
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

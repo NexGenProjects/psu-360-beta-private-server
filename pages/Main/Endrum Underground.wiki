@@ -1,0 +1,357 @@
+{{Nav}}
+{{Banner|1=A mission in Underground Plant. Creatures from level 40 to 120.|colour=parum}}
+''Endrum Collective have occupied an underground plant. They are calling for the release of their former representative, Harness.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Underground Plant<br>'''Start:''' [[Mission Counters|Holtes City Linear Train Platform]], or AMF Metro Platform, AMF Headquarters<br>'''Ends in:''' Holtes City Shopping District<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 66<br>'''Boxes:''' 32<br>'''Keys:''' 5<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 35 || 40 || 100% || 100% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 125% || 125% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 150% || 150% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 200% || 200% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 250% || 250% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> [[Find Boards and Room Goods#Grinna Bete S|Grinna Bete S]]
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy AMF Assault.gif|120px|link=Enemies and Bosses#AMF Assault|alt=AMF Assault]] || '''[[Enemies and Bosses#AMF Assault|AMF Assault]]''' || 13 || 1, 2 || [[Enemy Drops#AMF Assault|What it drops]]
+|-
+| [[File:Enemy AMF Solda.gif|120px|link=Enemies and Bosses#AMF Solda|alt=AMF Solda]] || '''[[Enemies and Bosses#AMF Solda|AMF Solda]]''' || 18 || 1, 2 || [[Enemy Drops#AMF Solda|What it drops]]
+|-
+| [[File:Enemy Grinna Bete C.gif|120px|link=Enemies and Bosses#Grinna Bete C|alt=Grinna Bete C]] || '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || 2 || 3 || [[Enemy Drops#Grinna Bete C|What it drops]]
+|-
+| [[File:Enemy Grinna Bete S.gif|120px|link=Enemies and Bosses#Grinna Bete S|alt=Grinna Bete S]] || '''[[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]''' || 3 || 3 || [[Enemy Drops#Grinna Bete S|What it drops]]
+|-
+| [[File:Enemy GSM05 Seeker.gif|120px|link=Enemies and Bosses#GSM05 Seeker|alt=GSM05 Seeker]] || '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || 16 || 1 || [[Enemy Drops#GSM05 Seeker|What it drops]]
+|-
+| [[File:Enemy GSM05b Bomalta.gif|120px|link=Enemies and Bosses#GSM05b Bomalta|alt=GSM05b Bomalta]] || '''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || 14 || 2 || [[Enemy Drops#GSM05b Bomalta|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 40 || 574 || 410 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 40 || 1,033 || 596 || 114 || 94 || 118 || 238
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 40 || 1,148 || 373 || 114 || 118 || 118 || 731
+|-
+| [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 50 || 3,460 || 1,122 || 207 || 139 || 278 || 1,270
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 40 || 574 || 373 || 114 || 94 || 106 || 255
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 40 || 574 || 373 || 114 || 94 || 106 || 255
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 55 || 947 || 541 || 150 || 223 || 149 || 337
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 55 || 1,705 || 787 || 150 || 119 || 149 || 471
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 55 || 1,895 || 492 || 150 || 149 || 149 || 1,449
+|-
+| [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 65 || 5,537 || 1,437 || 264 || 169 || 338 || 2,275
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 70 || 1,428 || 679 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 70 || 2,569 || 988 || 190 || 143 || 179 || 726
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 70 || 2,856 || 618 || 190 || 179 || 179 || 2,231
+|-
+| [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 80 || 7,830 || 1,695 || 312 || 199 || 398 || 3,300
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 70 || 1,428 || 618 || 190 || 143 || 161 || 778
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 70 || 1,428 || 618 || 190 || 143 || 161 || 778
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 90 || 2,224 || 794 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 90 || 4,002 || 1,155 || 222 || 175 || 219 || 1,160
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 90 || 4,448 || 722 || 222 || 219 || 219 || 3,564
+|-
+| [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 100 || 11,720 || 1,902 || 351 || 249 || 498 || 5,410
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 90 || 2,224 || 722 || 222 || 175 || 197 || 1,243
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 90 || 2,224 || 722 || 222 || 175 || 197 || 1,243
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Assault|AMF Assault]] || 120 || 3,235 || 925 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#AMF Solda|AMF Solda]] || 120 || 5,822 || 1,345 || 258 || 248 || 311 || 4,274
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 120 || 6,470 || 841 || 258 || 311 || 311 || 13,127
+|-
+| [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 130 || 17,175 || 2,232 || 411 || 345 || 690 || 23,175
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 120 || 3,235 || 841 || 258 || 248 || 279 || 4,579
+|-
+| [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 120 || 3,235 || 841 || 258 || 248 || 279 || 4,579
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+13 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+# 3 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+# 2 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+# 5 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 1 [[Enemies and Bosses#AMF Assault|AMF Assault]] and 2 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+
+=== Block 2 ===
+16 boxes, 2 keys.
+
+# 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 2 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 2 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+# 2 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 4 [[Enemies and Bosses#AMF Assault|AMF Assault]]
+# 4 [[Enemies and Bosses#AMF Solda|AMF Solda]]
+# 5 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+# 1 [[Enemies and Bosses#AMF Solda|AMF Solda]] and 2 [[Enemies and Bosses#AMF Assault|AMF Assault]] and 2 [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]
+
+=== Block 3 ===
+3 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+# 3 [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 19.5% ||  ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  || 15% || 15% ||  || 
+|-
+| '''[[Rifles#Blackbull|Blackbull]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  ||  ||  || 15% || 15%
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 5.2% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 4% || 4% ||  || 
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 3.2%
+|-
+| '''[[Machineguns#Gatling|Gatling]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 2% || 
+|-
+| '''[[Find Boards and Room Goods#Grinna Bete S|Grinna Bete S]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 7.35% || 10.5% || 10.5% || 10.5% || 10.5%
+|-
+| '''[[Synthesis Boards#Gatling|[B] Gatling]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 3.04% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.8% || 1.2% || 0.6% ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.48% || 0.32% || 0.16% ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 2.1% || 2.4% || 2.7% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.56% || 0.64% || 0.72% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.64% || 0.64% || 0.64% || 0.64% || 0.64%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.2% || 1.5% || 1.8% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.32% || 0.4% || 0.48% || 0.56% || 0.56%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.5% || 4.5% || 7.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.4% || 1.2% || 2% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 2% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 1.2% || 2% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 4.5% || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  ||  ||  || 1.2% || 1.6%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  || 1.5% || 6% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  ||  || 0.4% || 1.6% || 0.8%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 1.2% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  || 1.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  ||  ||  || 0.4% || 1.2%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  || 1.5% || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  || 0.4% || 1.2% || 1.2% || 0.4%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.98% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.98% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.84% || 1.2% || 1.2% || 1.8% || 1.44%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.84% || 1.2% || 1.2% || 1.8% || 1.44%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 1.12% || 1.6% || 1.6% || 2.4% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.99% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#AMF Solda|AMF Solda]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.49% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]] || 1.49% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.4% || 0.4% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] ||  ||  ||  ||  || 0.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.32% || 0.32% || 0.32% || 0.32% || 0.32%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.32% || 0.32% || 0.32% || 0.32% || 0.32%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.08% || 0.08% || 0.08% || 0.08% || 0.08%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 0.08% || 0.08% || 0.08% || 0.08% || 0.08%
+|-
+| '''Meseta (540 to 7,475)''' || [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]] || 62% || 62% || 62% || 62% || 62%
+|-
+| '''Meseta (540 to 7,475)''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 32% || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (540 to 7,475)''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

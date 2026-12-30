@@ -1,0 +1,693 @@
+{{Nav}}
+{{Banner|1=A mission in Granigs Mountain. Creatures from level 16 to 200.|colour=moatoob}}
+''An arms facility in the mountains is besieged. A sudden change in climate has driven the Bafal Bragga into a rampage. Secure the facility!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Granigs Mountain<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 28<br>'''Boxes:''' 29<br>'''Keys:''' 1</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 16 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bafal Blagga.gif|120px|link=Enemies and Bosses#Bafal Bragga|alt=Bafal Bragga]] || '''[[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 2 || [[Enemy Drops#Bafal Bragga|What it drops]]
+|-
+| [[File:Enemy Barbarous Wolf.gif|120px|link=Enemies and Bosses#Barbarous Wolf|alt=Barbarous Wolf]] || '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 2 || [[Enemy Drops#Barbarous Wolf|What it drops]]
+|-
+| [[File:Enemy Begga.gif|120px|link=Enemies and Bosses#Begga|alt=Begga]] || '''[[Enemies and Bosses#Begga|Begga]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 2 || [[Enemy Drops#Begga|What it drops]]
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 2 || 1 || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Lu Daggo.gif|120px|link=Enemies and Bosses#Lu Daggo|alt=Lu Daggo]] || '''[[Enemies and Bosses#Lu Daggo|Lu Daggo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 || [[Enemy Drops#Lu Daggo|What it drops]]
+|-
+| [[File:Enemy Vanda Orga.gif|120px|link=Enemies and Bosses#Vanda Orga|alt=Vanda Orga]] || '''[[Enemies and Bosses#Vanda Orga|Vanda Orga]]''' || 8 || 1 || [[Enemy Drops#Vanda Orga|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 20 || 1,004 || 306 || 74 || 61 || 68 || 279
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 16 || 399 || 258 || 62 || 58 || 58 || 36
+|-
+| [[Enemies and Bosses#Begga|Begga]] || 16 || 151 || 108 || 50 || 41 || 58 || 24
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 16 || 1,064 || 258 || 72 || 58 || 87 || 144
+|-
+| [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 16 || 266 || 158 || 47 || 87 || 32 || 43
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 16 || 266 || 172 || 52 || 87 || 58 || 36
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 59 || 3,231 || 787 || 192 || 141 || 157 || 1,719
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 55 || 1,421 || 738 || 180 || 150 || 149 || 337
+|-
+| [[Enemies and Bosses#Begga|Begga]] || 55 || 541 || 309 || 147 || 106 || 150 || 233
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 55 || 3,790 || 738 || 210 || 149 || 223 || 1,348
+|-
+| [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 55 || 947 || 454 || 136 || 225 || 82 || 404
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 55 || 947 || 492 || 150 || 223 || 149 || 337
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 109 || 5,884 || 1,194 || 292 || 248 || 276 || 7,879
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 105 || 2,704 || 1,171 || 288 || 266 || 264 || 1,419
+|-
+| [[Enemies and Bosses#Begga|Begga]] || 105 || 1,029 || 491 || 235 || 188 || 266 || 982
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 105 || 7,212 || 1,171 || 336 || 264 || 396 || 5,676
+|-
+| [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 105 || 1,803 || 720 || 218 || 399 || 146 || 1,702
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 105 || 1,803 || 781 || 240 || 396 || 264 || 1,419
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 159 || 10,278 || 1,564 || 384 || 375 || 417 || 45,373
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 155 || 4,722 || 1,534 || 376 || 413 || 409 || 9,248
+|-
+| [[Enemies and Bosses#Begga|Begga]] || 155 || 1,798 || 644 || 307 || 291 || 413 || 6,402
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 155 || 12,592 || 1,534 || 439 || 409 || 613 || 36,992
+|-
+| [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 155 || 3,148 || 944 || 285 || 619 || 227 || 11,097
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 155 || 3,148 || 1,023 || 314 || 613 || 409 || 9,248
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]] || 200 || 14,927 || 1,818 || 446 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 200 || 6,997 || 1,818 || 446 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Begga|Begga]] || 200 || 2,665 || 763 || 364 || 364 || 516 || 43,301
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 200 || 18,660 || 1,818 || 520 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 200 || 4,665 || 1,118 || 338 || 774 || 283 || 75,057
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes.
+
+# 4 [[Enemies and Bosses#Vanda Orga|Vanda Orga]]
+# 2 [[Enemies and Bosses#Lu Daggo|Lu Daggo]]
+# 2 [[Enemies and Bosses#Vanda Orga|Vanda Orga]] and 2 [[Enemies and Bosses#Lu Daggo|Lu Daggo]]
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 2 [[Enemies and Bosses#Vanda Orga|Vanda Orga]]
+
+=== Block 2: Sector 2 ===
+23 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Begga|Begga]]
+# 2 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 2 [[Enemies and Bosses#Begga|Begga]] and 2 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 4 [[Enemies and Bosses#Begga|Begga]]
+# 2 [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 9% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gudda Brana|[B] Gudda Brana]]''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 4.5% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Begga|Begga]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Begga|Begga]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Begga|Begga]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.01% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.01% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.01% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.01% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.01% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.01% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  || 0.01% ||  || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.01% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  || 0.01% ||  || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.01% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.02% || 0.01% || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.01% || 0.01% || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.01% || 0.01% || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.01% || 
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Begga|Begga]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Lu Daggo|Lu Daggo]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Begga|Begga]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (210 to 7,339)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (210 to 7,339)''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Polar Rumblings (Infinity)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

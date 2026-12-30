@@ -1,0 +1,717 @@
+{{Nav}}
+{{Banner|1=A mission in VR: HIVE #3. Creatures from level 22 to 200.|colour=colony}}
+''A VR simulation of the HIVE containing a variant of the Dulk Fakis altered by A-photons. Destroy the Dulk Fakis!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: HIVE #3<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 38<br>'''Boxes:''' 11<br>'''Keys:''' 1<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 9 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Jedin.gif|120px|link=Enemies and Bosses#Jedin|alt=Jedin]] || '''[[Enemies and Bosses#Jedin|Jedin]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 1, 2 ||  || [[Enemy Drops#Jedin|What it drops]]
+|-
+| [[File:Enemy Jusnagun.gif|120px|link=Enemies and Bosses#Jusnagun|alt=Jusnagun]] || '''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || 4 || 2 ||  || [[Enemy Drops#Jusnagun|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 20 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 22 || 340 || 221 || 68 || 109 || 73 || 64
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 22 || 368 || 212 || 68 || 109 || 36 || 76
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 22 || 1,360 || 442 || 81 || 65 || 58 || 268
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 22 || 238 || 165 || 54 || 65 || 58 || 38
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 27 || 5,590 || 315 || 188 || 101 || 101 || 19,720
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 455
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 65 || 1,198 || 552 || 176 || 253 || 84 || 546
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 65 || 4,430 || 1,150 || 211 || 152 || 135 || 1,911
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 70 || 13,437 || 745 || 360 || 230 || 230 || 19,720
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 115 || 2,050 || 787 || 252 || 441 || 147 || 2,863
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 115 || 7,572 || 1,640 || 302 || 264 || 235 || 10,021
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 120 || 25,125 || 1,245 || 560 || 380 || 380 || 19,720
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 165 || 3,582 || 1,032 || 330 || 643 || 214 || 13,710
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 165 || 13,232 || 2,150 || 396 || 386 || 343 || 47,985
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 170 || 45,500 || 1,745 || 760 || 530 || 530 || 19,720
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 200 || 5,052 || 1,163 || 372 || 766 || 255 || 75,057
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 200 || 18,660 || 2,424 || 446 || 459 || 408 || 262,701
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 200 || 65,875 || 2,045 || 880 || 620 || 620 || 19,720
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 2 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 2: Sector 2 ===
+5 boxes.
+
+# 2 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 1 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 1.62% || 1.91% || 2.14% || 2.45% || 3.67%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 1.68% || 1.68% || 1.92% || 2.88%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.1% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 9% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 8.8% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.02% || 2.97% || 2.86% || 2.86% || 2.86%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.03% || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.03% || 0.02% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.01% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% ||  || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% ||  || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% || 0.01% || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.01% || 0.01% || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.03% ||  ||  || 
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 0.02%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 0.03% ||  ||  || 
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.03% || 0.02% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% || 0.03% || 0.02% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  || 0.02% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (108 to 6,109)''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (108 to 6,109)''' || [[Enemies and Bosses#Jedin|Jedin]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (108 to 6,109)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Dark Satellite (Infinity)]], [[SEED Awakened (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

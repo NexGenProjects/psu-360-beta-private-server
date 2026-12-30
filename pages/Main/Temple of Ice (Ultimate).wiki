@@ -1,0 +1,289 @@
+{{Nav}}
+{{Banner|1=A mission in Kokura Temple. Creatures from level 80 to 180.|colour=neudaiz}}
+''The Kokura Temple, built by the Communion of Gurhal to protect the sacred grounds, was abandoned after a SEED attack and has since laid neglected.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Kokura Temple<br>'''Start:''' [[Mission Counters|Mission Packs 4 and 5]], or Communion of Gurhal<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 100<br>'''Boxes:''' 34<br>'''[[Speed Runs|Time]]:''' full points up to '''10:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 100% || 100% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 110 || 125% || 125% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 150 || 150% || 150% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 40 || 180 || 200% || 200% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> COG Limo Shuttle
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Ageeta.gif|120px|link=Enemies and Bosses#Ageeta|alt=Ageeta]] || '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || 39 || 1, 2, 3 ||  || [[Enemy Drops#Ageeta|What it drops]]
+|-
+| [[File:Enemy Dilnazen.gif|120px|link=Enemies and Bosses#Dilnazen|alt=Dilnazen]] || '''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || 7 || 1, 2, 3 ||  || [[Enemy Drops#Dilnazen|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 32 || 1, 2 ||  || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 22 || 3 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Ollaka|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 81 to 82 || 631 to 636 || 478 to 482 || 147 to 148 || 170 to 172 || 160 to 162 || 405 to 414
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 83 to 85 || 4,272 to 4,328 || 1,041 to 1,054 || 296 to 302 || 205 to 209 || 307 to 313 || 2,824 to 2,952
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 85 || 973 || 667 || 216 || 209 || 198 || 885
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 83 || 1,068 || 694 || 212 || 307 || 205 || 706
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 111 to 112 || 927 to 932 || 562 to 565 || 172 to 173 || 239 to 242 || 225 to 228 || 1,167 to 1,228
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 113 to 115 || 6,250 to 6,310 || 1,218 to 1,230 || 350 to 352 || 288 to 294 || 432 to 441 || 8,624 to 9,544
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 115 || 1,418 || 779 || 252 || 294 || 279 || 2,863
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 113 || 1,562 || 812 || 250 || 432 || 288 || 2,156
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 151 to 152 || 1,387 to 1,395 || 701 to 704 || 215 to 217 || 340 to 342 || 320 to 322 || 5,068 to 5,187
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 153 to 155 || 9,348 to 9,444 || 1,518 to 1,534 || 434 to 439 || 405 to 409 || 607 to 613 || 35,376 to 36,992
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 155 || 2,124 || 971 || 314 || 409 || 388 || 11,097
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 153 || 2,337 || 1,012 || 310 || 607 || 405 || 8,844
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 181 to 182 || 2,138 to 2,148 || 810 to 814 || 249 to 250 || 391 to 393 || 368 to 370 || 9,931 to 10,284
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 183 to 185 || 14,384 to 14,480 || 1,752 to 1,764 || 501 to 506 || 465 to 469 || 697 to 703 || 71,384 to 78,944
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 185 || 3,258 || 1,117 || 362 || 469 || 445 || 23,683
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 183 || 3,596 || 1,168 || 358 || 697 || 465 || 17,846
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 4 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 4 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 6 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+=== Block 2 ===
+14 boxes.
+
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 5 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]]
+
+=== Block 3 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span> and 5 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span>
+# 7 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 4 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span>, then 4 [[Enemies and Bosses#Ollaka|Ollaka]] <span class="psu-el psu-el-ice">Ice</span>
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 4% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 2% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Baji-senba|Baji-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Cati-senba|Cati-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 2% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 2.65% || 2.25% || 2.25% || 2.25%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 2.4% || 2.4% || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 56% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 26% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 3% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 18% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 2.1% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 8% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 42.4% || 36% || 36% || 36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Neu Ebon|Neu Ebon]]''' || Boxes || 24% || 28% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 24% || 28% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes || 16% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Neu Walna|Neu Walna]]''' || Boxes || 16% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Neu Ash|Neu Ash]]''' || Boxes || 10% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 10% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 7.95% || 6.75% || 6.75% || 6.75%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.5% || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 6% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (680 to 9,213)''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 40% || 40% || 40% || 40%
+|-
+| '''Meseta (680 to 9,213)''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (680 to 9,213)''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Temple of Ice]], [[Temple of Ice (Packs)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,757 @@
+{{Nav}}
+{{Banner|1=A mission in Granigs Mine. Creatures from level 18 to 200.|colour=moatoob}}
+''Precious resources may still exist in the Granigs Mine on the Northern Continent. Eliminate the creatures within to pave the way for exploration!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Granigs Mine<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 68<br>'''Boxes:''' 30<br>'''Keys:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 8 || 1, 2, 3 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Dago Gujeri.gif|120px|link=Enemies and Bosses#Dago Gujeri|alt=Dago Gujeri]] || '''[[Enemies and Bosses#Dago Gujeri|Dago Gujeri]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 1 || 3 ||  || [[Enemy Drops#Dago Gujeri|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 26 || 1, 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Savage Wolf.gif|120px|link=Enemies and Bosses#Savage Wolf|alt=Savage Wolf]] || '''[[Enemies and Bosses#Savage Wolf|Savage Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 22 || 2, 3 ||  || [[Enemy Drops#Savage Wolf|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 11 || 1 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 18 || 1,168 || 283 || 81 || 63 || 94 || 192
+|-
+| [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 22 || 1,632 || 265 || 81 || 73 || 65 || 243
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 18 || 204 || 141 || 46 || 56 || 50 || 28
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 18 || 438 || 283 || 58 || 63 || 63 || 48
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 18 || 292 || 189 || 58 || 94 || 63 || 48
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 60 || 4,110 || 801 || 229 || 159 || 238 || 1,576
+|-
+| [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 64 || 5,243 || 681 || 208 || 168 || 150 || 1,679
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 60 || 718 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 60 || 1,541 || 801 || 164 || 160 || 159 || 394
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 110 || 7,392 || 1,200 || 344 || 279 || 418 || 7,384
+|-
+| [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 114 || 9,042 || 979 || 300 || 293 || 261 || 8,622
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 110 || 1,293 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 110 || 2,772 || 1,200 || 246 || 281 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 160 || 12,912 || 1,573 || 450 || 419 || 628 || 41,196
+|-
+| [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 164 || 15,800 || 1,282 || 393 || 431 || 384 || 42,537
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 160 || 2,258 || 786 || 257 || 377 || 335 || 6,179
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 160 || 4,842 || 1,573 || 322 || 423 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 200 || 18,660 || 1,818 || 520 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 200 || 22,390 || 1,454 || 446 || 516 || 459 || 237,682
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 200 || 6,997 || 1,818 || 372 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+11 boxes, 4 keys.
+
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+
+=== Block 2: Sector 2 ===
+11 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 4 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Savage Wolf|Savage Wolf]] and 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 9% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.2% ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Rabol Stella|Rabol Stella]]''' || [[Enemies and Bosses#Naval|Naval]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.1% || 1.68% || 1.96% ||  || 
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 9% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 0.24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 0.32% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 0.24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% || 0.04% ||  || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.03% || 
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.04% || 0.03% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (230 to 12,259)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (230 to 12,259)''' || [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (230 to 12,259)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30% || 30%
+|-
+| '''Meseta (230 to 12,259)''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (230 to 12,259)''' || [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Awoken Serpent (Free)]], [[Awoken Serpent (Infinity)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]], [[Grotto Tempest (Infinity)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

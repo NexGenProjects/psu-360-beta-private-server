@@ -1,0 +1,358 @@
+{{Nav}}
+{{Banner|1=The general drop list of each creature. Missions with lists of their own use those instead, so check [[Drops|the item tables]] first.|colour=hot}}
+
+The percentages are for creatures around level 20. Higher ranks usually have better lists. The (Infinity) missions on [[Clad 6]] have lists of their own with [[Clad 6#Better drops|better chances]], so this page is not for them.
+
+== A to G ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Creature !! Gear, units, boards and room goods !! Money, medicine and materials
+|-
+| <span id="Ageeta"></span>'''[[Enemies and Bosses#Ageeta|Ageeta]]''' || [[Find Shields and Units#Sta-senba|Sta-senba]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Soural 1.76%, Speral 1.76%, Dimate 1.5%, El-photon 1.5%, Marseline 1.5%, Ray-photon 1.2%, Di-photon 1.2%, Cyral 0.88%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="AMF_Assault"></span>'''[[Enemies and Bosses#AMF Assault|AMF Assault]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.6%, Monomate 3%, Sol Atomizer 2.4%, Slaterian 1.76%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Peparian 1.32%, Cladorian 1.32%, Zon-photon 1.2%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="AMF_Heavy_Armed"></span>'''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || [[Find Shields and Units#Electro Heart|Electro Heart]] 17.6% || Meseta 30%, Grinder Base B 18%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Photon Charge 4.4%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="AMF_Kanohne"></span>'''[[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gamotite 3.6%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Peparian 1.32%, Cladorian 1.32%, Photon 0.9%, Ray-photon 0.9%, Trimate 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="AMF_Solda"></span>'''[[Enemies and Bosses#AMF Solda|AMF Solda]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Meganite 3.6%, Monomate 3%, Sol Atomizer 2.4%, Slaterian 1.76%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Peparian 1.32%, Cladorian 1.32%, Zon-photon 1.2%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Armed_Ozuna"></span>'''[[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]''' || [[Rods#Rayharod|Rayharod]] 8.1%, [[Shotguns#Madam Brella|Madam Brella]] 1.98% || Meseta 62%, Aporaline 5%, Cladorian 3.96%, White Glove 3.96%, Wenceline 3%, Dianaline 3%, Monomate 2%, Sol Atomizer 1.6%, Dimate 1%, El-photon 1%, Marseline 1%, Ray-photon 0.8%, Di-photon 0.8%, Trimate 0.4%, Photon 0.2%, Im-photon 0.2%
+|-
+| <span id="Armed_Servant_(Basta)"></span>'''[[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Dimate 2.25%, White Glove 1.25%, Trimate 1.12%, Star Atomizer 0.38%
+|-
+| <span id="Armed_Servant_(Obme)"></span>'''[[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Dimate 2.25%, White Glove 1.25%, Trimate 1.12%, Star Atomizer 0.38%
+|-
+| <span id="Armed_Taguba"></span>'''[[Enemies and Bosses#Armed Taguba|Armed Taguba]]''' || [[Synthesis Boards#Rayharod|[B] Rayharod]] 8.1%, [[Shotguns#Van Brella|Van Brella]] 1.98% || Meseta 62%, Aporaline 5%, Cladorian 3.96%, White Glove 3.96%, Wenceline 3%, Dianaline 3%, Monomate 2%, Sol Atomizer 1.6%, Dimate 1%, El-photon 1%, Marseline 1%, Ray-photon 0.8%, Di-photon 0.8%, Trimate 0.4%, Photon 0.2%, Im-photon 0.2%
+|-
+| <span id="Astark"></span>'''[[Enemies and Bosses#Astark|Astark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Soda Caliba|[B] Soda Caliba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Slaterian 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Badira"></span>'''[[Enemies and Bosses#Badira|Badira]]''' || [[Find Shields and Units#Stellaline|Stellaline]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Meganite 1.76%, Giganite 1.76%, Dimate 1.5%, Marseline 1.5%, Teranite 0.88%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bafal_Bragga"></span>'''[[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || Giga / Legs S 5.4% || Meseta 82%, Cyral 12.6%
+|-
+| <span id="Bagu_Degga"></span>'''[[Enemies and Bosses#Bagu Degga|Bagu Degga]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Spears#Mukpat|Mukpat]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Bal_Soza"></span>'''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Wands#Staff|Staff]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.76%, Dimate 1.5%, Marseline 1.5%, Soldonium 1.32%, Catilium 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Barbarous_Wolf"></span>'''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Ortotore|Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bead_Groode"></span>'''[[Enemies and Bosses#Bead Groode|Bead Groode]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Longbows#Hanmateri|Hanmateri]] 4% || Meseta 96%
+|-
+| <span id="Begga"></span>'''[[Enemies and Bosses#Begga|Begga]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bil_De_Melan"></span>'''[[Enemies and Bosses#Bil De Melan|Bil De Melan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || Me / Concentrate 3% || Meseta 97%
+|-
+| <span id="Bil_De_Vear"></span>'''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || [[Synthesis Boards#Soda Caliba|[B] Soda Caliba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Trimate 0.6%, Slaterian 0.32%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Booma"></span>'''[[Enemies and Bosses#Booma|Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Claws#Neiclaw|Neiclaw]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bora_Vrima"></span>'''[[Enemies and Bosses#Bora Vrima|Bora Vrima]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Spears#Mukpat|Mukpat]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Brigantia"></span>'''[[Enemies and Bosses#Brigantia|Brigantia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Sabers#Ryo-Basta|Ryo-Basta]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Cyral 0.56%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Ydral 0.24%
+|-
+| <span id="BUG"></span>'''[[Enemies and Bosses#BUG|BUG]]''' || none || Meseta 54%, Inverter Circuit 9.6%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gamotite 3.2%, Zepotite 3.2%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bugge"></span>'''[[Enemies and Bosses#Bugge|Bugge]]''' || [[Synthesis Boards#Fluorescent Bulb|[B] Fluorescent Bulb]] 8% || Meseta 54%, Aporaline 7.5%, Inverter Circuit 4.8%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Gamotite 1.6%, Zepotite 1.6%, Dimate 1.5%, Marseline 1.5%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bugges"></span>'''[[Enemies and Bosses#Bugges|Bugges]]''' || [[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]] 24%, [[Find Shields and Units#Tero / Rainbow|Tero / Rainbow]] 11.2% || Inverter Circuit 44.8%, Aporaline 5%, Wenceline 3%, Dianaline 3%, Monomate 2%, Sol Atomizer 1.6%, El-photon 1.2%, Dimate 1%, Marseline 1%, Ray-photon 0.8%, Ban-photon 0.6%, Trimate 0.4%, Photon 0.2%, Im-photon 0.2%
+|-
+| <span id="Bul_Buna"></span>'''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || [[Twin Handguns#Arb Oga|Arb Oga]] 3.6%, [[Find Boards and Room Goods#Bul Buna|Bul Buna]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Trimate 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bunari_type-Koh3"></span>'''[[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bysha_type-Koh21"></span>'''[[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]''' || [[Longbows#Compadri|Compadri]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Soldonium 1.76%, Stelnium 1.76%, Dimate 1.5%, El-photon 1.5%, Marseline 1.5%, Ray-photon 1.2%, Di-photon 1.2%, Catilium 0.88%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Bysha_type-Otsu32"></span>'''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Soldonium 3.2%, Stelnium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Catilium 1.6%, Dimate 1.5%, El-photon 1.5%, Marseline 1.5%, Ray-photon 1.2%, Di-photon 1.2%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Carriguine"></span>'''[[Enemies and Bosses#Carriguine|Carriguine]]''' || [[Synthesis Boards#Double Saber|[B] Double Saber]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Cyral 0.56%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Ydral 0.24%
+|-
+| <span id="Chaos_Bringer"></span>'''[[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Sabers#Ryo-Basta|Ryo-Basta]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Cyral 0.56%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Ydral 0.24%
+|-
+| <span id="Chaos_Sorcerer"></span>'''[[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Rods#Rayharod|Rayharod]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Soldonium 1.76%, Stelnium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Catilium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Dago_Gujeri"></span>'''[[Enemies and Bosses#Dago Gujeri|Dago Gujeri]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Handguns#Twin Powergun|Twin Powergun]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Slaterian 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Dakamazuri"></span>'''[[Enemies and Bosses#Dakamazuri|Dakamazuri]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Wands#W'ganba|W'ganba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Danoamaz"></span>'''[[Enemies and Bosses#Danoamaz|Danoamaz]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Spears#Mukpat|Mukpat]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Darbelan"></span>'''[[Enemies and Bosses#Darbelan|Darbelan]]''' || [[Find Shields and Units#Te / TECH PP Save|Te / TECH PP Save]] 40%, [[Find Shields and Units#Black Heart|Black Heart]] 24%, [[Axes#Ank Buti|Ank Buti]] 8% || Meseta 28%
+|-
+| <span id="Dark_Belra"></span>'''[[Enemies and Bosses#Dark Belra|Dark Belra]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Swords#Breaker|Breaker]] 10% || Meseta 20%, Stelnium 16%, Catilium 12%, Svaltus Edge 12%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Del_Biter"></span>'''[[Enemies and Bosses#Del Biter|Del Biter]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Wands#Staff|Staff]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Delnadian"></span>'''[[Enemies and Bosses#Delnadian|Delnadian]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Find Shields and Units#Dark Wing|Dark Wing]] 14% || Meseta 81%, Aporaline 1.25%, Wenceline 0.75%, Dianaline 0.75%, Monomate 0.5%, Sol Atomizer 0.4%, Megi-photon 0.4%, Dimate 0.25%, Marseline 0.25%, Ray-photon 0.2%, Trimate 0.1%, Photon 0.05%, El-photon 0.05%, Im-photon 0.05%
+|-
+| <span id="Delp_Slami"></span>'''[[Enemies and Bosses#Delp Slami|Delp Slami]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 93%, Giganite 4.2%, Chicotite 2.8%
+|-
+| <span id="Delsaban"></span>'''[[Enemies and Bosses#Delsaban|Delsaban]]''' || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="DG"></span>'''[[Enemies and Bosses#DG|DG]]''' || [[Twin Daggers#Aldaga Steg|Aldaga Steg]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Im-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Ban-photon 0.9%, Zon-photon 0.9%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Dilnazen"></span>'''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || [[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, El-photon 1.5%, Marseline 1.5%, Ray-photon 1.2%, Di-photon 1.2%, Trimate 0.6%, Cyral 0.32%, Photon 0.3%, Im-photon 0.3%, Speral 0.24%, Ydral 0.24%
+|-
+| <span id="Distova"></span>'''[[Enemies and Bosses#Distova|Distova]]''' || [[Knuckles#Gudda Brana|Gudda Brana]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Ban-photon 1.2%, Zon-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Drua_Gohra"></span>'''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || [[Wands#W'ganba|W'ganba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Trimate 0.6%, Zepotite 0.32%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Ethan_Waber"></span>'''[[Enemies and Bosses#Ethan Waber|Ethan Waber]]''' || none || Meseta 100%
+|-
+| <span id="Evil_Shark"></span>'''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Finjer_B"></span>'''[[Enemies and Bosses#Finjer B|Finjer B]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Machineguns#Greasegun|Greasegun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Finjer_G"></span>'''[[Enemies and Bosses#Finjer G|Finjer G]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Finjer_R"></span>'''[[Enemies and Bosses#Finjer R|Finjer R]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Machineguns#Greasegun|Greasegun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Flabbit_B1"></span>'''[[Enemies and Bosses#Flabbit B1|Flabbit B1]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Machineguns#Greasegun|Greasegun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Flamblume"></span>'''[[Enemies and Bosses#Flamblume|Flamblume]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Gainozeros"></span>'''[[Enemies and Bosses#Gainozeros|Gainozeros]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || Giga / Legs S 5.4% || Meseta 82%, Cyral 12.6%
+|-
+| <span id="Galdeen"></span>'''[[Enemies and Bosses#Galdeen|Galdeen]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Nanocarbon 5%
+|-
+| <span id="Galvapas"></span>'''[[Enemies and Bosses#Galvapas|Galvapas]]''' || [[Daggers#Stina-zashi|Stina-zashi]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, Zepotite 0.32%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Gaozoran"></span>'''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || [[Rods#Rayharod|Rayharod]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Soldonium 1.76%, Stelnium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Catilium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Go_Bajilla"></span>'''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 65.6%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Meganite 1.76%, Giganite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Teranite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Go_Booma"></span>'''[[Enemies and Bosses#Go Booma|Go Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Harnium 3.5%, Gamotite 1.5%
+|-
+| <span id="Gohma_Dilla"></span>'''[[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Im-photon 2.1%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ban-photon 0.9%, Zon-photon 0.9%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Gohma_Methna"></span>'''[[Enemies and Bosses#Gohma Methna|Gohma Methna]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Gohmon"></span>'''[[Enemies and Bosses#Gohmon|Gohmon]]''' || [[Wands#Batnara|Batnara]] 3.6% || Meseta 62%, Aporaline 8.4%, Wenceline 6%, Dianaline 4.5%, Monomate 3%, Megi-photon 1.8%, Soural 1.76%, Speral 1.76%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Cyral 0.88%, Trimate 0.6%, El-photon 0.6%, Im-photon 0.6%, Ray-photon 0.6%
+|-
+| <span id="Gol_Dolva"></span>'''[[Enemies and Bosses#Gol Dolva|Gol Dolva]]''' || [[Twin Sabers#Twin Buster|Twin Buster]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Ban-photon 1.2%, Zon-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Gol_Dolva_(AOTI)"></span>'''[[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 100%
+|-
+| <span id="Gol_Lily"></span>'''[[Enemies and Bosses#Gol Lily|Gol Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Golmoro"></span>'''[[Enemies and Bosses#Golmoro|Golmoro]]''' || [[Twin Daggers#Twin Knife|Twin Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Stelnium 0.88%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Gonan"></span>'''[[Enemies and Bosses#Gonan|Gonan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Powergun|Powergun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Cyral 1.76%, Dimate 1.5%, Marseline 1.5%, Speral 1.32%, Ydral 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Gorangaran"></span>'''[[Enemies and Bosses#Gorangaran|Gorangaran]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Wands#Staff|Staff]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Goshin"></span>'''[[Enemies and Bosses#Goshin|Goshin]]''' || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Grabbit_S7"></span>'''[[Enemies and Bosses#Grabbit S7|Grabbit S7]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Grass_Assassin"></span>'''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Grinna_Bete_C"></span>'''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || [[Twin Handguns#Arb Oga|Arb Oga]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|-
+| <span id="Grinna_Bete_S"></span>'''[[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]''' || [[Rifles#Blaster|Blaster]] 27%, [[Find Boards and Room Goods#Grinna Bete S|Grinna Bete S]] 2.1% || Meseta 62.9%, Aporaline 2%, Wenceline 1.2%, Dianaline 1.2%, Monomate 0.8%, Sol Atomizer 0.64%, Megi-photon 0.64%, Dimate 0.4%, Marseline 0.4%, Ray-photon 0.32%, Trimate 0.16%, Photon 0.08%, El-photon 0.08%, Im-photon 0.08%
+|-
+| <span id="GSM05_Seeker"></span>'''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || [[Machineguns#Greasegun|Greasegun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Zon-photon 1.2%, Megi-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="GSM05b_Bomalta"></span>'''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Stelnium 1.6%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Zon-photon 1.2%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="GSM05m_Tirentos"></span>'''[[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]''' || [[Machineguns#Greasegun|Greasegun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Gyaranzo"></span>'''[[Enemies and Bosses#Gyaranzo|Gyaranzo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Handguns#Arb Oga|Arb Oga]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|}
+</div>
+
+== H to R ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Creature !! Gear, units, boards and room goods !! Money, medicine and materials
+|-
+| <span id="Ill_Gill"></span>'''[[Enemies and Bosses#Ill Gill|Ill Gill]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Indi_Belra"></span>'''[[Enemies and Bosses#Indi Belra|Indi Belra]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Swords#Breaker|Breaker]] 10% || Meseta 20%, Stelnium 16%, Catilium 12%, Svaltus Edge 12%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Ivaras"></span>'''[[Enemies and Bosses#Ivaras|Ivaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Jaggo"></span>'''[[Enemies and Bosses#Jaggo|Jaggo]]''' || [[Find Shields and Units#Perpa / Hit|Perpa / Hit]] 25%, [[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]] 20%, [[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]] 2.5% || Meseta 52.5%
+|-
+| <span id="Jaggo_Acte"></span>'''[[Enemies and Bosses#Jaggo Acte|Jaggo Acte]]''' || none || Meseta 100%
+|-
+| <span id="Jaggo_Amure"></span>'''[[Enemies and Bosses#Jaggo Amure|Jaggo Amure]]''' || [[Twin Handguns#Arb Oga|Arb Oga]] 3.6%, [[Find Boards and Room Goods#Bul Buna|Bul Buna]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Jaggo_Sonichi"></span>'''[[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]]''' || none || Meseta 100%
+|-
+| <span id="Jarba"></span>'''[[Enemies and Bosses#Jarba|Jarba]]''' || [[Spears#Lacanata|Lacanata]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, Slaterian 0.32%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Jedin"></span>'''[[Enemies and Bosses#Jedin|Jedin]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Powergun|Powergun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Cyral 1.76%, Dimate 1.5%, Marseline 1.5%, Speral 1.32%, Ydral 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Jellis"></span>'''[[Enemies and Bosses#Jellis|Jellis]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Handguns#Twin Powergun|Twin Powergun]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Slaterian 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Jigo_Booma"></span>'''[[Enemies and Bosses#Jigo Booma|Jigo Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Handguns#Varista|Varista]] 30%, [[Rods#Rabbitwand|Rabbitwand]] 28%, [[Find Shields and Units#Whitill Wing|Whitill Wing]] 28%, [[Claws#Falclaw|Falclaw]] 14% || 
+|-
+| <span id="Jishagara"></span>'''[[Enemies and Bosses#Jishagara|Jishagara]]''' || [[Synthesis Boards#Gudda Brana|[B] Gudda Brana]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Hapotite 0.88%, Trimate 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Jusnagun"></span>'''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || [[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|-
+| <span id="Kagajibari"></span>'''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || [[Knuckles#Brebacle|Brebacle]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|-
+| <span id="Kakwane"></span>'''[[Enemies and Bosses#Kakwane|Kakwane]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Swords#Soda Brekka|Soda Brekka]] 3.6% || Meseta 65.52%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3.88%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Kamatoze"></span>'''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || [[Twin Sabers#Ryo-Basta|Ryo-Basta]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Trimate 0.6%, Cyral 0.56%, Photon 0.3%, Im-photon 0.3%, Ydral 0.24%
+|-
+| <span id="Kog_Nadd"></span>'''[[Enemies and Bosses#Kog Nadd|Kog Nadd]]''' || [[Spears#Mukpat|Mukpat]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Ban-photon 1.2%, Trimate 0.6%, Photon 0.6%, Zepotite 0.32%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Koko_Merodda"></span>'''[[Enemies and Bosses#Koko Merodda|Koko Merodda]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Spears#Mukpat|Mukpat]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Koltova"></span>'''[[Enemies and Bosses#Koltova|Koltova]]''' || [[Rifles#Sniper|Sniper]] 3.6%, [[Grenade Launchers#Koltova Gun|Koltova Gun]] 1.76% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Gamotite 1.32%, Zepotite 1.32%, Ban-photon 1.2%, Zon-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Komazli"></span>'''[[Enemies and Bosses#Komazli|Komazli]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Rods#Slyrod|Slyrod]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Kudetob"></span>'''[[Enemies and Bosses#Kudetob|Kudetob]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Lapucha"></span>'''[[Enemies and Bosses#Lapucha|Lapucha]]''' || [[Twin Handguns#Arb Oga|Arb Oga]] 3.6%, [[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ban-photon 1.2%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Lu_Daggo"></span>'''[[Enemies and Bosses#Lu Daggo|Lu Daggo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Gudda Brana|[B] Gudda Brana]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Lutus_Jigga"></span>'''[[Enemies and Bosses#Lutus Jigga|Lutus Jigga]]''' || [[Find Shields and Units#Tero / All Save|Tero / All Save]] 16%, [[Find Shields and Units#Secrit Cross|Secrit Cross]] 12% || Meseta 30%, Svaltus Edge 12%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Mil_Lily"></span>'''[[Enemies and Bosses#Mil Lily|Mil Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Mizura"></span>'''[[Enemies and Bosses#Mizura|Mizura]]''' || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Meganite 1.76%, Giganite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Teranite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Mog_Boggo"></span>'''[[Enemies and Bosses#Mog Boggo|Mog Boggo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Wands#W'ganba|W'ganba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Slaterian 0.24%, Gamotite 0.24%
+|-
+| <span id="Murnuha"></span>'''[[Enemies and Bosses#Murnuha|Murnuha]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Ortotore|Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Nano_Dragon"></span>'''[[Enemies and Bosses#Nano Dragon|Nano Dragon]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|-
+| <span id="Nar_Lily"></span>'''[[Enemies and Bosses#Nar Lily|Nar Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Nava_Ludda"></span>'''[[Enemies and Bosses#Nava Ludda|Nava Ludda]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Handguns#B'duki Oga|B'duki Oga]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Carlian 1.76%, Peparian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Slaterian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Naval"></span>'''[[Enemies and Bosses#Naval|Naval]]''' || [[Find Shields and Units#Rabol Stella|Rabol Stella]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Carlian 1.76%, Peparian 1.76%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Slaterian 0.88%, Trimate 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Ob_Lily"></span>'''[[Enemies and Bosses#Ob Lily|Ob Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Olgohmon"></span>'''[[Enemies and Bosses#Olgohmon|Olgohmon]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Speral 3.2%, Cyral 3.2%, Monomate 3%, Sol Atomizer 2.4%, Ydral 1.6%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Ollaka"></span>'''[[Enemies and Bosses#Ollaka|Ollaka]]''' || [[Handguns#Ortotore|Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Orcdillan"></span>'''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Orgdus"></span>'''[[Enemies and Bosses#Orgdus|Orgdus]]''' || [[Find Shields and Units#Mega / Knight|Mega / Knight]] 32%, [[Find Shields and Units#Tero / All Save|Tero / All Save]] 3.2%, [[Find Shields and Units#Secrit Cross|Secrit Cross]] 2.4% || Meseta 30%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Svaltus Edge 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Pal_Shark"></span>'''[[Enemies and Bosses#Pal Shark|Pal Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Pannon"></span>'''[[Enemies and Bosses#Pannon|Pannon]]''' || [[Sabers#Sabra|Sabra]] 3.6%, [[Find Boards and Room Goods#Walking Pannon|Walking Pannon]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Poison_Lily"></span>'''[[Enemies and Bosses#Poison Lily|Poison Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Synthesis Boards#Knife|[B] Knife]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Peparian 1.76%, Slaterian 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Polavohra"></span>'''[[Enemies and Bosses#Polavohra|Polavohra]]''' || [[Wands#Staff|Staff]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, Zepotite 0.32%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Polty"></span>'''[[Enemies and Bosses#Polty|Polty]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Carlian 3.6%, Monomate 3%, Sol Atomizer 2.4%, Giganite 1.76%, Teranite 1.76%, Dimate 1.5%, Im-photon 1.5%, Ban-photon 1.5%, Marseline 1.5%, Zon-photon 0.9%, Petanite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Rappy"></span>'''[[Enemies and Bosses#Rappy|Rappy]]''' || [[Find Shields and Units#Perpa / Power|Perpa / Power]] 25%, [[Rifles#Holy Ray|Holy Ray]] 20%, [[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]] 2.5% || Meseta 52.5%
+|-
+| <span id="Rappy_Gugg"></span>'''[[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || Me / Concentrate 3% || Meseta 97%
+|-
+| <span id="Rappy_Polec"></span>'''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Synthesis Boards#Stina-zashi|[B] Stina-zashi]] 3.6%, [[Find Shields and Units#Rappy Mode|Rappy Mode]] 1.76%, [[Find Boards and Room Goods#Petrified Rappy|Petrified Rappy]] 1.76% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Photon Charge 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Rappy_Rizona"></span>'''[[Enemies and Bosses#Rappy Rizona|Rappy Rizona]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 100%
+|-
+| <span id="Renvolt_Magashi"></span>'''[[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 100%
+|-
+| <span id="Rogue_(female)"></span>'''[[Enemies and Bosses#Rogue (female)|Rogue (female)]]''' || [[Handguns#B'duki Had|B'duki Had]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, White Glove 2.64%, Sol Atomizer 2.4%, Im-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Ban-photon 0.9%, Zon-photon 0.9%, Slaterian 0.88%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Rogue_(male)"></span>'''[[Enemies and Bosses#Rogue (male)|Rogue (male)]]''' || [[Sabers#Sevara|Sevara]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, White Glove 2.64%, Sol Atomizer 2.4%, Im-photon 2.1%, Dimate 1.5%, Marseline 1.5%, Ban-photon 0.9%, Zon-photon 0.9%, Slaterian 0.88%, Cladorian 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Rogue_Mazz"></span>'''[[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Harnium 3%, White Glove 2%
+|-
+| <span id="Rogue_Wikko"></span>'''[[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Harnium 3%, White Glove 2%
+|-
+| <span id="Rygutass"></span>'''[[Enemies and Bosses#Rygutass|Rygutass]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Longbows#Tengoh Bow|Tengoh Bow]] 3% || Meseta 90%, Speral 7%
+|}
+</div>
+
+== S to Z ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Creature !! Gear, units, boards and room goods !! Money, medicine and materials
+|-
+| <span id="Sageeta"></span>'''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 65.6%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Soural 1.76%, Speral 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Cyral 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Sand_Rappy"></span>'''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Find Shields and Units#Perpa / Power|Perpa / Power]] 25%, [[Rifles#Holy Ray|Holy Ray]] 20%, [[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]] 2.5% || Meseta 52.5%
+|-
+| <span id="Savage_Wolf"></span>'''[[Enemies and Bosses#Savage Wolf|Savage Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Ortotore|Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Hapotite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED_Lab_Staff"></span>'''[[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Soural 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Ardite"></span>'''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Knuckles#Gudda Brana|Gudda Brana]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Teranite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Giganite 0.24%, Petanite 0.24%
+|-
+| <span id="SEED-Argine"></span>'''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Twin Sabers#Ryo-Palasra|Ryo-Palasra]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Teranite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Giganite 0.24%, Petanite 0.24%
+|-
+| <span id="SEED-Guardian_Kn"></span>'''[[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Meganite 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Guardian_Sa"></span>'''[[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Carlian 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Guardian_Sh"></span>'''[[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gamotite 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Guardian_Tw"></span>'''[[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Magashi"></span>'''[[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]''' || none || Meseta 62%, Aporaline 7.5%, Cyral 5.6%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Ydral 2.4%, El-photon 1.8%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="SEED-Vance"></span>'''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || [[Twin Handguns#Twin Powergun|Twin Powergun]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, Slaterian 0.32%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Sendillan"></span>'''[[Enemies and Bosses#Sendillan|Sendillan]]''' || [[Handguns#Powergun|Powergun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Cyral 1.76%, Dimate 1.5%, El-photon 1.5%, Marseline 1.5%, Speral 1.32%, Ydral 1.32%, Ray-photon 1.2%, Di-photon 1.2%, Trimate 0.6%, Photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Shagreece"></span>'''[[Enemies and Bosses#Shagreece|Shagreece]]''' || [[Rifles#Blaster|Blaster]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Giganite 1.76%, Teranite 1.76%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Ban-photon 1.2%, Zon-photon 1.2%, Petanite 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Shinowa_Hidoki"></span>'''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Spears#Lacanata|Lacanata]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Zepotite 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Gamotite 0.24%, Chicotite 0.24%
+|-
+| <span id="Sinow_Beat"></span>'''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Special_Ops_(Sparda)"></span>'''[[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Dimate 3%, Trimate 1.5%, Star Atomizer 0.5%
+|-
+| <span id="Special_Ops_(Vobis)"></span>'''[[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || none || Meseta 95%, Dimate 3%, Trimate 1.5%, Star Atomizer 0.5%
+|-
+| <span id="Stingy"></span>'''[[Enemies and Bosses#Stingy|Stingy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Svaltia"></span>'''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Swords#Breaker|Breaker]] 10% || Meseta 20%, Stelnium 16%, Catilium 12%, Svaltus Edge 12%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Svaltus"></span>'''[[Enemies and Bosses#Svaltus|Svaltus]]''' || [[Swords#Breaker|Breaker]] 10% || Meseta 20%, Stelnium 16%, Catilium 12%, Svaltus Edge 12%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Marseline 1.5%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Tavaras"></span>'''[[Enemies and Bosses#Tavaras|Tavaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.2%, Soldonium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Stelnium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Tengohg"></span>'''[[Enemies and Bosses#Tengohg|Tengohg]]''' || [[Swords#Brekaud|Brekaud]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, El-photon 1.8%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Ban-photon 0.9%, Trimate 0.6%, Cyral 0.32%, Photon 0.3%, Im-photon 0.3%, Speral 0.24%, Ydral 0.24%
+|-
+| <span id="Ubakrada"></span>'''[[Enemies and Bosses#Ubakrada|Ubakrada]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || [[Swords#Claymaud|Claymaud]] 4.8% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Cyral 1.28%, Ray-photon 1.2%, Speral 0.96%, Ydral 0.96%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Vahra"></span>'''[[Enemies and Bosses#Vahra|Vahra]]''' || [[Synthesis Boards#Vahra Claw|[B] Vahra Claw]] 4% || Meseta 50%, Aporaline 7.5%, Soldonium 6.4%, Vahra Nail 6.4%, Wenceline 4.5%, Dianaline 4.5%, Stelnium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Dimate 1.5%, Im-photon 1.5%, Marseline 1.5%, Ban-photon 1.2%, Zon-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%
+|-
+| <span id="Valgatas"></span>'''[[Enemies and Bosses#Valgatas|Valgatas]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Powergun|Powergun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Cyral 1.76%, Dimate 1.5%, Marseline 1.5%, Speral 1.32%, Ydral 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Vanda"></span>'''[[Enemies and Bosses#Vanda|Vanda]]''' || [[Shotguns#Shigga Wadda|Shigga Wadda]] 3.6%, [[Find Boards and Room Goods#Vanda|Vanda]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Photon 0.9%, Ray-photon 0.9%, Trimate 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Vanda_Orga"></span>'''[[Enemies and Bosses#Vanda Orga|Vanda Orga]]''' || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Soldonium 3.2%, Stelnium 3.2%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Catilium 1.6%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Varialan"></span>'''[[Enemies and Bosses#Varialan|Varialan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Stelnium 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Soldonium 0.24%, Catilium 0.24%
+|-
+| <span id="Vivienne"></span>'''[[Enemies and Bosses#Vivienne|Vivienne]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || none || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Harnium 3.6%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Giganite 1.32%, Petanite 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Volfu"></span>'''[[Enemies and Bosses#Volfu|Volfu]]''' || [[Handguns#Ortotore|Ortotore]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Gra-photon 3.3%, Monomate 3%, Sol Atomizer 2.4%, Zepotite 1.76%, Chicotite 1.76%, Dimate 1.5%, Marseline 1.5%, Hapotite 0.88%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Warums"></span>'''[[Enemies and Bosses#Warums|Warums]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Handguns#Powergun|Powergun]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Cyral 1.76%, Dimate 1.5%, Marseline 1.5%, Speral 1.32%, Ydral 1.32%, Ray-photon 1.2%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Zasharogan"></span>'''[[Enemies and Bosses#Zasharogan|Zasharogan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || Giga / Legs S 5.4% || Meseta 82%, Cyral 12.6%
+|-
+| <span id="Zelumon"></span>'''[[Enemies and Bosses#Zelumon|Zelumon]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Sabers#Brand|Brand]] 3.6% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Harnium 1.76%, Soldonium 1.76%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Stelnium 0.88%, Trimate 0.6%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%
+|-
+| <span id="Zoldillan"></span>'''[[Enemies and Bosses#Zoldillan|Zoldillan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || [[Twin Handguns#Twin Powergun|Twin Powergun]] 7.2% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Megi-photon 2.4%, Dimate 1.5%, Marseline 1.5%, Ray-photon 1.2%, Trimate 0.6%, Slaterian 0.32%, Photon 0.3%, El-photon 0.3%, Im-photon 0.3%, Peparian 0.24%, Cladorian 0.24%
+|-
+| <span id="Zoona"></span>'''[[Enemies and Bosses#Zoona|Zoona]]''' || [[Wands#W'ganba|W'ganba]] 3.6%, [[Find Boards and Room Goods#Zoona|Zoona]] 0.88% || Meseta 62%, Aporaline 7.5%, Wenceline 4.5%, Dianaline 4.5%, Monomate 3%, Sol Atomizer 2.4%, Di-photon 2.1%, Giganite 1.76%, Teranite 1.76%, Dimate 1.5%, Marseline 1.5%, Megi-photon 1.2%, Trimate 0.6%, Photon 0.6%, El-photon 0.3%, Im-photon 0.3%
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

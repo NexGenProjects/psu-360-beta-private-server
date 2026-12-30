@@ -1,0 +1,47 @@
+{{Nav}}
+{{Banner|1=You play it, you know it. Every page can use a tip, a route or a screenshot.|colour=neudaiz}}
+
+== What helps most ==
+* The boxes marked '''To be written by players'''
+* [[Speed Runs]]: routes and times
+* Corrections. If the game shows something else, the game is right.
+* Your own screenshots of places, bosses and MAG forms
+
+== House rules ==
+* '''Write what you have seen.''' If you are guessing, say so.
+* '''Use your own words.''' Do not copy text or pictures from other wikis or guide books.
+* '''Pictures:''' your own screenshots are welcome. The small item pictures already here may be used on any page. Do not add other pictures or files taken from SEGA or from the game's own data.
+* '''Keep people private.''' No real names, addresses, server addresses, passwords or account names.
+* '''No links to game files.''' Everybody brings their own copy.
+* '''Spoilers.''' [[Story Missions]] says how to play, not what happens. Please keep it that way. The plot belongs on [[Storyline]], below its warning.
+* Be kind in edits and on talk pages.
+
+== Tables made from the server's data ==
+Mission tables, prices, drops, creatures and boards are made by a script from the server's own data, and made again after each new version. If you change a number in one of those tables, the next version will write over it. Put your notes '''above or below''' the table, or on the talk page, and tell an admin about wrong numbers.
+
+== A page for one weapon ==
+Any weapon may have a page of its own, also one that is not on this server yet. [[Shigga Pakuda]] was the first one made by a player and is a good example. Copy its source, change the name and the numbers, and keep the last lines so that the page is found under [[:Category:Weapons|Weapons]].
+
+== Building blocks ==
+{| class="wikitable psu-table"
+|-
+! Write !! To get
+|-
+| <code><nowiki>{{Nav}}</nowiki></code> || The menu, on the first line
+|-
+| <code><nowiki>{{Navbox}}</nowiki></code> || The links at the foot, on the last line
+|-
+| <code><nowiki>{{Banner|1=Text}}</nowiki></code> || The line or two that open a page
+|-
+| <code><nowiki>{{Notice|tip|2=Text}}</nowiki></code> || A box. Kinds: info, tip, unfinished, testing, players
+|-
+| <code><nowiki>{{Card|link=Page|text=Text}}</nowiki></code> || A card. Put cards inside a <code>psu-grid</code> div.
+|-
+| <code><nowiki>{{Weapon|Gigush}}</nowiki></code> || A link to that weapon
+|-
+| <code><nowiki>{{Speedrun|mission=...}}</nowiki></code> || One speed run
+|}
+
+For tables, use <code>class="wikitable sortable psu-table"</code>, and wrap wide ones in a <code>psu-scroll</code> div so they work on phones.
+{{Navbox}}
+[[Category:Guides]]

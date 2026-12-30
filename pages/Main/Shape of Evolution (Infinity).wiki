@@ -1,0 +1,821 @@
+{{Nav}}
+{{Banner|1=A mission in CoG Laboratory. Creatures from level 8 to 200.|colour=neudaiz}}
+''A data collection request from the Communion of Gurhal, who are ever engaged in the research of natural evolution of species on all planets. Partake in the test program and defeat any monsters in your''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' CoG Laboratory<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 55<br>'''Boxes:''' 20<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Astark.gif|120px|link=Enemies and Bosses#Astark|alt=Astark]] || '''[[Enemies and Bosses#Astark|Astark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 3 || [[Enemy Drops#Astark|What it drops]]
+|-
+| [[File:Enemy Barbarous Wolf.gif|120px|link=Enemies and Bosses#Barbarous Wolf|alt=Barbarous Wolf]] || '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 2 || [[Enemy Drops#Barbarous Wolf|What it drops]]
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Gonan.gif|120px|link=Enemies and Bosses#Gonan|alt=Gonan]] || '''[[Enemies and Bosses#Gonan|Gonan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 2 || [[Enemy Drops#Gonan|What it drops]]
+|-
+| [[File:Enemy Gorangaran.gif|120px|link=Enemies and Bosses#Gorangaran|alt=Gorangaran]] || '''[[Enemies and Bosses#Gorangaran|Gorangaran]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 3 || [[Enemy Drops#Gorangaran|What it drops]]
+|-
+| [[File:Enemy Koko Merodda.gif|120px|link=Enemies and Bosses#Koko Merodda|alt=Koko Merodda]] || '''[[Enemies and Bosses#Koko Merodda|Koko Merodda]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 1 || 3 || [[Enemy Drops#Koko Merodda|What it drops]]
+|-
+| [[File:Enemy Pal Shark.gif|120px|link=Enemies and Bosses#Pal Shark|alt=Pal Shark]] || '''[[Enemies and Bosses#Pal Shark|Pal Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Pal Shark|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 8 || 2 || [[Enemy Drops#Volfu|What it drops]]
+|-
+| [[File:Enemy Zelumon.gif|120px|link=Enemies and Bosses#Zelumon|alt=Zelumon]] || '''[[Enemies and Bosses#Zelumon|Zelumon]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Zelumon|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 12 || 1,070 || 196 || 58 || 48 || 67 || 92
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 8 || 243 || 157 || 38 || 38 || 38 || 15
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 8 || 124 || 105 || 32 || 57 || 19 || 15
+|-
+| [[Enemies and Bosses#Gonan|Gonan]] || 8 || 243 || 92 || 40 || 59 || 39 || 15
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 12 || 886 || 139 || 30 || 48 || 50 || 96
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 12 || 428 || 147 || 54 || 47 || 72 || 60
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 8 || 143 || 116 || 32 || 57 || 19 || 18
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 8 || 162 || 105 || 32 || 57 || 38 || 15
+|-
+| [[Enemies and Bosses#Zelumon|Zelumon]] || 8 || 149 || 108 || 32 || 57 || 22 || 18
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 49 || 4,250 || 624 || 190 || 137 || 193 || 980
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 45 || 1,188 || 618 || 151 || 130 || 129 || 210
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 45 || 608 || 412 || 126 || 195 || 64 || 210
+|-
+| [[Enemies and Bosses#Gonan|Gonan]] || 45 || 1,188 || 362 || 157 || 203 || 135 || 210
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 49 || 3,522 || 442 || 99 || 138 || 143 || 1,031
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 49 || 1,700 || 468 || 178 || 135 || 205 || 644
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 45 || 700 || 457 || 126 || 195 || 64 || 252
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Zelumon|Zelumon]] || 45 || 731 || 427 || 126 || 195 || 77 || 252
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 94 || 8,520 || 1,041 || 316 || 231 || 326 || 3,664
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 90 || 2,502 || 1,083 || 266 || 221 || 219 || 829
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 90 || 1,282 || 722 || 222 || 331 || 109 || 829
+|-
+| [[Enemies and Bosses#Gonan|Gonan]] || 90 || 2,502 || 635 || 277 || 344 || 229 || 829
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 94 || 7,062 || 738 || 165 || 233 || 242 || 3,856
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 94 || 3,408 || 781 || 295 || 228 || 346 || 2,410
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 90 || 1,474 || 802 || 222 || 331 || 109 || 994
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 90 || 1,668 || 722 || 222 || 328 || 219 || 829
+|-
+| [[Enemies and Bosses#Zelumon|Zelumon]] || 90 || 1,539 || 748 || 222 || 331 || 131 || 994
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 144 || 14,860 || 1,362 || 414 || 387 || 546 || 28,412
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 140 || 4,362 || 1,417 || 348 || 378 || 375 || 6,367
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 140 || 2,236 || 945 || 290 || 568 || 187 || 6,367
+|-
+| [[Enemies and Bosses#Gonan|Gonan]] || 140 || 4,362 || 831 || 362 || 590 || 393 || 6,367
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 144 || 12,318 || 965 || 217 || 390 || 406 || 29,907
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 144 || 5,944 || 1,022 || 387 || 383 || 580 || 18,692
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 140 || 2,572 || 1,049 || 290 || 568 || 187 || 7,640
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 140 || 2,908 || 945 || 290 || 562 || 375 || 6,367
+|-
+| [[Enemies and Bosses#Zelumon|Zelumon]] || 140 || 2,684 || 979 || 290 || 568 || 225 || 7,640
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 200 || 23,325 || 1,711 || 520 || 511 || 721 || 250,192
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 200 || 6,997 || 1,818 || 446 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Gonan|Gonan]] || 200 || 6,997 || 1,066 || 465 || 804 || 536 || 62,548
+|-
+| [[Enemies and Bosses#Gorangaran|Gorangaran]] || 200 || 19,335 || 1,212 || 272 || 516 || 536 || 263,358
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 200 || 9,330 || 1,283 || 486 || 505 || 766 || 164,601
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 200 || 4,125 || 1,346 || 372 || 774 || 255 || 75,057
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Zelumon|Zelumon]] || 200 || 4,305 || 1,256 || 372 || 774 || 306 || 75,057
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+4 boxes.
+
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 3 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 3 [[Enemies and Bosses#Zelumon|Zelumon]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Zelumon|Zelumon]]
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 3 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 3 [[Enemies and Bosses#Zelumon|Zelumon]]
+
+=== Block 2: Sector 2 ===
+4 boxes.
+
+# 3 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Gonan|Gonan]]
+# 3 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 2 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] and 2 [[Enemies and Bosses#Gonan|Gonan]] and 2 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 3 [[Enemies and Bosses#Gonan|Gonan]] and 3 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+
+=== Block 3: Sector 3 ===
+12 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Astark|Astark]]
+# 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+# 1 [[Enemies and Bosses#Astark|Astark]]
+# 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+# 1 [[Enemies and Bosses#Astark|Astark]] and 1 [[Enemies and Bosses#Koko Merodda|Koko Merodda]], then 1 [[Enemies and Bosses#Gorangaran|Gorangaran]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 9.6% || 14.4%
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 7% || 9.6% || 14.4%
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 7% || 9.6% || 14.4%
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Mukrudi|Mukrudi]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 7% ||  || 
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Gonan|Gonan]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Gonan|Gonan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Astark|Astark]] || 9% || 7.8% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 17.62% || 25.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 8.81% || 12.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.92% || 7.81% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 60.98% || 54.04% || 41.38% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 10.13% || 7.76% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 6% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gonan|Gonan]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] || 0.88% || 0.99% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.32% || 1.12% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gonan|Gonan]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gonan|Gonan]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.32% || 1.12% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zelumon|Zelumon]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.03% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.03% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.03% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.03% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Gonan|Gonan]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  || 0.03% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gonan|Gonan]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.03% ||  ||  || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gonan|Gonan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 0.04% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.03% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% || 0.02% || 0.03%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 0.1%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gonan|Gonan]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.05% || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.07% || 0.09% ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.05% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.05%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% ||  ||  || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.05% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.05% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  || 0.05% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.05% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gonan|Gonan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Zelumon|Zelumon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Gorangaran|Gorangaran]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (78 to 8,569)''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (78 to 8,569)''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (78 to 8,569)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Zelumon|Zelumon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Price of Knowledge (Infinity)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

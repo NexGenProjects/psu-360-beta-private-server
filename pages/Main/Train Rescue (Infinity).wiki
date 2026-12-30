@@ -1,0 +1,653 @@
+{{Nav}}
+{{Banner|1=A mission in Freight Train. Creatures from level 21 to 195.|colour=parum}}
+''Rogues are suspected in the attack on a freight train, now running out of control. Board the train and defuse the situation.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Freight Train<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 62<br>'''Boxes:''' 21<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 195 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy DG.gif|120px|link=Enemies and Bosses#DG|alt=DG]] || '''[[Enemies and Bosses#DG|DG]]''' || 1 || 4 || [[Enemy Drops#DG|What it drops]]
+|-
+| [[File:Enemy Gohma Dilla.gif|120px|link=Enemies and Bosses#Gohma Dilla|alt=Gohma Dilla]] || '''[[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]''' || 18 || 1, 2, 4 || [[Enemy Drops#Gohma Dilla|What it drops]]
+|-
+| [[File:Enemy Gohma Methna.gif|120px|link=Enemies and Bosses#Gohma Methna|alt=Gohma Methna]] || '''[[Enemies and Bosses#Gohma Methna|Gohma Methna]]''' || 29 || 1, 2, 3, 4 || [[Enemy Drops#Gohma Methna|What it drops]]
+|-
+| [[File:Enemy Rogue (female).gif|120px|link=Enemies and Bosses#Rogue (female)|alt=Rogue (female)]] || '''[[Enemies and Bosses#Rogue (female)|Rogue (female)]]''' || 7 || 1, 3 || [[Enemy Drops#Rogue (female)|What it drops]]
+|-
+| [[File:Enemy Rogues Mazzu.gif|120px|link=Enemies and Bosses#Rogue Mazz|alt=Rogue Mazz]] || '''[[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 7 || 2, 3 || [[Enemy Drops#Rogue Mazz|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 25 || 760 || 370 || 76 || 80 || 80 || 292
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 21 || 328 || 213 || 64 || 56 || 63 || 94
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 21 || 328 || 213 || 64 || 56 || 63 || 94
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 21 || 590 || 340 || 64 || 56 || 70 || 63
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 21 || 590 || 426 || 64 || 56 || 70 || 63
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 69 || 2,345 || 913 || 186 || 177 || 177 || 2,175
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 65 || 1,107 || 575 || 176 || 135 || 152 || 682
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 65 || 1,107 || 575 || 176 || 135 || 152 || 682
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 65 || 1,992 || 920 || 176 || 135 || 169 || 455
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 65 || 1,992 || 1,150 || 176 || 135 || 169 || 455
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 119 || 3,858 || 1,252 || 256 || 307 || 307 || 12,504
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 115 || 1,893 || 820 || 252 || 235 || 264 || 3,579
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 115 || 1,893 || 820 || 252 || 235 || 264 || 3,579
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 115 || 3,406 || 1,312 || 252 || 235 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 115 || 3,406 || 1,640 || 252 || 235 || 294 || 2,386
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 169 || 6,744 || 1,642 || 336 || 437 || 437 || 53,320
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 165 || 3,308 || 1,075 || 330 || 343 || 386 || 17,137
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 165 || 3,308 || 1,075 || 330 || 343 || 386 || 17,137
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 165 || 5,954 || 1,720 || 330 || 343 || 429 || 11,425
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 165 || 5,954 || 2,150 || 330 || 343 || 429 || 11,425
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#DG|DG]] || 199 || 9,320 || 1,816 || 372 || 508 || 508 || 263,009
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 195 || 4,625 || 1,202 || 370 || 396 || 446 || 86,152
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 195 || 4,625 || 1,202 || 370 || 396 || 446 || 86,152
+|-
+| [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 195 || 8,325 || 1,923 || 370 || 396 || 496 || 57,435
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 195 || 8,325 || 2,404 || 370 || 396 || 496 || 57,435
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+7 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] and 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 4 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 1 [[Enemies and Bosses#Rogue (female)|Rogue (female)]] and 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 3 [[Enemies and Bosses#Rogue (female)|Rogue (female)]] and 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+
+=== Block 2: Sector 2 ===
+4 boxes.
+
+# 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] and 2 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+
+=== Block 3: Sector 3 ===
+2 boxes.
+
+# 3 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 2 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 3 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 2 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 3 [[Enemies and Bosses#Rogue (female)|Rogue (female)]] and 3 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+
+=== Block 4: Sector 4 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] and 4 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#DG|DG]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Handguns#B'duki Be|B'duki Be]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 3.6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Daggers#Aldaga Steg|Aldaga Steg]]''' || [[Enemies and Bosses#DG|DG]] || 9% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Magga S'bina|Magga S'bina]]''' || [[Enemies and Bosses#DG|DG]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#B'duki Had|B'duki Had]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 4.5% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 21.93% || 29.89% || 29.88% || 29.82%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 7% || 10.97% || 14.95% || 14.94% || 14.91%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 5.98% || 9.96% || 9.96% || 9.94%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || Boxes || 47.74% || 37.71% || 27.8% || 27.79% || 27.73%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 23.1% || 18.25% || 13.45% || 13.45% || 13.42%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 12% || 12% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 6.16% || 4.87% || 3.59% || 3.59% || 3.58%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 2.64% || 3.36% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 0.88% || 1.12% || 0.64% || 0.64% || 0.64%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 0.88% || 1.12% || 0.64% || 0.64% || 0.64%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#DG|DG]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#DG|DG]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.02% ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.01% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#DG|DG]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#DG|DG]] ||  || 0.01% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.01% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.01% ||  ||  || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.01% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.01% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#DG|DG]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.01% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.01% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.01% || 
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  || 0.09% || 0.07% || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.05%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.05%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#DG|DG]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#DG|DG]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#DG|DG]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Gohma Methna|Gohma Methna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#DG|DG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (260 to 9,960)''' || [[Enemies and Bosses#DG|DG]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (260 to 9,960)''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (260 to 9,960)''' || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] || 22% || 22% || 22% || 22% || 22%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Train Rescue (Free)]], [[Train Rescue 2]], [[Train Rescue 3]]
+* '''In the same area:''' [[Machinery Mayhem (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

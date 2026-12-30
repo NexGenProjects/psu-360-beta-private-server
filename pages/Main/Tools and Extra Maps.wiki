@@ -1,0 +1,61 @@
+{{Nav}}
+{{Banner|1=The package has more programs than the launcher. Most players never need them. If you host, build missions, or want every place on your lift list, look here.|colour=moatoob}}
+
+== The programs ==
+The [[Game Launcher]] lies in the game folder. All others are in the <code>dev</code> folder next to it.
+{| class="wikitable psu-table"
+|-
+! Program !! What it does !! For whom
+|-
+| '''Level Editor''' || Makes missions, changes lobbies, and finds missions of other players: [[Making Your Own Missions]], [[Mission Explorer Online]] || Everybody
+|-
+| '''DLC Importer''' || Brings in maps from your own copies of other Phantasy Star games: [[#Maps from your other games|see below]] || Everybody
+|-
+| '''Map Viewer''' || Walk or fly through every map in your game: '''W A S D''' to move, '''Q''' and '''E''' for down and up, '''Shift''' to go faster, drag to look. Search by the name of a place. || Curious people and mission makers
+|-
+| '''Music Inspector''' || Plays the music and sounds of your game, and says where each one is heard || Everybody
+|-
+| '''NPC Model Viewer''' || Shows people, creatures and things from all sides || Everybody
+|-
+| '''Item Manager''' || Lists every item with its number and brings in items. It changes game files. || Hosts, with care
+|-
+| '''Player Account Manager''' || Deletes a character or an account: [[Hosting a Server#Remove a character|Remove a character]] || Hosts
+|-
+| '''Texture Dumper, Memory Profiler''' || For people who work on the project itself || Developers
+|}
+None of them needs the internet, except the Level Editor when you share missions.
+
+== Why a place can be missing ==
+The Xbox 360 demo has only a part of the maps. Many lobbies and missions here use maps of the full game, of Ambition of the Illuminus, or of the two PSP games. SEGA's maps are not in the package, and the server does not send them to you. Everybody brings their own.
+
+* '''You host:''' a place your game has no map for is not on the lift list, and its missions are not on the counters.
+* '''You join a friend:''' the list shows what your '''friend''' has. If your own game lacks the map, you cannot go there with them. So bring in the same games as your host.
+
+== Maps from your other games ==
+{| class="wikitable psu-table"
+|-
+! Your copy of !! Gives you
+|-
+| '''Phantasy Star Universe''' for Xbox 360, the full game || Most city rooms, lobbies and missions beyond the demo
+|-
+| '''Ambition of the Illuminus''' for Xbox 360 || The newer lobbies and missions, and their music
+|-
+| '''Phantasy Star Portable''' || More mission maps
+|-
+| '''Phantasy Star Portable 2 Infinity''' || [[Clad 6]] with its music, the maps of the (Infinity) missions, and the roll
+|}
+<div class="psu-steps">
+# Close the game, the launcher and the Level Editor. Have some GB free: the full game alone needs about 3.
+# In the game's own folder, beside <code>DATA</code>, is a folder called '''DLC Importer'''. Inside are folders for the games. Their names end in '''Files To Import'''. Put your copy into the right one. For the full Xbox 360 game, its <code>DATA</code> folder goes into '''PSU Original''', then '''XEX'''.
+# For the two Xbox 360 games, start '''Import PSU Full Game Maps''' in the <code>dev</code> folder.
+# For Phantasy Star Portable, start '''DLC Importer'''.
+# For Portable 2 Infinity, open a command window in the <code>dev</code> folder and write <code>"DLC Importer.exe" pspi</code>.
+# Wait until it says that it is done. That can take minutes.
+</div>
+The demo's own maps are never replaced.
+
+{{Notice|tip|2=An easier way: pick a mission that needs a map in [[Mission Explorer Online]] and press '''Get & set up'''. Its window opens the right folder for you and starts the importer.}}
+
+{{Notice|info|2=We cannot give you these games or tell you where to find them, and links to them do not belong on this wiki.}}
+{{Navbox}}
+[[Category:Guides]]

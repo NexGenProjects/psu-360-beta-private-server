@@ -1,0 +1,890 @@
+{{Nav}}
+{{Banner|1=Deserts, canyons, mines and a snowy peak. 47 missions, grouped by area. For loot see [[Mission Drops on Moatoob]].|colour=moatoob}}
+
+'''Press a mission's name''' for everything about it: its creatures block by block, their strength and all drops. '''Your level''' is what you need to pick the rank. '''Creatures''' lists what can appear in any of the mission's layouts.
+
+{{Notice|tip|2='''[[Panther Blitz]]''', the hoverboard race, and the free rides on [[Vehicles|hoverboard and land bike]] are not in this list. The clerk in the [[Shops#GUARDIANS Dagora Branch|GUARDIANS Dagora Branch]] has them.}}
+
+== ??? ==
+=== [[Forest of Illusion (Infinity)]] ===
+<div class="psu-facts">'''Area:''' ???<br>'''Start:''' [[Clad 6]] Control Room<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Boss:''' Infinity's boss 26 (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Jigo Booma|Jigo Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Abandoned Coal Mine ==
+=== [[Desert Goliath (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Abandoned Coal Mine<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Abandoned Mine ==
+=== [[Desert Goliath (Free)]] ===
+<div class="psu-facts">'''Area:''' Abandoned Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Harnium|Harnium]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Soldonium|Soldonium]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Stelnium|Stelnium]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Catilium|Catilium]] x3<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,100 / 31 || 2,050 / 20 || 1,025 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,750 / 52 || 3,825 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,400 / 74 || 5,600 / 49 || 2,800 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 11,050 / 96 || 7,350 / 64 || 3,675 / 32 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Desert Goliath 2]] ===
+<div class="psu-facts">'''Area:''' Abandoned Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Harnium|Harnium]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Soldonium|Soldonium]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Stelnium|Stelnium]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Catilium|Catilium]] x3<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,100 / 31 || 2,050 / 20 || 1,025 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,750 / 52 || 3,825 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,400 / 74 || 5,600 / 49 || 2,800 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 11,050 / 96 || 7,350 / 64 || 3,675 / 32 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Desert Goliath 3]] ===
+<div class="psu-facts">'''Area:''' Abandoned Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Harnium|Harnium]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Soldonium|Soldonium]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Stelnium|Stelnium]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Catilium|Catilium]] x3<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Assault|AMF Assault]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 25 || 3,100 / 31 || 2,050 / 20 || 1,025 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 5,750 / 52 || 3,825 / 34 || 1,900 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 75 || 8,400 / 74 || 5,600 / 49 || 2,800 / 24 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 100 || 11,050 / 96 || 7,350 / 64 || 3,675 / 32 || 200% || 200% || 100%
+|}
+</div>
+
+== Crodog Rain Forest ==
+=== [[Jungle Charger (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Crodog Rain Forest<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Bagu Degga|Bagu Degga]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Deep Rainforest ==
+=== [[The Valley's Guardian (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Deep Rainforest<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Dol Vaveer (played by [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]])<br>'''Creatures:''' [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Vanda|Vanda]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ground">Ground</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== East Kugu Desert ==
+=== [[Goliath in the Desert]] ===
+<div class="psu-facts">'''Area:''' East Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 5<br>'''An S also gives:''' Sturm Buster and Grom Buster and Endrum PPT Shuttle<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 40 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Tunnel Infestation]] ===
+<div class="psu-facts">'''Area:''' East Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''8:30'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''An S also gives:''' [[Find Boards and Room Goods#Zoona|Zoona]]<br>'''Creatures:''' [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 35 || 40 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 5,000 / 90 || 3,500 / 60 || 2,000 / 40 || 250% || 250% || 100%
+|}
+</div>
+
+== Galenigare Canyon ==
+=== [[The pandemonium]] ===
+<div class="psu-facts">'''Area:''' Galenigare Canyon<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 5<br>'''An S also gives:''' [[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]<br>'''Creatures:''' [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 25 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 55 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 65 || 75 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 95 || 105 || 3,500 / 70 || 1,800 / 40 || 1,300 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Valley of Carnage (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Galenigare Canyon<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 7 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Galenigare Mine ==
+=== [[Mine Defense (Free)]] ===
+<div class="psu-facts">'''Area:''' Galenigare Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 4<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Metasilica|Metasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Metacarbon|Metacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Metaresin|Metaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Metaceran x3<br>'''Creatures:''' [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 1,100 / 12 || 725 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 2,300 / 21 || 1,525 / 14 || 750 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,450 / 31 || 2,300 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,650 / 41 || 3,100 / 27 || 1,550 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Mine Defense (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Galenigare Mine<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Zoona|Zoona]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 12 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Mine Defense 2]] ===
+<div class="psu-facts">'''Area:''' Galenigare Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Metasilica|Metasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Metacarbon|Metacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Metaresin|Metaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Metaceran x3<br>'''Creatures:''' [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 1,100 / 12 || 725 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 2,300 / 21 || 1,525 / 14 || 750 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,450 / 31 || 2,300 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,650 / 41 || 3,100 / 27 || 1,550 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Mine Defense 3]] ===
+<div class="psu-facts">'''Area:''' Galenigare Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 4<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Metasilica|Metasilica]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Metacarbon|Metacarbon]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Metaresin|Metaresin]] x5; <span class="psu-rank psu-rank-s">S</span> Metaceran x3<br>'''Creatures:''' [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 1,100 / 12 || 725 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 45 || 2,300 / 21 || 1,525 / 14 || 750 / 7 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,450 / 31 || 2,300 / 20 || 1,150 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,650 / 41 || 3,100 / 27 || 1,550 / 13 || 200% || 200% || 100%
+|}
+</div>
+
+== Granigs Mine ==
+=== [[Awoken Serpent (Free)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal, Granigs Mine<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]; <span class="psu-rank psu-rank-s">S</span> Guardless / Rainbow<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 2,400 / 26 || 1,600 / 17 || 800 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 5,500 / 51 || 3,650 / 34 || 1,825 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 8,600 / 77 || 5,725 / 51 || 2,850 / 25 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 11,700 / 102 || 7,800 / 68 || 3,900 / 34 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Awoken Serpent (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ground">Ground</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Awoken Serpent 2]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal, Granigs Mine<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 11<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]; <span class="psu-rank psu-rank-s">S</span> Guardless / Rainbow<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-ground">Ground</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 2,400 / 26 || 1,600 / 17 || 800 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 5,500 / 51 || 3,650 / 34 || 1,825 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 8,600 / 77 || 5,725 / 51 || 2,850 / 25 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 11,700 / 102 || 7,800 / 68 || 3,900 / 34 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Awoken Serpent 3]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal, Granigs Mine<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x10; <span class="psu-rank psu-rank-a">A</span> [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]; <span class="psu-rank psu-rank-s">S</span> Guardless / Rainbow<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-ground">Ground</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 5 || 15 || 2,400 / 26 || 1,600 / 17 || 800 / 8 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 40 || 5,500 / 51 || 3,650 / 34 || 1,825 / 17 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 65 || 8,600 / 77 || 5,725 / 51 || 2,850 / 25 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 90 || 11,700 / 102 || 7,800 / 68 || 3,900 / 34 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Caves of Ice (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Vanda|Vanda]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Grotto Tempest (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mine<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Duga Dunga (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])<br>'''Creatures:''' [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Granigs Mountain ==
+=== [[Burning Snow (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mountain<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 16 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Polar Rumblings (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Granigs Mountain<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Duga Dunga (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])<br>'''Creatures:''' [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Granigs Peak ==
+=== [[Snowcap Screamer]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 5,050 / 115 || 3,350 / 76 || 1,675 / 38 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 35 || 9,175 / 172 || 6,100 / 114 || 3,050 / 57 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Snowcap Screamer (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 25,400 / 431 || 16,925 / 287 || 8,450 / 143 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 32,400 / 548 || 21,600 / 365 || 10,800 / 182 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Snowcap Screamer 2]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 5,050 / 115 || 3,350 / 76 || 1,675 / 38 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 35 || 9,175 / 172 || 6,100 / 114 || 3,050 / 57 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Snowcap Screamer 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 25,400 / 431 || 16,925 / 287 || 8,450 / 143 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 32,400 / 548 || 21,600 / 365 || 10,800 / 182 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Snowcap Screamer 3]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 5,050 / 115 || 3,350 / 76 || 1,675 / 38 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 35 || 9,175 / 172 || 6,100 / 114 || 3,050 / 57 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Snowcap Screamer 3 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Granigs Peak<br>'''Start:''' Mission Packs 1 and 2, or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 13<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 70 || 12,425 / 220 || 8,275 / 146 || 4,125 / 73 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 16,350 / 282 || 10,900 / 188 || 5,450 / 94 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 150 || 21,650 / 369 || 14,425 / 245 || 7,200 / 122 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 25,400 / 431 || 16,925 / 287 || 8,450 / 143 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 32,400 / 548 || 21,600 / 365 || 10,800 / 182 || 250% || 250% || 100%
+|}
+</div>
+
+== Il Cabo Base ==
+=== [[Bladed Legacy (Packs)]] ===
+<div class="psu-facts">'''Area:''' Il Cabo Base<br>'''Start:''' Mission Packs 1 and 2, or Il Cabo Base<br>'''Ends in:''' Granigs Mine<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]], [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]], [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 3,650 / 71 || 2,425 / 47 || 1,200 / 23 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 55 || 6,775 / 122 || 4,500 / 81 || 2,250 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 85 || 9,175 / 160 || 6,100 / 106 || 3,050 / 53 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 115 || 10,725 / 185 || 7,150 / 123 || 3,575 / 61 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 12,025 / 205 || 8,000 / 136 || 4,000 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Bladed Legacy 2]] ===
+<div class="psu-facts">'''Area:''' Il Cabo Base<br>'''Start:''' Mission Packs 1 and 2, or Il Cabo Base<br>'''Ends in:''' Granigs Mine<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]], [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]], [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 3,650 / 71 || 2,425 / 47 || 1,200 / 23 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 55 || 6,775 / 122 || 4,500 / 81 || 2,250 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 85 || 9,175 / 160 || 6,100 / 106 || 3,050 / 53 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 115 || 10,725 / 185 || 7,150 / 123 || 3,575 / 61 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 12,025 / 205 || 8,000 / 136 || 4,000 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Bladed Legacy 3]] ===
+<div class="psu-facts">'''Area:''' Il Cabo Base<br>'''Start:''' Mission Packs 1 and 2, or Il Cabo Base<br>'''Ends in:''' Granigs Mine<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]], [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]], [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 3,650 / 71 || 2,425 / 47 || 1,200 / 23 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 55 || 6,775 / 122 || 4,500 / 81 || 2,250 / 40 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 85 || 9,175 / 160 || 6,100 / 106 || 3,050 / 53 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 115 || 10,725 / 185 || 7,150 / 123 || 3,575 / 61 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 12,025 / 205 || 8,000 / 136 || 4,000 / 68 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Lonely Laboratory (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Il Cabo Base<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]], [[Enemies and Bosses#Vahra|Vahra]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Underground Tunnel ==
+=== [[Flaming Horns (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Underground Tunnel<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Bil De Golus (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== West Kugu Desert ==
+=== [[Absolute Zero]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or W. Kugu Ajis Kugu, Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 60 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 65 || 75 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 90 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 110 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 130 || 140 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Absolute Zero (Packs)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Mission Packs 4 and 5, or W. Kugu Ajis Kugu<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 5 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 35 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 75 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 120 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 60 || 150 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Absolute Zero (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Mission Packs 4 and 5, or W. Kugu Ajis Kugu<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 75 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 120 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 150 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 175 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Citadel of Sand (Infinity)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Valgatas|Valgatas]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 14 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Citadel of Sand (Packs)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Mission Packs 1 and 2<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 1,850 / 37 || 1,225 / 24 || 600 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 50 || 3,800 / 69 || 2,525 / 45 || 1,250 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 80 || 7,400 / 130 || 4,925 / 86 || 2,450 / 43 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 120 || 9,525 / 164 || 6,350 / 109 || 3,175 / 54 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 13,950 / 237 || 9,300 / 158 || 4,650 / 79 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Citadel of Sand 2]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Mission Packs 1 and 2<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 1,850 / 37 || 1,225 / 24 || 600 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 50 || 3,800 / 69 || 2,525 / 45 || 1,250 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 80 || 7,400 / 130 || 4,925 / 86 || 2,450 / 43 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 120 || 9,525 / 164 || 6,350 / 109 || 3,175 / 54 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 13,950 / 237 || 9,300 / 158 || 4,650 / 79 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Citadel of Sand 3]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Mission Packs 1 and 2<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 1,850 / 37 || 1,225 / 24 || 600 / 12 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 50 || 3,800 / 69 || 2,525 / 45 || 1,250 / 22 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 80 || 7,400 / 130 || 4,925 / 86 || 2,450 / 43 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 120 || 9,525 / 164 || 6,350 / 109 || 3,175 / 54 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 13,950 / 237 || 9,300 / 158 || 4,650 / 79 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Desert Terror (Free)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal, Clad 6 Control Room<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Mot Wood|Mot Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Mot Ash|Mot Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Mot Walna|Mot Walna]] x3<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 4,500 / 43 || 3,000 / 28 || 1,500 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 7,800 / 70 || 5,200 / 46 || 2,600 / 23 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 11,100 / 97 || 7,400 / 64 || 3,700 / 32 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 115 || 15,700 / 135 || 10,450 / 90 || 5,225 / 45 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Desert Terror (Infinity)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]<br>'''Creatures:''' [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 11 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Desert Terror 2]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 9<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Mot Wood|Mot Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Mot Ash|Mot Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Mot Walna|Mot Walna]] x3<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 4,500 / 43 || 3,000 / 28 || 1,500 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 7,800 / 70 || 5,200 / 46 || 2,600 / 23 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 11,100 / 97 || 7,400 / 64 || 3,700 / 32 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 115 || 15,700 / 135 || 10,450 / 90 || 5,225 / 45 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Desert Terror 3]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 5<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Mot Wood|Mot Wood]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Mot Ash|Mot Ash]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Mot Walna|Mot Walna]] x3<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 20 || 30 || 4,500 / 43 || 3,000 / 28 || 1,500 / 14 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 55 || 7,800 / 70 || 5,200 / 46 || 2,600 / 23 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 11,100 / 97 || 7,400 / 64 || 3,700 / 32 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 115 || 15,700 / 135 || 10,450 / 90 || 5,225 / 45 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Stolen Weapon (Infinity)]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''Creatures:''' [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]], [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 2 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 75 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 125 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 175 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Terror in the Desert]] ===
+<div class="psu-facts">'''Area:''' West Kugu Desert<br>'''Start:''' Dagora City Flyer Base, or Casino Voloyal<br>'''Ends in:''' Dagora City<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''An S also gives:''' Landeel A or Landeel B<br>'''Boss:''' [[Enemies and Bosses#Dimmagolus|Dimmagolus]]<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Zoona|Zoona]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 60 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 65 || 75 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 90 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 110 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 130 || 140 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+{{Navbox}}
+[[Category:Missions]]

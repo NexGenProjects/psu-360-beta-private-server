@@ -1,0 +1,602 @@
+{{Nav}}
+{{Banner|1=Clothes are for humans, newmans and beasts, parts are for CASTs. See what they look like: [[Clothes]] and [[CAST Parts]]. The other lists are on [[Shops]].}}
+
+== Men's clothes ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Price (Meseta) !! Colours sold !! Sold at
+|-
+| Braves Jacket || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Braves ST Pants || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Gojgoj Shorts || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Gojgoj Vest || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Innocent Shoes || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Kusatarika Pants || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Seyagya Shoes || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Seyagya Vest || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Speeders Jersey || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Speeders Shoes || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Speeders Shorts || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Braves Sneakers || 1,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Gojgoj Boots || 1,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Seyagya Pants || 2,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Braves Shoes || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Kusatarika Shoes || 5,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Men's Swimwear || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Storia Vest || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Braves Pants || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Fujifiji Vest || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Goshkaria Shoes || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Bikini Swimwear || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Braves Coat || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Kabgara Dougi || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Kusatarika Vest || 10,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Necnec Short Boots || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Goshkaria Pants || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Innocent Slacks || 12,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Flaxo Shoes || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Necnec Shorts || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Wakakusa Shoes || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Goshkaria Top || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Innocent Jacket || 20,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Kouze Jacket || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Necnec Vest || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Waiwad Vest || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Flaxo Pants || 22,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Wakakusa Pants || 32,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Roar Roars Bottoms || 38,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| SPF Bottoms || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| SPF Top || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Wakakusa Vest || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Western Bottoms M || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| FOnewm Jacket || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| FOnewm Shoes || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| HUmar Top || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Nobles Bottoms || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| RAmar Bottoms Set || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| RAmar Jacket || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Nobles Long Coat || 60,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| AMF ArmyBottomsSet || 65,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| AMF Army Jacket || 125,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Formalwear || 250,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Rappy Suit || 1,000,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|}
+</div>
+
+== Women's clothes ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Price (Meseta) !! Colours sold !! Sold at
+|-
+| Gojgoj Boots || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Gojgoj Shorts || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Gojgoj Tunic || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Karawai Shoes || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Pritia Short Boots || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Seyagya Short Boots || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Seyagya Vest || 1,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Storia Shoes || 2,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Seyagya Shorts || 2,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Fujifiji Shoes || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Storia Bottoms || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Hulauna Shoes || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Karawai Shorts || 4,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Fujifiji Bottoms || 4,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Regular Swimwear || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Hulauna Bottoms || 6,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Karawai One-piece || 6,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vatavara Boots || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Phanis Shoes || 9,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Bikini Swimwear || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Boaboa Boots || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Bombom Boots || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Classica Boots || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| One-piece Swimwear || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Vatavara Bottoms || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Phanis Pants || 12,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Pritia Shorts || 12,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Bombom Shorts || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Braves Short Boots || 15,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Flaxo Shoes || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Robrob Boots || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Yorokatabra Boots || 15,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Classica Shorts || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| FOnewe Shoes || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| HUnewe Boots || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Hanaura Bottoms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hanaura Top || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Maydi Shoes || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Maydi Suit || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Phanis Tunic || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Pritia One-piece || 20,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Flaxo Pants || 22,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Yorokatabra Shorts || 25,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bunbun Bottoms || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| FOnewe Bottoms || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| HUnewe Bottoms || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Boaboa Pants || 32,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| Braves Shorts || 32,500 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Classica Tunic || 35,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorosso Boots || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Amorosso Top || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Braves Jacket || 40,000 || 2 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Guardless Jacket || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Smartia Bottoms || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| Western Bottoms W || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| RAmarl Jacket || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Smartia Shirt || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| AMF ArmyBottomsSet || 65,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Formal Set || 100,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| AMF Army Jacket || 125,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Formal Dress || 250,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|-
+| Rappy Suit || 1,000,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]]
+|}
+</div>
+
+== Men's CAST parts ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Price (Meseta) !! Colours sold !! Sold at
+|-
+| Gimnas Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnas Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnas Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnas Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnas Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnas Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lobas Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Raptus Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Arms || 2,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Arms CV || 2,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Legs || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Legs CV || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Arms || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Arms CV || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Arms || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Arms CV || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Legs || 4,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Legs CV || 4,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Torso || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Apollos Torso CV || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Men's Swimwear || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Legs || 6,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Legs CV || 6,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Torso || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Subarga Torso CV || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Arms || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Arms CV || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Arms || 9,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Arms CV || 9,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bikini Swimwear || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| CAS-yukata || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Torso || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Musagante Torso CV || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Legs || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Legs CV || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Legs || 12,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Legs CV || 12,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Arms || 13,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Arms CV || 13,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Legs || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Legs CV || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Arms || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Arms CV || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Torso || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Granadas Torso CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcas Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Arms CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcas Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Torso || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Vilogis Torso CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Legs || 25,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Legs CV || 25,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Torso || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Boktos Torso CV || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Legs CV || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcas Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Legs CV || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcas Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Arms || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Arms CV || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Torso || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Revsys Torso CV || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcas Torso || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Torso || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Hounds Torso CV || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcas Torso || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Torso || 60,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Evors Torso CV || 60,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Formalwear || 250,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Rappy Suit || 1,000,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|}
+</div>
+
+== Women's CAST parts ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Price (Meseta) !! Colours sold !! Sold at
+|-
+| Agriel Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Agriel Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Agriel Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Agriel Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Agriel Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Agriel Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Arms || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Arms CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Elaciel Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Legs || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Legs CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Torso || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Torso CV || 1,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Arms || 2,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Arms CV || 2,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Legs || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Legs CV || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Arms || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Arms CV || 3,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Arms || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Epicarel Arms CV || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Arms || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Arms CV || 4,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Legs || 4,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Legs CV || 4,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Torso || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bacolone Torso CV || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Regular Swimwear || 5,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Legs || 6,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Legs CV || 6,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Legs || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Legs CV || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Torso || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Jenkel Torso CV || 7,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Arms || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Arms CV || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| One-piece Swimwear || 8,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Torso || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Batrelle Torso CV || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Bikini Swimwear || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| CAS-yukata || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Torso || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Valatines Torso CV || 10,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Legs || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Legs CV || 12,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Arms || 13,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Arms CV || 13,500 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Arms || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Arms CV || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Legs || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Legs CV || 18,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Arms CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Arms CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcase Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Torso || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Lucaral Torso CV || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcase Arms || 20,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Legs || 25,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Legs CV || 25,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Torso || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Torso CV || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcase Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcase Legs || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Torso || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Redmiel Torso CV || 30,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Legs || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Legs CV || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Torso || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Gimnael Torso CV || 40,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Legs || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Digiel Legs CV || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| HUcase Torso || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| RAcase Torso || 50,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Torso || 60,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Amorel Torso CV || 60,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Formal Dress || 250,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| Rappy Suit || 1,000,000 || 1 || [[Shops#Clyez City 3F East Shopping Area|Clyez City 3F East Shopping Area]], [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|}
+</div>
+{{Navbox}}
+[[Category:Shops]]

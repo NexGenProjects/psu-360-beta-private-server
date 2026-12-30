@@ -1,0 +1,50 @@
+{{Nav}}
+{{Banner|1=Desert, mines and rogues. TENORA WORKS has its shop here, and the locals warn you about the rogues.|colour=moatoob}}
+{{Planet|name=Moatoob|colour=moatoob|city=Dagora City|travel=Clyez City 4F, west side, the gate between Parum's and Neudaiz's|counters=Dagora City Flyer Base|lift=Dagora City|missions=[[Missions on Moatoob|47 missions]]}}
+
+== Getting around ==
+* You arrive in '''Dagora City'''. The spaceport door opens the [[Finding Your Way#The planet select screen|planet select screen]], also back to the Colony.
+* From the city, doors lead to '''TENORA WORKS''', the '''Shopping District''' (clothes, CAST parts, materials, boards), '''Gawik's Pub''' and the '''[[Shops#GUARDIANS Dagora Branch|GUARDIANS Dagora Branch]]''', which has a [[Classes|type clerk]]. The same clerk sends you to the hoverboard race [[Panther Blitz]].
+* The Flyer Base counter and the lift button for the field lobbies are in the city.
+
+== Everything in the city ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Place !! What is there
+|-
+| '''Dagora City''' || '''Mission counter''' (Dagora City Flyer Base)<br>save point<br>PP refill
+|-
+| '''GUARDIANS Dagora Branch''' || Type clerk<br>Shops: items
+|-
+| '''Dagora City Shopping District''' || Shops: women's parts, men's parts, men's clothes, women's clothes, materials, boards
+|-
+| '''Gawik's Pub''' || A place to visit
+|-
+| '''TENORA WORKS Shop''' || Shops: grinding, weapons, items, units, line shields, photon art disks
+|}
+</div>
+Gawik's Pub has an upstairs floor in the data, but no door leads there yet.
+
+== Field lobbies ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Field lobby !! What is there !! Missions that end here
+|-
+| '''Casino Voloyal''' || '''Mission counter'''<br>Shops: items || [[Awoken Serpent (Free)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]], [[Snowcap Screamer]], [[Snowcap Screamer (Ultimate)]], [[Snowcap Screamer 2]], [[Snowcap Screamer 2 (Ultimate)]], [[Snowcap Screamer 3]], [[Snowcap Screamer 3 (Ultimate)]]
+|-
+| '''Il Cabo Base''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|-
+| '''Granigs Mine''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Bladed Legacy (Packs)]], [[Bladed Legacy 2]], [[Bladed Legacy 3]]
+|-
+| '''W. Kugu Ajis Kugu''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Desert Goliath (Free)]], [[Desert Goliath 2]], [[Desert Goliath 3]], [[Goliath in the Desert]]
+|-
+| '''N. Cont. Vio Tonga''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|}
+</div>
+
+== The casino ==
+[[Casino Voloyal]] is on the lift list of Dagora City. It has slot machines, a roulette floor, free coins every day and prizes.
+{{Navbox}}
+[[Category:Places]]

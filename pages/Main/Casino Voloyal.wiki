@@ -1,0 +1,283 @@
+{{Nav}}
+{{Banner|1=Slot machines, a roulette floor and 80 prizes on Moatoob. You play with Vol Coins. They are free, and Meseta cannot buy them.|colour=moatoob}}
+
+== How to get there ==
+Go to '''Dagora City''' on [[Moatoob]], use the lift button and pick '''Casino Voloyal'''.
+
+== Who does what ==
+{| class="wikitable psu-table"
+|-
+! Who !! Where !! What for
+|-
+| '''Receptionist''' || In the middle, near the entrance || The rules, your coins, and both games without walking to a machine
+|-
+| '''Coin attendant''' || At the back, on the left || 100 free bronze coins once a day
+|-
+| '''Prize attendant''' || At the back, on the right || Trades coins for prizes
+|}
+
+== Vol Coins ==
+* 100 bronze are 1 silver coin. 100 silver are 1 gold coin.
+* All your characters share the same coins.
+* Coins are only for the casino. You cannot buy them, and you cannot sell them.
+* While you are in the casino, the corner of the screen shows your coins, the last roulette numbers and your bets.
+
+== Slot machines ==
+Stand in front of a machine and press the action button.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Machine !! How many !! One coin is worth
+|-
+| Bronze || 8 || 1 bronze
+|-
+| Silver || 2 || 100 bronze
+|-
+| Gold || 2 || 10,000 bronze
+|}
+</div>
+# Put in 1, 2 or 3 coins. One coin plays the middle line. Two add the top and bottom lines. Three add both diagonals.
+# Start the reels.
+# Three of the same in a line win. More coins give you more lines, and a better chance. A win pays this many of the machine's coins:
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Three in a line !! Pays !! Pays in a fever !! Starts a fever
+|-
+| '''King Rappy''' || 200 || 400 || Yes
+|-
+| '''Rappy Seven Red''' || 100 || 200 || Yes
+|-
+| '''Rappy Seven Blue''' || 50 || 100 || Yes
+|-
+| '''Gurhal''' || 30 || 60 || 
+|-
+| '''GUARDIANS''' || 20 || 40 || 
+|-
+| '''Machine''' || 10 || 20 || 
+|-
+| '''Kakwane''' || 6 || 12 || 
+|-
+| '''Bell''' || 3 || 6 || 
+|}
+</div>
+* '''Fever:''' King Rappy, Red 7 or Blue 7 in a line starts one. For 10 games every win pays double.
+* '''Jackpot:''' a King Rappy line '''during''' a fever wins the GappoGappo jackpot. A small part of every bet goes into it.
+
+The machine fills your screen: '''A''' puts in a coin, '''Y''' starts the reels, '''B''' leaves. If this view does not show, you get the same game in small windows.
+
+<!-- pictures: slot -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Slot_machine"></span><div style="text-align:center;line-height:0">[[File:Casino Slot machine.gif|link=|alt=Slot machine]]</div><div class="psu-card-title">Slot machine</div><div class="psu-card-text">Three red 7s on the middle line.</div></div>
+</div>
+<!-- end of pictures: slot -->
+
+{{Notice|testing|2=Up to version 0.6.430 the machine stops for good after a win of three red 7s, three blue 7s or three frogs. You keep the coins, but you have to close the game. Version 0.6.431 repairs it, but nobody has tried it in the game yet.}}
+
+== Roulette ==
+The big floor in the middle is the table. Stand on a square and press the action button, or bet with the receptionist.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Bet on !! Pays
+|-
+| One number, 0 to 36 || 36 times
+|-
+| 1 to 12 || 3 times
+|-
+| 13 to 24 || 3 times
+|-
+| 25 to 36 || 3 times
+|-
+| Red (odd) || 2 times
+|-
+| Black (even) || 2 times
+|}
+</div>
+<!-- pictures: roulette -->
+<div class="psu-grid">
+<div class="psu-card"><span id="Roulette_floor"></span><div style="text-align:center;line-height:0">[[File:Casino Roulette.gif|link=|alt=Roulette floor]]</div><div class="psu-card-title">Roulette floor</div><div class="psu-card-text">The light runs, gets slower and stops on a number. Here it stops on 23.</div></div>
+</div>
+<!-- end of pictures: roulette -->
+
+* A round takes bets for 40 seconds. Then the light runs and stops on a number.
+* You can place up to 6 bets a round, each up to 10,000 bronze.
+* On '''0''' only the 0 square wins.
+* The chat tells you the result.
+
+{{Notice|testing|2=The running lights on the floor and the corner display are new. Tell us if they look wrong.}}
+
+== Prizes ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Prize !! Kind !! Price (bronze coins)
+|-
+| Sweet Smell || Consumable || 10
+|-
+| Dogma Drop || Consumable || 10
+|-
+| Killing Chocolat || Consumable || 10
+|-
+| Homemade Cake || Consumable || 10
+|-
+| Mayalee Stick || Consumable || 10
+|-
+| Object X || Consumable || 10
+|-
+| Miyage Mate || Consumable || 10
+|-
+| Passion Night || Consumable || 10
+|-
+| Luvluv Z || Consumable || 10
+|-
+| Lovemi Tender || Consumable || 10
+|-
+| Corsee || Consumable || 10
+|-
+| Doldalm || Consumable || 10
+|-
+| Blizzard Pop || Consumable || 10
+|-
+| Steamed Milk || Consumable || 10
+|-
+| Burning Spicia || Consumable || 10
+|-
+| Bluefeeter || Consumable || 10
+|-
+| Fruit Juice || Consumable || 20
+|-
+| Kree Mpuff || Consumable || 20
+|-
+| Shield Gum || Consumable || 20
+|-
+| Puyopuyo Drop || Consumable || 20
+|-
+| Koltova Sandwich || Consumable || 20
+|-
+| Perori Mate || Consumable || 20
+|-
+| Star Drop || Consumable || 20
+|-
+| Mixed Juice || Consumable || 20
+|-
+| Groovy Juice || Consumable || 20
+|-
+| Chocolat || Consumable || 20
+|-
+| Gourmet Chocolat || Consumable || 20
+|-
+| Fruitcake || Consumable || 20
+|-
+| Gourmet Cake || Consumable || 20
+|-
+| Homemade Cake || Consumable || 20
+|-
+| Milkina Candy || Consumable || 20
+|-
+| Specina Candy || Consumable || 20
+|-
+| Tear of Light || Consumable || 20
+|-
+| Koltova Noodles || Consumable || 20
+|-
+| Ollaka Roll || Consumable || 20
+|-
+| Grilled Hot Dog || Consumable || 20
+|-
+| Spicia || Consumable || 20
+|-
+| Rice Cake || Consumable || 20
+|-
+| Knuckles Gum || Consumable || 30
+|-
+| Amy Gum || Consumable || 30
+|-
+| Tails Gum || Consumable || 30
+|-
+| Cosmo Drop || Consumable || 30
+|-
+| Sonic Gum || Consumable || 30
+|-
+| Ice Candy || Consumable || 50
+|-
+| Bruce's Ointment || Consumable || 100
+|-
+| Megistaride || Consumable || 100
+|-
+| [B] Koltova Juice || Synthesis board || 150
+|-
+| [B] Fruit Juice || Synthesis board || 150
+|-
+| [B] Koltova Sandwich || Synthesis board || 150
+|-
+| [B] Kree Mpuff || Synthesis board || 150
+|-
+| [B] Ice Candy || Synthesis board || 150
+|-
+| [B] Puyopuyo Drop || Synthesis board || 150
+|-
+| [B] Shield Gum || Synthesis board || 150
+|-
+| [B] Star Drop || Synthesis board || 150
+|-
+| [B] Perori Mate || Synthesis board || 150
+|-
+| Sonic || Room goods || 300
+|-
+| Tails || Room goods || 300
+|-
+| [[Find Boards and Room Goods#Linear Line|Linear Line]] || Room goods || 600
+|-
+| [[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]] || Room goods || 600
+|-
+| Relaxing Jao || Room goods || 1,500
+|-
+| Jao || Room goods || 1,500
+|-
+| Onmagoug || Room goods || 1,500
+|-
+| Striker || Room goods || 1,500
+|-
+| Tornado Throw || Room goods || 1,500
+|-
+| Rappy Figure || Room goods || 2,000
+|-
+| Glaring De Ragnus || Room goods || 2,500
+|-
+| Baying De Ragnus || Room goods || 2,500
+|-
+| [[Find Boards and Room Goods#HIVE|HIVE]] || Room goods || 2,500
+|-
+| De Ragan || Room goods || 2,500
+|-
+| [B] Relaxing Jao || Synthesis board || 3,000
+|-
+| [[Twin Sabers#Twin Harisen Fans|Twin Harisen Fans]] || [[Twin Sabers|Twin sabers]] || 5,000
+|-
+| [[Twin Sabers#Twin Fluor. Bulbs|Twin Fluor. Bulbs]] || [[Twin Sabers|Twin sabers]] || 5,000
+|-
+| Dulk Fakis || Room goods || 6,000
+|-
+| Beetle || Room goods || 7,500
+|-
+| Stag Beetle || Room goods || 7,500
+|-
+| Formal Set || Clothes || 20,000
+|-
+| Formalwear || Clothes || 40,000
+|-
+| Formal Dress || Clothes || 40,000
+|-
+| Rappy Suit (man) || Clothes || 60,000
+|-
+| Rappy Suit (woman) || Clothes || 60,000
+|}
+</div>
+The Rappy Suit comes in one version for men and one for women, so check before you trade.
+
+Casino Voloyal also has a [[Mission Counters|mission counter]] and an item shop.
+
+{{Notice|players|2=Your biggest win, and pictures of it.}}
+{{Navbox}}
+[[Category:Places]]

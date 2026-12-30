@@ -1,0 +1,806 @@
+{{Nav}}
+{{Banner|1=A mission in an unknown place. Creatures from level 10 to 200.|colour=moatoob}}
+''Since the discovery of Rykros, a strange forest has been appearing and disappearing across Moatoob—along with unexplained nano transitor activity.''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' ???<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 95<br>'''Boxes:''' 29<br>'''Boss:''' Infinity's boss 26 (played by [[Enemies and Bosses#De Ragan|De Ragan]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Barbarous Wolf.gif|120px|link=Enemies and Bosses#Barbarous Wolf|alt=Barbarous Wolf]] || '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 15 || 1 || [[Enemy Drops#Barbarous Wolf|What it drops]]
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 11 || 2, 3 || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Booma.gif|120px|link=Enemies and Bosses#Booma|alt=Booma]] || '''[[Enemies and Bosses#Booma|Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 18 || 2 || [[Enemy Drops#Booma|What it drops]]
+|-
+| [[File:Enemy Go Booma.gif|120px|link=Enemies and Bosses#Go Booma|alt=Go Booma]] || '''[[Enemies and Bosses#Go Booma|Go Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 19 || 3 || [[Enemy Drops#Go Booma|What it drops]]
+|-
+| [[File:Enemy Jigo Booma.gif|120px|link=Enemies and Bosses#Jigo Booma|alt=Jigo Booma]] || '''[[Enemies and Bosses#Jigo Booma|Jigo Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 3 || [[Enemy Drops#Jigo Booma|What it drops]]
+|-
+| [[File:Enemy Rappy Poreck.gif|120px|link=Enemies and Bosses#Rappy Polec|alt=Rappy Polec]] || '''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 11 || 2 || [[Enemy Drops#Rappy Polec|What it drops]]
+|-
+| [[File:Enemy Savage Wolf.gif|120px|link=Enemies and Bosses#Savage Wolf|alt=Savage Wolf]] || '''[[Enemies and Bosses#Savage Wolf|Savage Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 9 || 1 || [[Enemy Drops#Savage Wolf|What it drops]]
+|-
+| [[File:Enemy Stingy.gif|120px|link=Enemies and Bosses#Stingy|alt=Stingy]] || '''[[Enemies and Bosses#Stingy|Stingy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 || [[Enemy Drops#Stingy|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 10 || 282 || 183 || 43 || 43 || 43 || 19
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 10 || 752 || 183 || 50 || 43 || 64 || 76
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 10 || 282 || 122 || 28 || 64 || 34 || 19
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 10 || 282 || 122 || 28 || 64 || 34 || 28
+|-
+| [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 10 || 282 || 122 || 28 || 64 || 34 || 38
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 10 || 225 || 183 || 36 || 38 || 51 || 19
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 10 || 282 || 183 || 36 || 43 || 43 || 19
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 10 || 107 || 76 || 30 || 34 || 43 || 13
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 15 || 5,040 || 195 || 50 || 55 || 27 || 930
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 50 || 1,297 || 673 || 165 || 140 || 139 || 254
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 50 || 3,460 || 673 || 193 || 139 || 208 || 1,016
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 50 || 1,297 || 449 || 110 || 208 || 111 || 254
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 50 || 1,297 || 449 || 110 || 208 || 111 || 381
+|-
+| [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 50 || 1,297 || 449 || 110 || 208 || 111 || 508
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 50 || 1,037 || 673 || 138 || 125 || 166 || 254
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 50 || 1,297 || 673 || 138 || 140 || 139 || 254
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 50 || 493 || 282 || 117 || 110 || 140 || 175
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 55 || 18,950 || 590 || 150 || 149 || 74 || 10,110
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 100 || 2,637 || 1,141 || 280 || 251 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 100 || 7,032 || 1,141 || 327 || 249 || 373 || 4,328
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 100 || 2,637 || 761 || 187 || 373 || 199 || 1,082
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 100 || 2,637 || 761 || 187 || 373 || 199 || 1,623
+|-
+| [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 100 || 2,637 || 761 || 187 || 373 || 199 || 2,164
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 100 || 2,109 || 1,141 || 234 || 224 || 298 || 1,082
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 100 || 2,637 || 1,141 || 234 || 251 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 100 || 1,003 || 479 || 198 || 197 || 251 || 749
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 105 || 36,060 || 937 || 240 || 264 || 132 || 42,570
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 150 || 4,602 || 1,495 || 367 || 402 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 150 || 12,272 || 1,495 || 428 || 399 || 598 || 33,000
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 150 || 4,602 || 997 || 244 || 598 || 319 || 8,250
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 150 || 4,602 || 997 || 244 || 598 || 319 || 12,375
+|-
+| [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 150 || 4,602 || 997 || 244 || 598 || 319 || 16,500
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 150 || 3,680 || 1,495 || 306 || 359 || 478 || 8,250
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 150 || 4,602 || 1,495 || 306 || 402 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 150 || 1,752 || 627 || 260 || 316 || 402 || 5,711
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 155 || 62,960 || 1,227 || 314 || 409 || 204 || 277,440
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 200 || 6,997 || 1,818 || 446 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 200 || 18,660 || 1,818 || 520 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 62,548
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 93,822
+|-
+| [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 125,096
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 200 || 5,597 || 1,818 || 372 || 459 || 613 || 62,548
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 200 || 6,997 || 1,818 || 372 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 200 || 2,665 || 763 || 316 || 404 || 516 || 43,301
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+11 boxes.
+
+# 1 [[Enemies and Bosses#Savage Wolf|Savage Wolf]] and 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 1 [[Enemies and Bosses#Stingy|Stingy]] and 1 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] and 1 [[Enemies and Bosses#Stingy|Stingy]]
+# 3 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 3 [[Enemies and Bosses#Stingy|Stingy]] and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 1 [[Enemies and Bosses#Savage Wolf|Savage Wolf]] and 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] and 3 [[Enemies and Bosses#Stingy|Stingy]]
+# 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] and 1 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 3 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 3 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 5 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+
+=== Block 2: Sector 2 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Booma|Booma]] and 3 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 4 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 1 [[Enemies and Bosses#Booma|Booma]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 3 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 3 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 3 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 4 [[Enemies and Bosses#Jigo Booma|Jigo Booma]]
+# 3 [[Enemies and Bosses#Go Booma|Go Booma]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 35% || 35% || 35% || 35%
+|-
+| '''[[Handguns#Varista|Varista]]''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 30% ||  ||  ||  || 
+|-
+| '''[[Rods#Rabbitwand|Rabbitwand]]''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 28% || 26% || 26% || 26% || 26%
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 19.2% || 19.2% || 19.2%
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || [[Enemies and Bosses#Booma|Booma]] ||  || 9.6% || 16% || 16% || 16%
+|-
+| '''[[Claws#Neiclaw|Neiclaw]]''' || [[Enemies and Bosses#Booma|Booma]] || 14.4% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 14.4% ||  ||  ||  || 
+|-
+| '''[[Claws#Falclaw|Falclaw]]''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 14% || 13% || 13% || 13% || 13%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 9.6% ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 9.6% || 9.6% || 9.6%
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 9.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Serafi-senba|Serafi-senba]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 16% || 16% || 16%
+|-
+| '''[[Find Shields and Units#Whitill Wing|Whitill Wing]]''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] || 28% || 26% || 26% || 26% || 26%
+|-
+| '''[[Find Shields and Units#Rappy Mode|Rappy Mode]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 7.04% || 8.96% || 6.4% || 6.4% || 6.4%
+|-
+| '''[[Find Boards and Room Goods#Petrified Rappy|Petrified Rappy]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 7.04% || 8.96% || 6.4% || 6.4% || 6.4%
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 5.18% || 5.09% || 4.9% || 4.9% || 4.9%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 28.8% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 14.4% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 8.8% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.29% || 2.4% || 2.85% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 2.58% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 2.06% || 2.4% || 2.28% || 2.28% || 2.28%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.52% || 1.5% || 1.99% || 2.28% || 2.28%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 2.06% || 2.4% || 2.28% || 2.28% || 2.28%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 6.45% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 5.69% || 4.27% || 4.27%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 3.87% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 4.5% || 1.42% || 1.42% || 1.42%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.29% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 4.27% || 4.27% || 4.27%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 3.87% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.02% || 2.97% || 2.86% || 2.86% || 2.86%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 1.42% || 2.85% || 2.85%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 2.85% || 2.85% || 2.85%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.21% || 1.2% || 0.91% || 0.91% || 0.91%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.28% || 1.6% || 1.21% || 1.21% || 1.21%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 1.5% || 1.42% || 1.42% || 1.42%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.21% || 1.2% || 0.91% || 0.91% || 0.91%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Booma|Booma]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.03% || 1.2% || 1.14% || 1.14% || 1.14%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.26% || 0.3% || 0.28% || 0.28% || 0.28%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.26% || 0.3% || 0.28% || 0.28% || 0.28%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.26% || 0.3% || 0.28% || 0.28% || 0.28%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.13% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.13% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.13% ||  || 0.08% || 0.06%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  || 0.05% ||  || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.07% ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.1% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.1% || 0.08% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.05% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.08% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.08% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.07% ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.05% ||  || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.08% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.05% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.04% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.07% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  || 0.05% || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.07% ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.05% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.04% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 0.07% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.07% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.05% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 0.07% ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.07% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.05% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.07% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.05% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.05% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.05% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.04% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.05% ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.05% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.05% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.04% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.05% ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.05% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.04% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.05% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.05% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.05% || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.05% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.05% ||  || 0.03%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.05% ||  || 0.03% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.05% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.05% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.05% || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.04% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.04% || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.04% || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.04% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.4% || 0.4% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.07% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.2% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.2% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.2% || 0.1% ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.07% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.07% || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.1% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.1% || 0.1% || 0.07% || 0.04%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.1% || 0.1% || 0.07% || 0.04%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 0.1% || 0.1% || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.1% || 0.1% || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.1% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  || 0.07% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.1% || 0.1% || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.1% ||  || 0.07% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.1% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  || 0.1% || 0.1% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.07% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.07% || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.07% || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Jigo Booma|Jigo Booma]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (150 to 7,339)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 44.72% || 52% || 49.31% || 49.31% || 49.31%
+|-
+| '''Meseta (150 to 7,339)''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Stingy|Stingy]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,301 @@
+{{Nav}}
+{{Banner|1=A mission in Agata Islands. Creatures from level 50 to 130.|colour=neudaiz}}
+''The sacred grounds of the Agata Islands are under SEED attack and are in extreme danger of fire contamination.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Agata Islands<br>'''Start:''' [[Mission Counters|Ohtoku City Flyer Base]], or Agata Islands Egam, Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Ohtoku City<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 57<br>'''Boxes:''' 45<br>'''Keys:''' 9<br>'''[[Speed Runs|Time]]:''' full points up to '''15:00'''</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 45 || 50 || 100% || 100% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 55 || 65 || 125% || 125% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 70 || 80 || 150% || 150% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 90 || 100 || 200% || 200% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 120 || 130 || 250% || 250% || 100% || 6,000 / 90 || 4,000 / 60 || 2,500 / 40
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> BR Burning Poster
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Ageeta.gif|120px|link=Enemies and Bosses#Ageeta|alt=Ageeta]] || '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || 27 || 1, 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Ageeta|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 16 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 2 || 2 ||  || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 9 || 2 ||  || [[Enemy Drops#Ollaka|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 3 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 51 || 422 || 319 || 98 || 119 || 112 || 158
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 52 || 644 || 441 || 142 || 143 || 135 || 327
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 54 || 4,687 || 724 || 296 || 147 || 147 || 1,259
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 52 || 716 || 465 || 142 || 214 || 143 || 273
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 55 || 3,790 || 738 || 180 || 119 || 134 || 1,449
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 66 || 675 || 409 || 126 || 145 || 136 || 280
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 67 || 1,025 || 562 || 182 || 173 || 164 || 576
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 69 || 7,386 || 913 || 372 || 177 || 177 || 2,175
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 67 || 1,140 || 592 || 182 || 259 || 173 || 480
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 70 || 5,950 || 927 || 228 || 143 || 161 || 2,231
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 81 || 946 || 478 || 147 || 170 || 160 || 405
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 82 || 1,431 || 654 || 212 || 203 || 192 || 828
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 84 || 10,167 || 1,048 || 428 || 207 || 207 || 3,104
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 82 || 1,590 || 689 || 212 || 304 || 203 || 690
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 85 || 8,115 || 1,054 || 259 || 167 || 188 || 3,173
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 101 || 1,412 || 535 || 163 || 214 || 201 || 685
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 102 || 2,130 || 730 || 236 || 255 || 242 || 1,449
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 104 || 15,068 || 1,165 || 476 || 261 || 261 || 5,783
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 102 || 2,368 || 769 || 236 || 382 || 255 || 1,208
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 105 || 12,020 || 1,171 || 288 || 211 || 237 || 6,101
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 131 || 2,072 || 628 || 193 || 295 || 278 || 2,881
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 132 || 3,127 || 857 || 278 || 351 || 333 || 5,964
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 134 || 22,142 || 1,369 || 560 || 357 || 357 || 22,833
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 132 || 3,475 || 903 || 278 || 526 || 351 || 4,970
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 135 || 17,675 || 1,378 || 338 || 288 || 324 || 23,576
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+24 boxes, 4 keys.
+
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 4 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span> and 4 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 2 ===
+19 boxes, 5 keys.
+
+# 1 [[Enemies and Bosses#Ollaka|Ollaka]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 4 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Kagajibari|Kagajibari]] and 4 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 5 [[Enemies and Bosses#Ageeta|Ageeta]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Kagajibari|Kagajibari]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+
+=== Block 3 ===
+2 boxes.
+
+No creatures here.
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4% || 5.6% || 5.6%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4% || 4% ||  ||  || 
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 4% || 4% ||  ||  || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 4% || 4% || 4%
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2.4% || 2.4% ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 2.4% || 2.4% ||  ||  || 
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 2% ||  || 
+|-
+| '''[[Find Shields and Units#Baji-senba|Baji-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 2.4% || 2.4% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Cati-senba|Cati-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 2% ||  || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 2.4% || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 2.4% || 2.7% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.5% || 1.8% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4.5% || 7.5% || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 7.5% || 4.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 1.5% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.5% || 4.5% || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  || 1.5% || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2.24% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 2.24% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.12% || 1.12% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 2.24% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]] || 2.24% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 2.24% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.6% || 1.6% || 1.6% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.12% || 1.12% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.12% || 1.12% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (440 to 9,423)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (440 to 9,423)''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (440 to 9,423)''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (440 to 9,423)''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Rainbow Beast (Free)]], [[Rainbow Beast (Infinity)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]], [[The Eastern Peril (Infinity)]], [[Woodland Raid (Infinity)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

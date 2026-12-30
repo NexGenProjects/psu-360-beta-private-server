@@ -1,0 +1,41 @@
+{{Nav}}
+{{Banner|1=Parties hold up to six. Everyone gets full EXP for every kill, so there is no reason to go alone.|colour=hot}}
+
+== Making a party ==
+<div class="psu-steps">
+# Get on the same server. See [[Game Launcher#Joining a friend|Joining a friend]].
+# Stand in the same place, the same floor of the same city.
+# Open the party menu and choose to invite. Your '''Partner Cards''' come up: everyone in the same place is on the list.
+# Pick your friend. When they say yes, they are in.
+# Go to a [[Mission Counters|mission counter]] together. The first member is the leader.
+</div>
+If a friend is not on the list, one of you is probably in a different place. Meet up and open the list again.
+
+Only the leader can invite, and only somebody who is not in another party.
+
+{{Notice|tip|2=Before you go to a newer place, ask if everybody has its map. A player whose game lacks the map cannot come along: see [[Tools and Extra Maps]].}}
+
+== In a mission ==
+* '''Big teleporters wait for everyone.''' If nothing happens, somebody is still in the last fight.
+* In most missions every fall costs the party 300 of 1,000 points: one is an A at best, two a B. Bring healing, and a '''Moon Atomizer X''' to help somebody up.
+* Star Atomizers heal the whole party.
+* A technic user with Resta saves everybody Monomates.
+
+== Giving something to a friend ==
+Put it on the ground from your bag, and your friend picks it up. A weapon keeps its grinds, element and technics (0.6.457; before, it lost them). In a city it lies there until the server stops, in a mission until everybody has left. Whoever comes first takes it, so do it where only the two of you are. To sell something, use [[My Room|the shop in your room]].
+
+== Missions of your own ==
+A friend made a mission, or found a good one? See [[Mission Explorer Online]]. The host adds it, and everybody on the server can play it.
+
+== Talking ==
+Press '''LT''' to switch chat between public, which everybody nearby reads, and party. <code>/room</code> and <code>/colony</code> are not talk: they [[Controls and Basics#Words the chat understands|take you there]].
+
+== Partner machines ==
+A MAG that learned to fight has a Partner Card too, and so do the partners from the story. They only come along when no other player is in your party. See [[Partner Cards]].
+
+== Playing alone ==
+Every mission can be started by one player, and the [[Story Missions]] are only for one. '''Simulate players''' in the [[Game Launcher]] fills your own server with walkers, but they run their own missions and are no party.
+
+{{Notice|players|2=When and where people meet, and which missions are fun with a full party.}}
+{{Navbox}}
+[[Category:Guides]]

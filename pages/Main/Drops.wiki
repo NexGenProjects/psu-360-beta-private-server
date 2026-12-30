@@ -1,0 +1,576 @@
+{{Nav}}
+{{Banner|1=Two ways to use these pages: look up an item and see where it drops best, or look up a mission and see what is in it.|colour=hot}}
+
+<div class="psu-grid">
+{{Card|link=Weapons|text=The other way round: every weapon with all its numbers and where it comes from.|colour=hot}}
+{{Card|link=Find Weapons|text=Every weapon that drops, with its best boxes and creatures.|colour=hot}}
+{{Card|link=Find Shields and Units|text=Line shields and units.|colour=hot}}
+{{Card|link=Find Boards and Room Goods|text=Synthesis boards, figures and other decorations.|colour=hot}}
+{{Card|link=Find Items and Materials|text=Medicine, traps and synthesis materials.|colour=hot}}
+{{Card|link=Mission Drops on the Colony|title=By mission: Colony|text=What each mission holds.|colour=colony}}
+{{Card|link=Mission Drops on Parum|title=By mission: Parum|text=What each mission holds.|colour=parum}}
+{{Card|link=Mission Drops on Neudaiz|title=By mission: Neudaiz|text=What each mission holds.|colour=neudaiz}}
+{{Card|link=Mission Drops on Moatoob|title=By mission: Moatoob|text=What each mission holds.|colour=moatoob}}
+{{Card|link=Enemy Drops|text=Each creature's own list, for missions without special lists.}}
+{{Card|link=Shops|text=Some things are simply for sale.}}
+</div>
+
+== How drops work ==
+* '''Creatures''' roll when they are defeated. The percentage is the chance for one kill.
+* '''Boxes''' roll when you open them. A mission has several kinds of boxes, each with its own list. The percentage is the chance for one box of the best kind.
+* Nearly every mission has lists of its own, and they change with the '''rank'''. That is why the item tables always name ranks.
+* In a few missions creatures use the general list on [[Enemy Drops]] instead.
+* '''The (Infinity) missions''' on [[Clad 6]] are better for rare things: weapons, shields, units, room goods and boards. The bonus grows with the rank, from +25% at C to +200% at S2, and it is +300% in the Urgent ones. All tables here already count it. [[Clad 6#Better drops|The whole list]].
+
+{{Notice|info|2=You cannot tell a box's kind from these tables. If a chance looks high, it may belong to a kind of box the mission has only one or two of.}}
+
+== Rewards for clearing ==
+Most missions pay Meseta and mission points by your result: see [[Controls and Basics]] and the [[Missions|mission pages]]. These also hand each player up to three random things from a list when the mission is cleared:
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Clear rank !! Possible rewards
+|-
+| [[Mad Creatures]] || <span class="psu-rank psu-rank-s">S</span> || Grinder S+2, Grinder C+3, [[Find Items and Materials#Kubara Wood|Kubara Wood]], [[Find Items and Materials#Dimate|Dimate]]
+|-
+| [[Mad Creatures]] || <span class="psu-rank psu-rank-a">A</span> || Grinder C+3, Grinder C+1, [[Find Items and Materials#Kubara Wood|Kubara Wood]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Mad Creatures]] || <span class="psu-rank psu-rank-b">B</span> || Grinder C+1, [[Find Boards and Room Goods#Sunflower|Sunflower]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Mad Creatures]] || <span class="psu-rank psu-rank-c">C</span> || Grinder C+1, [[Find Items and Materials#Monomate|Monomate]], [[Find Items and Materials#Photon Charge|Photon Charge]]
+|-
+| [[Mad Creatures]] || <span class="psu-rank psu-rank-f">F</span> || [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Plains Overlord]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Giganite|Giganite]], [[Find Items and Materials#Par Ash|Par Ash]], Megaline, [[Find Items and Materials#Dimate|Dimate]]
+|-
+| [[Plains Overlord]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Meganite|Meganite]], [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Giganite|Giganite]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Plains Overlord]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Meganite|Meganite]], [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Plains Overlord]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Monomate|Monomate]], [[Find Items and Materials#Photon Charge|Photon Charge]]
+|-
+| [[Plains Overlord]] || <span class="psu-rank psu-rank-f">F</span> || [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Plant Recovery]] || <span class="psu-rank psu-rank-c">C</span> || [[Swords#Svaltus Sword|Svaltus Sword]]
+|-
+| [[Unsafe Passage]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Star Atomizer|Star Atomizer]], [[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]], [[Find Items and Materials#Scape Doll|Scape Doll]], [[Find Items and Materials#Trimate|Trimate]]
+|-
+| [[Unsafe Passage]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Dimate|Dimate]], [[Find Items and Materials#Star Atomizer|Star Atomizer]], [[Find Items and Materials#Photon Charge|Photon Charge]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Unsafe Passage]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Dimate|Dimate]], [[Find Items and Materials#Photon Charge|Photon Charge]], [[Find Items and Materials#Monomate|Monomate]]
+|-
+| [[Unsafe Passage]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Monomate|Monomate]], [[Find Items and Materials#Photon Charge|Photon Charge]], [[Find Items and Materials#Dimate|Dimate]]
+|-
+| [[Unsafe Passage]] || <span class="psu-rank psu-rank-f">F</span> || [[Find Items and Materials#Monomate|Monomate]]
+|}
+</div>
+
+== Things for an S ==
+In many missions an S also gives you a thing (0.6.468): a board, a unit, room goods, materials, sometimes a weapon. These are SEGA's own rewards.
+* You get it for '''every S''', not only the first one. Every player with an S gets their own.
+* It goes straight into your bag. If the bag is full, it is lost, and the result window says so. Make room before you start.
+* The column in the middle is the rank you took the mission at.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! The mission's rank !! An S gives
+|-
+| [[Absolute Zero]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]
+|-
+| [[Absolute Zero (Packs)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]
+|-
+| [[Absolute Zero (Ultimate)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]
+|-
+| [[Annihilation]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]
+|-
+| [[Awoken Serpent (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x10
+|-
+| [[Awoken Serpent (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]
+|-
+| [[Awoken Serpent (Free)]] || <span class="psu-rank psu-rank-s">S</span> || Guardless / Rainbow
+|-
+| [[Awoken Serpent 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x10
+|-
+| [[Awoken Serpent 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]
+|-
+| [[Awoken Serpent 2]] || <span class="psu-rank psu-rank-s">S</span> || Guardless / Rainbow
+|-
+| [[Awoken Serpent 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x10
+|-
+| [[Awoken Serpent 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]]
+|-
+| [[Awoken Serpent 3]] || <span class="psu-rank psu-rank-s">S</span> || Guardless / Rainbow
+|-
+| [[Burning Plains]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Beetle
+|-
+| [[Cargo Train Rescue]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Military PPT Shuttle
+|-
+| [[Creature Discomfort]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || PPT Shuttle
+|-
+| [[Dark Satellite (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Carlian|Carlian]] x10
+|-
+| [[Dark Satellite (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x7
+|-
+| [[Dark Satellite (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Slaterian|Slaterian]] x5
+|-
+| [[Dark Satellite (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Cladorian|Cladorian]] x3
+|-
+| [[Dark Satellite 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Carlian|Carlian]] x10
+|-
+| [[Dark Satellite 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x7
+|-
+| [[Dark Satellite 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Slaterian|Slaterian]] x5
+|-
+| [[Dark Satellite 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Cladorian|Cladorian]] x3
+|-
+| [[Dark Satellite 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Carlian|Carlian]] x10
+|-
+| [[Dark Satellite 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Peparian|Peparian]] x7
+|-
+| [[Dark Satellite 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Slaterian|Slaterian]] x5
+|-
+| [[Dark Satellite 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Cladorian|Cladorian]] x3
+|-
+| [[Defend Islands]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Tornado Throw
+|-
+| [[Desert Goliath (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Harnium|Harnium]] x10
+|-
+| [[Desert Goliath (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Soldonium|Soldonium]] x7
+|-
+| [[Desert Goliath (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Stelnium|Stelnium]] x5
+|-
+| [[Desert Goliath (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Catilium|Catilium]] x3
+|-
+| [[Desert Goliath 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Harnium|Harnium]] x10
+|-
+| [[Desert Goliath 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Soldonium|Soldonium]] x7
+|-
+| [[Desert Goliath 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Stelnium|Stelnium]] x5
+|-
+| [[Desert Goliath 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Catilium|Catilium]] x3
+|-
+| [[Desert Goliath 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Harnium|Harnium]] x10
+|-
+| [[Desert Goliath 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Soldonium|Soldonium]] x7
+|-
+| [[Desert Goliath 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Stelnium|Stelnium]] x5
+|-
+| [[Desert Goliath 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Catilium|Catilium]] x3
+|-
+| [[Desert Terror (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Mot Wood|Mot Wood]] x10
+|-
+| [[Desert Terror (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Mot Ash|Mot Ash]] x7
+|-
+| [[Desert Terror (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5
+|-
+| [[Desert Terror (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Mot Walna|Mot Walna]] x3
+|-
+| [[Desert Terror 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Mot Wood|Mot Wood]] x10
+|-
+| [[Desert Terror 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Mot Ash|Mot Ash]] x7
+|-
+| [[Desert Terror 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5
+|-
+| [[Desert Terror 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Mot Walna|Mot Walna]] x3
+|-
+| [[Desert Terror 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Mot Wood|Mot Wood]] x10
+|-
+| [[Desert Terror 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Mot Ash|Mot Ash]] x7
+|-
+| [[Desert Terror 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Mot Ebon|Mot Ebon]] x5
+|-
+| [[Desert Terror 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Mot Walna|Mot Walna]] x3
+|-
+| [[Electronic Brain (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Merculine|Merculine]] x3
+|-
+| [[Electronic Brain (Free)]] || <span class="psu-rank psu-rank-b">B</span> || Uranseline x2
+|-
+| [[Electronic Brain 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Merculine|Merculine]] x3
+|-
+| [[Electronic Brain 2]] || <span class="psu-rank psu-rank-b">B</span> || Uranseline x2
+|-
+| [[Electronic Brain 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Merculine|Merculine]] x3
+|-
+| [[Electronic Brain 3]] || <span class="psu-rank psu-rank-b">B</span> || Uranseline x2
+|-
+| [[Endrum Remnants (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Nanosilica|Nanosilica]] x10
+|-
+| [[Endrum Remnants (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7
+|-
+| [[Endrum Remnants (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Nanoresin|Nanoresin]] x5
+|-
+| [[Endrum Remnants (Free)]] || <span class="psu-rank psu-rank-s">S</span> || Nanoceran x3
+|-
+| [[Endrum Remnants 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Nanosilica|Nanosilica]] x10
+|-
+| [[Endrum Remnants 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7
+|-
+| [[Endrum Remnants 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Nanoresin|Nanoresin]] x5
+|-
+| [[Endrum Remnants 2]] || <span class="psu-rank psu-rank-s">S</span> || Nanoceran x3
+|-
+| [[Endrum Remnants 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Nanosilica|Nanosilica]] x10
+|-
+| [[Endrum Remnants 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Nanocarbon|Nanocarbon]] x7
+|-
+| [[Endrum Remnants 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Nanoresin|Nanoresin]] x5
+|-
+| [[Endrum Remnants 3]] || <span class="psu-rank psu-rank-s">S</span> || Nanoceran x3
+|-
+| [[Endrum Underground]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Grinna Bete S|Grinna Bete S]]
+|-
+| [[Evacuation]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Linear Line|Linear Line]]
+|-
+| [[Fight for Food (Network)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x10
+|-
+| [[Fight for Food (Network)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Kerseline|Kerseline]] x3
+|-
+| [[Fight for Food (Network)]] || <span class="psu-rank psu-rank-s">S</span> || Cati / Concentrate
+|-
+| [[Fight for Food 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x10
+|-
+| [[Fight for Food 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Kerseline|Kerseline]] x3
+|-
+| [[Fight for Food 2]] || <span class="psu-rank psu-rank-s">S</span> || Cati / Concentrate
+|-
+| [[Fight for Food 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x10
+|-
+| [[Fight for Food 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Kerseline|Kerseline]] x3
+|-
+| [[Fight for Food 3]] || <span class="psu-rank psu-rank-s">S</span> || Cati / Concentrate
+|-
+| [[Flying Beast]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[Flying Beast]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]
+|-
+| [[Flying Beast]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]
+|-
+| [[Flying Beast 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[Flying Beast 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]
+|-
+| [[Flying Beast 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]
+|-
+| [[Flying Beast 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[Flying Beast 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]]
+|-
+| [[Flying Beast 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]]
+|-
+| [[Frozen Woods]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]
+|-
+| [[Frozen Woods (Packs)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]
+|-
+| [[Frozen Woods (Ultimate)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]
+|-
+| [[Goliath in the Desert]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Sturm Buster and Grom Buster and Endrum PPT Shuttle
+|-
+| [[Grove of Fanatics (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10
+|-
+| [[Grove of Fanatics (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yurasogi|[B] Yurasogi]]
+|-
+| [[Grove of Fanatics (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]
+|-
+| [[Grove of Fanatics (PSU)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || COG Cargo Shuttle
+|-
+| [[Grove of Fanatics 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10
+|-
+| [[Grove of Fanatics 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yurasogi|[B] Yurasogi]]
+|-
+| [[Grove of Fanatics 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]
+|-
+| [[Grove of Fanatics 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x10
+|-
+| [[Grove of Fanatics 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yurasogi|[B] Yurasogi]]
+|-
+| [[Grove of Fanatics 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]]
+|-
+| [[Hill of Spores]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Gungnata|[B] Gungnata]]
+|-
+| [[Hill of Spores]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]
+|-
+| [[Hill of Spores 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Gungnata|[B] Gungnata]]
+|-
+| [[Hill of Spores 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]
+|-
+| [[Hill of Spores 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Gungnata|[B] Gungnata]]
+|-
+| [[Hill of Spores 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]
+|-
+| [[Mine Defense (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Metasilica|Metasilica]] x10
+|-
+| [[Mine Defense (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Metacarbon|Metacarbon]] x7
+|-
+| [[Mine Defense (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Metaresin|Metaresin]] x5
+|-
+| [[Mine Defense (Free)]] || <span class="psu-rank psu-rank-s">S</span> || Metaceran x3
+|-
+| [[Mine Defense 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Metasilica|Metasilica]] x10
+|-
+| [[Mine Defense 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Metacarbon|Metacarbon]] x7
+|-
+| [[Mine Defense 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Metaresin|Metaresin]] x5
+|-
+| [[Mine Defense 2]] || <span class="psu-rank psu-rank-s">S</span> || Metaceran x3
+|-
+| [[Mine Defense 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Metasilica|Metasilica]] x10
+|-
+| [[Mine Defense 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Metacarbon|Metacarbon]] x7
+|-
+| [[Mine Defense 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Metaresin|Metaresin]] x5
+|-
+| [[Mine Defense 3]] || <span class="psu-rank psu-rank-s">S</span> || Metaceran x3
+|-
+| [[Mizuraki Devastation (PSU)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Stag Beetle
+|-
+| [[Moonlight Beast (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Soural|Soural]] x10
+|-
+| [[Moonlight Beast (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x7
+|-
+| [[Moonlight Beast (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Cyral|Cyral]] x5
+|-
+| [[Moonlight Beast (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Ydral|Ydral]] x3
+|-
+| [[Moonlight Beast 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Soural|Soural]] x10
+|-
+| [[Moonlight Beast 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x7
+|-
+| [[Moonlight Beast 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Cyral|Cyral]] x5
+|-
+| [[Moonlight Beast 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Ydral|Ydral]] x3
+|-
+| [[Moonlight Beast 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Soural|Soural]] x10
+|-
+| [[Moonlight Beast 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x7
+|-
+| [[Moonlight Beast 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Cyral|Cyral]] x5
+|-
+| [[Moonlight Beast 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Ydral|Ydral]] x3
+|-
+| [[Plains Overlord (Network)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Meganite|Meganite]] x10
+|-
+| [[Plains Overlord (Network)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x7
+|-
+| [[Plains Overlord (Network)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Teranite|Teranite]] x5
+|-
+| [[Plains Overlord (Network)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Petanite|Petanite]] x3
+|-
+| [[Plains Overlord 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Meganite|Meganite]] x10
+|-
+| [[Plains Overlord 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x7
+|-
+| [[Plains Overlord 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Teranite|Teranite]] x5
+|-
+| [[Plains Overlord 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Petanite|Petanite]] x3
+|-
+| [[Plains Overlord 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Meganite|Meganite]] x10
+|-
+| [[Plains Overlord 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x7
+|-
+| [[Plains Overlord 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Teranite|Teranite]] x5
+|-
+| [[Plains Overlord 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Petanite|Petanite]] x3
+|-
+| [[Rainbow Beast (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neu Wood|Neu Wood]] x10
+|-
+| [[Rainbow Beast (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Neu Ash|Neu Ash]] x7
+|-
+| [[Rainbow Beast (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5
+|-
+| [[Rainbow Beast (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Neu Walna|Neu Walna]] x3
+|-
+| [[Rainbow Beast 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neu Wood|Neu Wood]] x10
+|-
+| [[Rainbow Beast 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Neu Ash|Neu Ash]] x7
+|-
+| [[Rainbow Beast 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5
+|-
+| [[Rainbow Beast 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Neu Walna|Neu Walna]] x3
+|-
+| [[Rainbow Beast 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neu Wood|Neu Wood]] x10
+|-
+| [[Rainbow Beast 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Neu Ash|Neu Ash]] x7
+|-
+| [[Rainbow Beast 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Neu Ebon|Neu Ebon]] x5
+|-
+| [[Rainbow Beast 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Neu Walna|Neu Walna]] x3
+|-
+| [[Ruler of the Plains]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || De Ragan
+|-
+| [[SEED Awakened (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neptuline|Neptuline]] x3
+|-
+| [[SEED Awakened (Free)]] || <span class="psu-rank psu-rank-b">B</span> || Chronoseline x2
+|-
+| [[SEED Awakened 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neptuline|Neptuline]] x3
+|-
+| [[SEED Awakened 2]] || <span class="psu-rank psu-rank-b">B</span> || Chronoseline x2
+|-
+| [[SEED Awakened 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Neptuline|Neptuline]] x3
+|-
+| [[SEED Awakened 3]] || <span class="psu-rank psu-rank-b">B</span> || Chronoseline x2
+|-
+| [[Scarred Planet (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Junaline|Junaline]] x3
+|-
+| [[Scarred Planet (Free)]] || <span class="psu-rank psu-rank-b">B</span> || Terseline x2
+|-
+| [[Scarred Planet 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Junaline|Junaline]] x3
+|-
+| [[Scarred Planet 2]] || <span class="psu-rank psu-rank-b">B</span> || Terseline x2
+|-
+| [[Scarred Planet 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Junaline|Junaline]] x3
+|-
+| [[Scarred Planet 3]] || <span class="psu-rank psu-rank-b">B</span> || Terseline x2
+|-
+| [[Scarred Planet Route 1 (Online)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Junaline|Junaline]] x3
+|-
+| [[Scarred Planet Route 1 (Online)]] || <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Terseline x2
+|-
+| [[Scarred Planet Route 3 (Online)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Junaline|Junaline]] x3
+|-
+| [[Scarred Planet Route 3 (Online)]] || <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Terseline x2
+|-
+| [[Sleeping Warrior S]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Par Wood|Par Wood]] x10
+|-
+| [[Sleeping Warrior S]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Par Ash|Par Ash]] x7
+|-
+| [[Sleeping Warrior S]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Par Ebon|Par Ebon]] x5
+|-
+| [[Sleeping Warrior S]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Par Walna|Par Walna]] x3
+|-
+| [[Sleeping Warriors (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Par Wood|Par Wood]] x10
+|-
+| [[Sleeping Warriors (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Par Ash|Par Ash]] x7
+|-
+| [[Sleeping Warriors (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Par Ebon|Par Ebon]] x5
+|-
+| [[Sleeping Warriors (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Par Walna|Par Walna]] x3
+|-
+| [[Sleeping Warriors 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Par Wood|Par Wood]] x10
+|-
+| [[Sleeping Warriors 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Par Ash|Par Ash]] x7
+|-
+| [[Sleeping Warriors 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Par Ebon|Par Ebon]] x5
+|-
+| [[Sleeping Warriors 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Par Walna|Par Walna]] x3
+|-
+| [[Sleeping Warriors 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Par Wood|Par Wood]] x10
+|-
+| [[Sleeping Warriors 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Par Ash|Par Ash]] x7
+|-
+| [[Sleeping Warriors 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Par Ebon|Par Ebon]] x5
+|-
+| [[Sleeping Warriors 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Par Walna|Par Walna]] x3
+|-
+| [[Temple of Ice]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || COG Limo Shuttle
+|-
+| [[Temple of Ice (Packs)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || COG Limo Shuttle
+|-
+| [[Temple of Ice (Ultimate)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || COG Limo Shuttle
+|-
+| [[Terror in the Desert]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Landeel A or Landeel B
+|-
+| [[The Dark Satellite]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#HIVE|HIVE]]
+|-
+| [[The Demons Above]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Onmagoug
+|-
+| [[The Dual Sentinel (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Marseline|Marseline]] x10
+|-
+| [[The Dual Sentinel (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Card Fante|[B] Card Fante]]
+|-
+| [[The Dual Sentinel 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Marseline|Marseline]] x10
+|-
+| [[The Dual Sentinel 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Card Fante|[B] Card Fante]]
+|-
+| [[The Dual Sentinel 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Marseline|Marseline]] x10
+|-
+| [[The Dual Sentinel 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Card Fante|[B] Card Fante]]
+|-
+| [[The Holy Ground (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Gamotite|Gamotite]] x10
+|-
+| [[The Holy Ground (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x7
+|-
+| [[The Holy Ground (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Chicotite|Chicotite]] x5
+|-
+| [[The Holy Ground (Free)]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Hapotite|Hapotite]] x3
+|-
+| [[The Holy Ground 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Gamotite|Gamotite]] x10
+|-
+| [[The Holy Ground 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x7
+|-
+| [[The Holy Ground 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Chicotite|Chicotite]] x5
+|-
+| [[The Holy Ground 2]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Hapotite|Hapotite]] x3
+|-
+| [[The Holy Ground 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Gamotite|Gamotite]] x10
+|-
+| [[The Holy Ground 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Zepotite|Zepotite]] x7
+|-
+| [[The Holy Ground 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Chicotite|Chicotite]] x5
+|-
+| [[The Holy Ground 3]] || <span class="psu-rank psu-rank-s">S</span> || [[Find Items and Materials#Hapotite|Hapotite]] x3
+|-
+| [[The Mad Beasts (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[The Mad Beasts (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Dual Stream|[B] Dual Stream]]
+|-
+| [[The Mad Beasts (PSU)]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Koltova Transport
+|-
+| [[The Mad Beasts 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[The Mad Beasts 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Dual Stream|[B] Dual Stream]]
+|-
+| [[The Mad Beasts 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Speral|Speral]] x10
+|-
+| [[The Mad Beasts 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Dual Stream|[B] Dual Stream]]
+|-
+| [[The pandemonium]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]
+|-
+| [[Train Rescue (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x10
+|-
+| [[Train Rescue (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yactdike|[B] Yactdike]]
+|-
+| [[Train Rescue 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x10
+|-
+| [[Train Rescue 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yactdike|[B] Yactdike]]
+|-
+| [[Train Rescue 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Giganite|Giganite]] x10
+|-
+| [[Train Rescue 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Synthesis Boards#Yactdike|[B] Yactdike]]
+|-
+| [[Tunnel Infestation]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Boards and Room Goods#Zoona|Zoona]]
+|-
+| [[Two-Headed Sentinel]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || Glaring De Ragnus or Baying De Ragnus
+|-
+| [[What is in the Ruins]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || [[Find Items and Materials#Svaltus Edge|Svaltus Edge]] and Bruce's Cargo
+|-
+| [[White Beast (Free)]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Ortasilica|Ortasilica]] x10
+|-
+| [[White Beast (Free)]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7
+|-
+| [[White Beast (Free)]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Ortaresin|Ortaresin]] x5
+|-
+| [[White Beast (Free)]] || <span class="psu-rank psu-rank-s">S</span> || Ortaceran x3
+|-
+| [[White Beast 2]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Ortasilica|Ortasilica]] x10
+|-
+| [[White Beast 2]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7
+|-
+| [[White Beast 2]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Ortaresin|Ortaresin]] x5
+|-
+| [[White Beast 2]] || <span class="psu-rank psu-rank-s">S</span> || Ortaceran x3
+|-
+| [[White Beast 3]] || <span class="psu-rank psu-rank-c">C</span> || [[Find Items and Materials#Ortasilica|Ortasilica]] x10
+|-
+| [[White Beast 3]] || <span class="psu-rank psu-rank-b">B</span> || [[Find Items and Materials#Ortacarbon|Ortacarbon]] x7
+|-
+| [[White Beast 3]] || <span class="psu-rank psu-rank-a">A</span> || [[Find Items and Materials#Ortaresin|Ortaresin]] x5
+|-
+| [[White Beast 3]] || <span class="psu-rank psu-rank-s">S</span> || Ortaceran x3
+|-
+| [[Woodland Flames]] || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || BR Burning Poster
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

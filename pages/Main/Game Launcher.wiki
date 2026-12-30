@@ -1,0 +1,119 @@
+{{Nav}}
+{{Banner|1=The Game Launcher is the window you open to play. It starts the server, the emulator, or both, and holds your settings.|colour=hot}}
+
+== The buttons ==
+It lies in the game folder and is called '''Game Launcher'''. The line in the middle tells you what is going on, and the box below it shows every step.
+{| class="wikitable psu-table"
+|-
+! Button !! What it does
+|-
+| '''Play''' || Starts a server on your PC and then the game. Friends can join you while you play. The server stops when your game does.
+|-
+| '''Start server''' || Starts only the server, without a game window. It keeps running until you stop it.
+|-
+| '''Join a server''' || Type the address or name your host gave you and press Join. The launcher fetches the host's game patch and shared files first, then starts the game.
+|-
+| '''Stop''' || Stops what the launcher started.
+|-
+| '''Update game files''' || Downloads what is newer than your version.
+|-
+| '''Simulate players''' || Fills your own server with fake players who walk around, shop, grind and run missions. You choose how many, up to 1,000. They arrive about three minutes after the server starts. Handy to see the cities busy.
+|-
+| '''The gear''' || Opens the settings below.
+|}
+
+{{Notice|tip|2=Files that belong to a host never overwrite your own for good. The launcher keeps your copy and puts it back when you host yourself.}}
+
+== Joining a friend ==
+<div class="psu-steps">
+# Ask the host for the address. The host's launcher shows it behind '''Friends join with:'''. Do not post it on this wiki.
+# If you do not live in the same home, both of you need the same private network first: see [[Hosting a Server#How friends reach you|How friends reach you]].
+# Put it in the Join box and press '''Join'''.
+# Wait while files are fetched. The first time takes the longest.
+# The game starts and signs you in with your Xenia profile.
+</div>
+
+== Hosting ==
+Press '''Play''' to host while you play, or '''Start server''' to host without playing. Everything else is on [[Hosting a Server]]: what you need, how friends reach you, the player limit, saving and backups.
+
+== The little box in the corner ==
+While you play, a small grey box at the bottom left of the game window shows how fast you run, in metres per second. The launcher draws it. It is only there while the game is the window in front. [[Controls and Basics#Running|Running]] tells how to get faster.
+
+== Settings ==
+Every setting starts on "As it is now", which leaves things alone. Changes count from the next time you start the game.
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Tab !! Setting !! Choices
+|-
+| Display || '''Game resolution''' || 480p (640 x 480) / 720p (1280 x 720) / 1080p (1920 x 1080)
+|-
+| Display || '''Aspect ratio''' || 16:9 widescreen / 4:3 standard
+|-
+| Display || '''Picture in the window''' || Keep its shape (black bars) / Stretch to fill the window
+|-
+| Display || '''Start in fullscreen''' || No / Yes
+|-
+| Display || '''VSync''' || Off / On
+|-
+| Display || '''Title screen subtitle''' || World Premiere (the beta's own) / Ambition of the Illuminus (AOTI 360)
+|-
+| Graphics || '''Render resolution''' || 1x (the game's own) / 2x (sharper, smoother edges) / 3x (sharpest, needs a strong graphics card)
+|-
+| Graphics || '''Anti-aliasing''' || Off / FXAA / FXAA extreme
+|-
+| Graphics || '''Texture filtering''' || Off / 1x / 2x / 4x / 8x / 16x (sharpest)
+|-
+| Graphics || '''Texture memory''' || Normal (384 / 768 MB) / High (768 / 1536 MB) / Very high (1536 / 3072 MB)
+|-
+| Graphics || '''Upscaling and sharpening''' || Plain / AMD CAS (sharpen) / AMD FSR (upscale and sharpen)
+|-
+| Sound || '''Music volume''' || 1 (off) / ... / 10 (loudest)
+|-
+| Sound || '''Sound effect volume''' || 1 (off) / ... / 10 (loudest)
+|-
+| Sound || '''All sound''' || On / Muted
+|-
+| System || '''Vibration''' || On / Off
+|-
+| System || '''Radar map display''' || Based on direction / Based on camera
+|-
+| System || '''Radar map size''' || Small (the game's normal radar) / Big (the large radar from the game's menus)
+|-
+| Graphics || '''Level of detail (LOD)''' || High (the game's own: everyone in full detail) / Medium (6 players in full detail, 6 simplified) / Low (3 in full detail, 3 simplified, the rest simplest) / Lowest (1 in full detail, the rest simplest)
+|-
+| System || '''Brightness''' || 1 (dark) / 2 / 3 / 4 / 5 (bright)
+|-
+| System || '''Text display speed''' || Instant / Fast / Normal / Slow
+|-
+| System || '''Cut-in display''' || Display on / Display off
+|-
+| System || '''Camera left / right''' || Default / Reverse
+|-
+| System || '''Camera up / down''' || Default / Reverse
+|-
+| Controller || '''Roll button''' || RT (the default) / ... / No roll
+|-
+| Graphics || '''Cel shading''' || Off (the game's own shading) / Characters and creatures / Characters and creatures, with outlines / All models (weapons and objects too) / All models, with outlines
+|-
+| Controller || '''Every button''' || Each of the 16 buttons can act as another button, or do nothing
+|}
+</div>
+
+=== Cel shading ===
+This draws the game's own models with flat shadows, like a cartoon. You can choose who gets it, and if they have dark outlines. It is off until you turn it on.
+
+{{Notice|testing|2=Shadows can still look hard in some places.}}
+
+If something does not work, look at [[Troubleshooting]].
+
+=== If the game runs slowly ===
+* Set '''Render resolution''' to 1x and '''Anti-aliasing''' to Off.
+* Turn '''Cel shading''' off.
+* Lower '''Level of detail''' if it only slows down when many players are around. It decides how many people are drawn with their full models.
+
+=== If the picture looks blurry ===
+* Try '''Render resolution''' 2x, then '''Texture filtering''' 16x, then '''Upscaling and sharpening'''.
+{{Navbox}}
+[[Category:Guides]]

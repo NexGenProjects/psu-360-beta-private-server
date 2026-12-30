@@ -1,0 +1,918 @@
+{{Nav}}
+{{Banner|1=What each of the 444 boards makes, what it needs and how long it takes. How to use them: [[Synthesis and Grinding]].}}
+
+
+
+'''Drop only''' means no shop sells the board: look it up on [[Find Boards and Room Goods]]. The time is for a new MAG; a high-level MAG halves it.
+
+== Weapons ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Makes !! Kind !! Materials !! Time !! Board price
+|-
+| <span id="Gigush"></span>'''[[Swords#Gigush|Gigush]]''' || [[Swords|Sword]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="Twin_Brand"></span>'''[[Twin Sabers#Twin Brand|Twin Brand]]''' || [[Twin Sabers|Twin sabers]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="Durandal"></span>'''[[Sabers#Durandal|Durandal]]''' || [[Sabers|Saber]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 10,000
+|-
+| <span id="Ascalon"></span>'''[[Swords#Ascalon|Ascalon]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 6 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 11,000
+|-
+| <span id="Double_Saber"></span>'''[[Double Sabers#Double Saber|Double Saber]]''' || [[Double Sabers|Double saber]] || 4 photons of one element (your pick), 3 [[Find Items and Materials#Dianaline|Dianaline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 10,000
+|-
+| <span id="Ryo-Stizashi"></span>'''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Twin Daggers|Twin daggers]] || 3 photons of one element (your pick), 2 [[Find Items and Materials#Aporaline|Aporaline]], 2 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,000
+|-
+| <span id="Assino-zashi"></span>'''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Twin Daggers|Twin daggers]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Sava-zashi"></span>'''[[Daggers#Sava-zashi|Sava-zashi]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 14,000
+|-
+| <span id="Misaki"></span>'''[[Claws#Misaki|Misaki]]''' || [[Claws|Claw]] || 4 photons of one element (your pick), 3 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Peparian|Peparian]], 3 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 3,500
+|-
+| <span id="Ryo-Misaki"></span>'''[[Twin Claws#Ryo-Misaki|Ryo-Misaki]]''' || [[Twin Claws|Twin claws]] || 4 photons of one element (your pick), 3 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 4 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 3,500
+|-
+| <span id="Gudda_Brana"></span>'''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Knuckles|Knuckles]] || 3 photons of one element (your pick), 2 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 5 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="Gudda_Ribat"></span>'''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Knuckles|Knuckles]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 7 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Mukrudi"></span>'''[[Spears#Mukrudi|Mukrudi]]''' || [[Spears|Spear]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 7 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Hanzo"></span>'''[[Swords#Hanzo|Hanzo]]''' || [[Swords|Sword]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Jitseen"></span>'''[[Sabers#Jitseen|Jitseen]]''' || [[Sabers|Saber]] || 4 photons of one element (your pick), 5 [[Find Items and Materials#Dianaline|Dianaline]], 5 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 3 h || 5,000
+|-
+| <span id="Death_Dancer"></span>'''[[Twin Sabers#Death Dancer|Death Dancer]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Asami-zashi"></span>'''[[Daggers#Asami-zashi|Asami-zashi]]''' || [[Daggers|Dagger]] || 4 photons of one element (your pick), 5 [[Find Items and Materials#Dianaline|Dianaline]], 5 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 3 h || 5,000
+|-
+| <span id="Shintsuki-zashi"></span>'''[[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]''' || [[Twin Daggers|Twin daggers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Mugungri"></span>'''[[Spears#Mugungri|Mugungri]]''' || [[Spears|Spear]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Gudda_Breba"></span>'''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Knuckles|Knuckles]] || 5 photons of one element (your pick), 3 [[Find Items and Materials#Marseline|Marseline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 7 [[Find Items and Materials#Mot Ash|Mot Ash]] || 3 h || 11,000
+|-
+| <span id="Harisen_Battle_Fan"></span>'''[[Sabers#Harisen Battle Fan|Harisen Battle Fan]]''' || [[Sabers|Saber]] || 3 photons of one element (your pick), 1 Neta Note, 3 [[Find Items and Materials#Carlian|Carlian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 3,000
+|-
+| <span id="Fluorescent_Bulb"></span>'''[[Sabers#Fluorescent Bulb|Fluorescent Bulb]]''' || [[Sabers|Saber]] || 3 photons of one element (your pick), 1 [[Find Items and Materials#Inverter Circuit|Inverter Circuit]], 3 [[Find Items and Materials#Carlian|Carlian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 3,000
+|-
+| <span id="Vahra_Claw"></span>'''[[Twin Claws#Vahra Claw|Vahra Claw]]''' || [[Twin Claws|Twin claws]] || 4 photons of one element (your pick), 1 [[Find Items and Materials#Vahra Nail|Vahra Nail]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 3,000
+|-
+| <span id="Svaltus_Sword"></span>'''[[Swords#Svaltus Sword|Svaltus Sword]]''' || [[Swords|Sword]] || 12 photons of one element (your pick), 1 [[Find Items and Materials#Svaltus Edge|Svaltus Edge]], 10 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Twin_Harisen_Fans"></span>'''[[Twin Sabers#Twin Harisen Fans|Twin Harisen Fans]]''' || [[Twin Sabers|Twin sabers]] || 3 photons of one element (your pick), 1 Neta Note, 3 [[Find Items and Materials#Harnium|Harnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 3,000
+|-
+| <span id="Twin_Fluor._Bulbs"></span>'''[[Twin Sabers#Twin Fluor. Bulbs|Twin Fluor. Bulbs]]''' || [[Twin Sabers|Twin sabers]] || 3 photons of one element (your pick), 1 [[Find Items and Materials#Inverter Circuit|Inverter Circuit]], 3 [[Find Items and Materials#Harnium|Harnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 3,000
+|-
+| <span id="Seva_Drada"></span>'''[[Sabers#Seva Drada|Seva Drada]]''' || [[Sabers|Saber]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Peparian|Peparian]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 8,000
+|-
+| <span id="Knife"></span>'''[[Daggers#Knife|Knife]]''' || [[Daggers|Dagger]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Carlian|Carlian]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 5 h || 500
+|-
+| <span id="Stina-zashi"></span>'''[[Daggers#Stina-zashi|Stina-zashi]]''' || [[Daggers|Dagger]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Carlian|Carlian]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 5 h || 1,500
+|-
+| <span id="Daga_Rippa"></span>'''[[Daggers#Daga Rippa|Daga Rippa]]''' || [[Daggers|Dagger]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Peparian|Peparian]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 8,000
+|-
+| <span id="De_Ragan_Slayer"></span>'''[[Swords#De Ragan Slayer|De Ragan Slayer]]''' || [[Swords|Sword]] || 12 photons of one element (your pick), 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Catilium|Catilium]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || 150,000
+|-
+| <span id="Muktrand"></span>'''[[Spears#Muktrand|Muktrand]]''' || [[Spears|Spear]] || 9 photons of one element (your pick), 7 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Ank_Tomho"></span>'''[[Axes#Ank Tomho|Ank Tomho]]''' || [[Axes|Axe]] || 4 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 2 [[Find Items and Materials#Soldonium|Soldonium]], 2 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Ragan-Ragan"></span>'''[[Double Sabers#Ragan-Ragan|Ragan-Ragan]]''' || [[Double Sabers|Double saber]] || 12 photons of one element (your pick), 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Catilium|Catilium]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || 150,000
+|-
+| <span id="Brekaud"></span>'''[[Swords#Brekaud|Brekaud]]''' || [[Swords|Sword]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,500
+|-
+| <span id="Claymaud"></span>'''[[Swords#Claymaud|Claymaud]]''' || [[Swords|Sword]] || 4 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 2 [[Find Items and Materials#Soldonium|Soldonium]], 2 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 4,000
+|-
+| <span id="Crea_Doubles"></span>'''[[Double Sabers#Crea Doubles|Crea Doubles]]''' || [[Double Sabers|Double saber]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 100,000
+|-
+| <span id="Soda_Caliba"></span>'''[[Swords#Soda Caliba|Soda Caliba]]''' || [[Swords|Sword]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Knuckles"></span>'''[[Knuckles#Knuckles|Knuckles]]''' || [[Knuckles|Knuckles]] || 1 photons of one element (your pick), 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Harnium|Harnium]], 1 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 100
+|-
+| <span id="Pike"></span>'''[[Spears#Pike|Pike]]''' || [[Spears|Spear]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Harnium|Harnium]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="Mukpat"></span>'''[[Spears#Mukpat|Mukpat]]''' || [[Spears|Spear]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="Dual_Slasher"></span>'''[[Twin Sabers#Dual Slasher|Dual Slasher]]''' || [[Twin Sabers|Twin sabers]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 3 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 8,000
+|-
+| <span id="Ryo-Basta"></span>'''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Twin Sabers|Twin sabers]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,500
+|-
+| <span id="Ryo-Palasra"></span>'''[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]''' || [[Twin Sabers|Twin sabers]] || 4 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 2 [[Find Items and Materials#Soldonium|Soldonium]], 2 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 4,000
+|-
+| <span id="Alseva_Bata"></span>'''[[Twin Sabers#Alseva Bata|Alseva Bata]]''' || [[Twin Sabers|Twin sabers]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="Alseva_Drada"></span>'''[[Twin Sabers#Alseva Drada|Alseva Drada]]''' || [[Twin Sabers|Twin sabers]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Twin_Knife"></span>'''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Twin Daggers|Twin daggers]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Harnium|Harnium]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="Aldaga_Rippa"></span>'''[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]''' || [[Twin Daggers|Twin daggers]] || 5 photons of one element (your pick), 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Brand"></span>'''[[Sabers#Brand|Brand]]''' || [[Sabers|Saber]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Carlian|Carlian]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 5 h || 500
+|-
+| <span id="Autogun"></span>'''[[Handguns#Autogun|Autogun]]''' || [[Handguns|Handgun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Par Wood|Par Wood]] or 3 [[Find Items and Materials#Par Ash|Par Ash]] or 3 [[Find Items and Materials#Par Ebon|Par Ebon]], 2 [[Find Items and Materials#Aporaline|Aporaline]], 2 [[Find Items and Materials#Meganite|Meganite]] || 1 h || 1,200
+|-
+| <span id="Repeater"></span>'''[[Machineguns#Repeater|Repeater]]''' || [[Machineguns|Machinegun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Par Ash|Par Ash]] (makes Repeater) or 3 [[Find Items and Materials#Par Wood|Par Wood]] (makes Greasegun) or 3 [[Find Items and Materials#Par Ebon|Par Ebon]] (makes Repeater), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Giganite|Giganite]] || 1 h || 2,500
+|-
+| <span id="Vulcan"></span>'''[[Machineguns#Vulcan|Vulcan]]''' || [[Machineguns|Machinegun]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Par Ash|Par Ash]] (makes Vulcan) or 7 [[Find Items and Materials#Par Wood|Par Wood]] (makes Repeater) or 7 [[Find Items and Materials#Par Ebon|Par Ebon]] (makes Vulcan), 1 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Giganite|Giganite]] || 1 h || 11,000
+|-
+| <span id="Blaster"></span>'''[[Rifles#Blaster|Blaster]]''' || [[Rifles|Rifle]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Par Wood|Par Wood]] or 3 [[Find Items and Materials#Par Ash|Par Ash]] or 3 [[Find Items and Materials#Par Ebon|Par Ebon]], 1 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Gamotite|Gamotite]] || 4 h || 1,000
+|-
+| <span id="Vullseye"></span>'''[[Rifles#Vullseye|Vullseye]]''' || [[Rifles|Rifle]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Par Ash|Par Ash]] (makes Vullseye) or 5 [[Find Items and Materials#Par Wood|Par Wood]] (makes Blaster) or 5 [[Find Items and Materials#Par Ebon|Par Ebon]] (makes Vullseye), 2 [[Find Items and Materials#Marseline|Marseline]], 5 [[Find Items and Materials#Zepotite|Zepotite]] || 3 h || 8,000
+|-
+| <span id="Dual_Railgun"></span>'''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Twin Handguns|Twin handguns]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Par Ash|Par Ash]] (makes Dual Railgun) or 7 [[Find Items and Materials#Par Wood|Par Wood]] (makes Twin Powergun) or 7 [[Find Items and Materials#Par Ebon|Par Ebon]] (makes Dual Railgun), 2 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Zepotite|Zepotite]] || 3 h || 11,000
+|-
+| <span id="Laser_Cannon"></span>'''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Laser Cannons|Laser cannon]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Zepotite|Zepotite]] (makes Laser Cannon) or 5 [[Find Items and Materials#Gamotite|Gamotite]] (makes Blaster), 3 [[Find Items and Materials#Dianaline|Dianaline]], 6 [[Find Items and Materials#Par Ash|Par Ash]] || 3 h || 5,000
+|-
+| <span id="Compadri"></span>'''[[Longbows#Compadri|Compadri]]''' || [[Longbows|Longbow]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] or 3 [[Find Items and Materials#Neu Ash|Neu Ash]] or 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] or 3 [[Find Items and Materials#Par Wood|Par Wood]], 1 [[Find Items and Materials#Aporaline|Aporaline]], 2 [[Find Items and Materials#Meganite|Meganite]] || 1 h || 1,000
+|-
+| <span id="Baybari"></span>'''[[Longbows#Baybari|Baybari]]''' || [[Longbows|Longbow]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] (makes Baybari) or 5 [[Find Items and Materials#Neu Wood|Neu Wood]] (makes Compadri) or 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] (makes Baybari) or 5 [[Find Items and Materials#Par Wood|Par Wood]] (makes Compadri), 1 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Giganite|Giganite]] || 4 h || 8,000
+|-
+| <span id="Cubo_Dunga"></span>'''[[Crossbows#Cubo Dunga|Cubo Dunga]]''' || [[Crossbows|Crossbow]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Giganite|Giganite]] (makes Cubo Dunga) or 3 [[Find Items and Materials#Meganite|Meganite]] (makes B'duki Oga), 2 [[Find Items and Materials#Marseline|Marseline]], 7 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Shigga_Bigul"></span>'''[[Shotguns#Shigga Bigul|Shigga Bigul]]''' || [[Shotguns|Shotgun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 4 [[Find Items and Materials#Mot Ash|Mot Ash]] (makes Shigga Bigul) or 4 [[Find Items and Materials#Mot Wood|Mot Wood]] (makes Shigga Wadda) or 4 [[Find Items and Materials#Mot Ebon|Mot Ebon]] (makes Shigga Bigul) or 4 [[Find Items and Materials#Par Wood|Par Wood]] (makes Shigga Wadda), 2 [[Find Items and Materials#Dianaline|Dianaline]], 2 [[Find Items and Materials#Giganite|Giganite]] || 4 h || 2,500
+|-
+| <span id="Shigga_Stam"></span>'''[[Shotguns#Shigga Stam|Shigga Stam]]''' || [[Shotguns|Shotgun]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] (makes Shigga Stam) or 5 [[Find Items and Materials#Mot Wood|Mot Wood]] (makes Shigga Wadda) or 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] (makes Shigga Stam) or 5 [[Find Items and Materials#Par Wood|Par Wood]] (makes Shigga Wadda), 2 [[Find Items and Materials#Upteline|Upteline]], 4 [[Find Items and Materials#Giganite|Giganite]] || 4 h || 11,000
+|-
+| <span id="Assasin"></span>'''[[Rifles#Assasin|Assasin]]''' || [[Rifles|Rifle]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Chicotite|Chicotite]] (makes Assasin) or 5 [[Find Items and Materials#Zepotite|Zepotite]] (makes Falcon) or 5 [[Find Items and Materials#Gamotite|Gamotite]] (makes Blaster), 5 [[Find Items and Materials#Kerseline|Kerseline]], 15 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Hanmateri"></span>'''[[Longbows#Hanmateri|Hanmateri]]''' || [[Longbows|Longbow]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Zepotite|Zepotite]] (makes Hanmateri) or 5 [[Find Items and Materials#Gamotite|Gamotite]] (makes Compadri), 3 [[Find Items and Materials#Marseline|Marseline]], 7 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 8,000
+|-
+| <span id="Real_Hand_Gun"></span>'''[[Handguns#Real Hand Gun|Real Hand Gun]]''' || [[Handguns|Handgun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Dianaline|Dianaline]], 1 [[Find Items and Materials#White Glove|White Glove]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 8,000
+|-
+| <span id="Beamgun"></span>'''[[Handguns#Beamgun|Beamgun]]''' || [[Handguns|Handgun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Giganite|Giganite]] (makes Beamgun) or 5 [[Find Items and Materials#Meganite|Meganite]] (makes Powergun), 3 [[Find Items and Materials#Dianaline|Dianaline]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 4 h || 5,000
+|-
+| <span id="Bulletmaster"></span>'''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Twin Handguns|Twin handguns]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Chicotite|Chicotite]] (makes Bulletmaster) or 5 [[Find Items and Materials#Zepotite|Zepotite]] (makes Dual Railgun) or 5 [[Find Items and Materials#Gamotite|Gamotite]] (makes Twin Powergun), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Beam_Vulcan"></span>'''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Machineguns|Machinegun]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Teranite|Teranite]] (makes Beam Vulcan) or 5 [[Find Items and Materials#Giganite|Giganite]] (makes Vulcan) or 5 [[Find Items and Materials#Meganite|Meganite]] (makes Greasegun), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Shigga_Boma"></span>'''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Shotguns|Shotgun]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Chicotite|Chicotite]] (makes Shigga Boma) or 2 [[Find Items and Materials#Zepotite|Zepotite]] (makes Shigga Stam) or 2 [[Find Items and Materials#Gamotite|Gamotite]] (makes Shigga Wadda), 2 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 1 h || 45,000
+|-
+| <span id="Twin_Real_Handgun"></span>'''[[Twin Handguns#Twin Real Handgun|Twin Real Handgun]]''' || [[Twin Handguns|Twin handguns]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Dianaline|Dianaline]], 1 [[Find Items and Materials#White Glove|White Glove]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 10,000
+|-
+| <span id="Arb_Oga"></span>'''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Twin Handguns|Twin handguns]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] (makes Arb Oga) or 3 [[Find Items and Materials#Acenaline|Acenaline]] (makes Arb Had), 3 [[Find Items and Materials#Gamotite|Gamotite]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 5 h || 1,500
+|-
+| <span id="Sniper"></span>'''[[Rifles#Sniper|Sniper]]''' || [[Rifles|Rifle]] || 2 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]] (makes Sniper) or 2 [[Find Items and Materials#Aporaline|Aporaline]] (makes Blaster) or 2 [[Find Items and Materials#Acenaline|Acenaline]] (makes Rifle), 2 [[Find Items and Materials#Gamotite|Gamotite]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 4 h || 600
+|-
+| <span id="Arb_Biga"></span>'''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Twin Handguns|Twin handguns]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] or 5 [[Find Items and Materials#Upteline|Upteline]] or 5 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Betatore"></span>'''[[Handguns#Betatore|Betatore]]''' || [[Handguns|Handgun]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] (makes Betatore) or 5 [[Find Items and Materials#Dianaline|Dianaline]] (makes Louktore), 3 [[Find Items and Materials#Giganite|Giganite]], 3 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 8,000
+|-
+| <span id="B&#x27;duki_Oga"></span>'''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Handguns|Handgun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] (makes B'duki Oga) or 3 [[Find Items and Materials#Acenaline|Acenaline]] (makes B'duki Had), 3 [[Find Items and Materials#Meganite|Meganite]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="B&#x27;duki_Be"></span>'''[[Handguns#B'duki Be|B'duki Be]]''' || [[Handguns|Handgun]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] or 5 [[Find Items and Materials#Upteline|Upteline]] or 5 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Giganite|Giganite]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 1 h || 8,000
+|-
+| <span id="Magga_Gres"></span>'''[[Machineguns#Magga Gres|Magga Gres]]''' || [[Machineguns|Machinegun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] or 3 [[Find Items and Materials#Wenceline|Wenceline]] or 3 [[Find Items and Materials#Acenaline|Acenaline]], 3 [[Find Items and Materials#Meganite|Meganite]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="Twin_Powergun"></span>'''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Twin Handguns|Twin handguns]] || 2 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]] (makes Twin Powergun) or 2 [[Find Items and Materials#Acenaline|Acenaline]] (makes Twin Handgun), 2 [[Find Items and Materials#Gamotite|Gamotite]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 4 h || 500
+|-
+| <span id="Dual_Railgun"></span>'''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Twin Handguns|Twin handguns]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 6 [[Find Items and Materials#Upteline|Upteline]] or 6 [[Find Items and Materials#Marseline|Marseline]] or 6 [[Find Items and Materials#Dianaline|Dianaline]], 4 [[Find Items and Materials#Zepotite|Zepotite]], 6 [[Find Items and Materials#Par Ash|Par Ash]] || 3 h || Drop only
+|-
+| <span id="Autogun"></span>'''[[Handguns#Autogun|Autogun]]''' || [[Handguns|Handgun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] (makes Autogun) or 3 [[Find Items and Materials#Wenceline|Wenceline]] (makes Powergun) or 3 [[Find Items and Materials#Acenaline|Acenaline]] (makes Handgun), 3 [[Find Items and Materials#Meganite|Meganite]], 3 [[Find Items and Materials#Par Wood|Par Wood]] || 4 h || 1,200
+|-
+| <span id="Greasegun"></span>'''[[Machineguns#Greasegun|Greasegun]]''' || [[Machineguns|Machinegun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] or 3 [[Find Items and Materials#Wenceline|Wenceline]] or 3 [[Find Items and Materials#Acenaline|Acenaline]], 3 [[Find Items and Materials#Meganite|Meganite]], 3 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 1,500
+|-
+| <span id="Gatling"></span>'''[[Machineguns#Gatling|Gatling]]''' || [[Machineguns|Machinegun]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] (makes Gatling) or 5 [[Find Items and Materials#Upteline|Upteline]] (makes Vulcan) or 5 [[Find Items and Materials#Dianaline|Dianaline]] (makes Repeater), 3 [[Find Items and Materials#Giganite|Giganite]], 3 [[Find Items and Materials#Par Ash|Par Ash]] || 1 h || 8,000
+|-
+| <span id="Shigga_Wadda"></span>'''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Shotguns|Shotgun]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] or 3 [[Find Items and Materials#Wenceline|Wenceline]] or 3 [[Find Items and Materials#Acenaline|Acenaline]], 3 [[Find Items and Materials#Gamotite|Gamotite]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 5 h || 1,500
+|-
+| <span id="Gur_Neda"></span>'''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Grenade Launchers|Grenade launcher]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 4 [[Find Items and Materials#Dianaline|Dianaline]] (makes Gur Neda) or 4 [[Find Items and Materials#Marseline|Marseline]] (makes Gur Napam) or 4 [[Find Items and Materials#Upteline|Upteline]] (makes Gur Missal), 2 [[Find Items and Materials#Zepotite|Zepotite]], 2 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Maser_Cannon"></span>'''[[Laser Cannons#Maser Cannon|Maser Cannon]]''' || [[Laser Cannons|Laser cannon]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] (makes Maser Cannon) or 5 [[Find Items and Materials#Dianaline|Dianaline]] (makes Laser Cannon) or 5 [[Find Items and Materials#Upteline|Upteline]] (makes Thunder Cannon), 3 [[Find Items and Materials#Zepotite|Zepotite]], 3 [[Find Items and Materials#Par Ash|Par Ash]] || 3 h || 8,000
+|-
+| <span id="Kikami"></span>'''[[Cards#Kikami|Kikami]]''' || [[Cards|Card]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 4 [[Find Items and Materials#Dianaline|Dianaline]] (makes Kikami) or 4 [[Find Items and Materials#Marseline|Marseline]] (makes Ageha-kikami) or 4 [[Find Items and Materials#Upteline|Upteline]] (makes Mira-kikami), 2 [[Find Items and Materials#Giganite|Giganite]], 2 [[Find Items and Materials#Neu Ash|Neu Ash]] || 1 h || 8,000
+|-
+| <span id="Ryo-Ortotore"></span>'''[[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]]''' || [[Twin Handguns|Twin handguns]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]] or 3 [[Find Items and Materials#Wenceline|Wenceline]] or 3 [[Find Items and Materials#Acenaline|Acenaline]], 3 [[Find Items and Materials#Gamotite|Gamotite]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,500
+|-
+| <span id="Ryo-Betatore"></span>'''[[Twin Handguns#Ryo-Betatore|Ryo-Betatore]]''' || [[Twin Handguns|Twin handguns]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Marseline|Marseline]] (makes Ryo-Betatore) or 5 [[Find Items and Materials#Dianaline|Dianaline]] (makes Ryo-Louktore), 3 [[Find Items and Materials#Zepotite|Zepotite]], 3 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 8,000
+|-
+| <span id="Batnara"></span>'''[[Wands#Batnara|Batnara]]''' || [[Wands|Wand]] || 3 [[Find Items and Materials#El-photon|El-photon]], 2 [[Find Items and Materials#Aporaline|Aporaline]] or 2 [[Find Items and Materials#Acenaline|Acenaline]], 3 [[Find Items and Materials#Soural|Soural]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,000
+|-
+| <span id="Cometara"></span>'''[[Wands#Cometara|Cometara]]''' || [[Wands|Wand]] || 7 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Kerseline|Kerseline]] or 5 [[Find Items and Materials#Acenaline|Acenaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 4 h || 45,000
+|-
+| <span id="Slyrod"></span>'''[[Rods#Slyrod|Slyrod]]''' || [[Rods|Rod]] || 4 [[Find Items and Materials#El-photon|El-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]] or 2 [[Find Items and Materials#Acenaline|Acenaline]], 2 [[Find Items and Materials#Speral|Speral]], 3 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 3,000
+|-
+| <span id="Granarod"></span>'''[[Rods#Granarod|Granarod]]''' || [[Rods|Rod]] || 7 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Kerseline|Kerseline]] or 5 [[Find Items and Materials#Acenaline|Acenaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 4 h || 45,000
+|-
+| <span id="Crozara"></span>'''[[Wands#Crozara|Crozara]]''' || [[Wands|Wand]] || 6 [[Find Items and Materials#El-photon|El-photon]], 6 [[Find Items and Materials#Upteline|Upteline]] (makes Crozara) or 6 [[Find Items and Materials#Dianaline|Dianaline]] (makes Septara) or 6 [[Find Items and Materials#Marseline|Marseline]] (makes Canara), 4 [[Find Items and Materials#Speral|Speral]], 4 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 10,000
+|-
+| <span id="Staff"></span>'''[[Wands#Staff|Staff]]''' || [[Wands|Wand]] || 2 [[Find Items and Materials#El-photon|El-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Soural|Soural]], 2 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="W&#x27;ganba"></span>'''[[Wands#W'ganba|W'ganba]]''' || [[Wands|Wand]] || 3 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Soural|Soural]], 3 [[Find Items and Materials#Mot Wood|Mot Wood]] || 1 h || 1,500
+|-
+| <span id="W&#x27;gacan"></span>'''[[Wands#W'gacan|W'gacan]]''' || [[Wands|Wand]] || 5 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Speral|Speral]], 3 [[Find Items and Materials#Mot Ash|Mot Ash]] || 1 h || 8,000
+|-
+| <span id="Rayharod"></span>'''[[Rods#Rayharod|Rayharod]]''' || [[Rods|Rod]] || 3 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Soural|Soural]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,500
+|-
+| <span id="Brebacle"></span>'''[[Knuckles#Brebacle|Brebacle]]''' || [[Knuckles|Knuckles]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Gungnata"></span>'''[[Spears#Gungnata|Gungnata]]''' || [[Spears|Spear]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Gekitsnata"></span>'''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Spears|Spear]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Catilium|Catilium]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || 80,000
+|-
+| <span id="Ohsobra"></span>'''[[Double Sabers#Ohsobra|Ohsobra]]''' || [[Double Sabers|Double saber]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Raikasobra"></span>'''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Double Sabers|Double saber]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Catilium|Catilium]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || 80,000
+|-
+| <span id="Matohonoh"></span>'''[[Axes#Matohonoh|Matohonoh]]''' || [[Axes|Axe]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Okanoh"></span>'''[[Axes#Okanoh|Okanoh]]''' || [[Axes|Axe]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Catilium|Catilium]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || 80,000
+|-
+| <span id="Ryo-Sabed"></span>'''[[Twin Sabers#Ryo-Sabed|Ryo-Sabed]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Dual_Stream"></span>'''[[Twin Daggers#Dual Stream|Dual Stream]]''' || [[Twin Daggers|Twin daggers]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Arza_Breboa"></span>'''[[Twin Claws#Arza Breboa|Arza Breboa]]''' || [[Twin Claws|Twin claws]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Stelnium|Stelnium]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Murasamera"></span>'''[[Sabers#Murasamera|Murasamera]]''' || [[Sabers|Saber]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Rapid_Stream"></span>'''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Daggers|Dagger]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Zaks_Breba"></span>'''[[Claws#Zaks Breba|Zaks Breba]]''' || [[Claws|Claw]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 5 h || 45,000
+|-
+| <span id="Vish"></span>'''[[Whips#Vish|Vish]]''' || [[Whips|Whip]] || 7 [[Find Items and Materials#Zon-photon|Zon-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 5 h || 45,000
+|-
+| <span id="Vish_Adan"></span>'''[[Whips#Vish Adan|Vish Adan]]''' || [[Whips|Whip]] || 10 [[Find Items and Materials#Megi-photon|Megi-photon]], 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || 80,000
+|-
+| <span id="Vish_Feara"></span>'''[[Whips#Vish Feara|Vish Feara]]''' || [[Whips|Whip]] || 11 [[Find Items and Materials#Gra-photon|Gra-photon]], 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || 100,000
+|-
+| <span id="Vish_Diraga"></span>'''[[Whips#Vish Diraga|Vish Diraga]]''' || [[Whips|Whip]] || 12 [[Find Items and Materials#Ban-photon|Ban-photon]], 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || 120,000
+|-
+| <span id="Hiken"></span>'''[[Slicers#Hiken|Hiken]]''' || [[Slicers|Slicer]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Shura-hiken"></span>'''[[Slicers#Shura-hiken|Shura-hiken]]''' || [[Slicers|Slicer]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || 80,000
+|-
+| <span id="Sanzu-hiken"></span>'''[[Slicers#Sanzu-hiken|Sanzu-hiken]]''' || [[Slicers|Slicer]] || 11 photons of one element (your pick), 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || 100,000
+|-
+| <span id="Asura-hiken"></span>'''[[Slicers#Asura-hiken|Asura-hiken]]''' || [[Slicers|Slicer]] || 12 photons of one element (your pick), 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || 120,000
+|-
+| <span id="Haktsurahoh"></span>'''[[Rifles#Haktsurahoh|Haktsurahoh]]''' || [[Rifles|Rifle]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Chicotite|Chicotite]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 4 h || 45,000
+|-
+| <span id="Mizurakihoh"></span>'''[[Rifles#Mizurakihoh|Mizurakihoh]]''' || [[Rifles|Rifle]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Hapotite|Hapotite]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || 80,000
+|-
+| <span id="Sandanoh"></span>'''[[Shotguns#Sandanoh|Sandanoh]]''' || [[Shotguns|Shotgun]] || 1 [[Find Items and Materials#Im-photon|Im-photon]], 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Gamotite|Gamotite]], 1 [[Find Items and Materials#Neu Wood|Neu Wood]] || 5 h || 100
+|-
+| <span id="Longbow"></span>'''[[Longbows#Longbow|Longbow]]''' || [[Longbows|Longbow]] || 1 [[Find Items and Materials#Im-photon|Im-photon]], 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Gamotite|Gamotite]], 1 [[Find Items and Materials#Par Wood|Par Wood]] || 4 h || 100
+|-
+| <span id="Blanc_Grenade"></span>'''[[Grenade Launchers#Blanc Grenade|Blanc Grenade]]''' || [[Grenade Launchers|Grenade launcher]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Chicotite|Chicotite]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Kouhakanoh"></span>'''[[Laser Cannons#Kouhakanoh|Kouhakanoh]]''' || [[Laser Cannons|Laser cannon]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Chicotite|Chicotite]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 4 h || 45,000
+|-
+| <span id="Ryusaikanoh"></span>'''[[Laser Cannons#Ryusaikanoh|Ryusaikanoh]]''' || [[Laser Cannons|Laser cannon]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Hapotite|Hapotite]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || 80,000
+|-
+| <span id="Ryo-Bimtore"></span>'''[[Twin Handguns#Ryo-Bimtore|Ryo-Bimtore]]''' || [[Twin Handguns|Twin handguns]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Chicotite|Chicotite]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 4 h || 45,000
+|-
+| <span id="Bimtore"></span>'''[[Handguns#Bimtore|Bimtore]]''' || [[Handguns|Handgun]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 1 h || 45,000
+|-
+| <span id="B&#x27;duki_Magana"></span>'''[[Handguns#B'duki Magana|B'duki Magana]]''' || [[Handguns|Handgun]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 1 h || 45,000
+|-
+| <span id="Yurasogi"></span>'''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Crossbows|Crossbow]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 1 h || 60,000
+|-
+| <span id="Card_Fante"></span>'''[[Cards#Card Fante|Card Fante]]''' || [[Cards|Card]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Magga_S&#x27;bina"></span>'''[[Machineguns#Magga S'bina|Magga S'bina]]''' || [[Machineguns|Machinegun]] || 7 [[Find Items and Materials#Im-photon|Im-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 1 h || 45,000
+|-
+| <span id="Duke"></span>'''[[MAG Weapons#Duke|Duke]]''' || [[MAG Weapons|Machinegun]] || 1 photons of one element (your pick), 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Meganite|Meganite]], 1 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 100
+|-
+| <span id="Yactdike"></span>'''[[MAG Weapons#Yactdike|Yactdike]]''' || [[MAG Weapons|Machinegun]] || 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Teranite|Teranite]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 4 h || 45,000
+|-
+| <span id="Ebrozike"></span>'''[[MAG Weapons#Ebrozike|Ebrozike]]''' || [[MAG Weapons|Machinegun]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Petanite|Petanite]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || 80,000
+|-
+| <span id="Frauduke"></span>'''[[MAG Weapons#Frauduke|Frauduke]]''' || [[MAG Weapons|Machinegun]] || 11 photons of one element (your pick), 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Petanite|Petanite]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || 100,000
+|-
+| <span id="Rod"></span>'''[[Rods#Rod|Rod]]''' || [[Rods|Rod]] || 1 [[Find Items and Materials#El-photon|El-photon]], 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Soural|Soural]], 1 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 100
+|-
+| <span id="Prest"></span>'''[[Wands#Prest|Prest]]''' || [[Wands|Wand]] || 7 [[Find Items and Materials#El-photon|El-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Cyral|Cyral]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 1 h || 45,000
+|-
+| <span id="Pit"></span>'''[[MAG Weapons#Pit|Pit]]''' || [[MAG Weapons|Wand]] || 1 [[Find Items and Materials#El-photon|El-photon]], 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Soural|Soural]], 1 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 100
+|-
+| <span id="Pegi"></span>'''[[MAG Weapons#Pegi|Pegi]]''' || [[MAG Weapons|Wand]] || 7 [[Find Items and Materials#El-photon|El-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Cyral|Cyral]], 3 [[Find Items and Materials#Par Ebon|Par Ebon]] || 1 h || 45,000
+|-
+| <span id="Dori"></span>'''[[MAG Weapons#Dori|Dori]]''' || [[MAG Weapons|Wand]] || 10 [[Find Items and Materials#El-photon|El-photon]], 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Ydral|Ydral]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 1 h || 80,000
+|-
+| <span id="Coni"></span>'''[[MAG Weapons#Coni|Coni]]''' || [[MAG Weapons|Wand]] || 11 [[Find Items and Materials#El-photon|El-photon]], 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Ydral|Ydral]], 7 [[Find Items and Materials#Par Walna|Par Walna]] || 1 h || 100,000
+|-
+| <span id="Ice_Sword_Lum"></span>'''[[Swords#Ice Sword Lum|Ice Sword Lum]]''' || [[Swords|Sword]] || 10 [[Find Items and Materials#Ray-photon|Ray-photon]], 1 Ice Bar MIX, 10 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Caliburn"></span>'''[[Swords#Caliburn|Caliburn]]''' || [[Swords|Sword]] || 9 photons of one element (your pick), 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Huge_Cutter"></span>'''[[Swords#Huge Cutter|Huge Cutter]]''' || [[Swords|Sword]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Kan_Yu"></span>'''[[Swords#Kan Yu|Kan Yu]]''' || [[Swords|Sword]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Drill_Knuckles"></span>'''[[Knuckles#Drill Knuckles|Drill Knuckles]]''' || [[Knuckles|Knuckles]] || 9 photons of one element (your pick), 1 Super Drill, 5 [[Find Items and Materials#Stelnium|Stelnium]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Fists"></span>'''[[Knuckles#Fists|Fists]]''' || [[Knuckles|Knuckles]] || 2 photons of one element (your pick), 2 [[Find Items and Materials#Wenceline|Wenceline]], 3 [[Find Items and Materials#Harnium|Harnium]], 3 [[Find Items and Materials#Par Wood|Par Wood]] || 1 h || 500
+|-
+| <span id="Gudda_Igga"></span>'''[[Knuckles#Gudda Igga|Gudda Igga]]''' || [[Knuckles|Knuckles]] || 12 [[Find Items and Materials#Zon-photon|Zon-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Hand_Spear"></span>'''[[Spears#Hand Spear|Hand Spear]]''' || [[Spears|Spear]] || 7 photons of one element (your pick), 1 [[Find Items and Materials#White Glove|White Glove]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Halbert"></span>'''[[Spears#Halbert|Halbert]]''' || [[Spears|Spear]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 8,000
+|-
+| <span id="Mugunburga"></span>'''[[Spears#Mugunburga|Mugunburga]]''' || [[Spears|Spear]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Sweet_Death"></span>'''[[Double Sabers#Sweet Death|Sweet Death]]''' || [[Double Sabers|Double saber]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Double_Agito"></span>'''[[Double Sabers#Double Agito|Double Agito]]''' || [[Double Sabers|Double saber]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Ank_Zagza"></span>'''[[Axes#Ank Zagza|Ank Zagza]]''' || [[Axes|Axe]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Twin_Bouquets"></span>'''[[Twin Sabers#Twin Bouquets|Twin Bouquets]]''' || [[Twin Sabers|Twin sabers]] || 5 photons of one element (your pick), 1 Art Flowers, 3 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 8,000
+|-
+| <span id="Grand_Cross"></span>'''[[Twin Sabers#Grand Cross|Grand Cross]]''' || [[Twin Sabers|Twin sabers]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Tyrant_Spada"></span>'''[[Twin Sabers#Tyrant Spada|Tyrant Spada]]''' || [[Twin Sabers|Twin sabers]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Tamagiri-zashi"></span>'''[[Twin Daggers#Tamagiri-zashi|Tamagiri-zashi]]''' || [[Twin Daggers|Twin daggers]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Twin_Kitty_Claw"></span>'''[[Twin Claws#Twin Kitty Claw|Twin Kitty Claw]]''' || [[Twin Claws|Twin claws]] || 8 photons of one element (your pick), 1 Meow Mustache, 5 [[Find Items and Materials#Stelnium|Stelnium]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Frying_Pan"></span>'''[[Sabers#Frying Pan|Frying Pan]]''' || [[Sabers|Saber]] || 7 photons of one element (your pick), 1 Chef's Oil, 5 [[Find Items and Materials#Slaterian|Slaterian]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Bouquet"></span>'''[[Sabers#Bouquet|Bouquet]]''' || [[Sabers|Saber]] || 5 photons of one element (your pick), 1 Art Flowers, 3 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 8,000
+|-
+| <span id="Buccaneer"></span>'''[[Sabers#Buccaneer|Buccaneer]]''' || [[Sabers|Saber]] || 9 photons of one element (your pick), 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Apocalypse"></span>'''[[Sabers#Apocalypse|Apocalypse]]''' || [[Sabers|Saber]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 5 h || Drop only
+|-
+| <span id="Deraga-zashi"></span>'''[[Daggers#Deraga-zashi|Deraga-zashi]]''' || [[Daggers|Dagger]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Zanshu-Misaki"></span>'''[[Claws#Zanshu-Misaki|Zanshu-Misaki]]''' || [[Claws|Claw]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Brahoh"></span>'''[[Rifles#Brahoh|Brahoh]]''' || [[Rifles|Rifle]] || 3 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Gamotite|Gamotite]], 3 [[Find Items and Materials#Neu Wood|Neu Wood]] || 1 h || 1,500
+|-
+| <span id="Killer_Elite"></span>'''[[Rifles#Killer Elite|Killer Elite]]''' || [[Rifles|Rifle]] || 12 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Shigga_Pakuda"></span>'''[[Shotguns#Shigga Pakuda|Shigga Pakuda]]''' || [[Shotguns|Shotgun]] || 12 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Rikauteri"></span>'''[[Longbows#Rikauteri|Rikauteri]]''' || [[Longbows|Longbow]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Song_for_Death"></span>'''[[Grenade Launchers#Song for Death|Song for Death]]''' || [[Grenade Launchers|Grenade launcher]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 1 Bloody Score, 10 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Meteor_Cannon"></span>'''[[Laser Cannons#Meteor Cannon|Meteor Cannon]]''' || [[Laser Cannons|Laser cannon]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Hyper_Viper"></span>'''[[Twin Handguns#Hyper Viper|Hyper Viper]]''' || [[Twin Handguns|Twin handguns]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Battlestopper"></span>'''[[Twin Handguns#Battlestopper|Battlestopper]]''' || [[Twin Handguns|Twin handguns]] || 12 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Storm"></span>'''[[Handguns#Storm|Storm]]''' || [[Handguns|Handgun]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Cubo_Musrana"></span>'''[[Crossbows#Cubo Musrana|Cubo Musrana]]''' || [[Crossbows|Crossbow]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Cubo_Tuma"></span>'''[[Crossbows#Cubo Tuma|Cubo Tuma]]''' || [[Crossbows|Crossbow]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Hoshi-kikami"></span>'''[[Cards#Hoshi-kikami|Hoshi-kikami]]''' || [[Cards|Card]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Magga_Rit"></span>'''[[Machineguns#Magga Rit|Magga Rit]]''' || [[Machineguns|Machinegun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 4,000
+|-
+| <span id="Pumpkinhead"></span>'''[[Rods#Pumpkinhead|Pumpkinhead]]''' || [[Rods|Rod]] || 3 [[Find Items and Materials#El-photon|El-photon]], 1 Pumpki, 3 [[Find Items and Materials#Soural|Soural]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 1 h || 3,000
+|-
+| <span id="Gaozoran_Rod"></span>'''[[Rods#Gaozoran Rod|Gaozoran Rod]]''' || [[Rods|Rod]] || 10 [[Find Items and Materials#El-photon|El-photon]], 1 Gaozoran Rod, 10 [[Find Items and Materials#Ydral|Ydral]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Magical_Wand"></span>'''[[Wands#Magical Wand|Magical Wand]]''' || [[Wands|Wand]] || 9 [[Find Items and Materials#El-photon|El-photon]], 1 Something Sweet, 5 [[Find Items and Materials#Cyral|Cyral]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Agito_Repca"></span>'''[[Swords#Agito Repca|Agito Repca]]''' || [[Swords|Sword]] || 12 photons of one element (your pick), 1 Agito Edge, 10 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Cresaud"></span>'''[[Swords#Cresaud|Cresaud]]''' || [[Swords|Sword]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Soda_Crea"></span>'''[[Swords#Soda Crea|Soda Crea]]''' || [[Swords|Sword]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Jogiri"></span>'''[[Swords#Jogiri|Jogiri]]''' || [[Swords|Sword]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Creasword"></span>'''[[Swords#Creasword|Creasword]]''' || [[Swords|Sword]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Gudda_Godda"></span>'''[[Knuckles#Gudda Godda|Gudda Godda]]''' || [[Knuckles|Knuckles]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Gudda_Gant"></span>'''[[Knuckles#Gudda Gant|Gudda Gant]]''' || [[Knuckles|Knuckles]] || 9 photons of one element (your pick), 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Gudda_Hon"></span>'''[[Knuckles#Gudda Hon|Gudda Hon]]''' || [[Knuckles|Knuckles]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Hand_Spear_S"></span>'''[[Spears#Hand Spear S|Hand Spear S]]''' || [[Spears|Spear]] || 12 [[Find Items and Materials#Gra-photon|Gra-photon]], 1 [[Find Items and Materials#White Glove|White Glove]], 10 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Mukfet"></span>'''[[Spears#Mukfet|Mukfet]]''' || [[Spears|Spear]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Mugunruk"></span>'''[[Spears#Mugunruk|Mugunruk]]''' || [[Spears|Spear]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Muktengek"></span>'''[[Spears#Muktengek|Muktengek]]''' || [[Spears|Spear]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Ank_Bico"></span>'''[[Axes#Ank Bico|Ank Bico]]''' || [[Axes|Axe]] || 9 photons of one element (your pick), 3 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Ank_Dedda"></span>'''[[Axes#Ank Dedda|Ank Dedda]]''' || [[Axes|Axe]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 5 h || Drop only
+|-
+| <span id="Frying_Pan_Set"></span>'''[[Twin Sabers#Frying Pan Set|Frying Pan Set]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 1 Chef's Oil, 5 [[Find Items and Materials#Stelnium|Stelnium]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Ryo-Creasabra"></span>'''[[Twin Sabers#Ryo-Creasabra|Ryo-Creasabra]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Alseva_Cresa"></span>'''[[Twin Sabers#Alseva Cresa|Alseva Cresa]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Sharp_Twins"></span>'''[[Twin Sabers#Sharp Twins|Sharp Twins]]''' || [[Twin Sabers|Twin sabers]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Twin_Crea_Saber"></span>'''[[Twin Sabers#Twin Crea Saber|Twin Crea Saber]]''' || [[Twin Sabers|Twin sabers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Twin_Crea_Dagger"></span>'''[[Twin Daggers#Twin Crea Dagger|Twin Crea Dagger]]''' || [[Twin Daggers|Twin daggers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Aldaga_Cresa"></span>'''[[Twin Daggers#Aldaga Cresa|Aldaga Cresa]]''' || [[Twin Daggers|Twin daggers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Nokoku-zashi"></span>'''[[Twin Daggers#Nokoku-zashi|Nokoku-zashi]]''' || [[Twin Daggers|Twin daggers]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Katsuno-zashi"></span>'''[[Twin Daggers#Katsuno-zashi|Katsuno-zashi]]''' || [[Twin Daggers|Twin daggers]] || 9 photons of one element (your pick), 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Togeha-zashi"></span>'''[[Twin Daggers#Togeha-zashi|Togeha-zashi]]''' || [[Twin Daggers|Twin daggers]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Ryo-Crezashi"></span>'''[[Twin Daggers#Ryo-Crezashi|Ryo-Crezashi]]''' || [[Twin Daggers|Twin daggers]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Twin_Bearclaw"></span>'''[[Twin Claws#Twin Bearclaw|Twin Bearclaw]]''' || [[Twin Claws|Twin claws]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Twin_Snowy_Claw"></span>'''[[Twin Claws#Twin Snowy Claw|Twin Snowy Claw]]''' || [[Twin Claws|Twin claws]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Fuka-Misaki"></span>'''[[Twin Claws#Fuka-Misaki|Fuka-Misaki]]''' || [[Twin Claws|Twin claws]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Yamata-Misaki"></span>'''[[Twin Claws#Yamata-Misaki|Yamata-Misaki]]''' || [[Twin Claws|Twin claws]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Creasabra"></span>'''[[Sabers#Creasabra|Creasabra]]''' || [[Sabers|Saber]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Seva_Cresa"></span>'''[[Sabers#Seva Cresa|Seva Cresa]]''' || [[Sabers|Saber]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Crea_Saber"></span>'''[[Sabers#Crea Saber|Crea Saber]]''' || [[Sabers|Saber]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Crea_Dagger"></span>'''[[Daggers#Crea Dagger|Crea Dagger]]''' || [[Daggers|Dagger]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Daga_Cresa"></span>'''[[Daggers#Daga Cresa|Daga Cresa]]''' || [[Daggers|Dagger]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Mimimi-zashi"></span>'''[[Daggers#Mimimi-zashi|Mimimi-zashi]]''' || [[Daggers|Dagger]] || 8 photons of one element (your pick), 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Shiratsuno-zashi"></span>'''[[Daggers#Shiratsuno-zashi|Shiratsuno-zashi]]''' || [[Daggers|Dagger]] || 9 photons of one element (your pick), 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Shiraha-zashi"></span>'''[[Daggers#Shiraha-zashi|Shiraha-zashi]]''' || [[Daggers|Dagger]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Crea-zashi"></span>'''[[Daggers#Crea-zashi|Crea-zashi]]''' || [[Daggers|Dagger]] || 7 photons of one element (your pick), 5 [[Find Items and Materials#Kerseline|Kerseline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Daiga-Misaki"></span>'''[[Claws#Daiga-Misaki|Daiga-Misaki]]''' || [[Claws|Claw]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 5 h || Drop only
+|-
+| <span id="Burst"></span>'''[[Rifles#Burst|Burst]]''' || [[Rifles|Rifle]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Chicotite|Chicotite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Phantom"></span>'''[[Rifles#Phantom|Phantom]]''' || [[Rifles|Rifle]] || 9 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Chicotite|Chicotite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Rattlesnake"></span>'''[[Rifles#Rattlesnake|Rattlesnake]]''' || [[Rifles|Rifle]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Shigga_Brada"></span>'''[[Shotguns#Shigga Brada|Shigga Brada]]''' || [[Shotguns|Shotgun]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Teranite|Teranite]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Shigga_Bines"></span>'''[[Shotguns#Shigga Bines|Shigga Bines]]''' || [[Shotguns|Shotgun]] || 9 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Teranite|Teranite]], 5 [[Find Items and Materials#Mot Ebon|Mot Ebon]] || 3 h || 45,000
+|-
+| <span id="Shigga_Baret"></span>'''[[Shotguns#Shigga Baret|Shigga Baret]]''' || [[Shotguns|Shotgun]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Kohibumiteri"></span>'''[[Longbows#Kohibumiteri|Kohibumiteri]]''' || [[Longbows|Longbow]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 1 Love Letter, 10 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Roksari"></span>'''[[Longbows#Roksari|Roksari]]''' || [[Longbows|Longbow]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Teranite|Teranite]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Hirokteri"></span>'''[[Longbows#Hirokteri|Hirokteri]]''' || [[Longbows|Longbow]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Gur_Bazga"></span>'''[[Grenade Launchers#Gur Bazga|Gur Bazga]]''' || [[Grenade Launchers|Grenade launcher]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Gur_Asted"></span>'''[[Grenade Launchers#Gur Asted|Gur Asted]]''' || [[Grenade Launchers|Grenade launcher]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Mot Walna|Mot Walna]] || 3 h || Drop only
+|-
+| <span id="Needle_Cannon"></span>'''[[Laser Cannons#Needle Cannon|Needle Cannon]]''' || [[Laser Cannons|Laser cannon]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Evil_Twins"></span>'''[[Twin Handguns#Evil Twins|Evil Twins]]''' || [[Twin Handguns|Twin handguns]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Chicotite|Chicotite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Deathmaker"></span>'''[[Twin Handguns#Deathmaker|Deathmaker]]''' || [[Twin Handguns|Twin handguns]] || 9 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Chicotite|Chicotite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Twin_Tornado"></span>'''[[Twin Handguns#Twin Tornado|Twin Tornado]]''' || [[Twin Handguns|Twin handguns]] || 11 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Hapotite|Hapotite]], 3 [[Find Items and Materials#Par Walna|Par Walna]] || 3 h || Drop only
+|-
+| <span id="Real_Hand_Gun_G"></span>'''[[Handguns#Real Hand Gun G|Real Hand Gun G]]''' || [[Handguns|Handgun]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 1 [[Find Items and Materials#White Glove|White Glove]], 5 [[Find Items and Materials#Teranite|Teranite]], 2 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Raygun"></span>'''[[Handguns#Raygun|Raygun]]''' || [[Handguns|Handgun]] || 8 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Teranite|Teranite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Python"></span>'''[[Handguns#Python|Python]]''' || [[Handguns|Handgun]] || 9 [[Find Items and Materials#Im-photon|Im-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Teranite|Teranite]], 5 [[Find Items and Materials#Par Ebon|Par Ebon]] || 3 h || 45,000
+|-
+| <span id="Shi-kikami"></span>'''[[Cards#Shi-kikami|Shi-kikami]]''' || [[Cards|Card]] || 10 [[Find Items and Materials#Im-photon|Im-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Petanite|Petanite]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Mayrod"></span>'''[[Rods#Mayrod|Mayrod]]''' || [[Rods|Rod]] || 8 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Howrod"></span>'''[[Rods#Howrod|Howrod]]''' || [[Rods|Rod]] || 9 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Halarod"></span>'''[[Rods#Halarod|Halarod]]''' || [[Rods|Rod]] || 10 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Ydral|Ydral]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Kazarod"></span>'''[[Rods#Kazarod|Kazarod]]''' || [[Rods|Rod]] || 11 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Ydral|Ydral]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Lidra"></span>'''[[Wands#Lidra|Lidra]]''' || [[Wands|Wand]] || 8 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Majimra"></span>'''[[Wands#Majimra|Majimra]]''' || [[Wands|Wand]] || 9 [[Find Items and Materials#El-photon|El-photon]], 5 [[Find Items and Materials#Vulcaline|Vulcaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 5 [[Find Items and Materials#Neu Ebon|Neu Ebon]] || 3 h || 45,000
+|-
+| <span id="Tesbra"></span>'''[[Wands#Tesbra|Tesbra]]''' || [[Wands|Wand]] || 11 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Ydral|Ydral]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Bajura"></span>'''[[Wands#Bajura|Bajura]]''' || [[Wands|Wand]] || 12 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Ydral|Ydral]], 3 [[Find Items and Materials#Neu Walna|Neu Walna]] || 3 h || Drop only
+|-
+| <span id="Claymore"></span>'''[[Swords#Claymore|Claymore]]''' || [[Swords|Sword]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 4,000
+|-
+| <span id="Soda_Clayma"></span>'''[[Swords#Soda Clayma|Soda Clayma]]''' || [[Swords|Sword]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 4,000
+|-
+| <span id="Calaud"></span>'''[[Swords#Calaud|Calaud]]''' || [[Swords|Sword]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 8,000
+|-
+| <span id="Ascaud"></span>'''[[Swords#Ascaud|Ascaud]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Soda_Accas"></span>'''[[Swords#Soda Accas|Soda Accas]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 11,000
+|-
+| <span id="Wire_Gloves"></span>'''[[Knuckles#Wire Gloves|Wire Gloves]]''' || [[Knuckles|Knuckles]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 4,000
+|-
+| <span id="Wirecle"></span>'''[[Knuckles#Wirecle|Wirecle]]''' || [[Knuckles|Knuckles]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 4,000
+|-
+| <span id="Rivet_Gloves"></span>'''[[Knuckles#Rivet Gloves|Rivet Gloves]]''' || [[Knuckles|Knuckles]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 8,000
+|-
+| <span id="Rivetacle"></span>'''[[Knuckles#Rivetacle|Rivetacle]]''' || [[Knuckles|Knuckles]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 8,000
+|-
+| <span id="Graters"></span>'''[[Knuckles#Graters|Graters]]''' || [[Knuckles|Knuckles]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 11,000
+|-
+| <span id="Gratacle"></span>'''[[Knuckles#Gratacle|Gratacle]]''' || [[Knuckles|Knuckles]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Mukalbe"></span>'''[[Spears#Mukalbe|Mukalbe]]''' || [[Spears|Spear]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 4,000
+|-
+| <span id="Berdys"></span>'''[[Spears#Berdys|Berdys]]''' || [[Spears|Spear]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 11,000
+|-
+| <span id="Berdynata"></span>'''[[Spears#Berdynata|Berdynata]]''' || [[Spears|Spear]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Dual_Pallasch"></span>'''[[Twin Sabers#Dual Pallasch|Dual Pallasch]]''' || [[Twin Sabers|Twin sabers]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 4,000
+|-
+| <span id="Alseva_Palassa"></span>'''[[Twin Sabers#Alseva Palassa|Alseva Palassa]]''' || [[Twin Sabers|Twin sabers]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 4,000
+|-
+| <span id="Ryo-Deran"></span>'''[[Twin Sabers#Ryo-Deran|Ryo-Deran]]''' || [[Twin Sabers|Twin sabers]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 8,000
+|-
+| <span id="Ryo-Slasha"></span>'''[[Twin Sabers#Ryo-Slasha|Ryo-Slasha]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Alseva_Falsan"></span>'''[[Twin Sabers#Alseva Falsan|Alseva Falsan]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 11,000
+|-
+| <span id="Twin_Sucker"></span>'''[[Twin Daggers#Twin Sucker|Twin Sucker]]''' || [[Twin Daggers|Twin daggers]] || 4 photons of one element (your pick), 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 4,000
+|-
+| <span id="Twin_Ripper"></span>'''[[Twin Daggers#Twin Ripper|Twin Ripper]]''' || [[Twin Daggers|Twin daggers]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 8,000
+|-
+| <span id="Last_Survivor"></span>'''[[Twin Daggers#Last Survivor|Last Survivor]]''' || [[Twin Daggers|Twin daggers]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 11,000
+|-
+| <span id="Aldaga_Sabba"></span>'''[[Twin Daggers#Aldaga Sabba|Aldaga Sabba]]''' || [[Twin Daggers|Twin daggers]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Soldonium|Soldonium]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 11,000
+|-
+| <span id="Derdira"></span>'''[[Sabers#Derdira|Derdira]]''' || [[Sabers|Saber]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 8,000
+|-
+| <span id="Falchiora"></span>'''[[Sabers#Falchiora|Falchiora]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 5 h || 11,000
+|-
+| <span id="Seva_Falsan"></span>'''[[Sabers#Seva Falsan|Seva Falsan]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 11,000
+|-
+| <span id="Ripper"></span>'''[[Daggers#Ripper|Ripper]]''' || [[Daggers|Dagger]] || 5 photons of one element (your pick), 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 8,000
+|-
+| <span id="Survivor"></span>'''[[Daggers#Survivor|Survivor]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 5 h || 11,000
+|-
+| <span id="Daga_Sababba"></span>'''[[Daggers#Daga Sababba|Daga Sababba]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Peparian|Peparian]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 5 h || 11,000
+|-
+| <span id="Saiyuhoh"></span>'''[[Rifles#Saiyuhoh|Saiyuhoh]]''' || [[Rifles|Rifle]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 4,000
+|-
+| <span id="Burzaihoh"></span>'''[[Rifles#Burzaihoh|Burzaihoh]]''' || [[Rifles|Rifle]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 8,000
+|-
+| <span id="Falgohoh"></span>'''[[Rifles#Falgohoh|Falgohoh]]''' || [[Rifles|Rifle]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 11,000
+|-
+| <span id="Twin_Lockgun"></span>'''[[Twin Handguns#Twin Lockgun|Twin Lockgun]]''' || [[Twin Handguns|Twin handguns]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 4 h || 4,000
+|-
+| <span id="Arb_Roga"></span>'''[[Twin Handguns#Arb Roga|Arb Roga]]''' || [[Twin Handguns|Twin handguns]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 4,000
+|-
+| <span id="Dual_Beatgun"></span>'''[[Twin Handguns#Dual Beatgun|Dual Beatgun]]''' || [[Twin Handguns|Twin handguns]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 4 h || 8,000
+|-
+| <span id="Ryo-Rayratore"></span>'''[[Twin Handguns#Ryo-Rayratore|Ryo-Rayratore]]''' || [[Twin Handguns|Twin handguns]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 11,000
+|-
+| <span id="Arb_Rega"></span>'''[[Twin Handguns#Arb Rega|Arb Rega]]''' || [[Twin Handguns|Twin handguns]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Zepotite|Zepotite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 11,000
+|-
+| <span id="Lockgun"></span>'''[[Handguns#Lockgun|Lockgun]]''' || [[Handguns|Handgun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 4 h || 4,000
+|-
+| <span id="B&#x27;duki_Roga"></span>'''[[Handguns#B'duki Roga|B'duki Roga]]''' || [[Handguns|Handgun]] || 4 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 4,000
+|-
+| <span id="Beatgun"></span>'''[[Handguns#Beatgun|Beatgun]]''' || [[Handguns|Handgun]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Par Ash|Par Ash]] || 4 h || 8,000
+|-
+| <span id="Rayratore"></span>'''[[Handguns#Rayratore|Rayratore]]''' || [[Handguns|Handgun]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Neu Ash|Neu Ash]] || 4 h || 11,000
+|-
+| <span id="B&#x27;duki_Re"></span>'''[[Handguns#B'duki Re|B'duki Re]]''' || [[Handguns|Handgun]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 11,000
+|-
+| <span id="Magga_Gat"></span>'''[[Machineguns#Magga Gat|Magga Gat]]''' || [[Machineguns|Machinegun]] || 5 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Marseline|Marseline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 8,000
+|-
+| <span id="Magga_Bar"></span>'''[[Machineguns#Magga Bar|Magga Bar]]''' || [[Machineguns|Machinegun]] || 6 [[Find Items and Materials#Im-photon|Im-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Giganite|Giganite]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 11,000
+|-
+| <span id="W&#x27;gasep"></span>'''[[Wands#W'gasep|W'gasep]]''' || [[Wands|Wand]] || 4 [[Find Items and Materials#El-photon|El-photon]], 2 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Speral|Speral]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 4,000
+|-
+| <span id="W&#x27;gacros"></span>'''[[Wands#W'gacros|W'gacros]]''' || [[Wands|Wand]] || 6 [[Find Items and Materials#El-photon|El-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 3 [[Find Items and Materials#Speral|Speral]], 5 [[Find Items and Materials#Mot Ash|Mot Ash]] || 4 h || 11,000
+|-
+| <span id="Swordoc"></span>'''[[Swords#Swordoc|Swordoc]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Hanzoc"></span>'''[[Swords#Hanzoc|Hanzoc]]''' || [[Swords|Sword]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Hugecuttuc"></span>'''[[Swords#Hugecuttuc|Hugecuttuc]]''' || [[Swords|Sword]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Kan_Yuc"></span>'''[[Swords#Kan Yuc|Kan Yuc]]''' || [[Swords|Sword]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="De_Ragan_Slayic"></span>'''[[Swords#De Ragan Slayic|De Ragan Slayic]]''' || [[Swords|Sword]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Saudoc"></span>'''[[Swords#Saudoc|Saudoc]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Sodadoc"></span>'''[[Swords#Sodadoc|Sodadoc]]''' || [[Swords|Sword]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Nuckluc"></span>'''[[Knuckles#Nuckluc|Nuckluc]]''' || [[Knuckles|Knuckles]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Neacluc"></span>'''[[Knuckles#Neacluc|Neacluc]]''' || [[Knuckles|Knuckles]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Gudda_Nuckluc"></span>'''[[Knuckles#Gudda Nuckluc|Gudda Nuckluc]]''' || [[Knuckles|Knuckles]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Gudda_Brebac"></span>'''[[Knuckles#Gudda Brebac|Gudda Brebac]]''' || [[Knuckles|Knuckles]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Gudda_Skelac"></span>'''[[Knuckles#Gudda Skelac|Gudda Skelac]]''' || [[Knuckles|Knuckles]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Gudda_Honc"></span>'''[[Knuckles#Gudda Honc|Gudda Honc]]''' || [[Knuckles|Knuckles]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Gudda_Iggac"></span>'''[[Knuckles#Gudda Iggac|Gudda Iggac]]''' || [[Knuckles|Knuckles]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Spearc"></span>'''[[Spears#Spearc|Spearc]]''' || [[Spears|Spear]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Spinatac"></span>'''[[Spears#Spinatac|Spinatac]]''' || [[Spears|Spear]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Mukpearc"></span>'''[[Spears#Mukpearc|Mukpearc]]''' || [[Spears|Spear]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Mugungric"></span>'''[[Spears#Mugungric|Mugungric]]''' || [[Spears|Spear]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Mugunrukuc"></span>'''[[Spears#Mugunrukuc|Mugunrukuc]]''' || [[Spears|Spear]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Mugunburgac"></span>'''[[Spears#Mugunburgac|Mugunburgac]]''' || [[Spears|Spear]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Double_Sabic"></span>'''[[Double Sabers#Double Sabic|Double Sabic]]''' || [[Double Sabers|Double saber]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Sweet_Deathic"></span>'''[[Double Sabers#Sweet Deathic|Sweet Deathic]]''' || [[Double Sabers|Double saber]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Double_Agitoc"></span>'''[[Double Sabers#Double Agitoc|Double Agitoc]]''' || [[Double Sabers|Double saber]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Ragan-Ragac"></span>'''[[Double Sabers#Ragan-Ragac|Ragan-Ragac]]''' || [[Double Sabers|Double saber]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Aksuc"></span>'''[[Axes#Aksuc|Aksuc]]''' || [[Axes|Axe]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Ank_Deddac"></span>'''[[Axes#Ank Deddac|Ank Deddac]]''' || [[Axes|Axe]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Ank_Zagzac"></span>'''[[Axes#Ank Zagzac|Ank Zagzac]]''' || [[Axes|Axe]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Ank_Butic"></span>'''[[Axes#Ank Butic|Ank Butic]]''' || [[Axes|Axe]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Del_Jagnus"></span>'''[[Twin Sabers#Del Jagnus|Del Jagnus]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Twin_Sabic"></span>'''[[Twin Sabers#Twin Sabic|Twin Sabic]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Deathdancec"></span>'''[[Twin Sabers#Deathdancec|Deathdancec]]''' || [[Twin Sabers|Twin sabers]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Grand_Crosc"></span>'''[[Twin Sabers#Grand Crosc|Grand Crosc]]''' || [[Twin Sabers|Twin sabers]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Tyrant_Spadac"></span>'''[[Twin Sabers#Tyrant Spadac|Tyrant Spadac]]''' || [[Twin Sabers|Twin sabers]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Ryo-Sabrac"></span>'''[[Twin Sabers#Ryo-Sabrac|Ryo-Sabrac]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Al_Sevac"></span>'''[[Twin Sabers#Al Sevac|Al Sevac]]''' || [[Twin Sabers|Twin sabers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Twin_Daggac"></span>'''[[Twin Daggers#Twin Daggac|Twin Daggac]]''' || [[Twin Daggers|Twin daggers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Ryo-Dagac"></span>'''[[Twin Daggers#Ryo-Dagac|Ryo-Dagac]]''' || [[Twin Daggers|Twin daggers]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Soldonium|Soldonium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Shintsuki-zashic"></span>'''[[Twin Daggers#Shintsuki-zashic|Shintsuki-zashic]]''' || [[Twin Daggers|Twin daggers]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Gizaha-zashic"></span>'''[[Twin Daggers#Gizaha-zashic|Gizaha-zashic]]''' || [[Twin Daggers|Twin daggers]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Togeha-zashic"></span>'''[[Twin Daggers#Togeha-zashic|Togeha-zashic]]''' || [[Twin Daggers|Twin daggers]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Tamagiri-zashic"></span>'''[[Twin Daggers#Tamagiri-zashic|Tamagiri-zashic]]''' || [[Twin Daggers|Twin daggers]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Al_Dagac"></span>'''[[Twin Daggers#Al Dagac|Al Dagac]]''' || [[Twin Daggers|Twin daggers]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Ryo-Misakic"></span>'''[[Twin Claws#Ryo-Misakic|Ryo-Misakic]]''' || [[Twin Claws|Twin claws]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Stelnium|Stelnium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Fuka-Misakic"></span>'''[[Twin Claws#Fuka-Misakic|Fuka-Misakic]]''' || [[Twin Claws|Twin claws]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Yamata-Misakic"></span>'''[[Twin Claws#Yamata-Misakic|Yamata-Misakic]]''' || [[Twin Claws|Twin claws]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Shide-Misakic"></span>'''[[Twin Claws#Shide-Misakic|Shide-Misakic]]''' || [[Twin Claws|Twin claws]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Catilium|Catilium]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Deljabaner"></span>'''[[Sabers#Deljabaner|Deljabaner]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Sabic"></span>'''[[Sabers#Sabic|Sabic]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Jitseec"></span>'''[[Sabers#Jitseec|Jitseec]]''' || [[Sabers|Saber]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Crimsic"></span>'''[[Sabers#Crimsic|Crimsic]]''' || [[Sabers|Saber]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Blackheartic"></span>'''[[Sabers#Blackheartic|Blackheartic]]''' || [[Sabers|Saber]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Apocalypsic"></span>'''[[Sabers#Apocalypsic|Apocalypsic]]''' || [[Sabers|Saber]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Sabrac"></span>'''[[Sabers#Sabrac|Sabrac]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Sevarac"></span>'''[[Sabers#Sevarac|Sevarac]]''' || [[Sabers|Saber]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Halp_Serafi"></span>'''[[Daggers#Halp Serafi|Halp Serafi]]''' || [[Daggers|Dagger]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Daggac"></span>'''[[Daggers#Daggac|Daggac]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Dagan-zashic"></span>'''[[Daggers#Dagan-zashic|Dagan-zashic]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Asami-zashic"></span>'''[[Daggers#Asami-zashic|Asami-zashic]]''' || [[Daggers|Dagger]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Deva-zashic"></span>'''[[Daggers#Deva-zashic|Deva-zashic]]''' || [[Daggers|Dagger]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Shiraha-zashic"></span>'''[[Daggers#Shiraha-zashic|Shiraha-zashic]]''' || [[Daggers|Dagger]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Deraga-zashic"></span>'''[[Daggers#Deraga-zashic|Deraga-zashic]]''' || [[Daggers|Dagger]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Daga_Dagac"></span>'''[[Daggers#Daga Dagac|Daga Dagac]]''' || [[Daggers|Dagger]] || 6 photons of one element (your pick), 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Peparian|Peparian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || 11,000
+|-
+| <span id="Misakic"></span>'''[[Claws#Misakic|Misakic]]''' || [[Claws|Claw]] || 8 photons of one element (your pick), 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Slaterian|Slaterian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Daiga-Misakic"></span>'''[[Claws#Daiga-Misakic|Daiga-Misakic]]''' || [[Claws|Claw]] || 10 photons of one element (your pick), 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Zanshu-Misakic"></span>'''[[Claws#Zanshu-Misakic|Zanshu-Misakic]]''' || [[Claws|Claw]] || 11 photons of one element (your pick), 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Ohga-Misakic"></span>'''[[Claws#Ohga-Misakic|Ohga-Misakic]]''' || [[Claws|Claw]] || 12 photons of one element (your pick), 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Cladorian|Cladorian]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 5 h || Drop only
+|-
+| <span id="Rodoc"></span>'''[[Rods#Rodoc|Rodoc]]''' || [[Rods|Rod]] || 6 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Speral|Speral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 4 h || 11,000
+|-
+| <span id="Granarodoc"></span>'''[[Rods#Granarodoc|Granarodoc]]''' || [[Rods|Rod]] || 8 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Halarodoc"></span>'''[[Rods#Halarodoc|Halarodoc]]''' || [[Rods|Rod]] || 10 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Kazarodoc"></span>'''[[Rods#Kazarodoc|Kazarodoc]]''' || [[Rods|Rod]] || 11 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Okarodoc"></span>'''[[Rods#Okarodoc|Okarodoc]]''' || [[Rods|Rod]] || 12 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Wandrac"></span>'''[[Wands#Wandrac|Wandrac]]''' || [[Wands|Wand]] || 6 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Speral|Speral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 4 h || 11,000
+|-
+| <span id="Cometarac"></span>'''[[Wands#Cometarac|Cometarac]]''' || [[Wands|Wand]] || 8 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Vestaline|Vestaline]], 5 [[Find Items and Materials#Cyral|Cyral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || 45,000
+|-
+| <span id="Uranusarac"></span>'''[[Wands#Uranusarac|Uranusarac]]''' || [[Wands|Wand]] || 10 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Junaline|Junaline]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Tesbrac"></span>'''[[Wands#Tesbrac|Tesbrac]]''' || [[Wands|Wand]] || 11 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Merculine|Merculine]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Bajurac"></span>'''[[Wands#Bajurac|Bajurac]]''' || [[Wands|Wand]] || 12 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Neptuline|Neptuline]], 5 [[Find Items and Materials#Ydral|Ydral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 3 h || Drop only
+|-
+| <span id="Wandoc"></span>'''[[Wands#Wandoc|Wandoc]]''' || [[Wands|Wand]] || 6 [[Find Items and Materials#El-photon|El-photon]], 3 [[Find Items and Materials#Upteline|Upteline]], 5 [[Find Items and Materials#Speral|Speral]], 1 [[Find Items and Materials#Kubara Wood|Kubara Wood]] || 4 h || 11,000
+|-
+| <span id="Melan_Knuckle"></span>'''[[Knuckles#Melan Knuckle|Melan Knuckle]]''' || [[Knuckles|Knuckles]] || 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Catilium|Catilium]], 2 Melan Fist || 5 h || Drop only
+|-
+| <span id="Rappy_Tippies"></span>'''[[Twin Daggers#Rappy Tippies|Rappy Tippies]]''' || [[Twin Daggers|Twin daggers]] || 3 photons of one element (your pick), 3 [[Find Items and Materials#Aporaline|Aporaline]], 3 [[Find Items and Materials#Harnium|Harnium]], 2 Serafi Feather || 5 h || Drop only
+|-
+| <span id="Dallgunrod"></span>'''[[Rods#Dallgunrod|Dallgunrod]]''' || [[Rods|Rod]] || 4 [[Find Items and Materials#El-photon|El-photon]], 4 [[Find Items and Materials#Dianaline|Dianaline]], 2 [[Find Items and Materials#Speral|Speral]], 1 Dallgun Snapshot || 1 h || Drop only
+|-
+| <span id="Granahodora"></span>'''[[Wands#Granahodora|Granahodora]]''' || [[Wands|Wand]] || 13 [[Find Items and Materials#El-photon|El-photon]], 7 Terseline, 7 Paural, 7 Neu Ork || 1 h || Drop only
+|}
+</div>
+
+== Line shields ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Makes !! Kind !! Materials !! Time !! Board price
+|-
+| '''Carline''' || Line shield || 1 photons of one element (your pick), 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || Drop only
+|-
+| '''Perpaline''' || Line shield || 3 [[Find Items and Materials#Ban-photon|Ban-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 300
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || Line shield || 5 [[Find Items and Materials#Zon-photon|Zon-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
+|-
+| '''Megaline''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || Line shield || 10 [[Find Items and Materials#Ban-photon|Ban-photon]], 3 [[Find Items and Materials#Marseline|Marseline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 8,000
+|-
+| '''Teroline''' || Line shield || 12 [[Find Items and Materials#Zon-photon|Zon-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
+|-
+| '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || Line shield || 5 [[Find Items and Materials#Gra-photon|Gra-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
+|-
+| '''Me-senba''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
+|-
+| '''[[Find Shields and Units#Gi-senba|Gi-senba]]''' || Line shield || 10 [[Find Items and Materials#Ray-photon|Ray-photon]], 3 [[Find Items and Materials#Marseline|Marseline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 8,000
+|-
+| '''Te-senba''' || Line shield || 12 [[Find Items and Materials#Gra-photon|Gra-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
+|-
+| '''[[Find Shields and Units#Rabol Stella|Rabol Stella]]''' || Line shield || 5 [[Find Items and Materials#Megi-photon|Megi-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
+|-
+| '''Rabol Mega''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
+|-
+| '''[[Find Shields and Units#Rabol Giga|Rabol Giga]]''' || Line shield || 10 [[Find Items and Materials#Di-photon|Di-photon]], 3 [[Find Items and Materials#Marseline|Marseline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 8,000
+|-
+| '''Rabol Tero''' || Line shield || 12 [[Find Items and Materials#Megi-photon|Megi-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || Line shield || 15 [[Find Items and Materials#Ban-photon|Ban-photon]], 2 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 15,500
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || Line shield || 15 photons of one element (your pick), 2 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 15,500
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || Line shield || 15 photons of one element (your pick), 2 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 15,500
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || Line shield || 21 [[Find Items and Materials#Zon-photon|Zon-photon]], 14 [[Find Items and Materials#Vulcaline|Vulcaline]] or 14 [[Find Items and Materials#Junaline|Junaline]], 18 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 30,000
+|-
+| '''Orpaline''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Nanopolymer|Nanopolymer]] || 4 h || 42,000
+|-
+| '''Sori-senba''' || Line shield || 18 [[Find Items and Materials#Ray-photon|Ray-photon]], 12 [[Find Items and Materials#Vestaline|Vestaline]] or 12 [[Find Items and Materials#Vulcaline|Vulcaline]], 15 [[Find Items and Materials#Ortaresin|Ortaresin]] || 4 h || 21,000
+|-
+| '''[[Find Shields and Units#Cati-senba|Cati-senba]]''' || Line shield || 21 [[Find Items and Materials#Gra-photon|Gra-photon]], 14 [[Find Items and Materials#Vulcaline|Vulcaline]] or 14 [[Find Items and Materials#Junaline|Junaline]], 18 [[Find Items and Materials#Ortaresin|Ortaresin]] || 4 h || 30,000
+|-
+| '''Orpa-senba''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Ortapolymer|Ortapolymer]] || 4 h || 42,000
+|-
+| '''Rabol Solid''' || Line shield || 18 [[Find Items and Materials#Di-photon|Di-photon]], 12 [[Find Items and Materials#Vestaline|Vestaline]] or 12 [[Find Items and Materials#Vulcaline|Vulcaline]], 15 [[Find Items and Materials#Metaresin|Metaresin]] || 4 h || 21,000
+|-
+| '''[[Find Shields and Units#Rabol Cati|Rabol Cati]]''' || Line shield || 21 [[Find Items and Materials#Megi-photon|Megi-photon]], 14 [[Find Items and Materials#Vulcaline|Vulcaline]] or 14 [[Find Items and Materials#Junaline|Junaline]], 18 [[Find Items and Materials#Metaresin|Metaresin]] || 4 h || 30,000
+|-
+| '''Rabol Orpad''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Metapolymer|Metapolymer]] || 4 h || 42,000
+|-
+| '''Solid Line''' || Line shield || 18 photons of one element (your pick), 12 [[Find Items and Materials#Vestaline|Vestaline]], 15 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 21,000
+|}
+</div>
+
+== Everything else ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Makes !! Kind !! Materials !! Time !! Board price
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Consumable || 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]], 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || 5
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Consumable || 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]], 1 [[Find Items and Materials#Metamor Acid|Metamor Acid]] || 15 min || 10
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Consumable || 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]], 1 [[Find Items and Materials#Ether Acid|Ether Acid]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Consumable || 2 [[Find Items and Materials#Hot Berry|Hot Berry]], 2 [[Find Items and Materials#Metamor Acid|Metamor Acid]] || 15 min || 50
+|-
+| '''Moon Atomizer''' || Consumable || 3 [[Find Items and Materials#Hot Berry|Hot Berry]], 3 [[Find Items and Materials#Ether Acid|Ether Acid]] || 15 min || 300
+|-
+| '''Grinder C+5''' || Grinder || 1 [[Find Items and Materials#Grinder Base C|Grinder Base C]] || 15 min || 100
+|-
+| '''Grinder B+5''' || Grinder || 1 [[Find Items and Materials#Grinder Base B|Grinder Base B]] || 30 min || 500
+|-
+| '''Grinder A+5''' || Grinder || 1 [[Find Items and Materials#Grinder Base A|Grinder Base A]] || 45 min || 1,000
+|-
+| '''Grinder S+5''' || Grinder || 1 [[Find Items and Materials#Grinder Base S|Grinder Base S]] || 1 h || 5,000
+|-
+| '''Koltova Juice''' || Consumable || 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]], 1 [[Find Items and Materials#Koltova Gras|Koltova Gras]] || 15 min || Drop only
+|-
+| '''Fruit Juice''' || Consumable || 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]], 1 [[Find Items and Materials#Hot Berry|Hot Berry]] || 15 min || Drop only
+|-
+| '''Koltova Sandwich''' || Consumable || 1 [[Find Items and Materials#Altim Crim|Altim Crim]], 1 [[Find Items and Materials#Koltova Gras|Koltova Gras]] || 15 min || Drop only
+|-
+| '''Kree Mpuff''' || Consumable || 1 [[Find Items and Materials#Altim Crim|Altim Crim]], 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]] || 15 min || Drop only
+|-
+| '''Ice Candy''' || Consumable || 1 [[Find Items and Materials#Altim Crim|Altim Crim]], 1 Cold Berry || 15 min || Drop only
+|-
+| '''Puyopuyo Drop''' || Consumable || 1 Puyopuyo Jelly, 1 [[Find Items and Materials#Sweet Berry|Sweet Berry]] || 15 min || Drop only
+|-
+| '''Shield Gum''' || Consumable || 1 Bitter Berry, 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || Drop only
+|-
+| '''Star Drop''' || Consumable || 1 [[Find Items and Materials#Altim Crim|Altim Crim]], 1 [[Find Items and Materials#Metamor Acid|Metamor Acid]] || 15 min || Drop only
+|-
+| '''Perori Mate''' || Consumable || 1 [[Find Items and Materials#Hot Berry|Hot Berry]], 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || Drop only
+|-
+| '''Bruce's Ointment''' || Consumable || 1 Puyopuyo Jelly, 1 [[Find Items and Materials#Koltova Gras|Koltova Gras]] || 15 min || Drop only
+|-
+| '''Knuckles Gum''' || Consumable || 1 [[Find Items and Materials#Hot Berry|Hot Berry]], 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || Drop only
+|-
+| '''Amy Gum''' || Consumable || 1 [[Find Items and Materials#Stamina Berry|Stamina Berry]], 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || Drop only
+|-
+| '''Tails Gum''' || Consumable || 1 Cold Berry, 1 [[Find Items and Materials#Trans Acid|Trans Acid]] || 15 min || Drop only
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || Material || 2 [[Find Items and Materials#Acenaline|Acenaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || Material || 2 [[Find Items and Materials#Wenceline|Wenceline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || Material || 3 [[Find Items and Materials#Aporaline|Aporaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || Material || 3 [[Find Items and Materials#Dianaline|Dianaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || Material || 2 [[Find Items and Materials#Marseline|Marseline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || Material || 2 [[Find Items and Materials#Upteline|Upteline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || Material || 2 [[Find Items and Materials#Kerseline|Kerseline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Material || 4 [[Find Items and Materials#Carlian|Carlian]] (makes Peparian) or 4 [[Find Items and Materials#Meganite|Meganite]] (makes Giganite) or 4 [[Find Items and Materials#Harnium|Harnium]] (makes Soldonium) or 4 [[Find Items and Materials#Gamotite|Gamotite]] (makes Zepotite) or 4 [[Find Items and Materials#Soural|Soural]] (makes Speral) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Material || 4 [[Find Items and Materials#Peparian|Peparian]] (makes Slaterian) or 4 [[Find Items and Materials#Giganite|Giganite]] (makes Teranite) or 4 [[Find Items and Materials#Soldonium|Soldonium]] (makes Stelnium) or 4 [[Find Items and Materials#Zepotite|Zepotite]] (makes Chicotite) or 4 [[Find Items and Materials#Speral|Speral]] (makes Cyral) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Material || 4 [[Find Items and Materials#Slaterian|Slaterian]] (makes Cladorian) or 4 [[Find Items and Materials#Teranite|Teranite]] (makes Petanite) or 4 [[Find Items and Materials#Stelnium|Stelnium]] (makes Catilium) or 4 [[Find Items and Materials#Chicotite|Chicotite]] (makes Hapotite) or 4 [[Find Items and Materials#Cyral|Cyral]] (makes Ydral) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Material || 4 [[Find Items and Materials#Par Wood|Par Wood]] (makes Par Ash) or 4 [[Find Items and Materials#Mot Wood|Mot Wood]] (makes Mot Ash) or 4 [[Find Items and Materials#Neu Wood|Neu Wood]] (makes Neu Ash) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Material || 4 [[Find Items and Materials#Par Ash|Par Ash]] (makes Par Ebon) or 4 [[Find Items and Materials#Mot Ash|Mot Ash]] (makes Mot Ebon) or 4 [[Find Items and Materials#Neu Ash|Neu Ash]] (makes Neu Ebon) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Material || 4 [[Find Items and Materials#Par Ebon|Par Ebon]] (makes Par Walna) or 4 [[Find Items and Materials#Neu Ebon|Neu Ebon]] (makes Neu Walna) or 4 [[Find Items and Materials#Mot Ebon|Mot Ebon]] (makes Mot Walna) || 15 min || 50
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || Material || 2 [[Find Items and Materials#Vestaline|Vestaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || Material || 2 [[Find Items and Materials#Vulcaline|Vulcaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || Material || 2 [[Find Items and Materials#Junaline|Junaline]] || 15 min || 50
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || Material || 2 [[Find Items and Materials#Merculine|Merculine]] || 15 min || 50
+|-
+| '''Terseline''' || Material || 2 [[Find Items and Materials#Neptuline|Neptuline]] || 15 min || Drop only
+|-
+| '''Uranseline''' || Material || 2 Terseline || 15 min || Drop only
+|-
+| '''Chronoseline''' || Material || 2 Uranseline || 15 min || Drop only
+|-
+| '''Par Ork''' || Material || 4 [[Find Items and Materials#Par Walna|Par Walna]] (makes Par Ork) or 4 [[Find Items and Materials#Neu Walna|Neu Walna]] (makes Neu Ork) or 4 [[Find Items and Materials#Mot Walna|Mot Walna]] (makes Mot Ork) || 15 min || Drop only
+|-
+| '''Relaxing Jao''' || Room goods || 3 Jao Delma || 15 min || Drop only
+|}
+</div>
+{{Navbox}}
+[[Category:Character]]

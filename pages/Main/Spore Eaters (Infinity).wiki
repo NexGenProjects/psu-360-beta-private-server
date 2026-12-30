@@ -1,0 +1,734 @@
+{{Nav}}
+{{Banner|1=A mission in Habirao F.D.. Creatures from level 22 to 200.|colour=neudaiz}}
+''A unique strain of spores fills the Habirao F.D., turning creatures aggressive. Secure the way for researchers to gather spore samples for drug development.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Habirao F.D.<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 53<br>'''Boxes:''' 22<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Booma.gif|120px|link=Enemies and Bosses#Booma|alt=Booma]] || '''[[Enemies and Bosses#Booma|Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 6 || 2 || [[Enemy Drops#Booma|What it drops]]
+|-
+| [[File:Enemy Go Booma.gif|120px|link=Enemies and Bosses#Go Booma|alt=Go Booma]] || '''[[Enemies and Bosses#Go Booma|Go Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 3 || [[Enemy Drops#Go Booma|What it drops]]
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 2 || 4 || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Kakuwane.gif|120px|link=Enemies and Bosses#Kakwane|alt=Kakwane]] || '''[[Enemies and Bosses#Kakwane|Kakwane]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 8 || 1 || [[Enemy Drops#Kakwane|What it drops]]
+|-
+| [[File:Enemy Kudetwob.gif|120px|link=Enemies and Bosses#Kudetob|alt=Kudetob]] || '''[[Enemies and Bosses#Kudetob|Kudetob]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 5 || 1, 2 || [[Enemy Drops#Kudetob|What it drops]]
+|-
+| [[File:Enemy Rappy Gug.gif|120px|link=Enemies and Bosses#Rappy Gugg|alt=Rappy Gugg]] || '''[[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 1 || 3 || [[Enemy Drops#Rappy Gugg|What it drops]]
+|-
+| [[File:Enemy Rappy Poreck.gif|120px|link=Enemies and Bosses#Rappy Polec|alt=Rappy Polec]] || '''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 28 || 1, 2, 3 || [[Enemy Drops#Rappy Polec|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 22 || 510 || 221 || 54 || 109 || 58 || 64
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 22 || 510 || 221 || 54 || 109 || 58 || 96
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 22 || 2,142 || 331 || 136 || 73 || 73 || 275
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 22 || 408 || 221 || 54 || 65 || 80 || 64
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 22 || 238 || 287 || 68 || 65 || 58 || 96
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 22 || 1,700 || 442 || 34 || 87 || 87 || 320
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 22 || 408 || 331 || 68 || 65 || 87 || 64
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 65 || 1,661 || 575 || 140 || 253 || 135 || 455
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 65 || 1,661 || 575 || 140 || 253 || 135 || 682
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 65 || 6,976 || 862 || 352 || 169 || 169 || 1,956
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 65 || 1,328 || 575 || 140 || 152 || 185 || 455
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 65 || 775 || 747 || 176 || 152 || 135 || 682
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 65 || 5,537 || 1,150 || 88 || 202 || 202 || 2,275
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 65 || 1,328 || 862 || 176 || 152 || 202 || 455
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 115 || 2,839 || 820 || 201 || 441 || 235 || 2,386
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 115 || 2,839 || 820 || 201 || 441 || 235 || 3,579
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 115 || 11,925 || 1,230 || 504 || 294 || 294 || 10,259
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 115 || 2,271 || 820 || 201 || 264 || 323 || 2,386
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 115 || 1,324 || 1,066 || 252 || 264 || 235 || 3,579
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 115 || 9,465 || 1,640 || 126 || 352 || 352 || 11,930
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 115 || 2,271 || 1,230 || 252 || 264 || 352 || 2,386
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 165 || 4,962 || 1,075 || 264 || 643 || 343 || 11,425
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 165 || 4,962 || 1,075 || 264 || 643 || 343 || 17,137
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 165 || 20,840 || 1,612 || 660 || 429 || 429 || 49,127
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 165 || 3,968 || 1,075 || 264 || 386 || 471 || 11,425
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 165 || 2,314 || 1,397 || 330 || 386 || 343 || 17,137
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 165 || 16,540 || 2,150 || 165 || 514 || 514 || 57,125
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 165 || 3,968 || 1,612 || 330 || 386 || 514 || 11,425
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 62,548
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 93,822
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 200 || 29,387 || 1,818 || 744 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 200 || 5,597 || 1,212 || 297 || 459 || 562 || 62,548
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 200 || 3,265 || 1,575 || 372 || 459 || 408 || 93,822
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 200 || 23,325 || 2,424 || 186 || 613 || 613 || 312,740
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 200 || 5,597 || 1,818 || 372 || 459 || 613 || 62,548
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+10 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Kakwane|Kakwane]] and 3 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 2 [[Enemies and Bosses#Kakwane|Kakwane]] and 4 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Kudetob|Kudetob]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 1 [[Enemies and Bosses#Kudetob|Kudetob]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Kakwane|Kakwane]]
+
+=== Block 2: Sector 2 ===
+12 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Booma|Booma]] and 3 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Kudetob|Kudetob]] and 4 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Booma|Booma]] and 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Booma|Booma]]
+# 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]], then 2 [[Enemies and Bosses#Booma|Booma]] and 2 [[Enemies and Bosses#Kudetob|Kudetob]]
+
+=== Block 3: Sector 3 ===
+# 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 3 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]], then 1 [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+
+=== Block 4: Final Sector ===
+# 2 [[Enemies and Bosses#Kagajibari|Kagajibari]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || [[Enemies and Bosses#Booma|Booma]] ||  || 3.6% || 7% || 8% || 12%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Ryo-Bimtore|Ryo-Bimtore]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 6% ||  ||  || 
+|-
+| '''[[Claws#Neiclaw|Neiclaw]]''' || [[Enemies and Bosses#Booma|Booma]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Swords#Soda Brekka|Soda Brekka]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Serafi-senba|Serafi-senba]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Shields and Units#Rappy Mode|Rappy Mode]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.2% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Find Boards and Room Goods#Mushrooms|Mushrooms]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Find Boards and Room Goods#White Mushroom Log|White Mushroom Log]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Doll|Kakwane Doll]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.2% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Figure|Kakwane Figure]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.2% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Petrified Rappy|Petrified Rappy]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.2% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Vish Feara|[B] Vish Feara]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vish|[B] Vish]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.36% || 20.4% || 27.66% || 26.9% || 23.87%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 2.7% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.68% || 10.2% || 13.83% || 13.45% || 11.93%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 3.88% || 1.72% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.91% || 5.56% || 9.22% || 8.97% || 7.96%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 58.8% || 45.24% || 33.19% || 32.28% || 28.64%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 7.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 1.5% || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.77%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.32% || 1.6% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Booma|Booma]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.59%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% || 0.03% || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% || 0.07% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (270 to 61,459)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (270 to 61,459)''' || [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Dancing Birds (Infinity)]], [[Hill of Spores]], [[Hill of Spores 2]], [[Hill of Spores 3]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,792 @@
+{{Nav}}
+{{Banner|1=A mission in Granigs Mine. Creatures from level 15 to 200.|colour=moatoob}}
+''Irregularities have been detected in the ecosystem of the Granigs mine, in a section subject to rapid climatic changes. Engage the local fauna and gather data on their changes and potential new abilit''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Granigs Mine<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 54<br>'''Boxes:''' 12<br>'''Boss:''' Duga Dunga (played by [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bul Buna.gif|120px|link=Enemies and Bosses#Bul Buna|alt=Bul Buna]] || '''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || 17 || 1 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Bul Buna|What it drops]]
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 2 ||  || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Gol Lily.gif|120px|link=Enemies and Bosses#Gol Lily|alt=Gol Lily]] || '''[[Enemies and Bosses#Gol Lily|Gol Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 2 ||  || [[Enemy Drops#Gol Lily|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 5 || 1 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Koko Merodda.gif|120px|link=Enemies and Bosses#Koko Merodda|alt=Koko Merodda]] || '''[[Enemies and Bosses#Koko Merodda|Koko Merodda]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 2 ||  || [[Enemy Drops#Koko Merodda|What it drops]]
+|-
+| [[File:Enemy Kudetwob.gif|120px|link=Enemies and Bosses#Kudetob|alt=Kudetob]] || '''[[Enemies and Bosses#Kudetob|Kudetob]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 15 || 1 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Kudetob|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 15 || 226 || 154 || 50 || 55 || 52 || 37
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 15 || 193 || 163 || 50 || 83 || 27 || 31
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 15 || 315 || 146 || 62 || 82 || 27 || 29
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 15 || 630 || 244 || 60 || 44 || 49 || 133
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 15 || 504 || 172 || 65 || 54 || 82 || 81
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 15 || 176 || 211 || 50 || 49 || 44 || 46
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 20 || 6,280 || 265 || 120 || 85 || 34 || 1,240
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 55 || 852 || 467 || 150 || 149 || 141 || 404
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 55 || 728 || 492 || 150 || 225 || 74 || 337
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 55 || 1,183 || 440 || 187 || 223 || 74 || 320
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 55 || 2,368 || 738 || 180 || 119 || 134 || 1,449
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 55 || 1,895 || 521 || 196 || 147 || 223 || 886
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 55 || 662 || 639 || 150 || 134 || 119 || 505
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 60 || 20,550 || 694 || 319 || 198 || 79 || 7,880
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 105 || 1,621 || 741 || 240 || 264 || 250 || 1,702
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 105 || 1,386 || 781 || 240 || 399 || 132 || 1,419
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 105 || 2,253 || 700 || 300 || 396 || 132 || 1,351
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 105 || 4,507 || 1,171 || 288 || 211 || 237 || 6,101
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 105 || 3,606 || 827 || 314 || 261 || 396 || 3,734
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 105 || 1,261 || 1,015 || 240 || 237 || 211 || 2,128
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 110 || 36,960 || 1,040 || 479 || 348 || 139 || 36,920
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 155 || 2,832 || 971 || 314 || 409 || 388 || 11,097
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 155 || 2,420 || 1,023 || 314 || 619 || 204 || 9,248
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 155 || 3,934 || 916 || 392 || 613 || 204 || 8,807
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 155 || 7,870 || 1,534 || 376 || 327 || 368 || 39,766
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 155 || 6,296 || 1,083 || 411 || 404 || 613 || 24,337
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 155 || 2,202 || 1,329 || 314 || 368 || 327 || 13,872
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 160 || 64,560 || 1,363 || 627 || 523 || 209 || 205,980
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 200 || 5,830 || 1,086 || 465 || 766 || 255 || 59,570
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 200 || 11,662 || 1,818 || 446 || 408 || 459 || 268,956
+|-
+| [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 200 || 9,330 || 1,283 || 486 || 505 || 766 || 164,601
+|-
+| [[Enemies and Bosses#Kudetob|Kudetob]] || 200 || 3,265 || 1,575 || 372 || 459 || 408 || 93,822
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 200 || 93,300 || 1,575 || 725 || 638 || 255 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+8 boxes.
+
+# 4 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Kudetob|Kudetob]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Kudetob|Kudetob]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Kudetob|Kudetob]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 3 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Kudetob|Kudetob]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>, then 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+=== Block 2: Sector 2 ===
+4 boxes.
+
+# 1 [[Enemies and Bosses#Koko Merodda|Koko Merodda]] and 3 [[Enemies and Bosses#Gol Lily|Gol Lily]] and 4 [[Enemies and Bosses#Evil Shark|Evil Shark]], then 2 [[Enemies and Bosses#Koko Merodda|Koko Merodda]] and 3 [[Enemies and Bosses#Gol Lily|Gol Lily]] and 4 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+
+=== Block 3: Sector 3 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Ryo-Bimtore|Ryo-Bimtore]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 6% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Bul Buna|Bul Buna]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.1% || 1.68% || 1.96% || 2.24% || 3.36%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 2.4% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.07%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Gol Lily|Gol Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Gol Lily|Gol Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 2.24% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Kudetob|Kudetob]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.59%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Kudetob|Kudetob]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.04% || 0.04%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% || 0.04% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.04% ||  ||  || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.09% ||  || 0.07%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Kudetob|Kudetob]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (120 to 7,339)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (120 to 7,339)''' || [[Enemies and Bosses#Koko Merodda|Koko Merodda]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (120 to 7,339)''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Kudetob|Kudetob]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (120 to 7,339)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Awoken Serpent (Free)]], [[Awoken Serpent (Infinity)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]], [[Caves of Ice (Infinity)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

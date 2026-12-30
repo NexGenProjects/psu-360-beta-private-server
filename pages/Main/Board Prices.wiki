@@ -1,0 +1,667 @@
+{{Nav}}
+{{Banner|1=Put a board in [[MAGs|your MAG]] to make the item on it. What each board needs is on [[Synthesis Boards]]. The other lists are on [[Shops]].}}
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| [B] Monomate || Synthesis board || 5 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Dimate|[B] Dimate]] || Synthesis board || 10 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Metal conv. A→S || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Metal conv. B→A || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Metal conv. C→B || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 10→11☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 11→12☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 1→2☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 2→3☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 3→4☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 4→5☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 5→6☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 6→7☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 7→8☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 8→9☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Ore C. 9→10☆ || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Sol Atomizer || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Trimate || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Wood conv. A→S || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Wood conv. B→A || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Wood conv. C→B || Synthesis board || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Duke|[B] Duke]] || Synthesis board || 100 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Grinder C || Synthesis board || 100 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Knuckles|[B] Knuckles]] || Synthesis board || 100 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Longbow|[B] Longbow]] || Synthesis board || 100 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Pit|[B] Pit]] || Synthesis board || 100 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Rod|[B] Rod]] || Synthesis board || 100 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Sandanoh|[B] Sandanoh]] || Synthesis board || 100 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [B] Moon Atomizer || Synthesis board || 300 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Perpaline|[B] Perpaline]] || Synthesis board || 300 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Brand|[B] Brand]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Fists|[B] Fists]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gigush|[B] Gigush]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Grinder B || Synthesis board || 500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Knife|[B] Knife]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Pike|[B] Pike]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Staff|[B] Staff]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Brand|[B] Twin Brand]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Knife|[B] Twin Knife]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Powergun|[B] Twin Powergun]] || Synthesis board || 500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Sniper|[B] Sniper]] || Synthesis board || 600 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Stella|[B] Rabol Stella]] || Synthesis board || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]] || Synthesis board || 800 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Stellaline|[B] Stellaline]] || Synthesis board || 800 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Batnara|[B] Batnara]] || Synthesis board || 1,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Blaster|[B] Blaster]] || Synthesis board || 1,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Compadri|[B] Compadri]] || Synthesis board || 1,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Grinder A || Synthesis board || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Stizashi|[B] Ryo-Stizashi]] || Synthesis board || 1,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Autogun|[B] Autogun]] || Synthesis board || 1,200 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Alseva Bata|[B] Alseva Bata]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Arb Oga|[B] Arb Oga]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#B'duki Oga|[B] B'duki Oga]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Brahoh|[B] Brahoh]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Brekaud|[B] Brekaud]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Greasegun|[B] Greasegun]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Brana|[B] Gudda Brana]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Magga Gres|[B] Magga Gres]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mukpat|[B] Mukpat]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Rayharod|[B] Rayharod]] || Synthesis board || 1,500 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Ryo-Basta|[B] Ryo-Basta]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Ortotore|[B] Ryo-Ortotore]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Wadda|[B] Shigga Wadda]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Stina-zashi|[B] Stina-zashi]] || Synthesis board || 1,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#W'ganba|[B] W'ganba]] || Synthesis board || 1,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Me-senba|[B] Me-senba]] || Synthesis board || 2,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Megaline|[B] Megaline]] || Synthesis board || 2,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Mega|[B] Rabol Mega]] || Synthesis board || 2,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Repeater|[B] Repeater]] || Synthesis board || 2,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Bigul|[B] Shigga Bigul]] || Synthesis board || 2,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Harisen Fans|[B] Duo HarisenFans]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Fluorescent Bulb|[B] Fluorescent Bulb]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Harisen Battle Fan|[B] HarisenBattleFan]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Pumpkinhead|[B] Pumpkinhead]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Slyrod|[B] Slyrod]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Vahra Claw|[B] Vahra Claw]] || Synthesis board || 3,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Misaki|[B] Misaki]] || Synthesis board || 3,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Misaki|[B] Ryo-Misaki]] || Synthesis board || 3,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Alseva Palassa|[B] Alseva Palassa]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Arb Roga|[B] Arb Roga]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#B'duki Roga|[B] B'duki Roga]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Claymaud|[B] Claymaud]] || Synthesis board || 4,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Claymore|[B] Claymore]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Dual Pallasch|[B] Dual Pallasch]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Lockgun|[B] Lockgun]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Magga Rit|[B] Magga Rit]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mukalbe|[B] Mukalbe]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Ryo-Palasra|[B] Ryo-Palasra]] || Synthesis board || 4,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Saiyuhoh|[B] Saiyuhoh]] || Synthesis board || 4,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Soda Clayma|[B] Soda Clayma]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Twin Lockgun|[B] Twin Lockgun]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Twin Sucker|[B] Twin Sucker]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#W'gasep|[B] W'gasep]] || Synthesis board || 4,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Wire Gloves|[B] Wire Gloves]] || Synthesis board || 4,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Wirecle|[B] Wirecle]] || Synthesis board || 4,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Asami-zashi|[B] Asami-zashi]] || Synthesis board || 5,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Beamgun|[B] Beamgun]] || Synthesis board || 5,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Grinder S || Synthesis board || 5,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Jitseen|[B] Jitseen]] || Synthesis board || 5,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Laser Cannon|[B] Laser Cannon]] || Synthesis board || 5,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Aldaga Rippa|[B] Aldaga Rippa]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Alseva Drada|[B] Alseva Drada]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ank Tomho|[B] Ank Tomho]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Arb Biga|[B] Arb Biga]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#B'duki Be|[B] B'duki Be]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Baybari|[B] Baybari]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Beatgun|[B] Beatgun]] || Synthesis board || 8,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Betatore|[B] Betatore]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Bouquet|[B] Bouquet]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Burzaihoh|[B] Burzaihoh]] || Synthesis board || 8,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Calaud|[B] Calaud]] || Synthesis board || 8,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Cubo Dunga|[B] Cubo Dunga]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Daga Rippa|[B] Daga Rippa]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Derdira|[B] Derdira]] || Synthesis board || 8,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Dual Beatgun|[B] Dual Beatgun]] || Synthesis board || 8,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Dual Slasher|[B] Dual Slasher]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gatling|[B] Gatling]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Gi-senba|[B] Gi-senba]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Gigaline|[B] Gigaline]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gur Neda|[B] Gur Neda]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Halbert|[B] Halbert]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Hanmateri|[B] Hanmateri]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Kikami|[B] Kikami]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Magga Gat|[B] Magga Gat]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Maser Cannon|[B] Maser Cannon]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mukrudi|[B] Mukrudi]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Giga|[B] Rabol Giga]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Real Hand Gun|[B] Real Hand Gun]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ripper|[B] Ripper]] || Synthesis board || 8,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Rivet Gloves|[B] Rivet Gloves]] || Synthesis board || 8,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Rivetacle|[B] Rivetacle]] || Synthesis board || 8,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Ryo-Betatore|[B] Ryo-Betatore]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Deran|[B] Ryo-Deran]] || Synthesis board || 8,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Seva Drada|[B] Seva Drada]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Soda Caliba|[B] Soda Caliba]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Bouquets|[B] Twin Bouquets]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Ripper|[B] Twin Ripper]] || Synthesis board || 8,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Vullseye|[B] Vullseye]] || Synthesis board || 8,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#W'gacan|[B] W'gacan]] || Synthesis board || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Crozara|[B] Crozara]] || Synthesis board || 10,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Double Saber|[B] Double Saber]] || Synthesis board || 10,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Durandal|[B] Durandal]] || Synthesis board || 10,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Real Handgun|[B] Real Twin H.gun]] || Synthesis board || 10,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Al Sevac|[B] Al Sevac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Aldaga Sabba|[B] Aldaga Sabba]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Alseva Falsan|[B] Alseva Falsan]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Arb Rega|[B] Arb Rega]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Ascalon|[B] Ascalon]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ascaud|[B] Ascaud]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Assino-zashi|[B] Assino-zashi]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#B'duki Re|[B] B'duki Re]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Berdynata|[B] Berdynata]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Berdys|[B] Berdys]] || Synthesis board || 11,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Daga Dagac|[B] Daga Dagac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Daga Sababba|[B] Daga Sababba]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Dagan-zashic|[B] Dagan-zashic]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Daggac|[B] Daggac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Del Jagnus|[B] Del Jagnus]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Deljabaner|[B] Deljabaner]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Dual Railgun|[B] Dual Railgun]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Falchiora|[B] Falchiora]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Falgohoh|[B] Falgohoh]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Gratacle|[B] Gratacle]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Graters|[B] Graters]] || Synthesis board || 11,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Gudda Breba|[B] Gudda Breba]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Nuckluc|[B] Gudda Nuckluc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Last Survivor|[B] Last Survivor]] || Synthesis board || 11,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Magga Bar|[B] Magga Bar]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Mukpearc|[B] Mukpearc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Neacluc|[B] Neacluc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Nuckluc|[B] Nuckluc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Rayratore|[B] Rayratore]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Rodoc|[B] Rodoc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Dagac|[B] Ryo-Dagac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Rayratore|[B] Ryo-Rayratore]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Ryo-Sabrac|[B] Ryo-Sabrac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Slasha|[B] Ryo-Slasha]] || Synthesis board || 11,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Sabic|[B] Sabic]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Sabrac|[B] Sabrac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Saudoc|[B] Saudoc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Seva Falsan|[B] Seva Falsan]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Sevarac|[B] Sevarac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Stam|[B] Shigga Stam]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Soda Accas|[B] Soda Accas]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Sodadoc|[B] Sodadoc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Spearc|[B] Spearc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Spinatac|[B] Spinatac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Survivor|[B] Survivor]] || Synthesis board || 11,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Swordoc|[B] Swordoc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Daggac|[B] Twin Daggac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Sabic|[B] Twin Sabic]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Vulcan|[B] Vulcan]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#W'gacros|[B] W'gacros]] || Synthesis board || 11,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Wandoc|[B] Wandoc]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Wandrac|[B] Wandrac]] || Synthesis board || 11,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Tero|[B] Rabol Tero]] || Synthesis board || 12,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [B] Te-senba || Synthesis board || 12,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Teroline|[B] Teroline]] || Synthesis board || 12,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Sava-zashi|[B] Sava-zashi]] || Synthesis board || 14,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]] || Synthesis board || 15,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Hardline|[B] Hardline]] || Synthesis board || 15,500 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Hard|[B] Rabol Hard]] || Synthesis board || 15,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Solid|[B] Rabol Solid]] || Synthesis board || 21,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [B] Solid Line || Synthesis board || 21,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Find Boards and Room Goods#[B] Sori-senba|[B] Sori-senba]] || Synthesis board || 21,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Find Boards and Room Goods#[B] Cati-senba|[B] Cati-senba]] || Synthesis board || 30,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Find Boards and Room Goods#[B] Catiline|[B] Catiline]] || Synthesis board || 30,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Cati|[B] Rabol Cati]] || Synthesis board || 30,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]] || Synthesis board || 42,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Find Boards and Room Goods#[B] Orpaline|[B] Orpaline]] || Synthesis board || 42,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Find Boards and Room Goods#[B] Rabol Orpad|[B] Rabol Orpad]] || Synthesis board || 42,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Aksuc|[B] Aksuc]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Al Dagac|[B] Al Dagac]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Aldaga Cresa|[B] Aldaga Cresa]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Alseva Cresa|[B] Alseva Cresa]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ank Bico|[B] Ank Bico]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Arza Breboa|[B] Arza Breboa]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Asami-zashic|[B] Asami-zashic]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Assasin|[B] Assassin]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#B'duki Magana|[B] B'duki Magana]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Beam Vulcan|[B] Beam Vulcan]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Bimtore|[B] Bimtore]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Blanc Grenade|[B] Blanc Grenade]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Brebacle|[B] Brebacle]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Buccaneer|[B] Buccaneer]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Bulletmaster|[B] Bulletmaster]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Burst|[B] Burst]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Caliburn|[B] Caliburn]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Card Fante|[B] Card Fante]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Cometara|[B] Cometara]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Cometarac|[B] Cometarac]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Crea Dagger|[B] Crea Dagger]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Crea Saber|[B] Crea Saber]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Crea-zashi|[B] Crea-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Creasabra|[B] Creasabra]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Creasword|[B] Creasword]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Cresaud|[B] Cresaud]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Daga Cresa|[B] Daga Cresa]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Death Dancer|[B] Death Dancer]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Deathdancec|[B] Deathdancec]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Deathmaker|[B] Deathmaker]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Double Sabic|[B] Double Sabic]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Drill Knuckles|[B] Drill Knuckles]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Dual Stream|[B] Dual Stream]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Evil Twins|[B] Evil Twins]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Frying Pan|[B] Frying Pan]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Frying Pan Set|[B] Frying Pan Set]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Granarod|[B] Granarod]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Granarodoc|[B] Granarodoc]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Brebac|[B] Gudda Brebac]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Gant|[B] Gudda Gant]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gudda Godda|[B] Gudda Godda]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gungnata|[B] Gungnata]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Haktsurahoh|[B] Haktsurahoh]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Hand Spear|[B] Hand Spear]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Hanzo|[B] Hanzo]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Hanzoc|[B] Hanzoc]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Hiken|[B] Hiken]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Howrod|[B] Howrod]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Jitseec|[B] Jitseec]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Jogiri|[B] Jogiri]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Katsuno-zashi|[B] Katsuno-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Kouhakanoh|[B] Kouhakanoh]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Lidra|[B] Lidra]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Magga S'bina|[B] Magga S'bina]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Magical Wand|[B] Magical Wand]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Majimra|[B] Majimra]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Matohonoh|[B] Matohonoh]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Mayrod|[B] Mayrod]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mimimi-zashi|[B] Mimimi-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Misakic|[B] Misakic]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mugungri|[B] Mugungri]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mugungric|[B] Mugungric]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Mukfet|[B] Mukfet]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Muktrand|[B] Muktrand]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Murasamera|[B] Murasamera]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Nokoku-zashi|[B] Nokoku-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ohsobra|[B] Ohsobra]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Pegi|[B] Pegi]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Phantom|[B] Phantom]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Prest|[B] Prest]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Python|[B] Python]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Rapid Stream|[B] Rapid Stream]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]]
+|-
+| [[Synthesis Boards#Raygun|[B] Raygun]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Real Hand Gun G|[B] Real Hand Gun G]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Roksari|[B] Roksari]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Bimtore|[B] Ryo-Bimtore]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Ryo-Creasabra|[B] Ryo-Creasabra]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Crezashi|[B] Ryo-Crezashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Misakic|[B] Ryo-Misakic]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ryo-Sabed|[B] Ryo-Sabed]] || Synthesis board || 45,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Seva Cresa|[B] Seva Cresa]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Sharp Twins|[B] Sharp Twins]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Bines|[B] Shigga Bines]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Boma|[B] Shigga Boma]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shigga Brada|[B] Shigga Brada]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shintsuki-zashi|[B] Shintsuki-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shintsuki-zashic|[B] Shintsuki-zashic]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Shiratsuno-zashi|[B] Shiratsuno-zashi]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Soda Crea|[B] Soda Crea]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Crea Dagger|[B] Twin Crea Dagger]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Crea Saber|[B] Twin Crea Saber]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Kitty Claw|[B] Twin Kitty Claw]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Twin Snowy Claw|[B] Twin Snowy Claw]] || Synthesis board || 45,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Vish|[B] Vish]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Yactdike|[B] Yactdike]] || Synthesis board || 45,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Zaks Breba|[B] Zaks Breba]] || Synthesis board || 45,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Yurasogi|[B] Yurasogi]] || Synthesis board || 60,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Dori|[B] Dori]] || Synthesis board || 80,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ebrozike|[B] Ebrozike]] || Synthesis board || 80,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Gekitsnata|[B] Gekitsnata]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Mizurakihoh|[B] Mizurakihoh]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Okanoh|[B] Okanoh]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Raikasobra|[B] Raikasobra]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Ryusaikanoh|[B] Ryusaikanoh]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Shura-hiken|[B] Shura-hiken]] || Synthesis board || 80,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Vish Adan|[B] Vish Adan]] || Synthesis board || 80,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Coni|[B] Coni]] || Synthesis board || 100,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Crea Doubles|[B] Crea Doubles]] || Synthesis board || 100,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Frauduke|[B] Frauduke]] || Synthesis board || 100,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Sanzu-hiken|[B] Sanzu-hiken]] || Synthesis board || 100,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Vish Feara|[B] Vish Feara]] || Synthesis board || 100,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#Asura-hiken|[B] Asura-hiken]] || Synthesis board || 120,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]]
+|-
+| [[Synthesis Boards#Vish Diraga|[B] Vish Diraga]] || Synthesis board || 120,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]]
+|-
+| [[Synthesis Boards#De Ragan Slayer|[B] De Ragan Slayer]] || Synthesis board || 150,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Synthesis Boards#Ragan-Ragan|[B] Ragan-Ragan]] || Synthesis board || 150,000 || [[Shops#Dallgun View Plaza|Dallgun View Plaza]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|}
+</div>
+{{Navbox}}
+[[Category:Shops]]

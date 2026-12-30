@@ -1,0 +1,730 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Black Hole. Creatures from level 18 to 200.|colour=colony}}
+''A request for data collection has come in from GRM for their new weapon development. To this end, an assault on a HIVE has been recreated in VR. Enter and defeat Dulk Fakis to obtain the data!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Black Hole<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 57<br>'''Boxes:''' 14<br>'''Keys:''' 6<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delpu Sulamy.gif|120px|link=Enemies and Bosses#Delp Slami|alt=Delp Slami]] || '''[[Enemies and Bosses#Delp Slami|Delp Slami]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 18 || 2 ||  || [[Enemy Drops#Delp Slami|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 8 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gardin.gif|120px|link=Enemies and Bosses#Galdeen|alt=Galdeen]] || '''[[Enemies and Bosses#Galdeen|Galdeen]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 8 || 1 ||  || [[Enemy Drops#Galdeen|What it drops]]
+|-
+| [[File:Enemy Ill Gill.gif|120px|link=Enemies and Bosses#Ill Gill|alt=Ill Gill]] || '''[[Enemies and Bosses#Ill Gill|Ill Gill]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 3 ||  || [[Enemy Drops#Ill Gill|What it drops]]
+|-
+| [[File:Enemy Mil Lily.gif|120px|link=Enemies and Bosses#Mil Lily|alt=Mil Lily]] || '''[[Enemies and Bosses#Mil Lily|Mil Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 2, 3 ||  || [[Enemy Drops#Mil Lily|What it drops]]
+|-
+| [[File:Enemy SEED-Argine.gif|120px|link=Enemies and Bosses#SEED-Argine|alt=SEED-Argine]] || '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 3 ||  || [[Enemy Drops#SEED-Argine|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 9 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|-
+| [[File:Enemy Zasyarogan.gif|120px|link=Enemies and Bosses#Zasharogan|alt=Zasharogan]] || '''[[Enemies and Bosses#Zasharogan|Zasharogan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 1 ||  || [[Enemy Drops#Zasharogan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 18 || 350 || 179 || 58 || 63 || 31 || 57
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 18 || 292 || 189 || 58 || 94 || 63 || 48
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 18 || 204 || 151 || 46 || 56 || 44 || 38
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 18 || 449 || 280 || 69 || 95 || 63 || 182
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 18 || 486 || 169 || 63 || 103 || 31 || 52
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 18 || 1,168 || 283 || 58 || 63 || 63 || 240
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 18 || 292 || 189 || 58 || 94 || 63 || 48
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 18 || 876 || 283 || 69 || 75 || 63 || 192
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 23 || 5,110 || 275 || 172 || 89 || 89 || 19,720
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 60 || 1,232 || 507 || 164 || 159 || 79 || 472
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 60 || 718 || 427 || 131 || 143 || 111 || 315
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 60 || 1,580 || 791 || 196 || 240 || 160 || 1,497
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 60 || 1,712 || 478 || 180 || 262 || 79 || 431
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 60 || 4,110 || 801 || 164 || 159 || 159 || 1,970
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 60 || 3,082 || 801 || 196 || 190 || 159 || 1,576
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 65 || 12,687 || 695 || 340 || 215 || 215 || 19,720
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 110 || 2,217 || 760 || 246 || 279 || 139 || 2,215
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 110 || 1,293 || 640 || 196 || 251 || 195 || 1,476
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 110 || 2,842 || 1,185 || 295 || 422 || 281 || 7,014
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 110 || 3,079 || 717 || 270 || 460 || 139 || 2,021
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 110 || 7,392 || 1,200 || 246 || 279 || 279 || 9,230
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 110 || 5,544 || 1,200 || 295 || 334 || 279 || 7,384
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 115 || 24,225 || 1,195 || 540 || 365 || 365 || 19,720
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 160 || 3,872 || 996 || 322 || 419 || 209 || 12,358
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 160 || 2,258 || 839 || 257 || 377 || 293 || 8,239
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 160 || 4,966 || 1,554 || 386 || 634 || 423 || 39,136
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 160 || 5,380 || 940 || 354 || 691 || 209 || 11,279
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 160 || 12,912 || 1,573 || 322 || 419 || 419 || 51,495
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 160 || 9,684 || 1,573 || 386 || 502 || 419 || 41,196
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 165 || 44,300 || 1,695 || 740 || 515 || 515 || 19,720
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delp Slami|Delp Slami]] || 200 || 5,597 || 1,151 || 372 || 511 || 255 || 75,057
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 200 || 3,265 || 969 || 297 || 459 || 357 || 50,038
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 200 || 7,175 || 1,795 || 446 || 774 || 516 || 237,682
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 200 || 7,775 || 1,086 || 409 || 843 || 255 || 68,502
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 200 || 18,660 || 1,818 || 372 || 511 || 511 || 312,740
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Zasharogan|Zasharogan]] || 200 || 13,995 || 1,818 || 446 || 613 || 511 || 250,192
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]''' (boss) || 200 || 65,875 || 2,045 || 880 || 620 || 620 || 19,720
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]], then 1 [[Enemies and Bosses#Zasharogan|Zasharogan]]
+# 1 [[Enemies and Bosses#Zasharogan|Zasharogan]], then 2 [[Enemies and Bosses#Zasharogan|Zasharogan]]
+
+=== Block 2: Sector 2 ===
+4 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Mil Lily|Mil Lily]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 3 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+# 10 [[Enemies and Bosses#Delp Slami|Delp Slami]]
+
+=== Block 3: Sector 3 ===
+4 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]], then 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.03% || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.05% ||  || 0.03% || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (138 to 14,309)''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (138 to 14,309)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

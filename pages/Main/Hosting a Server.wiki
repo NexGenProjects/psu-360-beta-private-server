@@ -1,0 +1,99 @@
+{{Nav}}
+{{Banner|1=Anybody may host. The server is part of the package and runs on a normal Windows PC, also on the one you play on.|colour=hot}}
+
+== What you need ==
+* The server package and your own copy of the game, as for playing: see [[Getting Started#What you need|Getting Started]].
+* '''MongoDB,''' a free database program. It keeps characters, missions, shops and drops. Without it the server falls back to simple files, but many missions and shops are then missing, and bags may break.
+* Nothing else. Your friends do not need MongoDB.
+
+== Start it ==
+{| class="wikitable psu-table"
+|-
+! Press !! For
+|-
+| '''Play''' || Hosting and playing on the same PC. The server stops when you close the game.
+|-
+| '''Start server''' || Hosting without a game window. It runs until you press '''Stop''' or close the launcher.
+|}
+The line in the middle of the [[Game Launcher]] then says '''Friends join with:''' and your address. The box below shows what the server is doing.
+
+End it with '''Stop'''. The launcher asks the server to save everybody first.
+
+== How friends reach you ==
+{| class="wikitable psu-table"
+|-
+! They are !! What to do
+|-
+| '''In your home''' || Give them the address the launcher shows. That is all.
+|-
+| '''Anywhere else, the easy way''' || Put all PCs into one private network with a program such as '''Radmin VPN''', '''Tailscale''' or '''ZeroTier'''. Then give them the address your PC has '''in that network'''. Players have joined each other this way, even from one end of the world to the other.
+|-
+| '''Anywhere else, without such a program''' || Since version 0.6.426: let your router send the three ports below on to your PC, and give your friends your '''public''' address. This passed our tests, but nobody has told us yet that they joined this way.
+|}
+
+{{Notice|info|2='''The server has no passwords.''' Whoever knows your address can come in. With a private network only the people you let in can try, so it is the safer way.}}
+
+=== Ports ===
+If Windows asks whether the server may use the network, allow it. For your firewall, the server listens on these TCP ports:
+{| class="wikitable psu-table"
+|-
+! Port !! What for
+|-
+| '''36000''' || Signing in, and the host's shared files
+|-
+| '''12020''' || Login
+|-
+| '''12061''' || The game itself
+|-
+| 11200 || The update check of the game. Every PC answers its own, so friends do not need it from you.
+|}
+
+Give your address only to people you know, and never write it on this wiki.
+
+== What your friends get from you ==
+'''The first time takes long.''' Up to 110 files have to be copied, several hundred megabytes, and a slow upload needs a quarter of an hour or more. The launcher only says which file it is at. Leave it open: the game starts by itself. After that, only what changed is copied. '''Keep your server running until they are in.'''
+
+Before their game starts, their launcher downloads a patch from you, so that both games match and nothing crashes. Tell them that the first time can take ten minutes or more. The patch holds your game patch and your shared files: items, clothes, weapon models, and the maps with [[Making Your Own Missions#Your own models|your own models]]. Their own files are kept and come back when they host themselves.
+
+Since version 0.6.424 they get the files of the newest creatures too. They do '''not''' get SEGA's maps or most of the music from you. The lists show what '''your''' game has, so tell your friends which games you brought in. Without the same ones they cannot go everywhere with you. See [[Tools and Extra Maps]].
+
+== The rules of your server ==
+The server keeps its settings in a text file, <code>server.ini</code>, in its own folder. To find it, press '''Windows + R''', type <code>%localappdata%</code>, press Enter and open '''PSUPrivateServer'''. Change the file while the server is stopped.
+{| class="wikitable psu-table"
+|-
+! Line !! What it does
+|-
+| <code>max_players</code> || How many players may be in at once. It starts at 12. Whoever comes after that is turned away.
+|-
+| <code>host_any_level</code> || <code>yes</code> lets you, the host, enter [[Clad 6]] below level 100. It counts only for the game on the server's own PC. (0.6.481)
+|-
+| <code>motd</code> || The words of welcome. <code>\n</code> starts a new line.
+|-
+| <code>planet_select</code> || <code>1</code>: the spaceports open the [[Finding Your Way#The planet select screen|planet select screen]]. <code>0</code>: every gate flies straight to its planet, as before version 0.6.465. Without this line it is 1.
+|}
+Shops, prices and drops are in the database. You can change them there, so your server may differ from the lists on this wiki.
+
+== Saving and backups ==
+* The server saves by itself, all the time. Nobody has to press anything.
+* Every player's launcher keeps a signed copy of their own characters while they play. If your database misses a save, the copy fills the gap. A copy that was changed by hand is ignored.
+* Characters belong to '''your''' server. On another server the same player starts anew.
+
+'''Make a backup now and then,''' above all before an update:
+<div class="psu-steps">
+# Press '''Stop''' and close the launcher.
+# Copy the folder '''PSUPrivateServer''' (see above) to another place. It holds the characters, and the key that makes your players' copies valid.
+# Back up the database with MongoDB's own tools as well. Missions you made, shops, and what the MAGs keep are only there.
+</div>
+
+== Remove a character ==
+'''Player Account Manager''' in the <code>dev</code> folder lists the accounts of your server. It deletes one character or a whole account. It only works on the server's PC, and not while that player is in the game.
+
+== Fill the city ==
+Tick '''Simulate players''' and choose a number, up to 1,000. They come about three minutes after the server starts and do not use up your 12 places. Many of them need a strong PC, so begin with 20.
+
+== After an update ==
+Stop the server, put in the new version, start it again. Everybody should have the same version: ask your friends to update too. Tell your friends before you stop the server while they play.
+
+{{Notice|players|2=How you host: which private network, how many players, what worked and what did not. No addresses, please.}}
+{{Navbox}}
+[[Category:Guides]]

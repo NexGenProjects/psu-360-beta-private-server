@@ -1,0 +1,146 @@
+{{Nav}}
+<div class="psu-hero"><div class="psu-orb psu-orb-1"></div><div class="psu-ring"></div><div class="psu-orb psu-orb-2"></div><div class="psu-orb psu-orb-3"></div>
+<div class="psu-hero-kicker">Player guide</div>
+<div class="psu-hero-title">Phantasy Star Universe Private Server MA</div>
+<div class="psu-hero-text">The Xbox 360 beta of Phantasy Star Universe, back online and growing into Ambition of the Illuminus. Three planets, one colony, level 300, 232 missions to run alone or in a party of up to six, ten stories with scenes, and Clad 6 for the end game. This wiki tells you where everything is and how it works.</div>
+<div class="psu-hero-actions"><span class="psu-btn psu-btn-hot">[[Getting Started|Start playing]]</span><span class="psu-btn">[[Finding Your Way|Find a place]]</span><span class="psu-btn">[[Drops|Find an item]]</span></div>
+</div>
+<div class="psu-stats"><div class="psu-stat"><b>232</b>[[Missions|missions]]</div><div class="psu-stat"><b>39</b>[[Mission Counters|mission counters]]</div><div class="psu-stat"><b>27</b>[[Mission Counters#Field lobby counters|field lobbies]]</div><div class="psu-stat"><b>15</b>[[Classes|types]]</div><div class="psu-stat"><b>164</b>[[Enemies and Bosses|creatures to meet]]</div><div class="psu-stat"><b>185</b>[[Photon Arts|photon arts]]</div></div>
+
+<div style="text-align:center;margin:1.1em 0 0.4em"><span class="psu-btn psu-btn-hot plainlinks">[https://github.com/NexGenProjects/psu-360-beta-private-server Want to figure out how this all works? Here is a link to our GitHub]</span></div>
+
+== New here? ==
+<div class="psu-grid">
+{{Card|link=Getting Started|text=Never played PSU? Start here: which type to pick, your first mission, and what to watch out for.|colour=hot}}
+{{Card|link=Attacks to Dodge|text=Moving pictures of the attacks that throw you around, and when they hit.|colour=hot}}
+{{Card|link=Game Launcher|text=Play, host, join a friend, and every setting explained.|colour=hot}}
+{{Card|link=Controls and Basics|text=Rolling, running, healing, elements and mission ranks.|colour=hot}}
+{{Card|link=Playing Together|text=Partner Cards, parties, party doors and chat.|colour=hot}}
+{{Card|link=Hosting a Server|text=Be the host: what you need, how friends reach you, backups.}}
+{{Card|link=Troubleshooting|text=It does not start, does not connect, or stands still.}}
+{{Card|link=FAQ|text=Short answers to what everybody asks.}}
+{{Card|link=Glossary|text=PP, PA, CAST, HIVE: every word in one line.}}
+</div>
+
+== The Gurhal System ==
+<div class="psu-grid">
+{{Card|link=Guardians Colony|picture=Planet Guardians Colony.png|text=Clyez City, five floors of it. Your room, the club and the spaceport to every planet.|colour=colony}}
+{{Card|link=Parum|picture=Planet Parum.png|text=Holtes City, the GRM shop, trains and flyers to the plains and the RELICS.|colour=parum}}
+{{Card|link=Neudaiz|picture=Planet Neudaiz.png|text=Ohtoku City and the Yohmei shop, forests, islands and temples.|colour=neudaiz}}
+{{Card|link=Moatoob|picture=Planet Moatoob.png|text=Dagora City and TENORA WORKS, deserts, mines and a casino.|colour=moatoob}}
+{{Card|link=Clad 6|text=The end-game area. Its control room sends you on missions on every planet, and a green door leads home.|colour=hot}}
+{{Card|link=Casino Voloyal|text=Slot machines, a roulette floor and prizes, with free coins every day.|colour=moatoob}}
+</div>
+
+== Go on a mission ==
+<div class="psu-grid">
+{{Card|link=Mission Counters|text=Every counter, where it stands and what it lists.}}
+{{Card|link=Story Missions|text=Ten stories in two parts each, with scenes and partners. For one player.|colour=hot}}
+{{Card|link=Panther Blitz|text=Race on hoverboards across the desert, alone or with friends.|colour=hot}}
+{{Card|link=Missions|text=All missions in one table you can sort by planet, level or boss.}}
+{{Card|link=Enemies and Bosses|text=Every creature and boss, with moving pictures of their attacks, HP and EXP.}}
+{{Card|link=Drops|text=Pick an item, see the best boxes and creatures for it.}}
+</div>
+
+== Grow your character ==
+<div class="psu-grid">
+{{Card|link=Classes|text=All 15 types, their weapons and what unlocks them.}}
+{{Card|link=Experience and Levels|text=The EXP table to level 300 and what each type level costs.}}
+{{Card|link=Weapons|text=All 599 weapons: numbers, where to get them and who can carry them.|colour=hot}}
+{{Card|link=Photon Arts|text=Skills, bullets and technics: PP, price and shop.}}
+{{Card|link=Synthesis and Grinding|text=Grinding odds you should read before you lose a sword.}}
+{{Card|link=Nanoblast|text=Beasts turn into one of four huge beasts for a while.|colour=hot}}
+{{Card|link=MAGs|text=What to feed yours, and how it becomes a partner.}}
+{{Card|link=Partner Cards|text=Friends, story partners and your MAG at your side.}}
+{{Card|link=My Room|text=Storage, dressing room, 115 songs, a bigger room and a shop of your own.}}
+{{Card|link=Shops|text=Who sells what in every city, with prices.}}
+{{Card|link=People to Meet|text=The citizens of four cities and what is on their minds.}}
+</div>
+
+== What is new ==
+{{Notice|testing|2=The newest additions passed our tests, but not all of them have been seen in the game yet. [[Known Gaps]] says which. If something looks wrong, add it there.}}
+* '''[[Clad 6#Guns and armor with an element|Guns and armor with an element]]''' drop in the (Infinity) missions: guns up to 50%, line shields up to 100%. (0.6.482)
+* '''[[Clad 6]] opens at level 100''' now. Until then you won't find it in any list. (0.6.481)
+* '''[[Missions|Every mission has a page of its own]]''' now: its creatures and their strength on every rank, block by block, and all that drops there, with links to each thing.
+* '''[[Panther Blitz]]:''' the hoverboard race is back! One lap alone or three laps with up to six riders, with crystals that double your speed. On [[Moatoob]], at the GUARDIANS Dagora Branch. (0.6.479)
+* '''[[Vehicles]]:''' ride a hoverboard or a land bike through the desert. (0.6.478)
+* '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' waits for you at last, in every Electronic Brain and SEED Express mission. Until now other creatures stood in her room. (0.6.477)
+* '''The right music:''' Scarred Planet, The Holy Ground, Citadel of Sand and four boss fights play the songs SEGA chose for them. (0.6.477)
+* '''[[Finding Your Way#The planet select screen|The planet select screen]]''' opens at every spaceport: pick any planet, and where in its city you want to land. (0.6.465)
+* '''[[Speed Runs|Every mission has its own time]]''' now, and your result pays: Meseta and mission points like in SEGA's game, and [[Drops#Things for an S|a thing for an S]] in many missions. (0.6.466, 0.6.468)
+* '''[[Nanoblast]]:''' Beasts turn into one of four huge beasts for a while. '''CASTs''' call down [[Line Shield Units#SUV weapons|SUV weapons]]. (0.6.461, 0.6.467)
+* '''[[Enemies and Bosses#Creatures with a weapon or a shield|Some creatures carry a weapon or a shield]]''' and hit about twice as hard. Watch out for them. (0.6.473)
+* '''[[Controls and Basics|Your HP goes with you]]''' from block to block, so healing matters more. (0.6.476)
+* '''[[Partner Cards#What they do|Partners]]''' can be hurt, fall and get up again, and one swing of theirs can hit several creatures. (0.6.472, 0.6.475)
+* '''[[Clad 6#The planet menu|Clad 6's mission counter]]''' shows the planets in 3D, as in Phantasy Star Portable 2 Infinity. (0.6.474)
+* '''Safer saving:''' if the server ever crashes, you lose less than a second of play in most cases, no longer several. (0.6.469)
+* '''[[Photon Arts#Arts from the PSP games|36 photon arts from the PSP games]],''' such as Grand Crusher and Vivi Dezza, bullets for every gun, and technics like Foverse, a ring of fire that walks with you. Get the disks in Clad 6. (0.6.446 to 0.6.456)
+* '''[[Weapons#Weapons nobody had|340 weapons SEGA never let anybody have]]''' are in the game now, from plain first swords to Bajura, Storm and the Frying Pan. (0.6.447)
+* '''[[Photon Arts|Learn them all]]:''' a character can know every photon art at once now, not only 36. (0.6.447)
+* '''[[Classes#Braver|Braver]],''' a new class that you only find in Clad 6. It can't hold weapons yet. (0.6.438)
+
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show older news" data-collapsetext="Hide older news">
+'''Older news'''
+<div class="mw-collapsible-content">
+* '''[[Enemies and Bosses#Hard hits|Enemies hit like SEGA's]]:''' each attack has its own strength, and some knock you down or throw you back. Ranks S and S2 are dangerous now. (0.6.432)
+* '''[[Attacks to Dodge]]:''' the attacks that throw you back or knock you down, in moving pictures, with the moment they hit.
+* '''[[Line Shield Units#The element of your shield|Your shield's element protects you now]],''' weapon and shield sets give a bonus, and every unit can be found. (0.6.444)
+* '''[[Line Shield Units]]''' work: they make you hit harder, save PP or heal you by themselves. (0.6.441)
+* '''[[What Items Do]]:''' drinks and sweets heal you, gums make you stronger, a Scape Doll lifts you up when you fall, and your traps work. 33 snacks are new. (0.6.440)
+* '''[[Photon Arts#Knock them off their feet|Your arts knock creatures off their feet]]:''' some throw them back, some launch them into the air. (0.6.439)
+* '''[[Synthesis and Grinding|Synthesis recipes]]''' now ask for the materials of Ambition of the Illuminus. (0.6.439)
+* '''[[Shops#Synthesis Room|A Mags counter]]''' in the Synthesis Room sells all about [[MAGs]] in one place: MAG weapons, their boards, and food for your MAG. (0.6.447)
+* '''[[MAG Weapons|Three more MAG weapons]]''' of Ambition of the Illuminus: Delpi, Shato and Sonichi. Weapons nobody could get before, such as the Psycho Wand and Rappy Tippies, drop now. (0.6.443)
+* '''A new crossbow bullet:''' [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]] hits very hard and knocks creatures down. 25,000 Meseta at the GRM Shop. (0.6.437)
+* '''[[Classes]] feel different now:''' Fighgunner to Protranser have the numbers of the finished game, and class levels matter much more. (0.6.437)
+* '''[[Status Effects]]:''' attacks can burn, freeze or poison you now, and your bullets, technics and traps do the same to creatures. (0.6.434, 0.6.436)
+* '''51 more creatures of the (Infinity) missions''' have their own bodies: see [[Clad 6#Real creatures from Infinity|Clad 6]]. (0.6.433 to 0.6.435)
+* '''[[Experience and Levels|Level 300]]''' is the new top. (0.6.432)
+* '''[[Mission Explorer Online#Stars and downloads|Stars for players' missions]]:''' rate what you played, and pick by stars and downloads. (0.6.432)
+* '''[[Photon Arts]] and [[Weapons]]''' have moving pictures, and so have all [[Enemies and Bosses|creatures and bosses]].
+* '''[[Doors, Traps and Healing Pads]]:''' turrets, mines and other traps in 61 missions, healing pads that heal, checkpoints, and SEGA's own doors and keys in five missions. 22 missions follow SEGA's order now. (0.6.428, 0.6.429)
+* '''[[Doors, Traps and Healing Pads#SEED cores|SEED cores]]''' in [[Burning Plains]], a first trial: find them with the goggles, burn them out with a photon eraser. (0.6.430)
+* '''[[My Room#A bigger room|A bigger room]]''' with a lounge, [[My Room#Your own shop|a shop of your own]] and visits to other players. (0.6.425)
+* '''[[Clad 6#Clothes and CAST parts|New clothes and CAST parts]]''' to find in the (Infinity) missions: 62 outfits and 38 sets for CASTs. (0.6.426, 0.6.429)
+* '''[[Hosting a Server#How friends reach you|Friends can join over the internet]]''' through open ports, not only through a private network. (0.6.426)
+* '''[[Mission Explorer Online]]''' finds other players again. Everybody needs version 0.6.427 or newer for that.
+* '''[[Known Gaps#Repaired in version 0.6.431|Repairs players asked for]]:''' the [[Enemies and Bosses#Evil Shark|Evil Shark]]'s body, boxes that froze the game, the slot machine after a big win, partners with the wrong weapon, and the type clerks' window. (0.6.431)
+* '''[[Clad 6#Ranks|Infinity's own ranks]]:''' the (Infinity) missions now go from C to ∞, with their own rating. The '''Evil Shark''' is the first creature that came over with its own body. (0.6.424)
+* '''[[Clad 6#The green door: My Room|The green door on Clad 6]]''' leads straight into your room. (0.6.422)
+* '''[[Mission Explorer Online]]''' shares your whole mission list in one press, and has a guide of its own here. (0.6.420)
+* '''New pages''' on this wiki: [[Hosting a Server]], [[Troubleshooting]], [[Tools and Extra Maps]] and a [[Glossary]].
+* '''[[Clad 6]]''' has a control room with its own missions, sorted by planet, and its own music. 78 of them are new and only there, most of the newest with a boss. Rare things drop more often there. (0.6.414 to 0.6.421)
+* '''[[Weapons]]''' on this wiki: every weapon with its picture, its numbers, where to get it and who can carry it. The first weapon page by a player is here too: [[Shigga Pakuda]].
+* '''[[Story Missions]]:''' all ten stories in both parts, with scenes, partners, keys, switches and goggles. (0.6.383 to 0.6.416) [[Storyline]] tells the plot and says which parts work.
+* '''[[Casino Voloyal]]''' is open: slot machines, roulette, free coins and prizes. (0.6.380 to 0.6.412)
+* '''[[My Room]]:''' sit on the bed, use the Vision phone, and pick from 115 songs. CAST parts can be taken off again. (0.6.411 to 0.6.415)
+* '''Boxes and turrets:''' hundreds of boxes in the story missions could not be seen, and some turrets were missing. Both are there now. (0.6.418)
+* '''Right places:''' [[Beach Bum Beast]], [[Snowcap Screamer]] and Illusionary Shaft now play on their own maps. (0.6.415)
+* '''[[Controls and Basics#Sitting|Sit down]]''' on the seats in the lobbies. (0.6.409)
+* '''[[Controls and Basics#Photon chargers|Photon chargers]]''' no longer stop your game. (0.6.408)
+* '''[[Controls and Basics#Rolling|Roll backwards]]''' as well as forward and to the sides. (0.6.406)
+* '''[[Partner Cards]]''' from the story, and partners who choose their weapons and heal. (0.6.399 to 0.6.405)
+* '''[[Mission Explorer Online|Shared missions]]''' set themselves up with one press. (0.6.397)
+* '''Cel shading''' is a new choice in the [[Game Launcher]]. (0.6.382)
+* '''Armed rogues:''' mercenaries, rogues and other human enemies hold their weapons. New mission: [[Duel with Ethan Waber]]. (0.6.380)
+* '''0.6.379''' Synthesis boards ask for their real materials.
+* '''0.6.378''' New people to talk to in all four cities, counters and item shops in the field lobbies, and missions that end in the lobby where the online game ended them.
+* '''0.6.377''' Many more creatures, 36 of them with their own Ambition of the Illuminus bodies, and boss arenas for the missions that end in one.
+* '''0.6.375''' The mission counters moved to where the full game has them.
+* '''0.6.374''' Five new types, levels up to 200, type levels up to 30, whips and slicers, new MAG weapons, room goods, boards, line shields and music.
+</div>
+</div>
+
+== Make it yours ==
+<div class="psu-grid">
+{{Card|link=Making Your Own Missions|text=Build missions with the Level Editor and bring in your own models.|colour=neudaiz}}
+{{Card|link=Mission Explorer Online|text=Get missions other players made with one press, and share yours.|colour=neudaiz}}
+{{Card|link=Tools and Extra Maps|text=The other programs, and how to add maps from your own games.|colour=moatoob}}
+{{Card|link=Known Gaps|text=What is unfinished, missing or not tested yet.|colour=moatoob}}
+{{Card|link=Contributing to this wiki|text=How to add your routes, tips and screenshots.|colour=neudaiz}}
+{{Card|link=Speed Runs|text=Every mission's time to beat, and your routes to beat it.|colour=hot}}
+</div>
+
+<small>This is a wiki by fans for the players of a private server. It is not connected to or approved by SEGA. Phantasy Star is a trademark of its owner.</small>
+{{Navbox}}
+[[Category:Guides]]

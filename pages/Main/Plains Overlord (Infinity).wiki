@@ -1,0 +1,715 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon Meadow. Creatures from level 6 to 200.|colour=parum}}
+''Seeking food, a De Ragan has settled in Raffon Meadow. Its hungry state makes it a danger to nearby settlements. Get rid of it before it causes serious harm.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon Meadow<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 50<br>'''Boxes:''' 30<br>'''Keys:''' 3<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 6 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Koltova.gif|120px|link=Enemies and Bosses#Koltova|alt=Koltova]] || '''[[Enemies and Bosses#Koltova|Koltova]]''' || 10 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Koltova|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 21 || 1, 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy Stingy.gif|120px|link=Enemies and Bosses#Stingy|alt=Stingy]] || '''[[Enemies and Bosses#Stingy|Stingy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 2 ||  || [[Enemy Drops#Stingy|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 14 || 1, 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 6 || 136 || 88 || 26 || 49 || 33 || 13
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 6 || 95 || 66 || 20 || 29 || 26 || 7
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 6 || 77 || 55 || 22 || 26 || 33 || 8
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 6 || 136 || 88 || 26 || 49 || 33 || 13
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 11 || 4,000 || 156 || 40 || 45 || 22 || 630
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 40 || 717 || 373 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 40 || 501 || 279 || 91 || 106 || 94 || 102
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 40 || 408 || 234 || 96 || 93 || 119 || 117
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 40 || 717 || 373 || 114 || 177 || 118 || 170
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 45 || 15,850 || 494 || 126 || 129 || 64 || 6,300
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 85 || 1,623 || 703 || 216 || 313 || 209 || 738
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 85 || 1,135 || 527 || 172 || 188 || 167 || 442
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 85 || 927 || 442 || 183 || 165 || 211 || 510
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 85 || 1,623 || 703 || 216 || 313 || 209 || 738
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 90 || 33,360 || 866 || 222 || 219 || 109 || 24,870
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 135 || 2,828 || 919 || 282 || 540 || 360 || 5,483
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 135 || 1,978 || 689 || 225 || 324 || 288 || 3,289
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 135 || 1,614 || 578 || 239 || 285 || 363 || 3,795
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 135 || 2,828 || 919 || 282 || 540 || 360 || 5,483
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 140 || 58,160 || 1,134 || 290 || 375 || 187 || 191,010
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 200 || 2,665 || 763 || 316 || 404 || 516 || 43,301
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+17 boxes, 2 keys.
+
+# 4 [[Enemies and Bosses#Polty|Polty]]
+# 2 [[Enemies and Bosses#Koltova|Koltova]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 1 [[Enemies and Bosses#Koltova|Koltova]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]] and 2 [[Enemies and Bosses#Koltova|Koltova]]
+# 1 [[Enemies and Bosses#Koltova|Koltova]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 3 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Koltova|Koltova]]
+# 4 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Koltova|Koltova]]
+
+=== Block 2: Sector 2 ===
+13 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Stingy|Stingy]] and 4 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 2 [[Enemies and Bosses#Polty|Polty]], then 3 [[Enemies and Bosses#Vahra|Vahra]], then 2 [[Enemies and Bosses#Stingy|Stingy]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 2.2% || 2.98% || 4.2% || 4.48% || 6.72%
+|-
+| '''[[Rifles#Shooter|Shooter]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% || 6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 17.62% || 25.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 8.81% || 12.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.92% || 7.81% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.98% || 54.04% || 41.38% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 10.13% || 7.76% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.01% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.01% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.01% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.02% || 0.01% ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.01% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.01% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.01% || 0.01% || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.01% || 
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.01%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.03% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.03% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (55 to 4,879)''' || [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Stingy|Stingy]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (55 to 4,879)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|-
+| '''Meseta (55 to 4,879)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Plains Overlord]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]]
+* '''In the same area:''' [[Burning Plains]], [[Creature Discomfort]], [[Mad Creatures]], [[Mad Creatures 2]], [[Mad Creatures Route 2 (Online)]], [[Ruler of the Plains]], [[The Mad Beasts (PSU)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

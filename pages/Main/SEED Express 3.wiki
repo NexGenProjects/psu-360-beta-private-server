@@ -1,0 +1,642 @@
+{{Nav}}
+{{Banner|1=A mission in Military Metro Linear. Creatures from level 15 to 160.|colour=parum}}
+''With Mother Brain's infection, a military freight train has also been tainted and is out of control. Put an end to its rampage and destroy Mother Brain!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Military Metro Linear<br>'''Start:''' [[Mission Counters|Mission Packs 1 and 2]], or Paracabana Coast<br>'''Ends in:''' AMF Central Command<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 116 to 155<br>'''Boxes:''' 44<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 8</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 100% || 100% || 100% || 2,100 / 44 || 1,400 / 29 || 700 / 14
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 35 || 125% || 125% || 100% || 3,925 / 74 || 2,600 / 49 || 1,300 / 24
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 60 || 150% || 150% || 100% || 8,050 / 144 || 5,350 / 95 || 2,675 / 47
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 110 || 200% || 200% || 100% || 12,500 / 215 || 8,325 / 143 || 4,150 / 71
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 160 || 250% || 250% || 100% || 15,075 / 256 || 10,050 / 170 || 5,025 / 85
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bal Soza.gif|120px|link=Enemies and Bosses#Bal Soza|alt=Bal Soza]] || '''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 3 ||  || [[Enemy Drops#Bal Soza|What it drops]]
+|-
+| [[File:Enemy Delnadian.gif|120px|link=Enemies and Bosses#Delnadian|alt=Delnadian]] || '''[[Enemies and Bosses#Delnadian|Delnadian]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 3 || 2 ||  || [[Enemy Drops#Delnadian|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 22 to 52 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Go Badira.gif|120px|link=Enemies and Bosses#Go Bajilla|alt=Go Bajilla]] || '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 16 to 23 || 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Go Bajilla|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 4 || 4 ||  || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 0 to 20 || 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Olgohmon.gif|120px|link=Enemies and Bosses#Olgohmon|alt=Olgohmon]] || '''[[Enemies and Bosses#Olgohmon|Olgohmon]]''' || 1 || 4 ||  || [[Enemy Drops#Olgohmon|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 6 || 2 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 35 to 64 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 to 4 || 1, 2 ||  || [[Enemy Drops#SEED-Ardite|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 0 to 16 || 3 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 15 || 579 || 130 || 50 || 66 || 49 || 62
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 15 || 504 || 244 || 30 || 66 || 82 || 155
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 15 || 176 || 122 || 40 || 49 || 44 || 18
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 15 || 226 || 154 || 50 || 55 || 52 || 37
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 15 || 252 || 146 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 15 || 226 || 154 || 50 || 55 || 52 || 37
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 15 || 176 || 122 || 40 || 49 || 44 || 18
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 15 || 882 || 244 || 50 || 66 || 55 || 124
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 20 || 4,710 || 408 || 86 || 68 || 47 || 930
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 35 || 1,466 || 264 || 102 || 126 || 94 || 264
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 35 || 1,275 || 496 || 61 || 126 || 157 || 660
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 35 || 637 || 331 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 35 || 446 || 248 || 81 || 94 || 84 || 79
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 35 || 573 || 314 || 102 || 105 || 99 || 158
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 35 || 637 || 297 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 35 || 573 || 314 || 102 || 105 || 99 || 158
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 35 || 637 || 331 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 35 || 446 || 248 || 81 || 94 || 84 || 79
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 35 || 2,231 || 496 || 102 || 126 || 105 || 528
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 35 || 637 || 331 || 102 || 157 || 105 || 132
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 40 || 10,762 || 746 || 159 || 118 || 82 || 2,550
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 60 || 2,835 || 427 || 164 || 190 || 143 || 788
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 60 || 2,466 || 801 || 98 || 190 || 238 || 1,970
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 60 || 1,233 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 60 || 862 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 60 || 1,108 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 60 || 1,233 || 480 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 60 || 1,108 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 60 || 1,233 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 60 || 862 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 60 || 4,315 || 801 || 164 || 190 || 159 || 1,576
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 60 || 1,233 || 534 || 164 || 238 || 159 || 394
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 65 || 19,935 || 1,150 || 246 || 169 || 118 || 6,825
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 110 || 5,666 || 640 || 246 || 334 || 251 || 3,692
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 110 || 4,928 || 1,200 || 147 || 334 || 418 || 9,230
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 110 || 1,724 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 110 || 2,216 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 110 || 2,464 || 720 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 110 || 2,216 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 110 || 1,724 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 110 || 8,624 || 1,200 || 246 || 334 || 279 || 7,384
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 115 || 37,860 || 1,640 || 352 || 294 || 205 || 35,790
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 160 || 9,280 || 839 || 322 || 502 || 377 || 20,598
+|-
+| [[Enemies and Bosses#Delnadian|Delnadian]] || 160 || 8,070 || 1,573 || 193 || 502 || 628 || 51,495
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 160 || 4,035 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 160 || 2,822 || 786 || 257 || 377 || 335 || 6,179
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 160 || 3,630 || 996 || 322 || 419 || 398 || 12,358
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 160 || 4,035 || 944 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 160 || 3,630 || 996 || 322 || 419 || 398 || 12,358
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 160 || 4,035 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 160 || 2,822 || 786 || 257 || 377 || 335 || 6,179
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 160 || 14,122 || 1,573 || 322 || 502 || 419 || 41,196
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 160 || 4,035 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 165 || 62,025 || 2,150 || 462 || 429 || 300 || 171,375
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+12 boxes.
+
+'''Version 1''' (25%)
+# 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 9 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Versions 2 and 3''' (50%)
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]], then 1 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Version 4''' (25%)
+# 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 10 [[Enemies and Bosses#Pannon|Pannon]], then 7 [[Enemies and Bosses#Pannon|Pannon]]
+# 10 [[Enemies and Bosses#Delsaban|Delsaban]], then 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 2 ===
+14 boxes.
+
+'''Version 1''' (25%)
+# 6 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 7 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]], then 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]], then 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 2''' (25%)
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 8 [[Enemies and Bosses#Pannon|Pannon]], then 1 [[Enemies and Bosses#Pannon|Pannon]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 8 [[Enemies and Bosses#Pannon|Pannon]], then 7 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 3''' (25%)
+# 6 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 7 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]], then 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]], then 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Delnadian|Delnadian]] and 7 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 4''' (25%)
+# 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 5 [[Enemies and Bosses#Pannon|Pannon]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 10 [[Enemies and Bosses#Pannon|Pannon]], then 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 8 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+=== Block 3 ===
+6 boxes.
+
+'''Version 1''' (25%)
+# 2 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Volfu|Volfu]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Volfu|Volfu]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 2 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]], then 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Versions 2 and 3''' (50%)
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]], then 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 4''' (25%)
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]], then 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+=== Block 4 ===
+12 boxes.
+
+'''The boss waits here.'''
+
+# 1 [[Enemies and Bosses#Olgohmon|Olgohmon]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 21% || 21%
+|-
+| '''Duke''' || Boxes || 20% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Vulcan|Vulcan]]''' || Boxes || 20% || 16% ||  ||  || 
+|-
+| '''Yactdike''' || Boxes ||  || 16% || 12% ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || Boxes ||  ||  || 12% ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 7.2% ||  ||  ||  || 
+|-
+| '''Elsral''' || Boxes ||  ||  ||  || 4% || 4%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || Boxes ||  ||  ||  || 4% || 4%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 4% ||  || 
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 3.6% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 3.2% || 3.2%
+|-
+| '''[[Sabers#Bastara|Bastara]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Wands#Canara|Canara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 3.04% || 2.4% ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.4% ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 2% ||  || 
+|-
+| '''[[Find Shields and Units#Dark Wing|Dark Wing]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 14% || 14% || 7% || 9.8% || 9.8%
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Shields and Units#Stun / Resist|Stun / Resist]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Boards and Room Goods#A-Photon Reactor|A-Photon Reactor]]''' || Boxes || 3.85% || 3.45% || 3.05% || 2.25% || 2.25%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 1.12% || 0.96% || 0.96%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 0.88% || 0.99% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Pit|[B] Pit]]''' || Boxes || 20% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || Boxes ||  || 16% || 12% ||  || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || Boxes ||  ||  ||  || 4% || 4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Synthesis Boards#Yactdike|[B] Yactdike]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 1.6% || 1.6%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 22% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 1.8% || 2.4% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.3% || 0.4% || 0.5% || 0.45%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 20% || 16% || 12% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 7% || 9% || 11% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 0.6% || 0.9% || 1.5% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.1% || 0.15% || 0.25% || 0.35% || 0.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 8.8% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 3% || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.5% || 0.4% || 0.2% ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 11.2% || 11.2% || 11.2% || 11.2% || 11.2%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.4% || 0.4% || 0.4% || 0.4% || 0.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 2% || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 61.6% || 55.2% || 48.8% || 36% || 36%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.35% || 0.35% || 0.35% || 0.35% || 0.35%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 32% || 56% || 38% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 20% || 28% || 38% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes ||  || 16% || 24% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 16% || 28% || 19% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 10% || 14% || 19% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Par Wood|Par Wood]]''' || Boxes || 24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes ||  || 8% || 12% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% || 10.35% || 9.15% || 6.75% || 6.75%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 1.25% || 0.75% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% || 1.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  || 0.25% || 1.25% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 1% || 0.75%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.75% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.25% || 0.75% || 0.75% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.75% || 0.75%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.75% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] || 3.2% || 3.2% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] || 3.2% || 3.2% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.25% || 0.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  ||  || 0.5% || 0.5%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 1.98% || 2.24% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.49% || 1.2% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 1.98% || 2.24% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.24% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 0.99% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.24% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.6% || 1.6% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.32% || 1.98% || 1.6% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 0.88% || 0.99% || 1.12% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.49% || 1.2% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.6% || 1.6% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] ||  ||  || 0.25% || 0.25% || 0.25%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.15% || 0.15% || 0.15% || 0.15% || 0.15%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.15% || 0.15% || 0.15% || 0.15% || 0.15%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delnadian|Delnadian]] || 0.05% || 0.05% || 0.05% || 0.05% || 0.05%
+|-
+| '''Meseta (80 to 8,217)''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (80 to 8,217)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[SEED Express (Infinity)]], [[SEED Express (Packs)]], [[SEED Express (Ultimate)]], [[SEED Express 2]], [[SEED Express 2 (Ultimate)]], [[SEED Express 3 (Ultimate)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

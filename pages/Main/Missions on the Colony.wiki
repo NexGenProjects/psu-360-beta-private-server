@@ -1,0 +1,967 @@
+{{Nav}}
+{{Banner|1=Missions in and around the GUARDIANS Colony, out to HIVE, the planet Rykros and the virtual rooms of [[Clad 6]]. 52 missions, grouped by area. For loot see [[Mission Drops on the Colony]].|colour=colony}}
+
+'''Press a mission's name''' for everything about it: its creatures block by block, their strength and all drops. '''Your level''' is what you need to pick the rank. '''Creatures''' lists what can appear in any of the mission's layouts.
+
+== Aboard a ship ==
+=== [[Plant Recovery]] ===
+<div class="psu-facts">'''Area:''' Aboard a ship<br>'''Start:''' Linear Line Platform, or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Beach: VR Training Zone ==
+=== [[The Cerulean Titan (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Beach: VR Training Zone<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Rappy Rizona|Rappy Rizona]], [[Enemies and Bosses#Zelumon|Zelumon]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Shelled Giant (Infinity)]] ===
+<div class="psu-facts">'''Area:''' Beach: VR Training Zone<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]], [[Enemies and Bosses#Rappy Rizona|Rappy Rizona]], [[Enemies and Bosses#Zelumon|Zelumon]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 8 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 140 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Corrupted Planet Rykros ==
+=== [[The Black Nest (Packs)]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,450 / 50 || 1,625 / 33 || 800 / 16 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 4,100 / 76 || 2,725 / 50 || 1,350 / 25 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Black Nest (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 165 || 21,125 / 359 || 14,075 / 239 || 7,025 / 119 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Black Nest 2]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,450 / 50 || 1,625 / 33 || 800 / 16 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 4,100 / 76 || 2,725 / 50 || 1,350 / 25 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Black Nest 2 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 1<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 165 || 21,125 / 359 || 14,075 / 239 || 7,025 / 119 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[The Black Nest 3]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 2,450 / 50 || 1,625 / 33 || 800 / 16 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 35 || 40 || 4,100 / 76 || 2,725 / 50 || 1,350 / 25 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Black Nest 3 (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Corrupted Planet Rykros<br>'''Start:''' Mission Packs 1 and 2, or Dallgun View Plaza<br>'''Ends in:''' Rykros<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 2<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 90 || 7,850 / 137 || 5,225 / 91 || 2,600 / 45 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 75 || 120 || 9,050 / 156 || 6,025 / 103 || 3,000 / 51 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 145 || 18,650 / 318 || 12,425 / 211 || 6,200 / 105 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 165 || 21,125 / 359 || 14,075 / 239 || 7,025 / 119 || 200% || 200% || 100%
+|}
+</div>
+
+== Farming Plant ==
+=== [[Annihilation]] ===
+<div class="psu-facts">'''Area:''' Farming Plant<br>'''Start:''' Linear Line Platform, or Transfer Terminal, GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''9:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 12<br>'''An S also gives:''' [[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 35 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 50 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 55 || 65 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 75 || 85 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 105 || 115 || 4,500 / 80 || 3,000 / 50 || 1,800 / 30 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Fight for Food (Network)]] ===
+<div class="psu-facts">'''Area:''' Farming Plant<br>'''Start:''' Linear Line Platform, or Transfer Terminal, GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Kerseline|Kerseline]] x3; <span class="psu-rank psu-rank-s">S</span> Cati / Concentrate<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 200 / 3 || 125 / 2 || 50 / 1 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 1,100 / 11 || 725 / 7 || 350 / 3 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 2,050 / 19 || 1,350 / 12 || 675 / 6 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 75 || 3,050 / 27 || 2,025 / 17 || 1,000 / 8 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Fight for Food 2]] ===
+<div class="psu-facts">'''Area:''' Farming Plant<br>'''Start:''' Linear Line Platform, or Transfer Terminal, GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Kerseline|Kerseline]] x3; <span class="psu-rank psu-rank-s">S</span> Cati / Concentrate<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 200 / 3 || 125 / 2 || 50 / 1 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 1,100 / 11 || 725 / 7 || 350 / 3 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 2,050 / 19 || 1,350 / 12 || 675 / 6 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 75 || 3,050 / 27 || 2,025 / 17 || 1,000 / 8 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Fight for Food 3]] ===
+<div class="psu-facts">'''Area:''' Farming Plant<br>'''Start:''' Linear Line Platform, or Transfer Terminal, GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 7<br>'''An S also gives:''' <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x10; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Kerseline|Kerseline]] x3; <span class="psu-rank psu-rank-s">S</span> Cati / Concentrate<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 200 / 3 || 125 / 2 || 50 / 1 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 1,100 / 11 || 725 / 7 || 350 / 3 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 2,050 / 19 || 1,350 / 12 || 675 / 6 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 75 || 3,050 / 27 || 2,025 / 17 || 1,000 / 8 || 200% || 200% || 100%
+|}
+</div>
+
+== HIVE #3 ==
+=== [[Dark Satellite (Free)]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or Rykros, Falz Memoria<br>'''Ends in:''' HIVE #3<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Carlian|Carlian]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Slaterian|Slaterian]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Cladorian|Cladorian]] x3<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 1,050 / 11 || 700 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 45 || 2,150 / 20 || 1,425 / 13 || 700 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,250 / 29 || 2,150 / 19 || 1,075 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,400 / 38 || 2,925 / 25 || 1,450 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Dark Satellite 2]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or Rykros, Falz Memoria<br>'''Ends in:''' HIVE #3<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Carlian|Carlian]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Slaterian|Slaterian]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Cladorian|Cladorian]] x3<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 1,050 / 11 || 700 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 45 || 2,150 / 20 || 1,425 / 13 || 700 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,250 / 29 || 2,150 / 19 || 1,075 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,400 / 38 || 2,925 / 25 || 1,450 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[Dark Satellite 3]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or Rykros, Falz Memoria<br>'''Ends in:''' HIVE #3<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 8<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Carlian|Carlian]] x10; <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Peparian|Peparian]] x7; <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Slaterian|Slaterian]] x5; <span class="psu-rank psu-rank-s">S</span> [[Find Items and Materials#Cladorian|Cladorian]] x3<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 1,050 / 11 || 700 / 7 || 350 / 3 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 45 || 2,150 / 20 || 1,425 / 13 || 700 / 6 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 70 || 3,250 / 29 || 2,150 / 19 || 1,075 / 9 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 95 || 4,400 / 38 || 2,925 / 25 || 1,450 / 12 || 200% || 200% || 100%
+|}
+</div>
+
+=== [[SEED Awakened (Free)]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or HIVE #3, Rykros, Falz Memoria, Clad 6 Control Room<br>'''Ends in:''' Dallgun View Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 99<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neptuline|Neptuline]] x3; <span class="psu-rank psu-rank-b">B</span> Chronoseline x2<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''Creatures:''' [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 70 || 16,100 / 142 || 10,725 / 94 || 5,350 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 130 || 29,050 / 249 || 19,350 / 165 || 9,675 / 82 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[SEED Awakened 2]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or HIVE #3, Rykros, Falz Memoria<br>'''Ends in:''' Dallgun View Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 93<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neptuline|Neptuline]] x3; <span class="psu-rank psu-rank-b">B</span> Chronoseline x2<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''Creatures:''' [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 70 || 16,100 / 142 || 10,725 / 94 || 5,350 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 130 || 29,050 / 249 || 19,350 / 165 || 9,675 / 82 || 125% || 125% || 100%
+|}
+</div>
+
+=== [[SEED Awakened 3]] ===
+<div class="psu-facts">'''Area:''' HIVE #3<br>'''Start:''' Space Dock, or HIVE #3, Rykros, Falz Memoria<br>'''Ends in:''' Dallgun View Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 92<br>'''An S also gives:''' <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neptuline|Neptuline]] x3; <span class="psu-rank psu-rank-b">B</span> Chronoseline x2<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''Creatures:''' [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 70 || 16,100 / 142 || 10,725 / 94 || 5,350 / 47 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 130 || 29,050 / 249 || 19,350 / 165 || 9,675 / 82 || 125% || 125% || 100%
+|}
+</div>
+
+== Inside the HIVE ==
+=== [[The Dark Satellite]] ===
+<div class="psu-facts">'''Area:''' Inside the HIVE<br>'''Start:''' Space Dock, or Rykros, Falz Memoria<br>'''Ends in:''' HIVE #3<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' full points up to '''14:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 18<br>'''An S also gives:''' [[Find Boards and Room Goods#HIVE|HIVE]]<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]], [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 70 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 75 || 85 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 100 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 110 || 120 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 140 || 150 || 9,000 / 100 || 5,000 / 70 || 3,000 / 50 || 250% || 250% || 100%
+|}
+</div>
+
+== Linear Line ==
+=== [[Fight For Food]] ===
+<div class="psu-facts">'''Area:''' Linear Line<br>'''Start:''' Transfer Terminal<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 4<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Unsafe Passage]] ===
+<div class="psu-facts">'''Area:''' Linear Line<br>'''Start:''' Linear Line Platform, or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Transfer Terminal<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Linear Line Corridor ==
+=== [[Evacuation]] ===
+<div class="psu-facts">'''Area:''' Linear Line Corridor<br>'''Start:''' Linear Line Platform, or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Transfer Terminal<br>'''Blocks:''' 3<br>'''[[Speed Runs|Time]]:''' full points up to '''8:00'''<br>'''An S also gives:''' [[Find Boards and Room Goods#Linear Line|Linear Line]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 1,000 / 60 || 500 / 30 || 300 / 10 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 1,000 / 60 || 500 / 30 || 300 / 10 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 40 || 1,000 / 60 || 500 / 30 || 300 / 10 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 60 || 1,000 / 60 || 500 / 30 || 300 / 10 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 80 || 90 || 1,000 / 60 || 500 / 30 || 300 / 10 || 250% || 250% || 100%
+|}
+</div>
+
+== Linear Line access corridors ==
+=== [[SEED-Form Purge]] ===
+<div class="psu-facts">'''Area:''' Linear Line access corridors<br>'''Start:''' GUARDIANS Counter<br>'''Ends in:''' Guardians Colony 5<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' full points up to '''3:00'''<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 30 / 1 || 20 / 1 || 10 / 0 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || any || 1 || 30 / 1 || 20 / 1 || 10 / 0 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || any || 1 || 30 / 1 || 20 / 1 || 10 / 0 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || any || 1 || 30 / 1 || 20 / 1 || 10 / 0 || 200% || 200% || 100%
+|}
+</div>
+
+== RELICS Site ==
+=== [[Max Attack Cross I (Infinity)]] ===
+<div class="psu-facts">'''Area:''' RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Creatures:''' [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Max Attack Cross II (Infinity)]] ===
+<div class="psu-facts">'''Area:''' RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''Creatures:''' [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Vahra|Vahra]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 185 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Max Attack Cross III (Infinity)]] ===
+<div class="psu-facts">'''Area:''' RELICS Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 5<br>'''Boss:''' Infinity's boss 17 (played by [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]])<br>'''Creatures:''' [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Vivienne|Vivienne]], [[Enemies and Bosses#Zoldillan|Zoldillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Transfer Terminal ==
+=== [[Unreleased Mission]] ===
+''A test entry on the counter: no creatures are set up in it yet.''
+
+== VR: AMF Central ==
+=== [[Electronic Brain (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: AMF Central<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]], [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 6 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 40 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: AMF HQ Sublevel ==
+=== [[AMF HQ Recovery (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: AMF HQ Sublevel<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 2<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 14 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Agro Plant ==
+=== [[Fight for Food (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Agro Plant<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Ark Crowley ==
+=== [[Galaxy's Demise (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Ark Crowley<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Infinity's boss 32 (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Ivaras|Ivaras]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Varialan|Varialan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Sacred Gallery (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Ark Crowley<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Black Hole ==
+=== [[Terror Revisited (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Black Hole<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Castle Ruins ==
+=== [[Ancient Invader (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Castle Ruins<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Infinity's boss 24 (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dark Belra|Dark Belra]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Forgotten Castle (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Castle Ruins<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' Olga Spiritus (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Forest ==
+=== [[Fiery Onslaught (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Forest<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' Infinity's boss 26 (played by [[Enemies and Bosses#De Ragan|De Ragan]])<br>'''Creatures:''' [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 85 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 135 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: HIVE #3 ==
+=== [[Dark Satellite (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: HIVE #3<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 195 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[SEED Awakened (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: HIVE #3<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 3 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 80 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 130 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[True Darkness (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: HIVE #3<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Il Cabo Base ==
+=== [[Bladed Legacy (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Il Cabo Base<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]], [[Enemies and Bosses#Rogue (male)|Rogue (male)]], [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 24 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Metro Linear ==
+=== [[Military Subway (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Metro Linear<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 5<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]], [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[SEED Express (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Metro Linear<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 4<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Old Hakura Site ==
+=== [[Frozen Flowers (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Old Hakura Site<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 7<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Ubakrada|Ubakrada]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-ice">Ice</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Ragol ==
+=== [[Like in a Dream (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Ragol<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 6<br>'''Boss:''' Olga Flow (final form) (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dark Belra|Dark Belra]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Rykros ==
+=== [[The Black Nest (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Rykros<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zasharogan|Zasharogan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 23 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[The Dark God (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Rykros<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Zoldillan|Zoldillan]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 23 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== VR: Training Field ==
+=== [[Azure Symphony (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Training Field<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 3<br>'''Creatures:''' [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 180 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Fiery Fugue (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Training Field<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 6<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])<br>'''Creatures:''' [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Tengohg|Tengohg]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-fire">Fire</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 180 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Sand March (Infinity)]] ===
+<div class="psu-facts">'''Area:''' VR: Training Field<br>'''Start:''' Clad 6 Control Room<br>'''Ends in:''' Clad 6<br>'''Blocks:''' 7<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''Creatures:''' [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]]</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 0 / 30 || 0 / 25 || 0 / 20 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 70 || 0 / 30 || 0 / 25 || 0 / 20 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 120 || 0 / 30 || 0 / 25 || 0 / 20 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 150 || 190 || 0 / 30 || 0 / 25 || 0 / 20 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 180 || 200 || 0 / 30 || 0 / 25 || 0 / 20 || 250% || 250% || 100%
+|}
+</div>
+
+== Virtual Space ==
+=== [[Distant Dream]] ===
+<div class="psu-facts">'''Area:''' Virtual Space<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 250% || 250% || 100%
+|}
+</div>
+
+=== [[Distant Dream (Ultimate)]] ===
+<div class="psu-facts">'''Area:''' Virtual Space<br>'''Start:''' Mission Packs 4 and 5<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Marked creatures]]:''' 3<br>'''Creatures:''' [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Galdeen|Galdeen]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]<br>'''Elements set in this mission:''' <span class="psu-el psu-el-lightning">Lightning</span></div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Enemy level !! An S pays !! An A pays !! A B pays !! Enemy HP !! Enemy damage !! EXP
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 100% || 100% || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 125% || 125% || 100%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 150% || 150% || 100%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 180 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 200% || 200% || 100%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 7,450 / 129 || 4,950 / 86 || 2,475 / 43 || 250% || 250% || 100%
+|}
+</div>
+
+{{Navbox}}
+[[Category:Missions]]

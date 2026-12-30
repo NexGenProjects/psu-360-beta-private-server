@@ -1,0 +1,787 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon RELICS Site. Creatures from level 4 to 175.|colour=parum}}
+''Stateria, ancient weapons in the Raffon RELICS site, have reactivated and are impeding investigation. Find the Stateria and shut them down!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 73<br>'''Boxes:''' 60<br>'''Keys:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 4 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 35 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 80 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 130 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 175 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 26 || 1, 2 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 31 || 1, 2, 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Polavohra.gif|120px|link=Enemies and Bosses#Polavohra|alt=Polavohra]] || '''[[Enemies and Bosses#Polavohra|Polavohra]]''' || 3 || 2, 3 ||  || [[Enemy Drops#Polavohra|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 1 || 3 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+| [[File:Enemy Tavaras.gif|120px|link=Enemies and Bosses#Tavaras|alt=Tavaras]] || '''[[Enemies and Bosses#Tavaras|Tavaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 12 || 1 ||  || [[Enemy Drops#Tavaras|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 4 || 77 || 53 || 17 || 25 || 22 || 6
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 4 || 110 || 63 || 22 || 42 || 28 || 11
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 4 || 385 || 85 || 17 || 28 || 22 || 44
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 8 || 777 || 126 || 32 || 45 || 95 || 64
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 4 || 78 || 44 || 21 || 21 || 28 || 7
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 35 || 446 || 248 || 81 || 94 || 84 || 79
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 35 || 637 || 297 || 102 || 157 || 105 || 132
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 35 || 2,231 || 397 || 81 || 105 || 84 || 528
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 39 || 3,371 || 438 || 112 || 138 || 287 || 696
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 35 || 455 || 208 || 99 || 79 || 105 || 91
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 80 || 1,095 || 508 || 166 || 179 || 159 || 396
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 80 || 1,566 || 610 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 80 || 5,481 || 813 || 166 || 199 || 159 || 2,640
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 84 || 7,746 || 838 || 214 || 248 || 517 || 3,104
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 80 || 1,117 || 426 || 203 || 151 || 199 || 456
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 130 || 1,922 || 669 || 219 || 310 || 276 || 2,781
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 130 || 2,748 || 803 || 274 || 517 || 345 || 4,635
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 130 || 9,618 || 1,071 || 219 || 345 || 276 || 18,540
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 134 || 13,496 || 1,095 || 280 || 428 || 892 || 22,833
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 130 || 1,962 || 562 || 268 || 262 || 345 || 3,208
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 175 || 3,032 || 845 || 276 || 404 || 359 || 8,474
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 175 || 4,335 || 1,014 || 346 || 673 || 449 || 14,124
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 175 || 15,172 || 1,352 || 276 || 449 || 359 || 56,496
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 179 || 21,190 || 1,376 || 352 || 548 || 1,142 || 67,153
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 175 || 3,095 || 709 || 339 || 341 || 449 || 9,778
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+31 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 1 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 1 [[Enemies and Bosses#Badira|Badira]] and 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Tavaras|Tavaras]] and 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 4 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+
+=== Block 2: Sector 2 ===
+15 boxes.
+
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+
+=== Block 3: Sector 3 ===
+14 boxes.
+
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 7% || 9.6% || 14.4%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 13.12% || 20% || 30%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 17.27% || 24.81% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 1.2% || 1.8% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 1.17% || 1.7% || 2.82% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 8.64% || 12.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 0.3% || 0.9% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.85% || 1.97% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 3.6% || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 3.5% || 2.27% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 3.84% || 7.63% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.25% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 67.86% || 59.6% || 45.52% || 38.42% || 36.43%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 15.97% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.63% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.41% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.23% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.23% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.1% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.32% || 1.12% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 1.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.41% ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.56% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Tavaras|Tavaras]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.05% || 0.04% || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% ||  || 0.07% || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% ||  ||  || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% || 0.03% || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (45 to 8,244)''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (45 to 8,244)''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (45 to 8,244)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (45 to 8,244)''' || [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.78% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Sleeping Warriors (Free)]], [[Sleeping Warriors 2]], [[Sleeping Warriors 3]]
+* '''In the same area:''' [[Crimson Beast (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

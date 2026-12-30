@@ -1,0 +1,620 @@
+{{Nav}}
+{{Banner|1=The lists for people who love numbers: all 164 creatures, every boss and where it fights, to sort and compare. For pictures, weaknesses and missions, see [[Enemies and Bosses]].}}
+
+'''Press a column's title''' to sort by it. A creature's name leads to its card with the moving picture.
+
+* '''HP and EXP''' are for rank C at that level. Higher ranks multiply HP: 125% at B, 150% at A, 200% at S and 250% at S2.
+* '''Missions''' counts the missions a creature can appear in.
+* '''Element''' and '''Weak to''' name more than one where some missions give it another element.
+* '''Borrows''' in the last column means that the creature has no body of its own in this version yet. It looks and moves like the one named there.
+* '''The small print''' under a name is the name it takes when it reaches a high level.
+
+== All creatures ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Creature !! From !! Met on !! Element !! Weak to !! Missions !! HP Lv 1 !! HP Lv 50 !! HP Lv 100 !! EXP Lv 50 !! EXP Lv 100 !! Looks
+|-
+| '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-dark">Dark</span> || 27 || 42 || 415 || 703 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#AMF Assault|AMF Assault]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 8 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#AMF Kanohne|AMF Kanohne]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 8 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#AMF Solda|AMF Solda]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 4 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 13 || 63 || 623 || 1,055 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 8 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 8 || 56 || 554 || 938 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#Armed Taguba|Armed Taguba]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 63 || 623 || 1,055 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Astark|Astark]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 4 || 350 || 3,460 || 5,860 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Badira|Badira]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span> || 25 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Bafal Bragga|Bafal Bragga]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 224 || 2,214 || 3,750 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Bagu Degga|Bagu Degga]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 1 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Bal Soza|Bal Soza]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ice">Ice</span> || 17 || 161 || 1,592 || 2,696 || 508 || 2,164 || Own body
+|-
+| '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 7 || 105 || 1,038 || 1,758 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Bead Groode|Bead Groode]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 7 || 140 || 1,384 || 2,344 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Begga|Begga]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 3 || 40 || 395 || 670 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Bil De Melan|Bil De Melan]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-fire">Fire</span> || 23 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Booma|Booma]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 105 || 1,038 || 1,758 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Bora Vrima|Bora Vrima]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 301 || 2,976 || 5,040 || 1,043 || 4,442 || Own body
+|-
+| '''[[Enemies and Bosses#Brigantia|Brigantia]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 302 || 2,989 || 5,063 || 1,196 || 5,095 || Own body
+|-
+| '''[[Enemies and Bosses#BUG|BUG]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 8 || 70 || 692 || 1,172 || 330 || 1,407 || Own body
+|-
+| '''[[Enemies and Bosses#Bugge|Bugge]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 6 || 70 || 692 || 1,172 || 330 || 1,407 || Own body
+|-
+| '''[[Enemies and Bosses#Bugges|Bugges]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 6 || 70 || 692 || 1,172 || 330 || 1,407 || Own body
+|-
+| '''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-fire">Fire</span> || 11 || 63 || 623 || 1,055 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 4 || 40 || 395 || 670 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 16 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 14 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Carriguine|Carriguine]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 8 || 980 || 9,688 || 16,408 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 3 || 302 || 2,989 || 5,063 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 134 || 1,326 || 2,246 || 635 || 2,705 || Own body
+|-
+| '''[[Enemies and Bosses#Dago Gujeri|Dago Gujeri]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 1 || 336 || 3,322 || 5,626 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Dakamazuri|Dakamazuri]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 1 || 150 || 1,488 || 2,520 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Danoamaz|Danoamaz]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 1 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Darbelan|Darbelan]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 6 || 420 || 4,152 || 7,032 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Dark Belra|Dark Belra]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 350 || 3,460 || 5,860 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Del Biter|Del Biter]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 258 || 2,549 || 4,318 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Delnadian|Delnadian]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 11 || 140 || 1,384 || 2,344 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Delp Slami|Delp Slami]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 84 || 830 || 1,406 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Delsaban|Delsaban]]'''<br><small>Deljaban from level 50</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-light">Light</span> || 40 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#DG|DG]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 8 || 140 || 1,384 || 2,344 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 15 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Distova|Distova]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-ground">Ground</span> || 25 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-lightning">Lightning</span> <span class="psu-el psu-el-fire">Fire</span> || 22 || 280 || 2,768 || 4,688 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Ethan Waber|Ethan Waber]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 1 || 511 || 5,052 || 8,556 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Evil Shark|Evil Shark]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 8 || 54 || 532 || 902 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Finjer B|Finjer B]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 2 || 48 || 479 || 811 || 322 || 1,373 || Own body
+|-
+| '''[[Enemies and Bosses#Finjer G|Finjer G]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 2 || 81 || 798 || 1,352 || 322 || 1,373 || Own body
+|-
+| '''[[Enemies and Bosses#Finjer R|Finjer R]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 81 || 798 || 1,352 || 322 || 1,373 || Own body
+|-
+| '''[[Enemies and Bosses#Flabbit B1|Flabbit B1]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 43 || 426 || 721 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Flamblume|Flamblume]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 76 || 750 || 1,270 || 242 || 1,030 || Own body
+|-
+| '''[[Enemies and Bosses#Gainozeros|Gainozeros]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 210 || 2,076 || 3,516 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Galdeen|Galdeen]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 11 || 49 || 484 || 820 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Galvapas|Galvapas]]'''<br><small>Zamvapas from level 50</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 175 || 1,730 || 2,930 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 161 || 1,592 || 2,696 || 635 || 2,705 || Own body
+|-
+| '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span> || 13 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Go Booma|Go Booma]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 6 || 105 || 1,038 || 1,758 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 10 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Gohma Methna|Gohma Methna]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Gohmon|Gohmon]]'''<br><small>Olgohmon from level 50</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-dark">Dark</span> || 44 || 63 || 623 || 1,055 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Gol Dolva|Gol Dolva]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ice">Ice</span> || 12 || 455 || 4,498 || 7,618 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ice">Ice</span> || 6 || 455 || 4,498 || 7,618 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Gol Lily|Gol Lily]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 4 || 88 || 865 || 1,465 || 242 || 1,030 || Own body
+|-
+| '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span> || 34 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Gonan|Gonan]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 1 || 105 || 1,038 || 1,758 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Gorangaran|Gorangaran]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 2 || 290 || 2,868 || 4,858 || 1,069 || 4,556 || Own body
+|-
+| '''[[Enemies and Bosses#Goshin|Goshin]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-fire">Fire</span> || 18 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Grabbit S7|Grabbit S7]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 42 || 420 || 712 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 210 || 2,076 || 3,516 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 14 || 140 || 1,384 || 2,344 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Grinna Bete S|Grinna Bete S]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 4 || 350 || 3,460 || 5,860 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 11 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 10 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 7 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Gyaranzo|Gyaranzo]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 2 || 192 || 1,898 || 3,215 || 862 || 3,673 || Own body
+|-
+| '''[[Enemies and Bosses#Ill Gill|Ill Gill]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 4 || 108 || 1,065 || 1,803 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Indi Belra|Indi Belra]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 2 || 336 || 3,322 || 5,626 || 991 || 4,220 || Own body
+|-
+| '''[[Enemies and Bosses#Ivaras|Ivaras]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 1 || 108 || 1,065 || 1,803 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 24 || 42 || 415 || 703 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Jaggo Acte|Jaggo Acte]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 42 || 415 || 703 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Jaggo Amure|Jaggo Amure]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 42 || 415 || 703 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 42 || 415 || 703 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Jarba|Jarba]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span> || 14 || 175 || 1,730 || 2,930 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Jedin|Jedin]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 4 || 76 || 750 || 1,270 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Jellis|Jellis]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 2 || 336 || 3,322 || 5,626 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Jigo Booma|Jigo Booma]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 1 || 105 || 1,038 || 1,758 || 508 || 2,164 || Own body
+|-
+| '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-ground">Ground</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-lightning">Lightning</span> || 22 || 70 || 692 || 1,172 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 280 || 2,768 || 4,688 || 1,067 || 4,544 || Own body
+|-
+| '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 441 || 4,360 || 7,384 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Kakwane|Kakwane]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 7 || 84 || 830 || 1,406 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span> || 12 || 315 || 3,114 || 5,274 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Kog Nadd|Kog Nadd]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 10 || 280 || 2,768 || 4,688 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Koko Merodda|Koko Merodda]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 4 || 140 || 1,384 || 2,344 || 668 || 2,847 || Own body
+|-
+| '''[[Enemies and Bosses#Koltova|Koltova]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ice">Ice</span> || 14 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Komazli|Komazli]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span> || 7 || 140 || 1,384 || 2,344 || 508 || 2,164 || Own body
+|-
+| '''[[Enemies and Bosses#Kudetob|Kudetob]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-fire">Fire</span> || 7 || 49 || 484 || 820 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Lapucha|Lapucha]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ground">Ground</span> || <span class="psu-el psu-el-lightning">Lightning</span> || 18 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Lu Daggo|Lu Daggo]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 2 || 70 || 692 || 1,172 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Lutus Jigga|Lutus Jigga]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 4 || 210 || 2,076 || 3,516 || 2,108 || 8,981 || Own body
+|-
+| '''[[Enemies and Bosses#Mil Lily|Mil Lily]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 3 || 117 || 1,153 || 1,953 || 278 || 1,185 || Own body
+|-
+| '''[[Enemies and Bosses#Mizura|Mizura]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 8 || 70 || 692 || 1,172 || 330 || 1,407 || Own body
+|-
+| '''[[Enemies and Bosses#Mog Boggo|Mog Boggo]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 3 || 42 || 415 || 703 || 1,143 || 4,869 || Own body
+|-
+| '''[[Enemies and Bosses#Murnuha|Murnuha]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 2 || 67 || 665 || 1,127 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Nano Dragon|Nano Dragon]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 3 || 280 || 2,768 || 4,688 || 1,067 || 4,544 || Own body
+|-
+| '''[[Enemies and Bosses#Nar Lily|Nar Lily]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 1 || 76 || 750 || 1,270 || 266 || 1,134 || Own body
+|-
+| '''[[Enemies and Bosses#Nava Ludda|Nava Ludda]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-fire">Fire</span> || 11 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Naval|Naval]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-fire">Fire</span> || 18 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Ob Lily|Ob Lily]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 2 || 88 || 865 || 1,465 || 266 || 1,134 || Own body
+|-
+| '''[[Enemies and Bosses#Olgohmon|Olgohmon]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 11 || 63 || 623 || 1,055 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-dark">Dark</span> || 36 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Orcdillan|Orcdillan]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 19 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Orgdus|Orgdus]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 7 || 210 || 2,076 || 3,516 || 2,108 || 8,981 || Own body
+|-
+| '''[[Enemies and Bosses#Pal Shark|Pal Shark]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 5 || 62 || 612 || 1,037 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Pannon|Pannon]]'''<br><small>Bel Pannon from level 50</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-light">Light</span> || 29 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Poison Lily|Poison Lily]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 70 || 692 || 1,172 || 242 || 1,030 || Own body
+|-
+| '''[[Enemies and Bosses#Polavohra|Polavohra]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 14 || 245 || 2,422 || 4,102 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Polty|Polty]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-lightning">Lightning</span> <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span> || 17 || 49 || 484 || 820 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Rappy|Rappy]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span> || 30 || 42 || 415 || 703 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 4 || 350 || 3,460 || 5,860 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 8 || 84 || 830 || 1,406 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Rappy Rizona|Rappy Rizona]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 105 || 1,038 || 1,758 || 203 || 866 || Own body
+|-
+| '''[[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 4 || 210 || 2,076 || 3,516 || 2,032 || 8,656 || Own body
+|-
+| '''[[Enemies and Bosses#Rogue (female)|Rogue (female)]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 5 || 126 || 1,246 || 2,110 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Rogue (male)|Rogue (male)]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 6 || 105 || 1,038 || 1,758 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 126 || 1,246 || 2,110 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 42 || 415 || 703 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Rygutass|Rygutass]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 7 || 140 || 1,384 || 2,344 || 1,067 || 4,544 || Own body
+|-
+| '''[[Enemies and Bosses#Sageeta|Sageeta]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-dark">Dark</span> || 11 || 42 || 415 || 703 || 152 || 649 || Own body
+|-
+| '''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 25 || 249 || 422 || 406 || 1,731 || Own body
+|-
+| '''[[Enemies and Bosses#Savage Wolf|Savage Wolf]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 105 || 1,038 || 1,758 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 3 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 17 || 245 || 2,422 || 4,102 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 280 || 2,768 || 4,688 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 1 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 1 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 1 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 3 || 126 || 1,246 || 2,110 || 356 || 1,515 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 770 || 7,612 || 12,892 || 1,270 || 5,410 || Own body
+|-
+| '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-light">Light</span> || 22 || 350 || 3,460 || 5,860 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-light">Light</span> || 21 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span> || 20 || 49 || 484 || 820 || 381 || 1,623 || Own body
+|-
+| '''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 14 || 175 || 1,730 || 2,930 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 5 || 67 || 665 || 1,127 || 508 || 2,164 || Own body
+|-
+| '''[[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 4 || 91 || 900 || 1,524 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 56 || 554 || 938 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Stingy|Stingy]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 4 || 40 || 395 || 670 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Svaltia|Svaltia]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 7 || 350 || 3,460 || 5,860 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 20 || 336 || 3,322 || 5,626 || 1,092 || 4,653 || Own body
+|-
+| '''[[Enemies and Bosses#Tavaras|Tavaras]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 5 || 50 || 494 || 837 || 176 || 749 || Own body
+|-
+| '''[[Enemies and Bosses#Tengohg|Tengohg]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-dark">Dark</span> || 20 || 140 || 1,384 || 2,344 || 1,067 || 4,544 || Own body
+|-
+| '''[[Enemies and Bosses#Ubakrada|Ubakrada]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-ice">Ice</span> <span class="psu-el psu-el-dark">Dark</span> || 7 || 210 || 2,076 || 3,516 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Vahra|Vahra]]'''<br><small>Go Vahra from level 50</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-lightning">Lightning</span> <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span> || 27 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Valgatas|Valgatas]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 5 || 70 || 692 || 1,172 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Vanda|Vanda]]'''<br><small>Vanda Merha from level 50, Vanda Orga from level 150</small> || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-lightning">Lightning</span> <span class="psu-el psu-el-fire">Fire</span> || 28 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Vanda Orga|Vanda Orga]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-moatoob">Moatoob</span> ||  ||  || 9 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Varialan|Varialan]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 280 || 2,768 || 4,688 || 1,123 || 4,784 || Own body
+|-
+| '''[[Enemies and Bosses#Vivienne|Vivienne]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 1 || 840 || 8,304 || 14,064 || 356 || 1,515 || Borrows [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+|-
+| '''[[Enemies and Bosses#Volfu|Volfu]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-parum">Parum</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 21 || 70 || 692 || 1,172 || 254 || 1,082 || Own body
+|-
+| '''[[Enemies and Bosses#Warums|Warums]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-parum">Parum</span> ||  ||  || 1 || 70 || 692 || 1,172 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Zasharogan|Zasharogan]]''' || <span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 12 || 210 || 2,076 || 3,516 || 1,016 || 4,328 || Own body
+|-
+| '''[[Enemies and Bosses#Zelumon|Zelumon]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> ||  ||  || 3 || 65 || 639 || 1,082 || 305 || 1,298 || Own body
+|-
+| '''[[Enemies and Bosses#Zoldillan|Zoldillan]]''' || <span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || <span class="psu-pl psu-pl-colony">Colony</span> ||  ||  || 2 || 336 || 3,322 || 5,626 || 965 || 4,112 || Own body
+|-
+| '''[[Enemies and Bosses#Zoona|Zoona]]''' || Phantasy Star Universe || <span class="psu-pl psu-pl-colony">Colony</span> <span class="psu-pl psu-pl-moatoob">Moatoob</span> || <span class="psu-el psu-el-ground">Ground</span> <span class="psu-el psu-el-ice">Ice</span> || <span class="psu-el psu-el-lightning">Lightning</span> <span class="psu-el psu-el-fire">Fire</span> || 14 || 49 || 484 || 820 || 381 || 1,623 || Own body
+|}
+</div>
+
+== Bosses and where they fight ==
+'''Stand-in''' means that this version of the game does not have the real boss yet, so another one fights in its arena.
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Boss !! Status !! Missions
+|-
+| '''Adahna Degahna''' || Its own fight || [[Grove of Fanatics (Free)]], [[Grove of Fanatics (Infinity)]], [[Grove of Fanatics (PSU)]], [[Grove of Fanatics 2]], [[Grove of Fanatics 3]], [[Woodland Raid (Infinity)]]
+|-
+| '''Alterazgohg''' || Stand-in: De Ragnus fights in its place || [[Castle of Monsters]], [[Castle of Monsters (Ultimate)]], [[Castle of Monsters 2]], [[Castle of Monsters 2 (Ultimate)]], [[Fiery Fugue (Infinity)]], [[White Beast (Free)]], [[White Beast (Infinity)]], [[White Beast 2]], [[White Beast 3]]
+|-
+| '''Bil De Golus''' || Stand-in: De Ragan fights in its place || [[Flaming Horns (Infinity)]]
+|-
+| '''De Ragan''' || Its own fight || [[Crimson Beast (Infinity)]], [[Plains Overlord]], [[Plains Overlord (Infinity)]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]], [[Roar of Flames (Infinity)]], [[Ruler of the Plains]]
+|-
+| '''De Ragnus''' || Its own fight || [[Duel in the Ruins (Infinity)]], [[The Dual Sentinel (Free)]], [[The Dual Sentinel (Infinity)]], [[The Dual Sentinel 2]], [[The Dual Sentinel 3]], [[Two-Headed Sentinel]]
+|-
+| '''De Rol Le''' || Stand-in: Onmagoug fights in its place || [[Awoken Serpent (Free)]], [[Awoken Serpent (Infinity)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]], [[Sand March (Infinity)]], [[Snowcap Screamer]], [[Snowcap Screamer (Ultimate)]], [[Snowcap Screamer 2]], [[Snowcap Screamer 2 (Ultimate)]], [[Snowcap Screamer 3]], [[Snowcap Screamer 3 (Ultimate)]]
+|-
+| '''Dimmagolus''' || Its own fight || [[Desert Terror (Free)]], [[Desert Terror (Infinity)]], [[Desert Terror 2]], [[Desert Terror 3]], [[Terror in the Desert]]
+|-
+| '''Dol Vaveer''' || Stand-in: Adahna Degahna fights in its place || [[The Valley's Guardian (Infinity)]]
+|-
+| '''Duga Dunga''' || Stand-in: Magas Maggahna fights in its place || [[Grotto Tempest (Infinity)]], [[Polar Rumblings (Infinity)]]
+|-
+| '''Dulk Fakis''' || Its own fight || [[Max Attack Cross II (Infinity)]], [[SEED Awakened (Free)]], [[SEED Awakened (Infinity)]], [[SEED Awakened 2]], [[SEED Awakened 3]]
+|-
+| '''Dulk Fakis (first form)''' || Its own fight || [[The Dark Satellite]]
+|-
+| '''Dulk Fakis (second form)''' || Its own fight || [[Terror Revisited (Infinity)]], [[The Dark Satellite]], [[True Darkness (Infinity)]]
+|-
+| '''Dyla Bravas''' || Stand-in: De Ragan fights in its place || [[Hurricane Subversion (Infinity)]]
+|-
+| '''Infinity's boss 17''' || Stand-in: Dulk Fakis (second form) fights in its place || [[Max Attack Cross III (Infinity)]]
+|-
+| '''Infinity's boss 24''' || Stand-in: Onmagoug fights in its place || [[Ancient Invader (Infinity)]]
+|-
+| '''Infinity's boss 26''' || Stand-in: De Ragan fights in its place || [[Fiery Onslaught (Infinity)]], [[Forest of Illusion (Infinity)]], [[Phantom Fissure (Infinity)]]
+|-
+| '''Infinity's boss 32''' || Stand-in: De Ragan fights in its place || [[Galaxy's Demise (Infinity)]]
+|-
+| '''Infinity's boss 34''' || Stand-in: Onmagoug fights in its place || [[Festive Brawl (Infinity)]]
+|-
+| '''Magas Maggahna''' || Its own fight || [[Desert Goliath (Free)]], [[Desert Goliath (Infinity)]], [[Desert Goliath 2]], [[Desert Goliath 3]], [[Goliath in the Desert]], [[Stolen Weapon (Infinity)]]
+|-
+| '''Mother Brain''' || Its own fight || [[Electronic Brain (Free)]], [[Electronic Brain (Infinity)]], [[Electronic Brain 2]], [[Electronic Brain 3]], [[SEED Express (Infinity)]], [[SEED Express (Packs)]], [[SEED Express (Ultimate)]], [[SEED Express 2]], [[SEED Express 2 (Ultimate)]], [[SEED Express 3]], [[SEED Express 3 (Ultimate)]]
+|-
+| '''Olga Flow (final form)''' || Stand-in: Onmagoug fights in its place || [[Like in a Dream (Infinity)]]
+|-
+| '''Olga Spiritus''' || Stand-in: Onmagoug fights in its place || [[Forgotten Castle (Infinity)]]
+|-
+| '''Onmagoug''' || Its own fight || [[Demons Above]], [[Demons Above (Infinity)]], [[Flying Beast]], [[Flying Beast 2]], [[Flying Beast 3]], [[The Demons Above]], [[The Eastern Peril (Infinity)]]
+|-
+| '''Reol Badia''' || Stand-in: Magas Maggahna fights in its place || [[Multiped Threat (Infinity)]], [[Seabed Echoes (Infinity)]]
+|-
+| '''Volna Gravka''' || Stand-in: Adahna Degahna fights in its place || [[Machinery Mayhem (Infinity)]]
+|-
+| '''Zoal Goug''' || Its own fight || [[Moonlight Beast (Free)]], [[Moonlight Beast (Infinity)]], [[Moonlight Beast 2]], [[Moonlight Beast 3]], [[Price of Knowledge (Infinity)]]
+|}
+</div>
+
+== Creatures with a weapon or a shield ==
+How many of them wait in each mission. What they do is explained under [[Enemies and Bosses#Creatures with a weapon or a shield|Enemies and Bosses]].
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Marked creatures !! With a weapon !! With a shield !! Leaders
+|-
+| [[SEED Awakened (Free)]] || 99 || 60 || 92 || 5
+|-
+| [[SEED Awakened 2]] || 93 || 60 || 85 || 5
+|-
+| [[SEED Awakened 3]] || 92 || 57 || 80 || 7
+|-
+| [[Electronic Brain 2]] || 32 || 32 || 4 || 0
+|-
+| [[Moonlight Beast 3]] || 30 || 22 || 26 || 7
+|-
+| [[Moonlight Beast (Free)]] || 26 || 15 || 22 || 5
+|-
+| [[Electronic Brain (Free)]] || 25 || 25 || 2 || 0
+|-
+| [[Electronic Brain 3]] || 23 || 23 || 2 || 0
+|-
+| [[Flying Beast]] || 21 || 4 || 11 || 10
+|-
+| [[Flying Beast 2]] || 21 || 6 || 15 || 6
+|-
+| [[The Dark Satellite]] || 18 || 17 || 15 || 0
+|-
+| [[White Beast (Free)]] || 16 || 15 || 15 || 0
+|-
+| [[White Beast 2]] || 16 || 15 || 16 || 0
+|-
+| [[White Beast 3]] || 16 || 15 || 15 || 0
+|-
+| [[Moonlight Beast 2]] || 15 || 6 || 9 || 6
+|-
+| [[Flying Beast 3]] || 14 || 3 || 6 || 8
+|-
+| [[SEED Express 2]] || 14 || 13 || 13 || 1
+|-
+| [[SEED Express 2 (Ultimate)]] || 14 || 13 || 13 || 1
+|-
+| [[Rainbow Beast (Free)]] || 13 || 7 || 9 || 5
+|-
+| [[Rainbow Beast 3]] || 13 || 7 || 9 || 5
+|-
+| [[SEED Express (Packs)]] || 13 || 12 || 12 || 1
+|-
+| [[SEED Express (Ultimate)]] || 13 || 12 || 12 || 1
+|-
+| [[Snowcap Screamer]] || 13 || 10 || 6 || 0
+|-
+| [[Snowcap Screamer (Ultimate)]] || 13 || 10 || 6 || 0
+|-
+| [[Snowcap Screamer 3]] || 13 || 10 || 6 || 0
+|-
+| [[Snowcap Screamer 3 (Ultimate)]] || 13 || 10 || 6 || 0
+|-
+| [[Tunnel Infestation]] || 13 || 8 || 8 || 5
+|-
+| [[Annihilation]] || 12 || 12 || 12 || 0
+|-
+| [[Awoken Serpent (Free)]] || 12 || 4 || 9 || 1
+|-
+| [[Awoken Serpent 3]] || 12 || 4 || 9 || 1
+|-
+| [[Beach Bum Beast]] || 12 || 7 || 7 || 2
+|-
+| [[Beach Bum Beast (Ultimate)]] || 12 || 7 || 7 || 2
+|-
+| [[Rainbow Beast 2]] || 12 || 7 || 10 || 3
+|-
+| [[Snowcap Screamer 2]] || 12 || 10 || 5 || 0
+|-
+| [[Snowcap Screamer 2 (Ultimate)]] || 12 || 10 || 5 || 0
+|-
+| [[Awoken Serpent 2]] || 11 || 4 || 9 || 0
+|-
+| [[Desert Terror 2]] || 9 || 4 || 4 || 3
+|-
+| [[Plains Overlord 3]] || 9 || 9 || 9 || 1
+|-
+| [[Absolute Zero]] || 8 || 8 || 8 || 0
+|-
+| [[Absolute Zero (Packs)]] || 8 || 8 || 8 || 0
+|-
+| [[Absolute Zero (Ultimate)]] || 8 || 8 || 8 || 0
+|-
+| [[Beach Bum Beast 2]] || 8 || 4 || 4 || 2
+|-
+| [[Beach Bum Beast 2 (Ultimate)]] || 8 || 4 || 4 || 2
+|-
+| [[Dark Satellite (Free)]] || 8 || 7 || 7 || 1
+|-
+| [[Dark Satellite 2]] || 8 || 7 || 7 || 1
+|-
+| [[Dark Satellite 3]] || 8 || 7 || 7 || 1
+|-
+| [[SEED Express 3]] || 8 || 7 || 7 || 1
+|-
+| [[SEED Express 3 (Ultimate)]] || 8 || 7 || 7 || 1
+|-
+| [[Beach Bum Beast 3]] || 7 || 4 || 4 || 1
+|-
+| [[Beach Bum Beast 3 (Ultimate)]] || 7 || 4 || 4 || 1
+|-
+| [[Burning Plains]] || 7 || 7 || 7 || 0
+|-
+| [[Castle of Monsters]] || 7 || 3 || 7 || 0
+|-
+| [[Castle of Monsters (Ultimate)]] || 7 || 3 || 7 || 0
+|-
+| [[Castle of Monsters 2]] || 7 || 3 || 7 || 0
+|-
+| [[Castle of Monsters 2 (Ultimate)]] || 7 || 3 || 7 || 0
+|-
+| [[Citadel of Sand (Packs)]] || 7 || 7 || 3 || 3
+|-
+| [[Citadel of Sand 2]] || 7 || 7 || 3 || 3
+|-
+| [[Citadel of Sand 3]] || 7 || 7 || 3 || 3
+|-
+| [[Fight for Food 2]] || 7 || 7 || 7 || 0
+|-
+| [[Fight for Food 3]] || 7 || 7 || 7 || 0
+|-
+| [[Mad Creatures 2]] || 7 || 7 || 7 || 3
+|-
+| [[Mad Creatures Route 2 (Online)]] || 7 || 7 || 7 || 0
+|-
+| [[Plains Overlord (Network)]] || 7 || 7 || 7 || 1
+|-
+| [[Plains Overlord 2]] || 7 || 7 || 7 || 1
+|-
+| [[Creature Discomfort]] || 6 || 6 || 6 || 0
+|-
+| [[The Mad Beasts (PSU)]] || 6 || 6 || 6 || 0
+|-
+| [[Desert Terror 3]] || 5 || 2 || 2 || 1
+|-
+| [[Goliath in the Desert]] || 5 || 5 || 2 || 1
+|-
+| [[The pandemonium]] || 5 || 5 || 5 || 5
+|-
+| [[Mine Defense (Free)]] || 4 || 3 || 3 || 2
+|-
+| [[Mine Defense 3]] || 4 || 3 || 3 || 2
+|-
+| [[Scarred Planet (Free)]] || 4 || 0 || 0 || 4
+|-
+| [[Scarred Planet 3]] || 4 || 0 || 0 || 4
+|-
+| [[Defend Islands]] || 3 || 3 || 3 || 3
+|-
+| [[Distant Dream]] || 3 || 3 || 0 || 0
+|-
+| [[Distant Dream (Ultimate)]] || 3 || 3 || 0 || 0
+|-
+| [[Mine Defense 2]] || 3 || 3 || 3 || 1
+|-
+| [[Scarred Planet 2]] || 3 || 0 || 0 || 3
+|-
+| [[Scarred Planet Route 3 (Online)]] || 3 || 0 || 0 || 3
+|-
+| [[Ruler of the Plains]] || 2 || 2 || 2 || 2
+|-
+| [[Temple of Ice]] || 2 || 0 || 0 || 2
+|-
+| [[Temple of Ice (Packs)]] || 2 || 0 || 0 || 2
+|-
+| [[Temple of Ice (Ultimate)]] || 2 || 0 || 0 || 2
+|-
+| [[The Black Nest (Packs)]] || 2 || 1 || 1 || 1
+|-
+| [[The Black Nest (Ultimate)]] || 2 || 1 || 1 || 1
+|-
+| [[The Black Nest 3]] || 2 || 1 || 1 || 1
+|-
+| [[The Black Nest 3 (Ultimate)]] || 2 || 1 || 1 || 1
+|-
+| [[The Mad Beasts 2]] || 2 || 2 || 2 || 0
+|-
+| [[The Mad Beasts 3]] || 2 || 2 || 2 || 0
+|-
+| [[Hill of Spores]] || 1 || 0 || 0 || 1
+|-
+| [[Hill of Spores 2]] || 1 || 0 || 0 || 1
+|-
+| [[Hill of Spores 3]] || 1 || 0 || 0 || 1
+|-
+| [[Mizuraki Devastation (PSU)]] || 1 || 0 || 0 || 1
+|-
+| [[Scarred Planet Route 1 (Online)]] || 1 || 0 || 0 || 1
+|-
+| [[Sleeping Warrior S]] || 1 || 0 || 0 || 1
+|-
+| [[Sleeping Warriors (Free)]] || 1 || 0 || 0 || 1
+|-
+| [[Sleeping Warriors 2]] || 1 || 0 || 0 || 1
+|-
+| [[Sleeping Warriors 3]] || 1 || 0 || 0 || 1
+|-
+| [[The Black Nest 2]] || 1 || 1 || 1 || 0
+|-
+| [[The Black Nest 2 (Ultimate)]] || 1 || 1 || 1 || 0
+|}
+</div>
+
+What a level is worth, for every creature: [[Experience and Levels]].
+{{Navbox}}
+[[Category:Enemies]]

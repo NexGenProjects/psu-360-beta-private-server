@@ -1,0 +1,709 @@
+{{Nav}}
+{{Banner|1=A mission in Agata Islands. Creatures from level 19 to 185.|colour=neudaiz}}
+''A Kagajibari has entered Communion holy ground in the Agata Islands, making followers uneasy. It's said to be resistant to Technics. Use care!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Agata Islands<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 35<br>'''Boxes:''' 30<br>'''Keys:''' 1</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 19 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 185 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 12 || 1, 2 || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 1 || 2 || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Kamatoze.gif|120px|link=Enemies and Bosses#Kamatoze|alt=Kamatoze]] || '''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || 4 || 1 || [[Enemy Drops#Kamatoze|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 12 || 1 || [[Enemy Drops#Ollaka|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 6 || 2 || [[Enemy Drops#Sageeta|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 19 || 273 || 187 || 60 || 65 || 61 || 66
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 23 || 2,230 || 345 || 140 || 75 || 75 || 279
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 19 || 1,368 || 295 || 72 || 58 || 65 || 247
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 19 || 304 || 197 || 60 || 97 || 65 || 55
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 19 || 182 || 137 || 42 || 55 || 52 || 33
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 60 || 923 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 64 || 6,882 || 852 || 348 || 167 || 167 || 1,900
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 60 || 4,623 || 801 || 196 || 143 || 159 || 1,773
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 60 || 616 || 373 || 114 || 135 || 127 || 236
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 110 || 1,662 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 114 || 11,868 || 1,224 || 500 || 291 || 291 || 9,756
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 110 || 8,316 || 1,200 || 295 || 251 || 279 || 8,307
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 110 || 1,108 || 560 || 172 || 237 || 223 || 1,107
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 160 || 2,904 || 996 || 322 || 419 || 398 || 12,358
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 164 || 20,738 || 1,603 || 656 || 427 || 427 || 48,134
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 160 || 14,526 || 1,573 || 386 || 377 || 419 || 46,345
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 160 || 1,936 || 734 || 225 || 356 || 335 || 6,179
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 185 || 4,072 || 1,117 || 362 || 469 || 445 || 23,683
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 189 || 28,757 || 1,779 || 728 || 478 || 478 || 112,969
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 185 || 20,362 || 1,764 || 434 || 422 || 469 || 88,812
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 185 || 4,525 || 1,176 || 362 || 703 || 469 || 19,736
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 185 || 2,715 || 823 || 253 || 398 || 375 || 11,841
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+14 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 2 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 3 [[Enemies and Bosses#Ollaka|Ollaka]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] and 3 [[Enemies and Bosses#Ollaka|Ollaka]]
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 2 [[Enemies and Bosses#Kamatoze|Kamatoze]] and 4 [[Enemies and Bosses#Ollaka|Ollaka]]
+
+=== Block 2: Sector 2 ===
+16 boxes.
+
+# 5 [[Enemies and Bosses#Sageeta|Sageeta]]
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kagajibari|Kagajibari]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 9% ||  ||  ||  || 
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 6% ||  ||  || 
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Floader|Floader]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 2.4% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 56.55% || 44.12% || 32.43% || 32.02% || 30.36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.77%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.31% || 8.82% || 6.49% || 6.4% || 6.07%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.56% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.32% || 1.6% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.89%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% || 0.04% ||  || 0.04%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% || 0.02% ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.02% || 
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.03% ||  || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 0.06%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (216 to 13,262)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (216 to 13,262)''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (216 to 13,262)''' || [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Sageeta|Sageeta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (216 to 13,262)''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Rainbow Beast (Free)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]]
+* '''In the same area:''' [[The Eastern Peril (Infinity)]], [[Woodland Flames]], [[Woodland Raid (Infinity)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

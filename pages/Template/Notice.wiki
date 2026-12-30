@@ -1,0 +1,2 @@
+<includeonly><div class="psu-box psu-box-{{#switch:{{{1|info}}}|testing=unfinished|#default={{{1|info}}}}}"><span class="psu-box-label">{{#switch:{{{1|info}}}|unfinished=Not finished|testing=New, being tested|players=To be written by players|tip=Tip|#default=Good to know}}</span>{{{2|}}}</div></includeonly><noinclude>A notice box: <code><nowiki>{{Notice|tip|2=Your text}}</nowiki></code>. Kinds: <code>info</code>, <code>tip</code>, <code>unfinished</code>, <code>testing</code> (new, not proven in the game yet), <code>players</code>.
+[[Category:Wiki templates]]</noinclude>

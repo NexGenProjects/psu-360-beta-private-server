@@ -1,0 +1,15 @@
+<includeonly><div class="psu-facts">'''Mission:''' {{{mission|}}} ({{{rank|}}})<br>'''Party:''' {{{party|not given}}}<br>'''Types and levels:''' {{{types|not given}}}<br>'''Time:''' {{{time|not given}}}<br>'''By:''' {{{by|not given}}}<br>'''Version:''' {{{version|not given}}}<br>'''Route:''' {{{route|not written yet}}}<br>'''Tips:''' {{{tips|none yet}}}</div></includeonly><noinclude>One speed run. Copy this into [[Speed Runs]] and fill it in:
+<pre>
+{{Speedrun
+|mission=
+|rank=
+|party=
+|types=
+|time=
+|by=
+|version=
+|route=
+|tips=
+}}
+</pre>
+[[Category:Wiki templates]]</noinclude>

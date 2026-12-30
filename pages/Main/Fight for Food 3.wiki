@@ -1,0 +1,424 @@
+{{Nav}}
+{{Banner|1=A mission in Farming Plant. Creatures from level 1 to 75.|colour=colony}}
+''SEED have fallen on the farming plant, and damage is spreading. Secure the farms and protect the colony's food supply!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Farming Plant<br>'''Start:''' [[Mission Counters|Linear Line Platform]], or Transfer Terminal, GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Aurorey Viewing Plaza<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 78 to 85<br>'''Boxes:''' 31<br>'''Keys:''' 7<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 7</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 200 / 3 || 125 / 2 || 50 / 1
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 25 || 125% || 125% || 100% || 1,100 / 11 || 725 / 7 || 350 / 3
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 150% || 150% || 100% || 2,050 / 19 || 1,350 / 12 || 675 / 6
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 75 || 200% || 200% || 100% || 3,050 / 27 || 2,025 / 17 || 1,000 / 8
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-b">B</span> [[Find Items and Materials#Zepotite|Zepotite]] x10
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Kerseline|Kerseline]] x3
+* <span class="psu-rank psu-rank-s">S</span> Cati / Concentrate
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 22 to 46 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 14 to 42 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy Rappy.gif|120px|link=Enemies and Bosses#Rappy|alt=Rappy]] || '''[[Enemies and Bosses#Rappy|Rappy]]''' || 0 to 4 || 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Rappy|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 1 || 4 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 11 to 26 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 1 || 70 || 45 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 49 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 1 || 42 || 31 || 9 || 18 || 42 || 40
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1 || 350 || 67 || 16 || 16 || 18 || 34
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 1 || 70 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 25 || 332 || 185 || 60 || 72 || 64 || 40
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 25 || 285 || 172 || 53 || 72 || 168 || 340
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 25 || 2,375 || 370 || 91 || 64 || 72 || 292
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 50 || 726 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 50 || 622 || 314 || 96 || 125 || 291 || 1,270
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 50 || 5,190 || 673 || 165 || 111 || 125 || 1,092
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 75 || 2,000 || 650 || 200 || 283 || 189 || 588
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 75 || 1,400 || 487 || 160 || 170 || 151 || 352
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 75 || 1,200 || 455 || 140 || 170 || 396 || 2,940
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 75 || 10,000 || 975 || 240 || 151 || 170 || 2,528
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 75 || 2,000 || 650 || 200 || 283 || 189 || 588
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S. Blocks that belong together play the same version.
+
+=== Block 1 ===
+7 boxes, 4 keys.
+
+'''Version 1''' (33%)
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 6 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Pannon|Pannon]], then 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]], then 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Pannon|Pannon]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Versions 2 and 3''' (34%)
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 6 [[Enemies and Bosses#Sendillan|Sendillan]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 6 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Version 4''' (33%)
+# 6 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 6 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]], then 6 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 2 ===
+9 boxes, 1 key.
+
+'''Version 1''' (33%)
+# 2 [[Enemies and Bosses#Pannon|Pannon]] and 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Versions 2 and 3''' (34%)
+# 6 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Version 4''' (33%)
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 6 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 8 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 3 ===
+7 boxes, 2 keys.
+
+'''Version 1''' (33%)
+# 8 [[Enemies and Bosses#Pannon|Pannon]]
+# 7 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 2''' (33%)
+# 7 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 8 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Version 3''' (1%)
+# 10 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Rappy|Rappy]]
+
+'''Version 4''' (33%)
+# 8 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 7 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 4 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 20% || 24% || 28% || 32%
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || Boxes ||  || 10% || 10% || 10%
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  || 5.2% ||  || 
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || Boxes || 10% ||  ||  || 
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 7.2% ||  ||  || 
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 4% || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 4%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 2%
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 3.04% ||  || 
+|-
+| '''[[Sabers#Bastara|Bastara]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.04% ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.04% ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 2.4% || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.4% || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 2.4% || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 2%
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 2%
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 25% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Power|Mega / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  || 20% ||  || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  ||  || 15% || 
+|-
+| '''[[Find Shields and Units#Cati / Power|Cati / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  ||  ||  || 10%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 2.5% || 3% || 3.5% || 4%
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 1.3% || 1.3% || 1.3% || 1.3%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 1.12% || 1.2%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 0.88% || 0.99% ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Hardline|[B] Hardline]]''' || Boxes ||  || 1.25% || 2.5% || 4.25%
+|-
+| '''[[Find Boards and Room Goods#[B] Perpaline|[B] Perpaline]]''' || Boxes || 3.75% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Stellaline|[B] Stellaline]]''' || Boxes || 2.5% || 3.75% ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Teroline|[B] Teroline]]''' || Boxes ||  ||  || 3.75% || 
+|-
+| '''[[Find Boards and Room Goods#[B] Catiline|[B] Catiline]]''' || Boxes ||  ||  || 1.25% || 3%
+|-
+| '''[[Find Boards and Room Goods#[B] Gigaline|[B] Gigaline]]''' || Boxes ||  || 2.5% ||  || 
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#[B] Megaline|[B] Megaline]]''' || Boxes || 1.25% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpaline|[B] Orpaline]]''' || Boxes ||  ||  ||  || 0.25%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 62% || 56%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% || 2.4% || 1.2% || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 35% || 35% || 35% || 35%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 22% || 26%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.8% || 2.4% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 16% || 18%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.9% || 1.5% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 32% || 56% || 38% || 20%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 32% || 56% || 38% || 20%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 20% || 28% || 38% || 48%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || Boxes || 48% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 20% || 28% || 38% || 48%
+|-
+| '''[[Find Items and Materials#Par Wood|Par Wood]]''' || Boxes || 48% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes ||  || 16% || 24% || 32%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes ||  || 16% || 24% || 32%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 16% || 28% || 19% || 10%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.24% || 0.84% ||  || 
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || Boxes || 24% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 10% || 14% || 19% || 24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.32% || 1.12% ||  || 
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 20.8% || 20.8% || 20.8% || 20.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes ||  || 8% || 12% || 16%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.24% || 0.84% ||  || 
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 8.4% ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 8.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 1.5% || 7.5% || 3%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% || 6% ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.5% || 6% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 1.5% || 6%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.9% || 3.9% || 3.9% || 3.9%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.98% ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 0.99% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% || 1.98% ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 0.6% || 0.3% || 0.3%
+|-
+| '''Meseta (24 to 31,984)''' || [[Enemies and Bosses#Rappy|Rappy]] || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (24 to 31,984)''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (24 to 31,984)''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (24 to 31,984)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Fight for Food (Infinity)]], [[Fight for Food (Network)]], [[Fight for Food 2]]
+* '''In the same area:''' [[Annihilation]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

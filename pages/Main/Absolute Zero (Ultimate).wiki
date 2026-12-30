@@ -1,0 +1,287 @@
+{{Nav}}
+{{Banner|1=A mission in West Kugu Desert. Creatures from level 75 to 175.|colour=moatoob}}
+''A new SEED attack has been confirmed in the West Kugu Desert. A large number of native creatures are being ice-contaminated.''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' West Kugu Desert<br>'''Start:''' [[Mission Counters|Mission Packs 4 and 5]], or W. Kugu Ajis Kugu<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 150<br>'''Boxes:''' 30<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 8</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 60 || 75 || 100% || 100% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 60 || 120 || 125% || 125% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 150 || 150% || 150% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 175 || 200% || 200% || 100% || 9,000 / 100 || 5,000 / 70 || 3,000 / 50
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> [[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]] and [[Find Boards and Room Goods#Vanda|Vanda]]
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 11 || 1 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 14 || 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 51 || 1, 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 74 || 1, 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 70 || 3,808 || 927 || 266 || 179 || 268 || 2,076
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 70 || 3,808 || 927 || 247 || 161 || 179 || 2,335
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 65 || 620 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 65 || 886 || 575 || 176 || 253 || 169 || 455
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 115 || 6,310 || 1,230 || 352 || 294 || 441 || 9,544
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 115 || 6,310 || 1,230 || 327 || 264 || 294 || 10,737
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 110 || 1,077 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 110 || 1,540 || 800 || 246 || 418 || 279 || 1,846
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 145 || 8,964 || 1,456 || 417 || 389 || 583 || 29,160
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 145 || 8,964 || 1,456 || 387 || 350 || 389 || 32,805
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 140 || 1,525 || 708 || 232 || 337 || 300 || 3,820
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 140 || 2,181 || 945 || 290 || 562 || 375 || 6,367
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 170 || 13,552 || 1,651 || 473 || 439 || 658 || 50,640
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 170 || 13,552 || 1,651 || 439 || 395 || 439 || 56,970
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+13 boxes.
+
+# 5 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 5 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 5 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 8 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 7 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 8 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+# 9 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+
+=== Block 2 ===
+17 boxes.
+
+# 5 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 9 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 5 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 5 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 3 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 8 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 4% ||  ||  || 
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 4% || 4% || 4%
+|-
+| '''[[Grenade Launchers#Gur Missal|Gur Missal]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 4% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2% || 2.4% || 2.4% || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Rabol Cati|Rabol Cati]]''' || [[Enemies and Bosses#Naval|Naval]] || 2% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 1.22% || 1.22% || 1.22% || 1.22%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.12% || 1.12% || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10.4% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 3% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 7.2% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 48% || 56% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes || 32% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 20% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 16.32% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Ortaresin|Ortaresin]]''' || Boxes || 9.6% || 11.2% || 11.2% || 11.2%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Ortapolymer|Ortapolymer]]''' || Boxes || 6.4% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 6% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Ortacarbon|Ortacarbon]]''' || Boxes || 4% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.24% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.24% || 2.24% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 2.86% || 2.86% || 2.86% || 2.86%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (880 to 6,444)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (880 to 6,444)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30%
+|-
+| '''Meseta (880 to 6,444)''' || [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Absolute Zero]], [[Absolute Zero (Packs)]]
+* '''In the same area:''' [[Citadel of Sand (Infinity)]], [[Citadel of Sand (Packs)]], [[Citadel of Sand 2]], [[Citadel of Sand 3]], [[Desert Terror (Free)]], [[Desert Terror (Infinity)]], [[Desert Terror 2]], [[Desert Terror 3]], [[Stolen Weapon (Infinity)]], [[Terror in the Desert]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

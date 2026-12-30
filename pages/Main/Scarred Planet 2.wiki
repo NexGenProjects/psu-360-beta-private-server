@@ -1,0 +1,399 @@
+{{Nav}}
+{{Banner|1=A mission in Old Rozenom City. Creatures from level 60 to 120.|colour=parum}}
+''Rozenom City has been reduced to rubble by the G. Colony impact, and its former residents are defenseless against the violent native creatures.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Old Rozenom City<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 79 to 126<br>'''Boxes:''' 41<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 60 || 100% || 100% || 100% || 9,050 / 81 || 6,025 / 54 || 3,000 / 27
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 120 || 125% || 125% || 100% || 17,550 / 151 || 11,700 / 100 || 5,850 / 50
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Junaline|Junaline]] x3
+* <span class="psu-rank psu-rank-b">B</span> Terseline x2
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bal Soza.gif|120px|link=Enemies and Bosses#Bal Soza|alt=Bal Soza]] || '''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 13 || 1, 2, 3 ||  || [[Enemy Drops#Bal Soza|What it drops]]
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 0 to 31 || 1, 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Go Badira.gif|120px|link=Enemies and Bosses#Go Bajilla|alt=Go Bajilla]] || '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 27 to 76 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Go Bajilla|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 0 to 25 || 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Grass Assassin.gif|120px|link=Enemies and Bosses#Grass Assassin|alt=Grass Assassin]] || '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 6 || 3 ||  || [[Enemy Drops#Grass Assassin|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 0 to 13 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Rappy.gif|120px|link=Enemies and Bosses#Rappy|alt=Rappy]] || '''[[Enemies and Bosses#Rappy|Rappy]]''' || 0 to 3 || 3 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Rappy|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 0 to 31 || 1, 2 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 60 || 1,890 || 427 || 164 || 190 || 143 || 788
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 60 || 822 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 60 || 575 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 60 || 822 || 480 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 60 || 2,466 || 801 || 196 || 190 || 127 || 1,773
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 60 || 2,055 || 801 || 196 || 127 || 143 || 1,694
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 60 || 493 || 373 || 114 || 143 || 333 || 1,970
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 60 || 822 || 534 || 164 || 238 || 159 || 394
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 120 || 3,720 || 672 || 258 || 373 || 279 || 6,106
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 120 || 1,617 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 120 || 1,131 || 630 || 206 || 279 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 120 || 1,617 || 756 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 120 || 4,852 || 1,261 || 309 || 373 || 248 || 13,738
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 120 || 4,043 || 1,261 || 309 || 248 || 279 || 13,127
+|-
+| [[Enemies and Bosses#Rappy|Rappy]] || 120 || 970 || 588 || 180 || 279 || 653 || 15,265
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 120 || 1,617 || 841 || 258 || 466 || 311 || 3,053
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank B. Blocks that belong together play the same version.
+
+=== Block 1 ===
+13 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 3 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 6 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 2''' (33%)
+# 5 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 3 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 6 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 4''' (33%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 5 [[Enemies and Bosses#Volfu|Volfu]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 3 [[Enemies and Bosses#Volfu|Volfu]]
+# 6 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+
+=== Block 2 ===
+11 boxes.
+
+'''Versions 1 and 3''' (34%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span> and 5 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 10 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>, then 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 5 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 10 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>, then 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]]
+
+'''Version 4''' (33%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 6 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 10 [[Enemies and Bosses#Golmoro|Golmoro]], then 1 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+
+=== Block 3 ===
+17 boxes.
+
+'''Version 1''' (33%)
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 8 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 2 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 10 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 2''' (33%)
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 8 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 10 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+'''Version 3''' (1%)
+# 3 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+# 3 [[Enemies and Bosses#Rappy|Rappy]]
+
+'''Version 4''' (33%)
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 2 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 1 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 8 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]] and 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 10 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 3 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 28% || 36%
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 4% || 
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 2.8%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 2.4%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 2.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 2.4%
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Distova|Distova]] || 2.4% || 
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Distova|Distova]] ||  || 2.4%
+|-
+| '''Pegi''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.4% || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 2.4% || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 2.4% || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 15% || 
+|-
+| '''[[Find Shields and Units#Vijerina / Power|Vijerina / Power]]''' || [[Enemies and Bosses#Rappy|Rappy]] ||  || 5%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Rappy|Rappy]] || 3.5% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Lab Set|Lab Set]]''' || Boxes || 3.05% || 2.25%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 5.6%
+|-
+| '''[[Find Boards and Room Goods#[B] Hardline|[B] Hardline]]''' || Boxes || 2.5% || 3.75%
+|-
+| '''[[Find Boards and Room Goods#[B] Teroline|[B] Teroline]]''' || Boxes || 3.75% || 
+|-
+| '''[[Find Boards and Room Goods#[B] Catiline|[B] Catiline]]''' || Boxes || 1.25% || 2.5%
+|-
+| '''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 
+|-
+| '''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 1.6%
+|-
+| '''[[Find Boards and Room Goods#[B] Orpaline|[B] Orpaline]]''' || Boxes ||  || 1.25%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 62% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 1.2% || 
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 22% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 3%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 16% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 6% || 10%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 38% || 56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Volfu|Volfu]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 1.2% || 1.56%
+|-
+| '''[[Find Items and Materials#Nanoresin|Nanoresin]]''' || Boxes || 38% || 56%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 38% || 56%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 48.8% || 36%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes || 24% || 40%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Volfu|Volfu]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Nanopolymer|Nanopolymer]]''' || Boxes || 24% || 40%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes || 24% || 40%
+|-
+| '''[[Find Items and Materials#Nanocarbon|Nanocarbon]]''' || Boxes || 38% || 4%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 38% || 4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 38% || 4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Volfu|Volfu]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 1.6% || 2.08%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 9.15% || 6.75%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 6%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.24% || 2.56%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.24% || 2.56%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.24% || 0.96%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.68% || 0.72%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.68% || 0.72%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 1.2% || 1.56%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.12% || 1.28%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3%
+|-
+| '''Meseta (364 to 49,975)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52%
+|-
+| '''Meseta (364 to 49,975)''' || [[Enemies and Bosses#Rappy|Rappy]] || 50% || 50%
+|-
+| '''Meseta (364 to 49,975)''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26%
+|-
+| '''Meseta (364 to 49,975)''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Scarred Planet (Free)]], [[Scarred Planet (Infinity)]], [[Scarred Planet (Online)]], [[Scarred Planet 3]]
+* '''In the same area:''' [[Scarred Planet Route 1 (Online)]], [[Scarred Planet Route 3 (Online)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

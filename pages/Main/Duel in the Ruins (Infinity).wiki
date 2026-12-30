@@ -1,0 +1,762 @@
+{{Nav}}
+{{Banner|1=A mission in Denes RELICS Site. Creatures from level 22 to 200.|colour=parum}}
+''Research teams are being hampered by the De Ragnus living in the Denes RELICS site. Wait until night and enter via a shortcut along the lakeside to defeat it!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Denes RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 51<br>'''Boxes:''' 28<br>'''Keys:''' 3<br>'''Boss:''' [[Enemies and Bosses#De Ragnus|De Ragnus]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Galvapas.gif|120px|link=Enemies and Bosses#Galvapas|alt=Galvapas]] || '''[[Enemies and Bosses#Galvapas|Galvapas]]''' || 2 || 2 ||  || [[Enemy Drops#Galvapas|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 14 || 1 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Polavohra.gif|120px|link=Enemies and Bosses#Polavohra|alt=Polavohra]] || '''[[Enemies and Bosses#Polavohra|Polavohra]]''' || 3 || 1 ||  || [[Enemy Drops#Polavohra|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 20 || 1, 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 12 || 2 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Galvapas|Galvapas]] || 22 || 850 || 287 || 68 || 73 || 73 || 275
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 22 || 340 || 198 || 68 || 109 || 73 || 64
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 22 || 1,190 || 265 || 54 || 73 || 58 || 256
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 22 || 238 || 165 || 54 || 65 || 58 || 38
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 22 || 340 || 221 || 68 || 109 || 73 || 64
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 27 || 6,658 || 223 || 72 || 348 || 246 || 1,520
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Galvapas|Galvapas]] || 65 || 2,768 || 747 || 176 || 169 || 169 || 1,956
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 65 || 1,107 || 517 || 176 || 253 || 169 || 455
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 65 || 3,876 || 690 || 140 || 169 || 135 || 1,820
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 455
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 70 || 19,515 || 525 || 171 || 733 || 519 || 9,861
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Galvapas|Galvapas]] || 115 || 4,732 || 1,066 || 252 || 294 || 294 || 10,259
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 115 || 1,893 || 738 || 252 || 441 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 115 || 6,625 || 984 || 201 || 294 || 235 || 9,544
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 120 || 31,831 || 714 || 232 || 1,275 || 901 || 58,007
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Galvapas|Galvapas]] || 165 || 8,270 || 1,397 || 330 || 429 || 429 || 49,127
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 165 || 3,308 || 967 || 330 || 643 || 429 || 11,425
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 165 || 11,578 || 1,290 || 264 || 429 || 343 || 45,700
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 170 || 55,562 || 935 || 304 || 1,799 || 1,273 || 240,540
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Galvapas|Galvapas]] || 200 || 11,662 || 1,575 || 372 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 200 || 4,665 || 1,090 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Polavohra|Polavohra]] || 200 || 16,327 || 1,454 || 297 || 511 || 408 || 250,192
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 200 || 76,505 || 1,030 || 334 || 2,095 || 1,481 || 1,188,412
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+17 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]]
+# 4 [[Enemies and Bosses#Polty|Polty]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Polavohra|Polavohra]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+=== Block 2: Sector 2 ===
+11 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Galvapas|Galvapas]]
+# 3 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Volfu|Volfu]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Galvapas|Galvapas]] and 2 [[Enemies and Bosses#Volfu|Volfu]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 9% ||  ||  ||  || 
+|-
+| '''[[Daggers#Stina-zashi|Stina-zashi]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] || 9% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Slicers#Sanzu-hiken|Sanzu-hiken]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Daggers#Asami-zashi|Asami-zashi]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] || 0.24% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] || 0.32% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Galvapas|Galvapas]] || 0.24% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Polavohra|Polavohra]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.03% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Polavohra|Polavohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Galvapas|Galvapas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (162 to 8,569)''' || [[Enemies and Bosses#Galvapas|Galvapas]] || 52% || 36% || 36% || 36% || 36%
+|-
+| '''Meseta (162 to 8,569)''' || [[Enemies and Bosses#Polavohra|Polavohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (162 to 8,569)''' || [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (162 to 8,569)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|-
+| '''Meseta (162 to 8,569)''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Hurricane Subversion (Infinity)]], [[The Dual Sentinel (Infinity)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

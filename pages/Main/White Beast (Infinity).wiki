@@ -1,0 +1,752 @@
+{{Nav}}
+{{Banner|1=A mission in Upper Pavilion of Air. Creatures from level 16 to 200.|colour=neudaiz}}
+''An Alterazgohg that was being held in the research lab of the Pavilion of Air on Mt. Ohtoku has escaped into the temple. Destroy it before it hurts someone!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Upper Pavilion of Air<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 60<br>'''Boxes:''' 17<br>'''Keys:''' 1<br>'''Boss:''' Alterazgohg (played by [[Enemies and Bosses#De Ragnus|De Ragnus]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 16 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 27 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Kohmazri.gif|120px|link=Enemies and Bosses#Komazli|alt=Komazli]] || '''[[Enemies and Bosses#Komazli|Komazli]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 8 || 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Komazli|What it drops]]
+|-
+| [[File:Enemy Murnuha.gif|120px|link=Enemies and Bosses#Murnuha|alt=Murnuha]] || '''[[Enemies and Bosses#Murnuha|Murnuha]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 ||  || [[Enemy Drops#Murnuha|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 17 || 1 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Ubakurada.gif|120px|link=Enemies and Bosses#Ubakrada|alt=Ubakrada]] || '''[[Enemies and Bosses#Ubakrada|Ubakrada]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Ubakrada|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 16 || 239 || 163 || 52 || 58 || 55 || 43
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 16 || 532 || 154 || 46 || 58 || 46 || 72
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 16 || 255 || 137 || 52 || 87 || 58 || 43
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 16 || 159 || 120 || 36 || 49 || 46 || 21
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 16 || 798 || 206 || 41 || 58 || 58 || 144
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 21 || 4,165 || 404 || 102 || 287 || 119 || 1,417
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 55 || 852 || 467 || 150 || 149 || 141 || 404
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 55 || 1,895 || 442 || 135 || 149 || 119 || 674
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 55 || 910 || 393 || 150 || 223 || 149 || 404
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 55 || 567 || 344 || 105 || 126 || 119 || 202
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 55 || 2,842 || 590 || 120 || 149 || 149 || 1,348
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 60 || 13,048 || 1,014 || 262 || 651 || 270 || 8,865
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 105 || 1,621 || 741 || 240 || 264 || 250 || 1,702
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 105 || 3,606 || 702 || 216 || 264 || 211 || 2,838
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 105 || 1,732 || 624 || 240 || 396 || 264 || 1,702
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 105 || 1,081 || 546 || 168 || 224 || 211 || 851
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 105 || 5,409 || 937 || 192 || 264 || 264 || 5,676
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 110 || 23,469 || 1,520 || 393 || 1,143 || 474 || 41,535
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 155 || 2,832 || 971 || 314 || 409 || 388 || 11,097
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 155 || 6,296 || 920 || 282 || 409 || 327 || 18,496
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 155 || 3,026 || 818 || 314 || 613 || 409 || 11,097
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 155 || 1,888 || 716 || 219 || 347 || 327 || 5,548
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 155 || 9,444 || 1,227 || 251 || 409 || 409 || 36,992
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 160 || 40,994 || 1,993 || 515 || 1,717 || 712 || 231,727
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 200 || 9,330 || 1,090 || 334 || 511 || 408 || 125,096
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 200 || 4,485 || 969 || 372 || 766 || 511 || 75,057
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 200 || 2,797 || 848 || 260 || 434 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Ubakrada|Ubakrada]] || 200 || 13,995 || 1,454 || 297 || 511 || 511 || 250,192
+|-
+| '''[[Enemies and Bosses#De Ragnus|De Ragnus]]''' (boss) || 200 || 59,245 || 2,302 || 595 || 2,095 || 868 || 1,407,330
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+11 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span> and 1 [[Enemies and Bosses#Murnuha|Murnuha]]
+# 1 [[Enemies and Bosses#Murnuha|Murnuha]] and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 4 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+# 2 [[Enemies and Bosses#Murnuha|Murnuha]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 2: Sector 2 ===
+6 boxes.
+
+# 1 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Komazli|Komazli]] <span class="psu-el psu-el-light">Light</span> and 4 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span>
+# 3 [[Enemies and Bosses#Gohmon|Gohmon]] <span class="psu-el psu-el-light">Light</span> and 2 [[Enemies and Bosses#Ubakrada|Ubakrada]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Mizurakihoh|Mizurakihoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Swords#Claymaud|Claymaud]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 6% ||  ||  ||  || 
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rods#Slyrod|Slyrod]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Okanoh|[B] Okanoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Matohonoh|[B] Matohonoh]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Haktsurahoh|[B] Haktsurahoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.96% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.28% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.96% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% || 0.03% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Ubakrada|Ubakrada]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (189 to 5,289)''' || [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Ubakrada|Ubakrada]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (189 to 5,289)''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[White Beast (Free)]], [[White Beast 2]], [[White Beast 3]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

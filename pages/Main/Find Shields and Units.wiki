@@ -1,0 +1,109 @@
+{{Nav}}
+{{Banner|1=Line shields and units that drop. Each row shows up to three missions with the best chance, for boxes and for creatures.|colour=hot}}
+
+The letters are the ranks with that chance. How to read the numbers: [[Drops#How drops work|How drops work]].
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Item !! Kind !! Best boxes !! Best creatures
+|-
+| <span id="Baji-senba"></span>'''Baji-senba''' || Line shield ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], A/S/S2) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], A/S/S2) 9.6%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], S2) 7.2%
+|-
+| <span id="Cati-senba"></span>'''Cati-senba''' || Line shield ||  || [[Demons Above (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], A) 3.5%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], A) 3.5%<br>[[Defend Islands]] ([[Enemies and Bosses#Ageeta|Ageeta]], S) 2%
+|-
+| <span id="Catiline"></span>'''Catiline''' || Line shield ||  || [[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], A) 3.5%<br>[[Undersea Ruins (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], A) 3.5%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Badira|Badira]], A) 2%
+|-
+| <span id="Gi-senba"></span>'''Gi-senba''' || Line shield ||  || [[Demons Above (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], B) 4.56%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], B) 4.56%<br>[[Defend Islands]] ([[Enemies and Bosses#Ageeta|Ageeta]], C/B) 3.04%
+|-
+| <span id="Gigaline"></span>'''Gigaline''' || Line shield ||  || [[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], B) 4.56%<br>[[Undersea Ruins (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], B) 4.56%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Badira|Badira]], B) 3.04%
+|-
+| <span id="Har-senba"></span>'''Har-senba''' || Line shield ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], B) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], B) 9.6%<br>[[Fiery Fugue (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], B) 3.6%
+|-
+| <span id="Hardline"></span>'''Hardline''' || Line shield ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], B) 3.6%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], B) 3.6%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], B) 3.6%
+|-
+| <span id="Rabol_Cati"></span>'''Rabol Cati''' || Line shield ||  || [[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], A) 3.5%<br>[[Absolute Zero]] ([[Enemies and Bosses#Naval|Naval]], B/A) 2%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Naval|Naval]], A) 2%
+|-
+| <span id="Rabol_Giga"></span>'''Rabol Giga''' || Line shield ||  || [[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], B) 4.56%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], C) 3.8%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Naval|Naval]], B) 3.04%
+|-
+| <span id="Rabol_Hard"></span>'''Rabol Hard''' || Line shield ||  || [[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], B) 3.6%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], B) 3.6%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], B) 3.6%
+|-
+| <span id="Rabol_Lebfa"></span>'''Rabol Lebfa''' || Line shield ||  || [[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], S2) 7.2%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], S2) 7.2%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], S2) 7.2%
+|-
+| <span id="Rabol_Stella"></span>'''Rabol Stella''' || Line shield ||  || [[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], C) 4.5%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], C) 4.5%<br>[[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Naval|Naval]], C) 4.5%
+|-
+| <span id="Serafi-senba"></span>'''Serafi-senba''' || Line shield ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], A/S/S2) 16%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 12%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 12%
+|-
+| <span id="Shinowa_Line"></span>'''Shinowa Line''' || Line shield ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], S2) 16.8%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], S2) 16.8%<br>[[Sacred Stream (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], S2) 16.8%
+|-
+| <span id="Sta-senba"></span>'''Sta-senba''' || Line shield ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], C) 14.4%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], C) 14.4%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Ageeta|Ageeta]], C) 4.5%
+|-
+| <span id="Stellaline"></span>'''Stellaline''' || Line shield ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], C) 4.5%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], C) 4.5%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], C) 4.5%
+|-
+| <span id="Storm_Line"></span>'''Storm Line''' || Line shield ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], S2) 7.2%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], S2) 7.2%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Badira|Badira]], S2) 7.2%
+|-
+| <span id="Aura_Field"></span>'''Aura Field''' || Unit || [[Snowcap Screamer]] (C/B/A/S/S2) 5%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 5%<br>[[Snowcap Screamer 2]] (C/B/A/S/S2) 5% || 
+|-
+| <span id="Black_Heart"></span>'''Black Heart''' || Unit ||  || [[Dark Satellite (Free)]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 24%<br>[[Dark Satellite 2]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 24%<br>[[Dark Satellite 3]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 24%
+|-
+| <span id="Cati_/_Bullet_PP_Save"></span>'''Cati / Bullet PP Save''' || Unit ||  || [[Beach Bum Beast]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 4.5%<br>[[Beach Bum Beast (Ultimate)]] ([[Enemies and Bosses#Jaggo|Jaggo]], B/A/S/S2) 4.5%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 4.5%
+|-
+| <span id="Cati_/_Hit"></span>'''Cati / Hit''' || Unit ||  || [[Awoken Serpent (Free)]] ([[Enemies and Bosses#Jaggo|Jaggo]], S) 10%<br>[[Awoken Serpent 2]] ([[Enemies and Bosses#Jaggo|Jaggo]], S) 10%<br>[[Awoken Serpent 3]] ([[Enemies and Bosses#Jaggo|Jaggo]], S) 10%
+|-
+| <span id="Cati_/_Power"></span>'''Cati / Power''' || Unit ||  || [[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], A) 17.5%<br>[[Fight for Food (Network)]] ([[Enemies and Bosses#Rappy|Rappy]], S) 10%<br>[[Fight for Food 2]] ([[Enemies and Bosses#Rappy|Rappy]], S) 10%
+|-
+| <span id="Cati_/_Skill_PP_Save"></span>'''Cati / Skill PP Save''' || Unit ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 8.9%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 8.9%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 8.9%
+|-
+| <span id="Confuse_/_Resist"></span>'''Confuse / Resist''' || Unit || [[Castle of Monsters]] (C/B/A/S/S2) 5%<br>[[Castle of Monsters (Ultimate)]] (C/B/A/S/S2) 5%<br>[[Castle of Monsters 2]] (C/B/A/S/S2) 5% || 
+|-
+| <span id="Dark_Wing"></span>'''Dark Wing''' || Unit ||  || [[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Delnadian|Delnadian]], S2) 28.64%<br>[[Castle of Monsters]] ([[Enemies and Bosses#Delnadian|Delnadian]], C/B) 14%<br>[[Castle of Monsters 2]] ([[Enemies and Bosses#Delnadian|Delnadian]], C/B) 14%
+|-
+| <span id="Electro_Heart"></span>'''Electro Heart''' || Unit || [[Electronic Brain (Free)]] (C/B) 5%<br>[[Electronic Brain 2]] (C/B) 5%<br>[[Electronic Brain 3]] (C/B) 5% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], S2) 67.2%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], S2) 67.2%<br>[[Military Subway (Infinity)]] ([[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], S2) 67.2%
+|-
+| <span id="Freeze_/_Resist"></span>'''Freeze / Resist''' || Unit || [[Duel with Ethan Waber]] (C/B/A/S/S2) 5%<br>[[Snowcap Screamer]] (C/B/A/S/S2) 5%<br>[[Snowcap Screamer (Ultimate)]] (C/B/A/S/S2) 5% || 
+|-
+| <span id="Hard_/_Hit_Charge"></span>'''Hard / Hit Charge''' || Unit ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], B) 76.6%<br>[[The Holy Ground (Free)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], B) 32%<br>[[The Holy Ground 2]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], B) 32%
+|-
+| <span id="Hard_/_Night"></span>'''Hard / Night''' || Unit ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], B) 22.5%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], B) 22.5%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], B) 22.5%
+|-
+| <span id="Hard_/_Power_Charge"></span>'''Hard / Power Charge''' || Unit ||  || [[Two-Headed Sentinel]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B) 32%
+|-
+| <span id="Lumirus_/_Hit_Charge"></span>'''Lumirus / Hit Charge''' || Unit ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], A/S/S2) 76.6%<br>[[The Holy Ground (Free)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], S) 32%<br>[[The Holy Ground 2]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], S) 32%
+|-
+| <span id="Mega_/_Knight"></span>'''Mega / Knight''' || Unit ||  || [[The Black Nest (Packs)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C) 32%<br>[[The Black Nest 2]] ([[Enemies and Bosses#Orgdus|Orgdus]], C) 32%<br>[[The Black Nest 3]] ([[Enemies and Bosses#Orgdus|Orgdus]], C) 32%
+|-
+| <span id="Mega_/_Power"></span>'''Mega / Power''' || Unit ||  || [[The Black Nest (Packs)]] ([[Enemies and Bosses#Orgdus|Orgdus]], B) 32%<br>[[The Black Nest 2]] ([[Enemies and Bosses#Orgdus|Orgdus]], B) 32%<br>[[The Black Nest 3]] ([[Enemies and Bosses#Orgdus|Orgdus]], B) 32%
+|-
+| <span id="Orpa_/_Hit_Charge"></span>'''Orpa / Hit Charge''' || Unit ||  || [[The Holy Ground (Free)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], A) 32%<br>[[The Holy Ground 2]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], A) 32%<br>[[The Holy Ground 3]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], A) 32%
+|-
+| <span id="Orpa_/_Power_Charge"></span>'''Orpa / Power Charge''' || Unit ||  || [[The Black Nest (Packs)]] ([[Enemies and Bosses#Orgdus|Orgdus]], A/S/S2) 32%<br>[[The Black Nest (Ultimate)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B/A/S) 32%<br>[[The Black Nest 2]] ([[Enemies and Bosses#Orgdus|Orgdus]], A/S/S2) 32%
+|-
+| <span id="Orpa_/_TECH_PP_Save"></span>'''Orpa / TECH PP Save''' || Unit ||  || [[Dark Satellite (Free)]] ([[Enemies and Bosses#Darbelan|Darbelan]], A/S) 40%<br>[[Dark Satellite 2]] ([[Enemies and Bosses#Darbelan|Darbelan]], A/S) 40%<br>[[Dark Satellite 3]] ([[Enemies and Bosses#Darbelan|Darbelan]], A/S) 40%
+|-
+| <span id="Perpa_/_Hit"></span>'''Perpa / Hit''' || Unit ||  || [[Awoken Serpent (Free)]] ([[Enemies and Bosses#Jaggo|Jaggo]], C) 25%<br>[[Awoken Serpent 2]] ([[Enemies and Bosses#Jaggo|Jaggo]], C) 25%<br>[[Awoken Serpent 3]] ([[Enemies and Bosses#Jaggo|Jaggo]], C) 25%
+|-
+| <span id="Perpa_/_Power"></span>'''Perpa / Power''' || Unit ||  || [[Plains Overlord]] ([[Enemies and Bosses#Rappy|Rappy]], C/B/A/S/S2) 50%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], C) 31.25%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], C) 31.25%
+|-
+| <span id="Rappy_Mode"></span>'''Rappy Mode''' || Unit ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], B) 8.96%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 4.8%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], S2) 4.8%
+|-
+| <span id="Secrit_Cross"></span>'''Secrit Cross''' || Unit || [[Castle of Monsters]] (A/S/S2) 5%<br>[[Castle of Monsters (Ultimate)]] (C/B/A/S/S2) 5%<br>[[Castle of Monsters 2]] (A/S/S2) 5% || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], C) 38.57%<br>[[The Black Nest (Packs)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B/A/S/S2) 2.4%<br>[[The Black Nest (Ultimate)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B/A/S) 2.4%
+|-
+| <span id="Stun_/_Resist"></span>'''Stun / Resist''' || Unit || [[Duel with Ethan Waber]] (C/B/A/S/S2) 5%<br>[[Electronic Brain (Free)]] (C/B) 5%<br>[[Electronic Brain 2]] (C/B) 5% || 
+|-
+| <span id="Te_/_TECH_PP_Save"></span>'''Te / TECH PP Save''' || Unit ||  || [[Dark Satellite (Free)]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B) 40%<br>[[Dark Satellite 2]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B) 40%<br>[[Dark Satellite 3]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B) 40%
+|-
+| <span id="Tero_/_All_Save"></span>'''Tero / All Save''' || Unit ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], C) 51.43%<br>[[The Black Nest (Packs)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B/A/S/S2) 3.2%<br>[[The Black Nest (Ultimate)]] ([[Enemies and Bosses#Orgdus|Orgdus]], C/B/A/S) 3.2%
+|-
+| <span id="Tero_/_Hit"></span>'''Tero / Hit''' || Unit ||  || [[The Holy Ground (Free)]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], C) 32%<br>[[The Holy Ground 2]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], C) 32%<br>[[The Holy Ground 3]] ([[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], C) 32%
+|-
+| <span id="Tero_/_Rainbow"></span>'''Tero / Rainbow''' || Unit ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 11.2%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 11.2%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], C/B) 11.2%
+|-
+| <span id="Vijerina_/_Hit"></span>'''Vijerina / Hit''' || Unit ||  || [[Beach Bum Beast]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 5%<br>[[Beach Bum Beast (Ultimate)]] ([[Enemies and Bosses#Jaggo|Jaggo]], B/A/S/S2) 5%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 5%
+|-
+| <span id="Vijerina_/_Power"></span>'''Vijerina / Power''' || Unit ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 9.89%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 9.89%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 9.89%
+|-
+| <span id="Whitill_Wing"></span>'''Whitill Wing''' || Unit ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Jigo Booma|Jigo Booma]], C) 28%
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

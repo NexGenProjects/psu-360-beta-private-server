@@ -1,0 +1,890 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Metro Linear. Creatures from level 10 to 180.|colour=colony}}
+''VR simulation of an abandoned subway station. Make your way through the Metro Linear, where synths and casts infected by the SEED virus run rampant!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Metro Linear<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 5<br>'''Creatures in one run:''' 160<br>'''Boxes:''' 47<br>'''Keys:''' 10</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 180 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy AMF Heavy Armed.gif|120px|link=Enemies and Bosses#AMF Heavy Armed|alt=AMF Heavy Armed]] || '''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || 7 || 1 || [[Enemy Drops#AMF Heavy Armed|What it drops]]
+|-
+| [[File:Enemy Flabbit B1.gif|120px|link=Enemies and Bosses#Flabbit B1|alt=Flabbit B1]] || '''[[Enemies and Bosses#Flabbit B1|Flabbit B1]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 17 || 3, 4 || [[Enemy Drops#Flabbit B1|What it drops]]
+|-
+| [[File:Enemy GSM05 Seeker.gif|120px|link=Enemies and Bosses#GSM05 Seeker|alt=GSM05 Seeker]] || '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || 32 || 2, 3, 4 || [[Enemy Drops#GSM05 Seeker|What it drops]]
+|-
+| [[File:Enemy SEED-Argine.gif|120px|link=Enemies and Bosses#SEED-Argine|alt=SEED-Argine]] || '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 5 || [[Enemy Drops#SEED-Argine|What it drops]]
+|-
+| [[File:Enemy SEED-Guardian Kn.gif|120px|link=Enemies and Bosses#SEED-Guardian Kn|alt=SEED-Guardian Kn]] || '''[[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]''' || 30 || 1, 4 || [[Enemy Drops#SEED-Guardian Kn|What it drops]]
+|-
+| [[File:Enemy SEED-Guardian Sa.gif|120px|link=Enemies and Bosses#SEED-Guardian Sa|alt=SEED-Guardian Sa]] || '''[[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]]''' || 13 || 5 || [[Enemy Drops#SEED-Guardian Sa|What it drops]]
+|-
+| [[File:Enemy SEED-Guardian Sh.gif|120px|link=Enemies and Bosses#SEED-Guardian Sh|alt=SEED-Guardian Sh]] || '''[[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]''' || 12 || 5 || [[Enemy Drops#SEED-Guardian Sh|What it drops]]
+|-
+| [[File:Enemy SEED-Guardian Tw.gif|120px|link=Enemies and Bosses#SEED-Guardian Tw|alt=SEED-Guardian Tw]] || '''[[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]''' || 19 || 1, 3 || [[Enemy Drops#SEED-Guardian Tw|What it drops]]
+|-
+| [[File:Enemy Endrum Spada.gif|120px|link=Enemies and Bosses#Special Ops (Sparda)|alt=Special Ops (Sparda)]] || '''[[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 9 || 2 || [[Enemy Drops#Special Ops (Sparda)|What it drops]]
+|-
+| [[File:Enemy Endrum Vobis.gif|120px|link=Enemies and Bosses#Special Ops (Vobis)|alt=Special Ops (Vobis)]] || '''[[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 18 || 2 || [[Enemy Drops#Special Ops (Vobis)|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 10 || 338 || 195 || 36 || 34 || 43 || 26
+|-
+| [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 10 || 115 || 73 || 36 || 32 || 43 || 13
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 10 || 188 || 122 || 36 || 34 || 38 || 28
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 14 || 960 || 234 || 48 || 53 || 53 || 135
+|-
+| [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 10 || 188 || 134 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 10 || 188 || 134 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 10 || 338 || 195 || 36 || 34 || 43 || 26
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 10 || 338 || 195 || 36 || 34 || 43 || 26
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 10 || 244 || 183 || 36 || 51 || 64 || 19
+|-
+| [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] || 10 || 150 || 122 || 25 || 60 || 34 || 19
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 50 || 531 || 269 || 138 || 105 || 140 || 175
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 50 || 865 || 449 || 138 || 111 || 125 || 381
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 54 || 3,720 || 724 || 148 || 147 || 147 || 1,465
+|-
+| [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 50 || 865 || 493 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 50 || 865 || 493 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 50 || 1,556 || 718 || 138 || 111 || 139 || 355
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 50 || 1,123 || 673 || 138 || 166 || 208 || 254
+|-
+| [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] || 50 || 691 || 449 || 96 || 194 || 111 || 254
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 100 || 3,163 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 100 || 1,081 || 456 || 234 || 189 || 251 || 749
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 100 || 1,758 || 761 || 234 || 199 || 224 || 1,623
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 104 || 7,176 || 1,165 || 238 || 261 || 261 || 6,725
+|-
+| [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 100 || 1,758 || 837 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 100 || 1,758 || 837 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 100 || 3,163 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 100 || 3,163 || 1,217 || 234 || 199 || 249 || 1,514
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 100 || 2,284 || 1,141 || 234 || 298 || 373 || 1,082
+|-
+| [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] || 100 || 1,405 || 761 || 163 || 348 || 199 || 1,082
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 150 || 5,522 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 150 || 1,888 || 598 || 306 || 303 || 402 || 5,711
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 150 || 3,068 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 154 || 12,528 || 1,525 || 312 || 407 || 407 || 45,230
+|-
+| [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 150 || 3,068 || 1,096 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 150 || 3,068 || 1,096 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 150 || 5,522 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 150 || 5,522 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 150 || 3,988 || 1,495 || 306 || 478 || 598 || 8,250
+|-
+| [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] || 150 || 2,454 || 997 || 214 || 558 || 319 || 8,250
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 180 || 7,982 || 1,844 || 354 || 367 || 459 || 22,477
+|-
+| [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 180 || 2,727 || 691 || 354 || 349 || 463 || 11,114
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 180 || 4,435 || 1,153 || 354 || 367 || 413 || 24,082
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 184 || 18,060 || 1,759 || 360 || 467 || 467 || 93,510
+|-
+| [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 180 || 4,435 || 1,268 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 180 || 4,435 || 1,268 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 180 || 7,982 || 1,844 || 354 || 367 || 459 || 22,477
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 180 || 7,982 || 1,844 || 354 || 367 || 459 || 22,477
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 180 || 5,765 || 1,729 || 354 || 550 || 688 || 16,055
+|-
+| [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] || 180 || 3,547 || 1,153 || 247 || 642 || 367 || 16,055
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]
+# 3 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 1 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 1 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 1 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 2 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 3 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] and 2 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]
+# 3 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 2 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+
+=== Block 2: Sector 2 ===
+6 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] and 2 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]
+# 2 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]
+# 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] and 2 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]
+# 4 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] and 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]]
+# 2 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] and 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] and 1 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] and 1 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]] and 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+
+=== Block 3: Sector 3 ===
+7 boxes, 3 keys.
+
+# 4 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 2 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] and 4 [[Enemies and Bosses#Flabbit B1|Flabbit B1]]
+# 1 [[Enemies and Bosses#Flabbit B1|Flabbit B1]] and 4 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 3 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] and 2 [[Enemies and Bosses#Flabbit B1|Flabbit B1]]
+# 1 [[Enemies and Bosses#Flabbit B1|Flabbit B1]] and 3 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#Flabbit B1|Flabbit B1]] and 4 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+
+=== Block 4: Sector 4 ===
+14 boxes, 3 keys.
+
+# 5 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]
+# 4 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 1 [[Enemies and Bosses#Flabbit B1|Flabbit B1]] and 2 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]]
+# 4 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 2 [[Enemies and Bosses#Flabbit B1|Flabbit B1]]
+# 5 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 3 [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] and 2 [[Enemies and Bosses#Flabbit B1|Flabbit B1]]
+# 2 [[Enemies and Bosses#Flabbit B1|Flabbit B1]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+
+=== Block 5: Sector 5 ===
+14 boxes.
+
+# 3 [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] and 2 [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]]
+# 3 [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] and 2 [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]
+# 3 [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] and 2 [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]
+# 5 [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]]
+# 5 [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 2 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 9% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 6% ||  ||  || 
+|-
+| '''[[Machineguns#Greasegun|Greasegun]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 22% || 33.6% || 39.2% || 44.8% || 67.2%
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.42% || 2% || 2.26% || 1.81% || 0.92%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% || 1.25% || 1.58% || 1.61% || 0.82%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 2.84% || 1% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 4.17% || 4.68% || 4.21% || 3.75% || 1.91%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.7% || 1.5% || 1.35% || 1.21% || 0.61%
+|-
+| '''[[Find Items and Materials#Grinder Base B|Grinder Base B]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 17.04% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Grinder Base S|Grinder Base S]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 10.02% || 9.03% || 8.04% || 4.08%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 7.95% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 6.26% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 4.52% || 3.02% || 1.53%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.5% || 6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.42% || 5.01% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 4.5% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 3.39% || 4.02% || 2.04%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 5.68% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 1.76% || 4.64% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 4.26% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 3.76% || 1.13% || 1% || 0.51%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 3.39% || 2.01% || 1.02%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 1.32% || 1.68% || 4.08% || 4.08% || 4.08%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 1.76% || 2.24% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 1.76% || 2.24% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 1.13% || 2.01% || 1.02%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] || 0.88% || 1.12% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 1.25% || 1.13% || 1% || 0.51%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.85% || 0.75% || 0.68% || 0.6% || 0.31%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]], [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 0.6% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% || 0.25% || 0.23% || 0.2% || 0.1%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.07% ||  || 0.05% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  || 0.03% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 0.03% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  || 0.03% ||  ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  || 0.04% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  || 0.03% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  || 0.04% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  || 0.03% || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  || 0.03% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  || 0.03% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 0.03% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 0.03% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  || 0.02% || 0.02% || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.03% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.02% || 0.02% || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  || 0.07% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.05% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.05% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  || 0.07% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.05% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  || 0.07% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  || 0.05% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  || 0.05% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  || 0.05% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  || 0.05% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#SEED-Guardian Sa|SEED-Guardian Sa]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#SEED-Guardian Sh|SEED-Guardian Sh]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (180 to 12,913)''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 28.4% || 25.05% || 22.58% || 20.11% || 10.21%
+|-
+| '''Meseta (180 to 12,913)''' || [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[SEED Express (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,173 @@
+{{Nav}}
+{{Banner|1=The things this server adds or changes, and the numbers behind a fight.|colour=hot}}
+
+== Buttons ==
+{| class="wikitable psu-table"
+|-
+! Do this !! What happens
+|-
+| '''RT'''<div>[[File:Move roll forward.gif|120px|link=|alt=roll forward]]</div> || Roll forward. You can move the roll to another button in the [[Game Launcher#Settings|launcher settings]].
+|-
+| '''Hold LB, push the right stick left or right, press RT'''<div>[[File:Move roll left.gif|120px|link=|alt=side roll]]</div> || Side roll
+|-
+| '''Hold LB, pull the right stick down, press RT'''<div>[[File:Move roll backwards.gif|120px|link=|alt=roll backwards]]</div> || Roll backwards. You keep facing forward.
+|-
+| '''X in a city or a lobby'''<div>[[File:Lobby Wave.gif|120px|link=|alt=waving]]</div> || The lobby menu: wave, bow, cheer, dance and more. See [[Lobby Actions]].
+|-
+| '''Action button at a seat'''<div>[[File:Move sit on a seat.gif|120px|link=|alt=sitting on a seat]]</div> || Sit down. Press again or walk to stand up.
+|-
+| '''Hold B and press RT''' || Action palette
+|-
+| '''LB''' || Switch the weapon hand
+|-
+| '''LT''' || Switch chat between public and party
+|}
+Every controller button can be given another job in the launcher.
+
+{{Notice|players|2=The rest of the buttons, with a picture of the controller.}}
+
+=== Words the chat understands ===
+Write one of these as a normal chat message. Nobody else sees it.
+{| class="wikitable psu-table"
+|-
+! Write !! What happens
+|-
+| <code>/room</code> || You go to your own room.
+|-
+| <code>/colony</code> || You go to Clyez City 1F.
+|}
+Use them in cities, lobbies and your room, for example when you are stuck. In a mission, take the way out.
+
+== Rolling ==
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll forward.gif|link=|alt=the roll forward]]</div><div class="psu-card-title">Forward</div><div class="psu-card-text">'''RT'''. Half of the time you see this one.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll forward, Rogues.gif|link=|alt=the other roll forward]]</div><div class="psu-card-title">Forward, like a Rogue</div><div class="psu-card-text">'''RT'''. The other half.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll left.gif|link=|alt=the roll to the left]]</div><div class="psu-card-title">Left</div><div class="psu-card-text">Hold '''LB''', right stick left, '''RT'''</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll right.gif|link=|alt=the roll to the right]]</div><div class="psu-card-title">Right</div><div class="psu-card-text">Hold '''LB''', right stick right, '''RT'''</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll backwards.gif|link=|alt=the roll backwards]]</div><div class="psu-card-title">Backwards</div><div class="psu-card-text">Hold '''LB''', right stick down, '''RT'''</div></div>
+</div>
+* '''The blue bar''' under your HP is your stamina. A roll costs '''35''' of '''100'''. Two in a row are fine, the third needs a short rest.
+* Stamina comes back at 20 a second after a short pause. More EVP makes it come back faster.
+* Rolling moves you out of the way, but it does not make you untouchable. Hits still land during a roll.
+* [[Attacks to Dodge]] shows which attacks throw you back or knock you down.
+* The camera does not turn while you hold LB, so the right stick is free for the roll.
+* About half of your forward rolls look like the ones rogues do. That is on purpose.
+
+{{Notice|testing|2=The roll backwards is new and has not been seen in the game yet.}}
+
+== Sitting ==
+You can sit on many seats in the lobbies, and other players see you sit. One player fits on each seat.
+
+== Running ==
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move walk.gif|link=|alt=walking]]</div><div class="psu-card-title">Walking</div><div class="psu-card-text">The slow way to get about</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move run.gif|link=|alt=running]]</div><div class="psu-card-title">Running</div><div class="psu-card-text">You get faster when you hold one direction.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move side step.gif|link=|alt=stepping to the side]]</div><div class="psu-card-title">Side steps</div><div class="psu-card-text">While you are locked on to a creature, you keep facing it.</div></div>
+</div>
+Hold one direction for a second and you begin to speed up, reaching full speed two seconds later. Each point of EVP adds 1%, up to 50% faster. A sharp turn, a stop, an attack or a hit resets it.
+
+== Being hit ==
+Since version 0.6.432 every attack of a creature does its own thing to you. Most make you flinch, the heavy ones take you off your feet:
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move hit.gif|link=|alt=a flinch]]</div><div class="psu-card-title">A light hit</div><div class="psu-card-text">A flinch, half a step back</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move fall down.gif|link=|alt=falling and getting up]]</div><div class="psu-card-title">Down</div><div class="psu-card-text">You fall, lie for a moment and get up again.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move thrown back.gif|link=|alt=thrown back]]</div><div class="psu-card-title">Thrown back</div><div class="psu-card-text">The blow throws you back. Then you get up.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move knocked over.gif|link=|alt=knocked over]]</div><div class="psu-card-title">Knocked over</div><div class="psu-card-text">Off your feet, right where you stand. Then you get up.</div></div>
+</div>
+How they attack: [[Enemies and Bosses#Creatures|All creatures]], [[Enemies and Bosses#Creatures|All creatures]] and [[Enemies and Bosses#Creatures|All creatures]].
+
+== Healing ==
+{| class="wikitable psu-table"
+|-
+! Item !! What it does !! Most in one stack
+|-
+| Monomate<div>[[File:Move use an item.gif|120px|link=|alt=the green light of a Monomate]]</div> || 300 HP || 35
+|-
+| Dimate || 700 HP || 30
+|-
+| Trimate || All of your HP || 25
+|-
+| Star Atomizer || All HP for the party ||
+|-
+| Moon Atomizer X || Gets fallen party members up again ||
+|}
+'''Your HP goes with you from block to block''' (0.6.476), as in SEGA's game. So do [[Status Effects|status effects]]. They are full again and gone when you come into a city, a lobby or your room, and at the start of a new mission.
+
+With no medicine left you can still heal: stand on a [[Doors, Traps and Healing Pads#Healing pads|healing pad]], pick up what creatures drop, or let a partner or a friend with Resta help. If you fall and go back to the lobby, you can shop there and return to the same mission with full HP. The blocks are as you left them.
+
+Going up a level also fills your HP. Materials and grinders stack to 99. Your bag holds 60 different things, your [[MAGs|MAG]] keeps 300 more.
+
+== Photon chargers ==
+These machines fill up the PP of your weapons. Pick one weapon or all of them. The price depends on the weapon's stars and on how much PP is missing:
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Stars of the weapon !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12
+|-
+| Meseta for each missing PP || 10 || 20 || 30 || 40 || 50 || 60 || 70 || 80 || 90 || 100 || 110 || 120
+|}
+</div>
+{{Notice|testing|2=In older versions a photon charger could stop your game. That is repaired, but nobody has tried it in the game yet. For now every weapon pays the price of one star, however many it has.}}
+
+== Elements ==
+Opposite elements hurt more. The same element hurts less.
+{| class="wikitable psu-table"
+|-
+! Element !! Opposite
+|-
+| <span class="psu-el psu-el-fire">Fire</span> || <span class="psu-el psu-el-ice">Ice</span>
+|-
+| <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span>
+|-
+| <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span>
+|}
+The mission pages list the elements set for each mission, where the data has them. Pick a weapon or bullet of the opposite element before you leave.
+
+== Damage in short ==
+* Damage is one fifth of your ATP minus the target's DFP, before photon art and element bonuses.
+* A critical hit does half as much again. The base chance is 5%, a little more with luck above your target's.
+* Misses depend on the attacker's ATA against the target's EVP.
+* '''From behind you always hit''' (0.6.470). The same goes for creatures that are frozen, asleep or stunned: they cannot evade.
+* A few creatures are harder or softer in one part of their body: Galvapas and Zamvapas are tougher in one place, Orgdus and Lutus Jigga weaker. If your numbers are low, aim somewhere else.
+* Weapons '''in your hands''' get PP back every 5 seconds. Some of the newer weapons do not: see [[Known Gaps#Missing or limited|Known Gaps]].
+* Photon arts level by '''use''': 1 point for each creature a use damages.
+
+== Mission ranks and results ==
+Harder ranks have stronger creatures and better pay. Unless a mission says otherwise, creatures have:
+{| class="wikitable psu-table"
+|-
+! Rank !! HP and damage
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 100%
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 125%
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 150%
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 200%
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 250%
+|}
+
+At the end you are scored out of 1,000:
+* '''In most missions from the online game''' two things count: up to '''700''' for the creatures you defeated, and '''300''' if nobody goes down. Each time a party member goes down costs 300. Your time does not matter.
+* '''In the other missions your time counts too''', against a time of the mission's own, for example 12 minutes. Every second over it costs points. The mission's page and [[Speed Runs]] give the time.
+* A player who comes in late gets only the share of the score for the time they were there. The first minute is free.
+
+{| class="wikitable psu-table"
+|-
+! Your result !! Score needed
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 1,000
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 700
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 400
+|-
+| <span class="psu-rank psu-rank-c">C</span> || below 400
+|}
+So an S needs everything: every creature, nobody down, and the time where it counts. These are SEGA's own rules (0.6.466).
+
+'''The result pays.''' Every player gets Meseta and mission points by their own result and by the mission's rank. In Absolute Zero an S pays 9,000 Meseta and 100 points, an A 5,000 and 70. The harder the mission, the more: the hardest ones pay over 30,000 Meseta. The [[Missions|mission pages]] list it. In many missions an S also gives you [[Drops#Things for an S|a thing]]. Mission points raise the type you are playing: see [[Classes#Class levels|Type levels]]. The missions of [[Clad 6]] and missions made by players are rated in ways of their own.
+{{Navbox}}
+[[Category:Guides]]

@@ -1,0 +1,54 @@
+{{Nav}}
+{{Banner|1=106 people have something to say. Walk up and talk: some give good advice, some would rather you left.}}
+
+{{Notice|unfinished|2=Many of these people moved in with the latest versions and have not all been met in the game yet.}}
+
+== Useful people ==
+{| class="wikitable psu-table"
+|-
+! Who !! Where !! Why
+|-
+| '''GUARDIANS clerk''' || Guardians Colony 5 || Story, Event and Trade-in missions, and lessons for beginners
+|-
+| '''Type clerks''' || Guardians Colony 5 and the Holtes, Ohtoku and Dagora branches || Change your type for 1,000 Meseta
+|-
+| '''Type and photon art advisers''' || Guardians Colony 5 || Basic and advanced types, and why some arts are closed to you
+|-
+| '''Information counter''' || Clyez City 4F || The shuttle company and its history
+|-
+| '''GUARDIANS on duty''' || Holtes Branch || Fighting tips: use the opposite element, and learn a technic or two against machines
+|-
+| '''Visitors at Yohmei''' || Yohmei Shop || A warning about Neudaiz creatures and their technics
+|}
+
+== Guardians Colony ==
+* '''Clyez City 1F:''' passers-by on training, rogues, pirates, Moatoob, and beasts who cannot nanoblast
+* '''Clyez City 2F:''' a child who wants to ride a shuttle, a shopper who misses safer days, and a machinery engineer
+* '''Clyez City 3F:''' a food lover with opinions on koltova from Raffon Meadow, a scholar puzzling over the SEED and the sun, and people who believe in A-Photons
+* '''Weapon Shop:''' a line shield fan and a photon art researcher
+* '''Clyez City 4F:''' gate staff, a shuttle mechanic, and a lover of train rides
+* '''Guardians Colony 5:''' instructors and staff
+
+== Parum ==
+* '''Parum Central:''' CASTs who follow the Gurhal Faith and CASTs who laugh at it, commander '''Stank Geece''', and guards who want you to keep walking
+* '''Shopping District:''' '''Mikaris Geid''' of the Alliance Military, and someone who fears spies
+* '''Shop Row:''' young '''Prafo Kaluen''', who wants to join the military
+* '''Flyer Base:''' two people who have had enough of the city
+* '''GRM Shop:''' '''Madris Carn''', once a GUARDIAN
+* '''GUARDIANS Holtes Branch:''' colleagues with advice on elements and rogues' machines
+
+== Neudaiz ==
+* '''Ohtoku City:''' fans of the Divine Maiden, members of the Communion of Gurhal who warn of swindlers, and somebody who prays to Mount Ohtoku every day
+* '''Shopping District:''' '''Purol Sieju''', a newman with a riddle, and a quiet unbeliever
+* '''Yohmei Shop:''' people collecting donations and fan club members
+* '''GUARDIANS Ohtoku Branch:''' director '''Kitov Milzu''' and '''Bunami Seagol''' of security
+
+== Moatoob ==
+* '''Dagora City:''' '''Bukle Kinron''', the mine owner '''Emun Ohka''', an old miner who lost everything to rogues, a child who dreams big, and a few people looking for a fight
+* '''Shopping District:''' a dealer in rare metals and jewels
+* '''Gawik's Pub:''' the host, and a guest who thinks you are too young
+* '''GUARDIANS Dagora Branch:''' '''Solen Hanp'''
+
+{{Notice|players|2=Who is who: pictures, exact spots, and lines you liked, told in your own words.}}
+{{Navbox}}
+[[Category:Places]]

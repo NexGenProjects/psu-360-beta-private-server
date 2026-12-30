@@ -1,0 +1,379 @@
+{{Nav}}
+{{Banner|1=Use a disk to learn its photon art. PP costs are on [[Photon Arts]]. The other lists are on [[Shops]].}}
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Hit|Burning Hit]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Hit|Plasma Hit]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Burn|Twin Burn]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Freeze|Twin Freeze]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Plasma|Twin Plasma]] || Bullet disk || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Fury|Burning Fury]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Ensei-sou|Ensei-sou]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Fury|Frozen Fury]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Fury|Grav Fury]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Hit|Grav Hit]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Grav Shot|Grav Shot]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Jisei-sou|Jisei-sou]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Fury|Plasma Fury]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Raisei-sou|Raisei-sou]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Reisei-sou|Reisei-sou]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Grav|Twin Grav]] || Bullet disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Banga|Barada Banga]] || Bullet disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Diga|Barada Diga]] || Bullet disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]] || Bullet disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Riga|Barada Riga]] || Bullet disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Ensei-shiki|Ensei-shiki]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Jusei-shiki|Jusei-shiki]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Raisei-shiki|Raisei-shiki]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Reisei-shiki|Reisei-shiki]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Banga|Yak Banga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Diga|Yak Diga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Inga|Yak Inga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Riga|Yak Riga]] || Bullet disk || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]] || Bullet disk || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]] || Bullet disk || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]] || Bullet disk || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]] || Bullet disk || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Megiga|Barada Megiga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Yoga|Barada Yoga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Fury|Dark Fury]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Hit|Dark Hit]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Dark Shot|Dark Shot]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Insei-shiki|Insei-shiki]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Insei-sou|Insei-sou]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Fury|Rising Fury]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Hit|Rising Hit]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Dark|Twin Dark]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Rising|Twin Rising]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Megiga|Yak Megiga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Yoga|Yak Yoga]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yousei-shiki|Yousei-shiki]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Yousei-sou|Yousei-sou]] || Bullet disk || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Chamga|Barada Chamga]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Barada Longa|Barada Longa]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Banga (P2)|Boma Banga (P2)]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Duranga|Boma Duranga]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Boma Longa|Boma Longa]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Buster Prism|Buster Prism]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Buster Shoot|Buster Shoot]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Chousei-shiki|Chousei-shiki]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Chousei-sou|Chousei-sou]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Chousei-sou (P2)|Chousei-sou (P2)]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Kyumeisei-shiki|Kyumeisei-shiki]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Bullets|Long-Range Bullets]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Fever|Long-Range Fever]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Long-Range Prism|Long-Range Prism]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Long-Range Shoot|Long-Range Shoot]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Shot|Long-Range Shot]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Penetrating Hit|Penetrating Hit]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Penetration|Twin Penetration]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Longa|Yak Longa]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Zagenga|Yak Zagenga]] || Bullet disk || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Zakkenga|Yak Zakkenga]] || Bullet disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]] || Skill disk || 350 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shunbu Shouren-zan|Shunbu Shouren-zan]] || Skill disk || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renkai Buyou-zan|Renkai Buyou-zan]] || Skill disk || 480 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]] || Skill disk || 500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Crush|Rising Crush]] || Skill disk || 500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]] || Skill disk || 500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]] || Skill disk || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]] || Skill disk || 2,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]] || Skill disk || 2,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]] || Skill disk || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Buten Shuren-zan|Buten Shuren-zan]] || Skill disk || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]] || Skill disk || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]] || Skill disk || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]] || Skill disk || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Rensen-ga|Bukuu Rensen-ga]] || Skill disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Gravity Dance|Gravity Dance]] || Skill disk || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hishou Jinren-zan|Hishou Jinren-zan]] || Skill disk || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rensan Senshou-ga|Rensan Senshou-ga]] || Skill disk || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]] || Skill disk || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Splendor Crush|Splendor Crush]] || Skill disk || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Anga Dugrega|Anga Dugrega]] || Skill disk || 5,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]] || Skill disk || 5,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hikai Shuha-zan|Hikai Shuha-zan]] || Skill disk || 15,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shousen Totsuzan-ga|Shousen Totsuzan-ga]] || Skill disk || 15,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]] || Skill disk || 15,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Anga Redda|Anga Redda]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Bogga Robado|Bogga Robado]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Gravity Break|Gravity Break]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Moubu Seiren-zan|Moubu Seiren-zan]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renzan Seidan-ga|Renzan Seidan-ga]] || Skill disk || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]] || Skill disk || 18,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Absolute Dance|Absolute Dance]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Anga Grudda|Anga Grudda]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Heavy and Long Weapons#Anga Jabroga|Anga Jabroga]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Blade Destruction|Blade Destruction]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Heavy and Long Weapons#Bogga Ranpa|Bogga Ranpa]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Saien-zan|Bukuu Saien-zan]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chuei Jitotsushin|Chuei Jitotsushin]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Cross Hurricane|Cross Hurricane]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Heavy and Long Weapons#Cyclone Dance|Cyclone Dance]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Heavy and Long Weapons#Dus Skadd|Dus Skadd]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Heavy and Long Weapons#Grand Crusher|Grand Crusher]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Heavy and Long Weapons#Ikk Hikk|Ikk Hikk]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renga Chujin-shou|Renga Chujin-shou]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shisoku Tenkai-zan|Shisoku Tenkai-zan]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shusou Retsuzan-ga|Shusou Retsuzan-ga]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Sougacho Sekka|Sougacho Sekka]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Soujin Ranbu-sho|Soujin Ranbu-sho]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]] || Skill disk || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]] || Skill disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Diga|Diga]] || Technic disk || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Megid|Megid]] || Technic disk || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Barta|Barta]] || Technic disk || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Foie|Foie]] || Technic disk || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Zonde|Zonde]] || Technic disk || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Resta|Resta]] || Technic disk || 1,200 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Jellen|Jellen]] || Technic disk || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Zalure|Zalure]] || Technic disk || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Zoldeel|Zoldeel]] || Technic disk || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Deband|Deband]] || Technic disk || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Shifta|Shifta]] || Technic disk || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Reverser|Reverser]] || Technic disk || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Rabarta|Rabarta]] || Technic disk || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Radiga|Radiga]] || Technic disk || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Rafoie|Rafoie]] || Technic disk || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Ramegid|Ramegid]] || Technic disk || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Razonde|Razonde]] || Technic disk || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Retier|Retier]] || Technic disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Zodial|Zodial]] || Technic disk || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Dambarta|Dambarta]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Damdiga|Damdiga]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Damfoie|Damfoie]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Dammegid|Dammegid]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Nosdiga|Nosdiga]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Noszonde|Noszonde]] || Technic disk || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Gibarta|Gibarta]] || Technic disk || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Gidiga|Gidiga]] || Technic disk || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Gifoie|Gifoie]] || Technic disk || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Gizonde|Gizonde]] || Technic disk || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Nosmegid|Nosmegid]] || Technic disk || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Giresta|Giresta]] || Technic disk || 9,800 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Regrant|Regrant]] || Technic disk || 14,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Damgrants|Damgrants]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Diverse|Diverse]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Foverse|Foverse]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Grants|Grants]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Nagrants|Nagrants]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Sabarta|Sabarta]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Samegid|Samegid]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Sazonde|Sazonde]] || Technic disk || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| [[Technics in Action#Dizas|Dizas]] || Technic disk || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Megistar|Megistar]] || Technic disk || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Megiverse|Megiverse]] || Technic disk || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| [[Technics in Action#Rentis|Rentis]] || Technic disk || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|}
+</div>
+{{Navbox}}
+[[Category:Shops]]

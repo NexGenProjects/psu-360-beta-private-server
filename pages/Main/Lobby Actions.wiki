@@ -1,0 +1,83 @@
+{{Nav}}
+{{Banner|1=Wave, bow, cheer, dance: everything the lobby menu lets your character do, with a picture of each. The women's set is on [[Women's Lobby Actions]].|colour=hot}}
+
+== How to do one ==
+<div class="psu-steps">
+# Stand in a city or a lobby. The words '''Lobby menu''' at the bottom right show the button. On a normal controller it is '''X'''.
+# Pick an action from the list. It has 48 lines, in the order of the numbers on this page.
+# Close the menu to stop. Dances go on until then. To get up from the floor, pick Sit on the ground again.
+</div>
+* '''Two sets:''' men and women have their own moves for the same lines, and some lines have another name. Hold '''LT''' while you pick one to do the move of the other set.
+* Others in the lobby see it too. These are for fun: nothing in a fight changes.
+* These are not chat words. What the chat understands is on [[Controls and Basics#Words the chat understands|Controls and Basics]].
+
+The pictures show the starter clothes. Your character does the same in its own look.
+
+== Say something with your hands ==
+<div class="psu-grid">
+<div class="psu-card"><span id="Greet"></span><div style="text-align:center;line-height:0">[[File:Lobby Greet.gif|link=|alt=Greet, the lobby action]]</div><div class="psu-card-title">Greet</div><div class="psu-card-text">Lifts a hand to say hello<br>No. 2 in the menu</div></div>
+<div class="psu-card"><span id="Wave"></span><div style="text-align:center;line-height:0">[[File:Lobby Wave.gif|link=|alt=Wave, the lobby action]]</div><div class="psu-card-title">Wave</div><div class="psu-card-text">Waves high with one arm<br>No. 3 in the menu</div></div>
+<div class="psu-card"><span id="Happy"></span><div style="text-align:center;line-height:0">[[File:Lobby Happy.gif|link=|alt=Happy, the lobby action]]</div><div class="psu-card-title">Happy</div><div class="psu-card-text">Crouches, then punches the air for joy<br>No. 4 in the menu</div></div>
+<div class="psu-card"><span id="Cheer"></span><div style="text-align:center;line-height:0">[[File:Lobby Cheer.gif|link=|alt=Cheer, the lobby action]]</div><div class="psu-card-title">Cheer</div><div class="psu-card-text">Throws both arms up, twice<br>No. 5 in the menu</div></div>
+<div class="psu-card"><span id="Bow_down"></span><div style="text-align:center;line-height:0">[[File:Lobby Bow down.gif|link=|alt=Bow down, the lobby action]]</div><div class="psu-card-title">Bow down</div><div class="psu-card-text">Goes down on the knees and bows to the floor<br>No. 6 in the menu</div></div>
+<div class="psu-card"><span id="Question"></span><div style="text-align:center;line-height:0">[[File:Lobby Question.gif|link=|alt=Question, the lobby action]]</div><div class="psu-card-title">Question</div><div class="psu-card-text">Opens a hand: &quot;What do you mean?&quot;<br>No. 7 in the menu</div></div>
+<div class="psu-card"><span id="Kiss"></span><div style="text-align:center;line-height:0">[[File:Lobby Kiss.gif|link=|alt=Kiss, the lobby action]]</div><div class="psu-card-title">Kiss</div><div class="psu-card-text">Kneels down and blows a kiss<br>No. 8 in the menu</div></div>
+<div class="psu-card"><span id="Frustration"></span><div style="text-align:center;line-height:0">[[File:Lobby Frustration.gif|link=|alt=Frustration, the lobby action]]</div><div class="psu-card-title">Frustration</div><div class="psu-card-text">Stamps and shakes both fists<br>No. 9 in the menu</div></div>
+<div class="psu-card"><span id="Mock"></span><div style="text-align:center;line-height:0">[[File:Lobby Mock.gif|link=|alt=Mock, the lobby action]]</div><div class="psu-card-title">Mock</div><div class="psu-card-text">Lifts a leg and claps hands at you<br>No. 10 in the menu</div></div>
+<div class="psu-card"><span id="Cry"></span><div style="text-align:center;line-height:0">[[File:Lobby Cry.gif|link=|alt=Cry, the lobby action]]</div><div class="psu-card-title">Cry</div><div class="psu-card-text">Hides the face in one arm<br>No. 11 in the menu</div></div>
+<div class="psu-card"><span id="Bored"></span><div style="text-align:center;line-height:0">[[File:Lobby Bored.gif|link=|alt=Bored, the lobby action]]</div><div class="psu-card-title">Bored</div><div class="psu-card-text">Folds the arms, looks about, turns away<br>No. 12 in the menu</div></div>
+<div class="psu-card"><span id="Laugh"></span><div style="text-align:center;line-height:0">[[File:Lobby Laugh.gif|link=|alt=Laugh, the lobby action]]</div><div class="psu-card-title">Laugh</div><div class="psu-card-text">Holds the belly, laughing<br>No. 24 in the menu</div></div>
+<div class="psu-card"><span id="Shake_hands"></span><div style="text-align:center;line-height:0">[[File:Lobby Shake hands.gif|link=|alt=Shake hands, the lobby action]]</div><div class="psu-card-title">Shake hands</div><div class="psu-card-text">Offers a hand. A friend can do the same.<br>No. 25 in the menu</div></div>
+<div class="psu-card"><span id="Turn_around"></span><div style="text-align:center;line-height:0">[[File:Lobby Turn around.gif|link=|alt=Turn around, the lobby action]]</div><div class="psu-card-title">Turn around</div><div class="psu-card-text">Turns away from you<br>No. 26 in the menu</div></div>
+<div class="psu-card"><span id="Conversation"></span><div style="text-align:center;line-height:0">[[File:Lobby Conversation.gif|link=|alt=Conversation, the lobby action]]</div><div class="psu-card-title">Conversation</div><div class="psu-card-text">Talks with the hands<br>No. 27 in the menu</div></div>
+<div class="psu-card"><span id="Agree"></span><div style="text-align:center;line-height:0">[[File:Lobby Agree.gif|link=|alt=Agree, the lobby action]]</div><div class="psu-card-title">Agree</div><div class="psu-card-text">Nods<br>No. 28 in the menu</div></div>
+<div class="psu-card"><span id="Disagree"></span><div style="text-align:center;line-height:0">[[File:Lobby Disagree.gif|link=|alt=Disagree, the lobby action]]</div><div class="psu-card-title">Disagree</div><div class="psu-card-text">Folds the arms and shakes the head<br>No. 29 in the menu</div></div>
+<div class="psu-card"><span id="Embarrassed"></span><div style="text-align:center;line-height:0">[[File:Lobby Embarrassed.gif|link=|alt=Embarrassed, the lobby action]]</div><div class="psu-card-title">Embarrassed</div><div class="psu-card-text">Scratches the head, a little shy<br>No. 30 in the menu</div></div>
+<div class="psu-card"><span id="Disappointed"></span><div style="text-align:center;line-height:0">[[File:Lobby Disappointed.gif|link=|alt=Disappointed, the lobby action]]</div><div class="psu-card-title">Disappointed</div><div class="psu-card-text">A hand to the forehead: &quot;Oh no.&quot;<br>No. 31 in the menu</div></div>
+<div class="psu-card"><span id="Angry"></span><div style="text-align:center;line-height:0">[[File:Lobby Angry.gif|link=|alt=Angry, the lobby action]]</div><div class="psu-card-title">Angry</div><div class="psu-card-text">Points at you, angry<br>No. 33 in the menu</div></div>
+<div class="psu-card"><span id="Surprised"></span><div style="text-align:center;line-height:0">[[File:Lobby Surprised.gif|link=|alt=Surprised, the lobby action]]</div><div class="psu-card-title">Surprised</div><div class="psu-card-text">Jumps back, hands up<br>No. 34 in the menu</div></div>
+<div class="psu-card"><span id="Taunt"></span><div style="text-align:center;line-height:0">[[File:Lobby Taunt.gif|link=|alt=Taunt, the lobby action]]</div><div class="psu-card-title">Taunt</div><div class="psu-card-text">Waves you closer: &quot;Come on!&quot;<br>No. 36 in the menu</div></div>
+<div class="psu-card"><span id="Cautious"></span><div style="text-align:center;line-height:0">[[File:Lobby Cautious.gif|link=|alt=Cautious, the lobby action]]</div><div class="psu-card-title">Cautious</div><div class="psu-card-text">Looks to the left and to the right<br>No. 41 in the menu</div></div>
+<div class="psu-card"><span id="Bow"></span><div style="text-align:center;line-height:0">[[File:Lobby Bow.gif|link=|alt=Bow, the lobby action]]</div><div class="psu-card-title">Bow</div><div class="psu-card-text">A wide arm, then a deep bow<br>No. 42 in the menu</div></div>
+</div>
+
+== Poses ==
+<div class="psu-grid">
+<div class="psu-card"><span id="Team_pose_left"></span><div style="text-align:center;line-height:0">[[File:Lobby Team pose left.gif|link=|alt=Team pose left, the lobby action]]</div><div class="psu-card-title">Team pose left</div><div class="psu-card-text">The left one of a hero team<br>No. 13 in the menu</div></div>
+<div class="psu-card"><span id="Team_pose_center"></span><div style="text-align:center;line-height:0">[[File:Lobby Team pose center.gif|link=|alt=Team pose center, the lobby action]]</div><div class="psu-card-title">Team pose center</div><div class="psu-card-text">The leader of a hero team, in the middle<br>No. 14 in the menu</div></div>
+<div class="psu-card"><span id="Team_pose_right"></span><div style="text-align:center;line-height:0">[[File:Lobby Team pose right.gif|link=|alt=Team pose right, the lobby action]]</div><div class="psu-card-title">Team pose right</div><div class="psu-card-text">The right one of a hero team<br>No. 15 in the menu</div></div>
+<div class="psu-card"><span id="Event_pose_1"></span><div style="text-align:center;line-height:0">[[File:Lobby Event pose 1.gif|link=|alt=Event pose 1, the lobby action]]</div><div class="psu-card-title">Event pose 1</div><div class="psu-card-text">Rolls the shoulders and taps a foot<br>No. 16 in the menu</div></div>
+<div class="psu-card"><span id="Event_pose_2"></span><div style="text-align:center;line-height:0">[[File:Lobby Event pose 2.gif|link=|alt=Event pose 2, the lobby action]]</div><div class="psu-card-title">Event pose 2</div><div class="psu-card-text">A hand through the hair<br>No. 17 in the menu</div></div>
+<div class="psu-card"><span id="Event_pose_3"></span><div style="text-align:center;line-height:0">[[File:Lobby Event pose 3.gif|link=|alt=Event pose 3, the lobby action]]</div><div class="psu-card-title">Event pose 3</div><div class="psu-card-text">A hand on the hip, waiting<br>No. 18 in the menu</div></div>
+<div class="psu-card"><span id="Event_pose_4"></span><div style="text-align:center;line-height:0">[[File:Lobby Event pose 4.gif|link=|alt=Event pose 4, the lobby action]]</div><div class="psu-card-title">Event pose 4</div><div class="psu-card-text">A hand on the hip, thinking<br>No. 19 in the menu</div></div>
+<div class="psu-card"><span id="Event_pose_5"></span><div style="text-align:center;line-height:0">[[File:Lobby Event pose 5.gif|link=|alt=Event pose 5, the lobby action]]</div><div class="psu-card-title">Event pose 5</div><div class="psu-card-text">Bent forward, itching for a fight<br>No. 20 in the menu</div></div>
+<div class="psu-card"><span id="SUV_weapon_pose"></span><div style="text-align:center;line-height:0">[[File:Lobby SUV weapon pose.gif|link=|alt=SUV weapon pose, the lobby action]]</div><div class="psu-card-title">SUV weapon pose</div><div class="psu-card-text">Arms up, as when calling an SUV weapon. Nothing comes down.<br>No. 22 in the menu</div></div>
+<div class="psu-card"><span id="Nanoblast"></span><div style="text-align:center;line-height:0">[[File:Lobby Nanoblast.gif|link=|alt=Nanoblast, the lobby action]]</div><div class="psu-card-title">Nanoblast</div><div class="psu-card-text">Crouched and breathing hard, as after a Nanoblast. You do not change.<br>No. 38 in the menu</div></div>
+</div>
+
+== Show off ==
+<div class="psu-grid">
+<div class="psu-card"><span id="Comedy"></span><div style="text-align:center;line-height:0">[[File:Lobby Comedy.gif|link=|alt=Comedy, the lobby action]]</div><div class="psu-card-title">Comedy</div><div class="psu-card-text">A slapstick kick with a big swing<br>No. 23 in the menu</div></div>
+<div class="psu-card"><span id="Punch"></span><div style="text-align:center;line-height:0">[[File:Lobby Punch.gif|link=|alt=Punch, the lobby action]]</div><div class="psu-card-title">Punch</div><div class="psu-card-text">Boxing, fists up<br>No. 32 in the menu</div></div>
+<div class="psu-card"><span id="Fall_down"></span><div style="text-align:center;line-height:0">[[File:Lobby Fall down.gif|link=|alt=Fall down, the lobby action]]</div><div class="psu-card-title">Fall down</div><div class="psu-card-text">On hands and knees, beaten<br>No. 35 in the menu</div></div>
+<div class="psu-card"><span id="Scratch"></span><div style="text-align:center;line-height:0">[[File:Lobby Scratch.gif|link=|alt=Scratch, the lobby action]]</div><div class="psu-card-title">Scratch</div><div class="psu-card-text">Wild swipes, as a beast does<br>No. 37 in the menu</div></div>
+<div class="psu-card"><span id="Jump"></span><div style="text-align:center;line-height:0">[[File:Lobby Jump.gif|link=|alt=Jump, the lobby action]]</div><div class="psu-card-title">Jump</div><div class="psu-card-text">A high jump with the arms up<br>No. 39 in the menu</div></div>
+<div class="psu-card"><span id="Kick"></span><div style="text-align:center;line-height:0">[[File:Lobby Kick.gif|link=|alt=Kick, the lobby action]]</div><div class="psu-card-title">Kick</div><div class="psu-card-text">A dropkick, and a hard landing<br>No. 40 in the menu</div></div>
+<div class="psu-card"><span id="Throw"></span><div style="text-align:center;line-height:0">[[File:Lobby Throw.gif|link=|alt=Throw, the lobby action]]</div><div class="psu-card-title">Throw</div><div class="psu-card-text">Throws something that is not there<br>No. 43 in the menu</div></div>
+<div class="psu-card"><span id="Turn"></span><div style="text-align:center;line-height:0">[[File:Lobby Turn.gif|link=|alt=Turn, the lobby action]]</div><div class="psu-card-title">Turn</div><div class="psu-card-text">A backflip<br>No. 44 in the menu</div></div>
+<div class="psu-card"><span id="Spin"></span><div style="text-align:center;line-height:0">[[File:Lobby Spin.gif|link=|alt=Spin, the lobby action]]</div><div class="psu-card-title">Spin</div><div class="psu-card-text">Spins on the floor and up on the shoulders<br>No. 45 in the menu</div></div>
+</div>
+
+== Dance and sit ==
+<div class="psu-grid">
+<div class="psu-card"><span id="Dance"></span><div style="text-align:center;line-height:0">[[File:Lobby Dance.gif|link=|alt=Dance, the lobby action]]</div><div class="psu-card-title">Dance</div><div class="psu-card-text">A quick turn with the arms wide<br>No. 46 in the menu</div></div>
+<div class="psu-card"><span id="Dance_1"></span><div style="text-align:center;line-height:0">[[File:Lobby Dance 1.gif|link=|alt=Dance 1, the lobby action]]</div><div class="psu-card-title">Dance 1</div><div class="psu-card-text">Goes on until you close the menu<br>No. 47 in the menu</div></div>
+<div class="psu-card"><span id="Dance_2"></span><div style="text-align:center;line-height:0">[[File:Lobby Dance 2.gif|link=|alt=Dance 2, the lobby action]]</div><div class="psu-card-title">Dance 2</div><div class="psu-card-text">Hip hop. Goes on until you close the menu.<br>No. 48 in the menu</div></div>
+<div class="psu-card"><span id="Sit_on_the_ground"></span><div style="text-align:center;line-height:0">[[File:Lobby Sit on the ground.gif|link=|alt=Sit on the ground, the lobby action]]</div><div class="psu-card-title">Sit on the ground</div><div class="psu-card-text">Sits down on the floor and stays there. Pick it again to get up.<br>No. 1 in the menu</div></div>
+</div>
+
+In the menu but without a picture here: Sexy pose.
+
+{{Notice|players|2=Funny things to do with these: group pictures, hero teams of three, a dance for a cleared story.}}
+{{Navbox}}
+[[Category:Guides]]

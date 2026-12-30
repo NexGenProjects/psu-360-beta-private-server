@@ -1,0 +1,252 @@
+{{Nav}}
+{{Banner|1=A mission in Mizuraki C.D.. Creatures from level 20 to 100.|colour=neudaiz}}
+''A master swordsman waits in the Mizuraki C.D. and takes on anyone who dares to face him. On harder ranks he does not come alone.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Mizuraki C.D.<br>'''Start:''' [[Mission Counters|Ohtoku City Flyer Base]], or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kego Clearing<br>'''Blocks:''' 1<br>'''Creatures in one run:''' 3<br>'''Boxes:''' 8<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 25 || 35 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 50 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 70 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 90 || 100 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Ethan Waber.gif|120px|link=Enemies and Bosses#Ethan Waber|alt=Ethan Waber]] || '''[[Enemies and Bosses#Ethan Waber|Ethan Waber]]''' || 1 || 1 || [[Enemy Drops#Ethan Waber|What it drops]]
+|-
+| [[File:Enemy Rogue (male).gif|120px|link=Enemies and Bosses#Rogue (male)|alt=Rogue (male)]] || '''[[Enemies and Bosses#Rogue (male)|Rogue (male)]]''' || 2 || 1 || [[Enemy Drops#Rogue (male)|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 23 || 2,584 || 575 || 105 || 75 || 75 || 325
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 20 || 471 || 204 || 62 || 102 || 68 || 62
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 38 || 5,000 || 890 || 162 || 113 || 113 || 770
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 35 || 956 || 331 || 102 || 157 || 105 || 132
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 53 || 7,993 || 1,185 || 219 || 145 || 145 || 1,415
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 50 || 1,557 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 73 || 14,308 || 1,592 || 294 || 185 || 185 || 2,800
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 70 || 2,856 || 618 || 190 || 268 || 179 || 519
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 103 || 21,717 || 1,932 || 357 || 258 || 258 || 6,375
+|-
+| [[Enemies and Bosses#Rogue (male)|Rogue (male)]] || 100 || 4,395 || 761 || 234 || 373 || 249 || 1,082
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Mizuraki C.D. ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Ethan Waber|Ethan Waber]] and 2 [[Enemies and Bosses#Rogue (male)|Rogue (male)]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || Boxes || 20% || 16% ||  ||  || 
+|-
+| '''[[Whips#Vish|Vish]]''' || Boxes || 20% || 16% || 12% || 12% || 
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || Boxes ||  ||  || 12% || 12% || 
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || Boxes ||  ||  ||  ||  || 4%
+|-
+| '''[[Whips#Vish Diraga|Vish Diraga]]''' || Boxes ||  ||  ||  ||  || 4%
+|-
+| '''[[Sabers#Seva Drada|Seva Drada]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 2.4% || 2.4% || 
+|-
+| '''[[Find Shields and Units#Freeze / Resist|Freeze / Resist]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Shields and Units#Stun / Resist|Stun / Resist]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]''' || Boxes || 2.6% || 2.6% || 2.6% || 2.6% || 2.6%
+|-
+| '''[[Synthesis Boards#Pit|[B] Pit]]''' || Boxes || 20% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || Boxes ||  || 16% || 12% || 12% || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || Boxes ||  ||  ||  ||  || 4%
+|-
+| '''[[Synthesis Boards#Muktrand|[B] Muktrand]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 20% || 16% || 12% || 12% || 4%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 7.2% || 8.8% || 8.8% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 2.4% || 2.7% || 3%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 8.8% || 8.8% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.2% || 0.6% || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 11.2% || 11.2% || 11.2% || 11.2% || 11.2%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.5% || 1.8% || 2.1%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 2% || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 27.5% || 31.5% || 35.5% || 35.5% || 43.5%
+|-
+| '''[[Find Items and Materials#Neu Ash|Neu Ash]]''' || Boxes || 16% || 28% || 19% || 19% || 2%
+|-
+| '''[[Find Items and Materials#Neu Ebon|Neu Ebon]]''' || Boxes || 10% || 14% || 19% || 19% || 28%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 16.5% || 18.9% || 21.3% || 21.3% || 26.1%
+|-
+| '''[[Find Items and Materials#Neu Wood|Neu Wood]]''' || Boxes || 24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neu Walna|Neu Walna]]''' || Boxes ||  || 8% || 12% || 12% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 19.5% || 19.5% || 19.5% || 19.5% || 19.5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 11% || 12.6% || 14.2% || 14.2% || 17.4%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || Boxes || 4% || 5.6% || 7.6% || 7.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || Boxes || 6.4% || 11.2% || 7.6% || 7.6% || 0.8%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || Boxes || 9.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || Boxes ||  || 3.2% || 4.8% || 4.8% || 8%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 4.5% || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 7.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 6%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 4% || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.9% || 3.9% || 3.9% || 3.9% || 3.9%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 3.36% || 3.36% || 2.4%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.12% || 1.12% || 0.8%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 1.12% || 1.12% || 0.8%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (100 to 1,659)''' || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] ||  ||  || 22% || 22% || 22%
+|-
+| '''Meseta (100 to 1,659)''' || [[Enemies and Bosses#Ethan Waber|Ethan Waber]] || 10% || 10% || 10% || 10% || 10%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Demons Above]], [[Demons Above (Infinity)]], [[Flying Beast]], [[Flying Beast 2]], [[Flying Beast 3]], [[Frozen Woods]], [[Frozen Woods (Packs)]], [[Frozen Woods (Ultimate)]], [[Mizuraki Devastation]], [[Mizuraki Devastation (PSU)]], [[Moonlight Beast (Free)]], [[Moonlight Beast (Infinity)]], [[Moonlight Beast 2]], [[Moonlight Beast 3]], [[The Demons Above]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

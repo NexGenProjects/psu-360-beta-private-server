@@ -1,0 +1,59 @@
+{{Nav}}
+{{Banner|1=The 4 slicers of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
+
+The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
+
+== All slicers ==
+<div class="psu-facts">'''Held in:''' the right hand<br>'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]<br>'''Ranks:''' <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Weapon !! Photon arts it can use !! Maker !! Rank !! Stars !! ATP !! ATP at +10 !! ACC !! PP !! PP at +10 !! You need !! Shops pay !! Get it from
+|-
+| <span id="Hiken"></span>'''Hiken'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Slicers.png|link=|alt=Hiken]]</div></div></div><div>[[File:Weapon Hiken.gif|link=|alt=Hiken, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]] || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 366 || 420 || 96 || 311 || 350 || 244&nbsp;ATP || 44,799 || Shop, Board
+|-
+| <span id="Shura-hiken"></span>'''Shura-hiken'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Slicers.png|link=|alt=Shura-hiken]]</div></div></div><div>[[File:Weapon Shura-hiken.gif|link=|alt=Shura-hiken, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]] || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 485 || 539 || 225 || 347 || 386 || 366&nbsp;ATP || 86,496 || Shop, Board, Boxes
+|-
+| <span id="Sanzu-hiken"></span>'''Sanzu-hiken'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Slicers.png|link=|alt=Sanzu-hiken]]</div></div></div><div>[[File:Weapon Sanzu-hiken.gif|link=|alt=Sanzu-hiken, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]] || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 510 || 564 || 260 || 356 || 395 || 417&nbsp;ATP || 95,503 || Shop, Board, Creatures
+|-
+| <span id="Asura-hiken"></span>'''Asura-hiken'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Slicers.png|link=|alt=Asura-hiken]]</div></div></div><div>[[File:Weapon Asura-hiken.gif|link=|alt=Asura-hiken, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]] || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 552 || 606 || 295 || 366 || 405 || 454&nbsp;ATP || 18,993 || Shop, Board, Boxes
+|}
+</div>
+== Photon arts for slicers ==
+They fit all the weapons above. Learn one from its disk, then put it on the weapon. Attack and accuracy are percent of a normal hit, at level 1, 10, 20 and 30. Most skills gain another part at level 11 and at level 21, and each part has its own attack. A skill has no element of its own: it hits with the element of the weapon.
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Choutou Kantsu-jin.gif|link=|alt=Choutou Kantsu-jin in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]</div><div class="psu-card-text">8 PP<br>Launches creatures into the air from level 11<br>Attack 146 / 155 / 165 / 175<br>Second part, level 11 to 30: 192 / 210 / 220<br>Accuracy 43 / 52 / 62 / 72<br>[[Disk Prices|Disk]]: 25,000 Meseta, [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Chikki Kyoren-jin.gif|link=|alt=Chikki Kyoren-jin in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]</div><div class="psu-card-text">9 PP<br>Throws creatures back from level 11<br>Attack 161 / 170 / 180 / 190<br>Second part, level 11 to 30: 181 / 190 / 200<br>Accuracy 48 / 57 / 67 / 77<br>[[Disk Prices|Disk]]: 2,000 Meseta, [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Retsuzan Souhi-jin.gif|link=|alt=Retsuzan Souhi-jin in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]</div><div class="psu-card-text"><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span><br>First in Portable 2, also in Infinity. Never in the original game<br>10 PP<br>Attack 108 / 117 / 127 / 137<br>Second part, level 11 to 30: 157 / 166 / 185<br>Accuracy 55 / 64 / 71 / 68<br>[[Disk Prices|Disk]]: 25,000 Meseta, [[Shops#Clad 6|Clad 6]]</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Rekku Chouhi-jin.gif|link=|alt=Rekku Chouhi-jin in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]</div><div class="psu-card-text"><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span><br>First in Portable 2, also in Infinity. Never in the original game<br>10 PP<br>Attack 137 / 146 / 156 / 166<br>Second part, level 11 to 30: 196 / 205 / 224<br>Accuracy 41 / 41 / 47 / 54<br>[[Disk Prices|Disk]]: 25,000 Meseta, [[Shops#Clad 6|Clad 6]]</div></div>
+</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Skills up to !! Types that carry slicers
+|-
+| Level 30 || [[Classes|Fighgunner]], [[Classes|Fortefighter]], [[Classes|Acrofighter]]
+|}
+</div>
+== Where to get them ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Weapon !! Where it comes from !! Who can carry it
+|-
+| '''[[#Hiken|Hiken]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Slicers.png|link=|alt=Hiken]]</div></div> || '''Shops:''' [[Weapon Prices#Hiken|64,000 Meseta]] at [[Shops#Yohmei Shop|Yohmei Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Hiken|board Hiken]], 7 photons of one element (your pick), 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Neu Ebon|Neu Ebon]], 3 h. The board: [[Board Prices|45,000 Meseta]] || Fighgunner, Fortefighter, Acrofighter
+|-
+| '''[[#Shura-hiken|Shura-hiken]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Slicers.png|link=|alt=Shura-hiken]]</div></div> || '''Shops:''' [[Weapon Prices#Shura-hiken|490,000 Meseta]] at [[Shops#Yohmei Shop|Yohmei Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Shura-hiken|board Shura-hiken]], 10 photons of one element (your pick), 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]], 5 h. The board: [[Board Prices|80,000 Meseta]]<br>'''Boxes:''' [[Castle of Monsters]] (A) 8%, [[Castle of Monsters (Ultimate)]] (C) 8%, [[Castle of Monsters 2]] (A) 8% || Acrofighter
+|-
+| '''[[#Sanzu-hiken|Sanzu-hiken]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Slicers.png|link=|alt=Sanzu-hiken]]</div></div> || '''Shops:''' [[Weapon Prices#Sanzu-hiken|750,000 Meseta]] at [[Shops#Yohmei Shop|Yohmei Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Sanzu-hiken|board Sanzu-hiken]], 11 photons of one element (your pick), 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]], 5 h. The board: [[Board Prices|100,000 Meseta]]<br>'''[[Enemy Drops|Creatures]]:''' [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S2) 7.2%, [[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S2) 7.2%, [[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S/S2) 2.4% || Acrofighter
+|-
+| '''[[#Asura-hiken|Asura-hiken]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Slicers.png|link=|alt=Asura-hiken]]</div></div> || '''Shops:''' [[Weapon Prices#Asura-hiken|1,200,000 Meseta]] at [[Shops#Yohmei Shop|Yohmei Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Asura-hiken|board Asura-hiken]], 12 photons of one element (your pick), 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Neu Walna|Neu Walna]], 5 h. The board: [[Board Prices|120,000 Meseta]]<br>'''Boxes:''' [[Castle of Monsters]] (S/S2) 4%, [[Castle of Monsters (Ultimate)]] (B/A/S/S2) 4%, [[Castle of Monsters 2]] (S/S2) 4% || Acrofighter
+|}
+</div>
+
+How to read the chances: [[Drops#How drops work|How drops work]]. The places named are the best ones, not all of them. What each type can hold is on [[Classes#Weapons|Classes]].
+
+{{Notice|players|2=How they fight, which one you like best, and good photon arts for them. Write above or below the tables: the tables are made new with each version.}}
+{{Weapon types}}
+{{Navbox}}
+[[Category:Weapons]]

@@ -1,0 +1,813 @@
+{{Nav}}
+{{Banner|1=A mission in Deep Rainforest. Creatures from level 15 to 200.|colour=moatoob}}
+''In Kasch legends, a remote valley exists that only the most worthy can reach. Take on Dol Vaveer in this secluded region!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Deep Rainforest<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 61<br>'''Boxes:''' 99<br>'''Boss:''' Dol Vaveer (played by [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Barbarous Wolf.gif|120px|link=Enemies and Bosses#Barbarous Wolf|alt=Barbarous Wolf]] || '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 ||  || [[Enemy Drops#Barbarous Wolf|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 5 || 2 || <span class="psu-el psu-el-ground">Ground</span> || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Gol Lily.gif|120px|link=Enemies and Bosses#Gol Lily|alt=Gol Lily]] || '''[[Enemies and Bosses#Gol Lily|Gol Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 14 || 2, 3 ||  || [[Enemy Drops#Gol Lily|What it drops]]
+|-
+| [[File:Enemy Ob Lily.gif|120px|link=Enemies and Bosses#Ob Lily|alt=Ob Lily]] || '''[[Enemies and Bosses#Ob Lily|Ob Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 3 ||  || [[Enemy Drops#Ob Lily|What it drops]]
+|-
+| [[File:Enemy Poison Lily.gif|120px|link=Enemies and Bosses#Poison Lily|alt=Poison Lily]] || '''[[Enemies and Bosses#Poison Lily|Poison Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 12 || 1, 3 ||  || [[Enemy Drops#Poison Lily|What it drops]]
+|-
+| [[File:Enemy Sand Rappy.gif|120px|link=Enemies and Bosses#Sand Rappy|alt=Sand Rappy]] || '''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 8 || 1 ||  || [[Enemy Drops#Sand Rappy|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 13 || 2 || <span class="psu-el psu-el-ground">Ground</span> || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 15 || 378 || 244 || 60 || 55 || 55 || 31
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 15 || 1,008 || 244 || 65 || 49 || 55 || 139
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 15 || 315 || 146 || 62 || 82 || 27 || 29
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 15 || 315 || 132 || 50 || 90 || 27 || 32
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 15 || 252 || 166 || 50 || 99 || 27 || 29
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 15 || 90 || 69 || 35 || 49 || 57 || 49
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 20 || 5,024 || 299 || 141 || 126 || 126 || 1,860
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 55 || 1,421 || 738 || 180 || 150 || 149 || 337
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 55 || 3,790 || 738 || 195 || 134 || 149 || 1,516
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 55 || 1,183 || 440 || 187 || 223 || 74 || 320
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 55 || 1,183 || 400 || 150 || 245 || 74 || 353
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 55 || 947 || 501 || 150 || 268 || 74 || 320
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 55 || 340 || 209 || 105 || 135 || 154 || 539
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 55 || 947 || 492 || 150 || 223 || 149 || 337
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 60 || 16,440 || 784 || 373 || 295 || 295 || 11,820
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 105 || 2,704 || 1,171 || 288 || 266 || 264 || 1,419
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 105 || 7,212 || 1,171 || 312 || 237 || 264 || 6,385
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 105 || 2,253 || 700 || 300 || 396 || 132 || 1,351
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 105 || 2,253 || 636 || 240 || 435 || 132 || 1,486
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 105 || 1,803 || 795 || 240 || 475 || 132 || 1,351
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 105 || 648 || 331 || 168 || 239 || 274 || 2,270
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 105 || 1,803 || 781 || 240 || 396 || 264 || 1,419
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 110 || 29,568 || 1,176 || 560 || 518 || 518 || 55,380
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 155 || 4,722 || 1,534 || 376 || 413 || 409 || 9,248
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 155 || 12,592 || 1,534 || 408 || 368 || 409 || 41,616
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 155 || 3,934 || 916 || 392 || 613 || 204 || 8,807
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 155 || 3,934 || 833 || 314 || 674 || 204 || 9,688
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 155 || 3,148 || 1,041 || 314 || 736 || 204 || 8,807
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 155 || 1,132 || 434 || 219 || 371 || 425 || 14,796
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 155 || 3,148 || 1,023 || 314 || 613 || 409 || 9,248
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 160 || 51,648 || 1,542 || 734 || 779 || 779 || 308,970
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 200 || 6,997 || 1,818 || 446 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 200 || 18,660 || 1,818 || 483 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Gol Lily|Gol Lily]] || 200 || 5,830 || 1,086 || 465 || 766 || 255 || 59,570
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 200 || 5,830 || 987 || 372 || 843 || 255 || 65,525
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 200 || 4,665 || 1,234 || 372 || 919 || 255 || 59,570
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 200 || 1,677 || 515 || 260 || 464 || 531 || 100,076
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 200 || 74,640 || 1,781 || 848 || 950 || 950 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+40 boxes.
+
+# 3 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 3 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+# 1 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 3 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 1 [[Enemies and Bosses#Sand Rappy|Sand Rappy]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+
+=== Block 2: Sector 2 ===
+44 boxes.
+
+# 3 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Gol Lily|Gol Lily]], then 2 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 1 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 1 [[Enemies and Bosses#Gol Lily|Gol Lily]] and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Gol Lily|Gol Lily]] and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 1 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 1 [[Enemies and Bosses#Gol Lily|Gol Lily]] and 1 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ground">Ground</span>
+
+=== Block 3: Sector 3 ===
+15 boxes.
+
+# 1 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 3 [[Enemies and Bosses#Ob Lily|Ob Lily]]
+# 1 [[Enemies and Bosses#Poison Lily|Poison Lily]] and 2 [[Enemies and Bosses#Gol Lily|Gol Lily]]
+# 2 [[Enemies and Bosses#Ob Lily|Ob Lily]] and 3 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 25% || 42% || 63% || 71.21% || 71.21%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 9% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.2% ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 31.25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 22.5% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Power|Vijerina / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 8.75% || 9.89% || 9.89%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 3.12% || 5.25% || 7.88% || 8.9% || 8.9%
+|-
+| '''[[Find Boards and Room Goods#Mushrooms|Mushrooms]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Find Boards and Room Goods#White Mushroom Log|White Mushroom Log]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.1% || 1.68% || 1.96% ||  || 
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.36% || 20.4% || 27.66% || 26.9% || 23.87%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.68% || 10.2% || 13.83% || 13.45% || 11.93%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.91% || 5.56% || 9.22% || 8.97% || 7.96%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 58.8% || 45.24% || 33.19% || 32.28% || 28.64%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.06% || 0.04% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.04% || 0.05%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.07% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.05% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.05% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gol Lily|Gol Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (200 to 81,959)''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (200 to 81,959)''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 40.62% || 30.25% || 20.38% || 10% || 10%
+|-
+| '''Meseta (200 to 81,959)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30% || 30%
+|-
+| '''Meseta (200 to 81,959)''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Poison Lily|Poison Lily]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

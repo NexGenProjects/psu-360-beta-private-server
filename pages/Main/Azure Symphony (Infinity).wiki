@@ -1,0 +1,656 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Training Field. Creatures from level 20 to 200.|colour=colony}}
+''A customized VR simulation once used by the Guardians. A veritable symphony of varying training conditions and settings.''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Training Field<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 62<br>'''Boxes:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 150 || 190 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 180 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 2 || 3 ||  || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 57 || 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy Rappy Poreck.gif|120px|link=Enemies and Bosses#Rappy Polec|alt=Rappy Polec]] || '''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 2 ||  || [[Enemy Drops#Rappy Polec|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 20 || 1,978 || 306 || 124 || 68 || 68 || 266
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 23 || 247 || 172 || 56 || 67 || 60 || 39
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 20 || 376 || 306 || 62 || 61 || 81 || 62
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 70 || 7,496 || 927 || 380 || 179 || 179 || 2,231
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 73 || 857 || 477 || 156 || 166 || 148 || 336
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 70 || 1,427 || 927 || 190 || 161 || 214 || 519
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 120 || 12,228 || 1,261 || 516 || 311 || 311 || 13,127
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 123 || 1,383 || 642 || 209 || 290 || 258 || 2,107
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 120 || 2,328 || 1,261 || 258 || 279 || 373 || 3,053
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 190 || 23,058 || 1,783 || 732 || 481 || 481 || 123,195
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 193 || 2,578 || 897 || 294 || 441 || 392 || 22,840
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 190 || 4,392 || 1,783 || 366 || 432 || 577 || 28,650
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 200 || 29,387 || 1,818 || 744 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 200 || 5,597 || 1,818 || 372 || 459 || 613 || 62,548
+|}
+</div>
+
+== Block by block ==
+=== Block 1: VR: Entrance ===
+No creatures here.
+
+=== Block 2: VR: Transporter ===
+5 boxes.
+
+# 8 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]], then 1 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 10 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>, then 10 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>, then 4 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>
+# 10 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>, then 10 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>, then 5 [[Enemies and Bosses#Polty|Polty]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 3: VR: Charged Duo ===
+# 2 [[Enemies and Bosses#Kagajibari|Kagajibari]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 9% ||  ||  ||  || 
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 6% ||  ||  || 
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Serafi-senba|Serafi-senba]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Shields and Units#Rappy Mode|Rappy Mode]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.2% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Find Boards and Room Goods#Petrified Rappy|Petrified Rappy]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.2% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 1.62% || 1.91% || 2.14% || 2.45% || 3.67%
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 8.8% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 2.7% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 7.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.02% || 2.97% || 2.86% || 2.86% || 2.86%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 1.5% || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.32% || 1.6% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.03% ||  || 0.02% || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.03% || 0.02% ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% ||  || 0.01% || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% || 0.01% || 0.01% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.01% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.01% || 
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.05% || 0.06% ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.06% ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.03% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.03% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.01%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  ||  || 
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% ||  || 0.02% || 0.01%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% || 0.02% || 0.02% || 0.01%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 0.01%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Meseta (150 to 14,309)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (150 to 14,309)''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (150 to 14,309)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Fiery Fugue (Infinity)]], [[Sand March (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

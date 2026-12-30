@@ -1,0 +1,242 @@
+{{Nav}}
+{{Banner|1=A mission in Mizuraki C.D.. Creatures from level 1 to 55.|colour=neudaiz}}
+''Clear the area.''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Mizuraki C.D.<br>'''Start:''' [[Mission Counters|Ohtoku City Flyer Base]], or Ohtoku Shitenkaku, Habirao F.D. Village, Saguraki C.D.<br>'''Ends in:''' Kego Clearing<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 23<br>'''Boxes:''' 5<br>'''Keys:''' 3<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Ageeta.gif|120px|link=Enemies and Bosses#Ageeta|alt=Ageeta]] || '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || 9 || 1 || [[Enemy Drops#Ageeta|What it drops]]
+|-
+| [[File:Enemy Goshin.gif|120px|link=Enemies and Bosses#Goshin|alt=Goshin]] || '''[[Enemies and Bosses#Goshin|Goshin]]''' || 8 || 1 || [[Enemy Drops#Goshin|What it drops]]
+|-
+| [[File:Enemy Ollaka.gif|120px|link=Enemies and Bosses#Ollaka|alt=Ollaka]] || '''[[Enemies and Bosses#Ollaka|Ollaka]]''' || 6 || 1 || [[Enemy Drops#Ollaka|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 1 || 42 || 31 || 9 || 17 || 16 || 4
+|-
+| [[Enemies and Bosses#Goshin|Goshin]] || 1 || 70 || 49 || 14 || 30 || 20 || 8
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 1 || 70 || 45 || 14 || 30 || 20 || 8
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 15 || 188 || 114 || 35 || 46 || 44 || 18
+|-
+| [[Enemies and Bosses#Goshin|Goshin]] || 15 || 315 || 179 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 15 || 315 || 163 || 50 || 82 || 55 || 31
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 25 || 342 || 172 || 53 || 68 || 64 || 40
+|-
+| [[Enemies and Bosses#Goshin|Goshin]] || 25 || 570 || 271 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 25 || 570 || 247 || 76 || 120 || 80 || 68
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 40 || 688 || 261 || 79 || 100 || 94 || 102
+|-
+| [[Enemies and Bosses#Goshin|Goshin]] || 40 || 1,148 || 410 || 114 || 177 || 118 || 170
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 40 || 1,148 || 373 || 114 || 177 || 118 || 170
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 55 || 1,135 || 344 || 105 || 126 || 119 || 202
+|-
+| [[Enemies and Bosses#Goshin|Goshin]] || 55 || 1,895 || 541 || 150 || 223 || 149 || 337
+|-
+| [[Enemies and Bosses#Ollaka|Ollaka]] || 55 || 1,895 || 492 || 150 || 223 || 149 || 337
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+5 boxes, 3 keys.
+
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 2 [[Enemies and Bosses#Ollaka|Ollaka]] and 3 [[Enemies and Bosses#Goshin|Goshin]]
+# 6 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Goshin|Goshin]]
+# 4 [[Enemies and Bosses#Ollaka|Ollaka]] and 3 [[Enemies and Bosses#Goshin|Goshin]]
+
+=== Block 2 ===
+No creatures here.
+
+=== Block 3 ===
+No creatures here.
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 3.04% || 3.04% || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 2.4%
+|-
+| '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gi-senba|Gi-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 3.04% || 3.04% || 
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  ||  || 2.4%
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Goshin|Goshin]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Goshin|Goshin]] ||  ||  || 3.04% || 3.04% || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Goshin|Goshin]] ||  ||  ||  ||  || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 3.6% || 3% || 2.4% || 1.8% || 1.2%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.2% || 1.5% || 1.8% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.3% || 0.6% || 0.9% || 1.2% || 1.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.5% || 4.5% || 7.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  || 1.5% || 4.5% || 7.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  || 1.5% || 4.5% || 7.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  || 1.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Goshin|Goshin]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Goshin|Goshin]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 1.76% || 1.76% || 1.98% || 1.98% || 2.24%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Goshin|Goshin]] || 0.88% || 0.88% || 0.99% || 0.99% || 1.12%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 0.88% || 0.88% || 0.99% || 0.99% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Ollaka|Ollaka]] || 0.88% || 0.88% || 0.99% || 0.99% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (48 to 1,068)''' || [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ollaka|Ollaka]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (48 to 1,068)''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Mizuraki Devastation (PSU)]]
+* '''In the same area:''' [[Demons Above]], [[Demons Above (Infinity)]], [[Duel with Ethan Waber]], [[Flying Beast]], [[Flying Beast 2]], [[Flying Beast 3]], [[Frozen Woods]], [[Frozen Woods (Packs)]], [[Frozen Woods (Ultimate)]], [[Moonlight Beast (Free)]], [[Moonlight Beast (Infinity)]], [[Moonlight Beast 2]], [[Moonlight Beast 3]], [[The Demons Above]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

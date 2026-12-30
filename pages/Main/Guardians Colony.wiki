@@ -1,0 +1,90 @@
+{{Nav}}
+{{Banner|1=Home of the GUARDIANS. Every trip starts here: shops on the middle floors, the spaceport on top.|colour=colony}}
+{{Planet|name=Guardians Colony|colour=colony|city=Clyez City, 1F to 4F, and Guardians Colony 5|travel=You arrive here from your room. From a planet, take the spaceport back to 4F.|counters=Linear Line Platform, Space Dock, Mission Packs, GUARDIANS Counter|lift=Transfer Terminal|missions=[[Missions on the Colony|52 missions]]}}
+
+== Floor by floor ==
+The lift button on each floor lists all five. On foot, the stairs work too: east and west stairs from 1F to 2F, the middle stairs from 2F to 3F and from 3F to 4F.
+
+=== Clyez City 1F ===
+You arrive here from your room. The lift button is in the nook at the north end, under the upper deck. The back rooms hold four cubes, which lead to your room, [[Shops#Clad 6|Clad 6]] and the Transfer Terminal.
+
+=== Clyez City 2F: weapons, grinding, synthesis ===
+* '''West:''' the [[Shops#Weapon Shop|Weapon Shop]]. It has two main rooms and an item room, each with its own doorway.
+* '''East end of the cross corridor:''' the [[Shops#Grinder Room|Grinder Room]]
+* '''East:''' the [[Shops#Synthesis Room|Synthesis Room]], for materials and boards, with room goods in the room beside it
+
+=== Clyez City 3F: clothes and the club ===
+* '''East Shopping Area:''' clothes, CAST parts, and the Lumilass salon. The salon is open to visit but does not do makeovers yet.
+* '''Club Commune:''' the lounge. Items, a save point, a PP refill, and the two Mission Packs counters at the back.
+
+=== Clyez City 4F: the spaceport ===
+* '''Linear Line Platform''' and '''Space Dock''' [[Mission Counters|mission counters]]
+* '''Gates''' to Parum, Moatoob and Neudaiz. Each opens the [[Finding Your Way#The planet select screen|planet select screen]], where you can pick any of them.
+* '''North ramp''' up to Guardians Colony 5
+* Save point and PP refill
+
+=== Guardians Colony 5: headquarters ===
+The GUARDIANS counter with Story, Event and Trade-in missions and the lessons, the [[Classes|type clerk]], an item shop, and staff with advice about types and [[Photon Arts|photon arts]]. [[Story Missions]] start here.
+
+=== Clad 6: the end game ===
+[[Clad 6]] is a colony of its own, reached by cube. Its control room has the end-game mission counter.
+
+== Everything in the city ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Place !! What is there
+|-
+| '''Clyez City 1F''' || Lift, stairs, and the cubes in the back rooms
+|-
+| '''Clyez City 2F''' || Doors to the Weapon Shop, the Grinder Room and the Synthesis Room
+|-
+| '''Clyez City 3F''' || Doors to the East Shopping Area and Club Commune
+|-
+| '''Clyez City 4F''' || '''Mission counter''' (Linear Line Platform)<br>'''Mission counter''' (Space Dock)<br>save point<br>PP refill
+|-
+| '''Weapon Shop''' || Shops: units, line shields, items, weapons, photon art disks
+|-
+| '''Grinder Room''' || Shops: grinding
+|-
+| '''Synthesis Room''' || Shops: materials, boards, room goods
+|-
+| '''Guardians Colony 5''' || Type clerk<br>'''Mission counter''' (GUARDIANS Counter)<br>Shops: items
+|-
+| '''Clad 6''' || Shops: photon art disks
+|-
+| '''Clyez City 3F East Shopping Area''' || Shops: men's parts, women's parts, men's clothes, women's clothes
+|-
+| '''Club Commune (Clyez City 3F)''' || '''Mission counter''' (Mission Packs 1 and 2)<br>'''Mission counter''' (Mission Packs 4 and 5)<br>Shops: items<br>save point<br>PP refill
+|-
+| '''GUARDIANS President's Office''' || Its door leads out only
+|}
+</div>
+
+== Field lobbies ==
+The lift button for these stands in the '''Transfer Terminal'''.
+
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Field lobby !! What is there !! Missions that end here
+|-
+| '''Transfer Terminal''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Evacuation]], [[Unsafe Passage]]
+|-
+| '''Rykros''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[The Black Nest (Packs)]], [[The Black Nest (Ultimate)]], [[The Black Nest 2]], [[The Black Nest 2 (Ultimate)]], [[The Black Nest 3]], [[The Black Nest 3 (Ultimate)]]
+|-
+| '''Falz Memoria''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|-
+| '''GRD-DS''' || '''Mission counter''' || none yet: use the lift list
+|-
+| '''Aurorey Viewing Plaza''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Annihilation]], [[Fight For Food]], [[Fight for Food (Network)]], [[Fight for Food 2]], [[Fight for Food 3]]
+|-
+| '''Dallgun View Plaza''' || '''Mission counter'''<br>Shops: items, boards<br>PP refill || [[SEED Awakened (Free)]], [[SEED Awakened 2]], [[SEED Awakened 3]]
+|-
+| '''HIVE #3''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Dark Satellite (Free)]], [[Dark Satellite 2]], [[Dark Satellite 3]], [[The Dark Satellite]]
+|}
+</div>
+
+GRD-DS is reached with the lift. Its door leads out to Guardians Colony 5, not in.
+{{Navbox}}
+[[Category:Places]]

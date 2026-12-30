@@ -1,0 +1,99 @@
+{{Nav}}
+{{Banner|1=Cards call people to your side: friends who are online, partners from the story, and your own MAG.|colour=hot}}
+
+== Friends ==
+Players in the same place as you are on the card list of the party menu. Pick one to invite them. See [[Playing Together]].
+
+== Story partners ==
+Finish the '''second part''' of a [[Story Missions|story]] and that partner gives you a card. It counts with or without the scenes, at any rank.
+
+{{Notice|info|2=This table shows who fights beside you. If you do not want to know, play first.}}
+
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Finish this !! Card you get
+|-
+| '''The Mask 2''' || Laia Martinez
+|-
+| '''Desert's End 2''' || Lou
+|-
+| '''HIVE Clean-up 2''' || Fulyen Curtz
+|-
+| '''Shadow Conspiracy 2''' || Maya Shidow
+|-
+| '''Valley of Suspicion 2''' || Lucaim Nav
+|-
+| '''Rescuing Hyuga 2''' || Hyuga Ryght
+|-
+| '''Protect the Festa 2''' || Leo Berafort
+|-
+| '''Flash of Ruin 2''' || Alfort Tylor
+|-
+| '''Price of Genocide 2''' || Tonnio Rhima
+|-
+| '''Illuminus Ambition 2''' || Ethan Waber
+|}
+</div>
+
+=== How to use one ===
+<div class="psu-steps">
+# Play without other players.
+# Open the party menu and your Partner Cards.
+# Pick the partner. They join at once.
+# Go to a counter and start a mission.
+</div>
+* You can bring '''two''' story partners at most.
+* They come into every mission that is not a story mission. Story missions bring their own.
+* When another player is in your party, story partners stay home.
+* You keep a card for good.
+
+=== What they do ===
+* They choose between their own weapons: some fight up close, some shoot, some use technics.
+* Lucaim Nav, Fulyen Curtz and Lou can call a huge [[Line Shield Units#SUV weapons|SUV weapon]] by themselves. (0.6.463)
+* They use [[Photon Arts|photon arts]], and many are stronger than you at first: their arts are far ahead of a new player's.
+* Their hits count, and healers can heal you when you are near.
+* '''One swing can hit several creatures''' (0.6.472), as many as yours would with the same weapon: a Hanzo up to three, a one-handed saber one.
+* '''Creatures can hurt them''' (0.6.475), as in SEGA's game. Somebody who falls lies there for 20 seconds and then gets up by themselves with full HP.
+* '''You can help:''' your Resta, a Star Atomizer, and for the fallen Giresta or a Moon Atomizer. Partners who know healing technics heal each other too.
+* What is left of their HP goes with them from block to block. In a new mission it is full again.
+* '''A fallen partner can cost you your rank:''' in missions that count falls, theirs count like yours. See [[Controls and Basics]].
+* They talk in a text box of their own.
+
+=== Their weapons and arts ===
+Blades and guns only. Rods and wands carry technics instead. A partner's art keeps its level: it does not learn.
+
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Partner !! Weapons and their photon arts
+|-
+| <b>Hyuga Ryght</b> || Brand with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], level 5<br>Rapier with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], level 25<br>Dual Durandal with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Splendor Crush|Splendor Crush]], level 20
+|-
+| <b>Leo Berafort</b> || Sodad with [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], level 30<br>Mukpat with [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], level 10<br>Mugungri with [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], level 25
+|-
+| <b>Lucaim Nav</b> || Knuckles with [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]], level 10<br>Gudda Skela with [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]], level 20<br>Ryo-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renzan Seidan-ga|Renzan Seidan-ga]], level 20
+|-
+| <b>Maya Shidow</b> || Cubo Dunga with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Banga|Yak Banga]], level 15
+|-
+| <b>Tonnio Rhima</b> || Daga Rippa with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Buten Shuren-zan|Buten Shuren-zan]], level 20<br>Magga Gres with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Fury|Dark Fury]], level 10<br>Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]], level 20
+|-
+| <b>Lou</b> || Nightwalker with [[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]], level 25<br>Laser Cannon with [[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]], level 20<br>Dual Slasher with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Crush|Rising Crush]], level 25
+|-
+| <b>Alfort Tylor</b> || Blackheart with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], level 25<br>Alseva Drada with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Cross Hurricane|Cross Hurricane]], level 25
+|-
+| <b>Fulyen Curtz</b> || Thunder Cannon with [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], level 20<br>Hanzo with [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]], level 20<br>Dual Slasher with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]], level 25
+|-
+| <b>Laia Martinez</b> || Ryo-Misaki with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Rensen-ga|Bukuu Rensen-ga]], level 25<br>Mukarad with [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], level 25<br>Arb Oga with [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Rising|Twin Rising]], level 20
+|-
+| <b>Ethan Waber</b> || Blackheart with [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], level 25<br>Hanzo with [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], level 15
+|}
+</div>
+
+{{Notice|testing|2=Partners fought and talked in the first stories in the real game. Bringing them into other missions is new. Tell us if one only stands around.}}
+
+== Your MAG ==
+A MAG that learned to fight has a card too. See [[MAGs#A MAG as a partner|MAGs]].
+{{Navbox}}
+[[Category:Character]]
+[[Category:Guides]]

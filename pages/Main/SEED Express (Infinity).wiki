@@ -1,0 +1,904 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Metro Linear. Creatures from level 18 to 200.|colour=colony}}
+''VR simulation of a runaway military freight train under control of Mother Brain. Bring the train and station under control and destroy Mother Brain!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Metro Linear<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 97<br>'''Boxes:''' 36<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 18 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 60 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 110 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 160 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 14 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Go Badira.gif|120px|link=Enemies and Bosses#Go Bajilla|alt=Go Bajilla]] || '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 24 || 3 ||  || [[Enemy Drops#Go Bajilla|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 4 || 4 ||  || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Mizura.gif|120px|link=Enemies and Bosses#Mizura|alt=Mizura]] || '''[[Enemies and Bosses#Mizura|Mizura]]''' || 15 || 3 ||  || [[Enemy Drops#Mizura|What it drops]]
+|-
+| [[File:Enemy Olgohmon.gif|120px|link=Enemies and Bosses#Olgohmon|alt=Olgohmon]] || '''[[Enemies and Bosses#Olgohmon|Olgohmon]]''' || 1 || 4 ||  || [[Enemy Drops#Olgohmon|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 14 || 2 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 17 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 8 || 1, 2, 3 ||  || [[Enemy Drops#SEED-Ardite|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 18 || 292 || 189 || 58 || 94 || 63 || 48
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 18 || 204 || 141 || 46 || 56 || 50 || 28
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 18 || 262 || 179 || 58 || 63 || 59 || 57
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 18 || 292 || 189 || 58 || 63 || 126 || 62
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 18 || 262 || 179 || 58 || 63 || 59 || 57
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 18 || 292 || 189 || 58 || 94 || 63 || 48
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 18 || 204 || 141 || 46 || 56 || 50 || 28
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 18 || 1,022 || 283 || 58 || 75 || 63 || 192
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 23 || 5,310 || 460 || 98 || 75 || 52 || 975
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 60 || 718 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 60 || 923 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 60 || 1,027 || 534 || 164 || 159 || 318 || 512
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 60 || 923 || 507 || 164 || 159 || 151 || 472
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 60 || 1,027 || 534 || 164 || 238 || 159 || 394
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 60 || 718 || 400 || 131 || 143 || 127 || 236
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 60 || 3,596 || 801 || 164 || 190 || 159 || 1,576
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 65 || 16,612 || 1,150 || 246 || 169 || 118 || 6,825
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 110 || 1,293 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 110 || 1,662 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 110 || 1,848 || 800 || 246 || 279 || 558 || 2,399
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 110 || 1,662 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 110 || 1,293 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 110 || 6,468 || 1,200 || 246 || 334 || 279 || 7,384
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 115 || 28,395 || 1,640 || 352 || 294 || 205 || 35,790
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 160 || 2,258 || 786 || 257 || 377 || 335 || 6,179
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 160 || 2,904 || 996 || 322 || 419 || 398 || 12,358
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 160 || 3,228 || 1,049 || 322 || 419 || 838 || 13,388
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 160 || 2,904 || 996 || 322 || 419 || 398 || 12,358
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 160 || 3,228 || 1,049 || 322 || 628 || 419 || 10,299
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 160 || 2,258 || 786 || 257 || 377 || 335 || 6,179
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 160 || 11,298 || 1,573 || 322 || 502 || 419 || 41,196
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 165 || 49,620 || 2,150 || 462 || 429 || 300 || 171,375
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Mizura|Mizura]] || 200 || 4,665 || 1,212 || 372 || 511 || 1,022 || 81,312
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 200 || 16,327 || 1,818 || 372 || 613 || 511 || 250,192
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 200 || 69,975 || 2,424 || 520 || 511 || 357 || 938,220
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+14 boxes.
+
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+=== Block 2: Sector 2 ===
+16 boxes.
+
+# 3 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Pannon|Pannon]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+=== Block 3: Sector 3 ===
+6 boxes.
+
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 2 [[Enemies and Bosses#Mizura|Mizura]]
+# 3 [[Enemies and Bosses#Mizura|Mizura]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 3 [[Enemies and Bosses#Mizura|Mizura]]
+# 1 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] and 4 [[Enemies and Bosses#Mizura|Mizura]]
+# 3 [[Enemies and Bosses#Mizura|Mizura]] and 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+# 1 [[Enemies and Bosses#Olgohmon|Olgohmon]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Sabers#Rapier|Rapier]]''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 6% ||  ||  || 
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Mizura|Mizura]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Mizura|Mizura]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 3% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 4.12% || 3.92% || 3.38% || 3.86% || 5.79%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 1.68% || 1.68% || 1.92% || 2.88%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.1% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 1.35% || 1.57% || 1.8% || 2.7%
+|-
+| '''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 2.8% || 3.2% || 4.8%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.88% || 21.64% || 29.45% || 29.29% || 28.64%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.56% || 0.9% || 1.12% || 1.01% || 1.01%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.94% || 10.82% || 14.72% || 14.64% || 14.32%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.23% || 0.56% || 0.79% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.12% || 0.45% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.9% || 9.82% || 9.76% || 9.55%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 52.35% || 41.14% || 30.29% || 30.12% || 29.45%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]] || 12% || 12% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 8.18% || 8.18% || 8.18% || 8.18% || 8.18%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || Boxes || 13.39% || 13.14% || 12.65% || 12.65% || 12.65%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 4.09% || 4.09% || 4.09% || 4.09% || 4.09%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.69% || 8.4% || 6.18% || 6.15% || 6.01%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 3.15% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 2.81% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 6.48% || 6.36% || 6.12% || 6.12% || 6.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 3.98% || 3.75% || 3.75% || 3.75% || 3.75%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Pannon|Pannon]] || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 3.98% || 3.75% || 3.75% || 3.75% || 3.75%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 2.25% || 1.69% || 1.69%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.5% || 6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.56% || 2.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 4.5% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 1.69% || 2.25% || 2.25%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 2.25% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.69% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 1.69% || 0.56% || 0.56% || 0.56%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 1.69% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.56% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.2% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 1.76% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 2.24% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.6% || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.32% || 1.6% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Mizura|Mizura]] || 0.88% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.2% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.56% || 0.56% || 0.56% || 0.56%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 0.6% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.23% || 0.11% || 0.11% || 0.11% || 0.11%
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.07% ||  || 0.05% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.07% ||  || 0.05% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.03% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.04% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.03% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.03% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.03% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 0.03% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.07% ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.15% || 0.17% ||  || 0.1%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.05% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.07% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.05% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% ||  ||  || 
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 0.07% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.05% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Mizura|Mizura]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (92 to 10,209)''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (92 to 10,209)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[SEED Express (Packs)]], [[SEED Express (Ultimate)]], [[SEED Express 2]], [[SEED Express 2 (Ultimate)]], [[SEED Express 3]], [[SEED Express 3 (Ultimate)]]
+* '''In the same area:''' [[Military Subway (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

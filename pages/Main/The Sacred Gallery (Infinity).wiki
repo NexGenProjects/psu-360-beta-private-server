@@ -1,0 +1,765 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Ark Crowley. Creatures from level 21 to 200.|colour=colony}}
+''A spaceship created leveraging the Ancients' advanced technology. Heretofore unknown Stateria are said to reside on the ship. Explore the ship and gather data!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Ark Crowley<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 55<br>'''Boxes:''' 22</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 21 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Brigantia.gif|120px|link=Enemies and Bosses#Brigantia|alt=Brigantia]] || '''[[Enemies and Bosses#Brigantia|Brigantia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 2 || 3 || [[Enemy Drops#Brigantia|What it drops]]
+|-
+| [[File:Enemy Chaos Bringer.gif|120px|link=Enemies and Bosses#Chaos Bringer|alt=Chaos Bringer]] || '''[[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 3 || [[Enemy Drops#Chaos Bringer|What it drops]]
+|-
+| [[File:Enemy Del Biter.gif|120px|link=Enemies and Bosses#Del Biter|alt=Del Biter]] || '''[[Enemies and Bosses#Del Biter|Del Biter]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 1, 2 || [[Enemy Drops#Del Biter|What it drops]]
+|-
+| [[File:Enemy Mil Lily.gif|120px|link=Enemies and Bosses#Mil Lily|alt=Mil Lily]] || '''[[Enemies and Bosses#Mil Lily|Mil Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 13 || 1 || [[Enemy Drops#Mil Lily|What it drops]]
+|-
+| [[File:Enemy Ob Lily.gif|120px|link=Enemies and Bosses#Ob Lily|alt=Ob Lily]] || '''[[Enemies and Bosses#Ob Lily|Ob Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 2 || [[Enemy Drops#Ob Lily|What it drops]]
+|-
+| [[File:Enemy Varialan.gif|120px|link=Enemies and Bosses#Varialan|alt=Varialan]] || '''[[Enemies and Bosses#Varialan|Varialan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 14 || 1, 2, 3 || [[Enemy Drops#Varialan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Brigantia|Brigantia]] || 25 || 1,641 || 359 || 116 || 72 || 108 || 320
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 21 || 1,416 || 290 || 85 || 63 || 87 || 283
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 21 || 1,208 || 204 || 46 || 70 || 56 || 252
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 21 || 546 || 190 || 70 || 115 || 35 || 68
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 21 || 410 || 173 || 64 || 115 || 35 || 65
+|-
+| [[Enemies and Bosses#Varialan|Varialan]] || 21 || 1,312 || 456 || 99 || 62 || 70 || 278
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Brigantia|Brigantia]] || 69 || 5,065 || 885 || 285 || 159 || 238 || 2,382
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 65 || 4,783 || 784 || 234 || 152 || 211 || 2,047
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 65 || 4,080 || 552 || 129 || 170 || 135 || 1,820
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 65 || 1,845 || 515 || 193 || 278 || 84 || 498
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 65 || 1,383 || 468 || 176 || 278 || 84 || 476
+|-
+| [[Enemies and Bosses#Varialan|Varialan]] || 65 || 4,430 || 1,232 || 274 || 150 || 169 || 2,011
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Brigantia|Brigantia]] || 119 || 8,332 || 1,214 || 392 || 276 || 414 || 13,694
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 115 || 8,176 || 1,118 || 335 || 264 || 367 || 10,737
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 115 || 6,973 || 787 || 184 || 296 || 235 || 9,544
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 115 || 3,154 || 734 || 277 || 485 || 147 || 2,613
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 115 || 2,365 || 668 || 252 || 485 || 147 || 2,499
+|-
+| [[Enemies and Bosses#Varialan|Varialan]] || 115 || 7,572 || 1,757 || 393 || 261 || 294 || 10,548
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Brigantia|Brigantia]] || 169 || 14,566 || 1,592 || 515 || 393 || 589 || 58,395
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 165 || 14,290 || 1,465 || 439 || 386 || 536 || 51,412
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 165 || 12,186 || 1,032 || 241 || 433 || 343 || 45,700
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 165 || 5,512 || 963 || 363 || 707 || 214 || 12,512
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 165 || 4,134 || 875 || 330 || 707 || 214 || 11,968
+|-
+| [[Enemies and Bosses#Varialan|Varialan]] || 165 || 13,232 || 2,303 || 514 || 382 || 429 || 50,511
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Brigantia|Brigantia]] || 200 || 20,152 || 1,762 || 570 || 459 || 689 || 294,557
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 200 || 20,152 || 1,652 || 495 || 459 || 638 || 281,466
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 200 || 17,185 || 1,163 || 272 || 516 || 408 || 250,192
+|-
+| [[Enemies and Bosses#Mil Lily|Mil Lily]] || 200 || 7,775 || 1,086 || 409 || 843 || 255 || 68,502
+|-
+| [[Enemies and Bosses#Ob Lily|Ob Lily]] || 200 || 5,830 || 987 || 372 || 843 || 255 || 65,525
+|-
+| [[Enemies and Bosses#Varialan|Varialan]] || 200 || 18,660 || 2,597 || 580 || 455 || 511 || 276,530
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 5 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]] and 2 [[Enemies and Bosses#Mil Lily|Mil Lily]]
+# 2 [[Enemies and Bosses#Varialan|Varialan]]
+
+=== Block 2: Sector 2 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Varialan|Varialan]] and 2 [[Enemies and Bosses#Ob Lily|Ob Lily]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Ob Lily|Ob Lily]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Ob Lily|Ob Lily]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]] and 2 [[Enemies and Bosses#Ob Lily|Ob Lily]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]] and 2 [[Enemies and Bosses#Ob Lily|Ob Lily]] and 2 [[Enemies and Bosses#Del Biter|Del Biter]]
+
+=== Block 3: Sector 3 ===
+6 boxes.
+
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], then 2 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+# 1 [[Enemies and Bosses#Varialan|Varialan]]
+# 1 [[Enemies and Bosses#Brigantia|Brigantia]]
+# 1 [[Enemies and Bosses#Brigantia|Brigantia]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 9% ||  ||  ||  || 
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Boards and Room Goods#[B] Sta-senba|[B] Sta-senba]]''' || [[Enemies and Bosses#Varialan|Varialan]] || 9% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Knife|[B] Knife]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 0.56% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Varialan|Varialan]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Varialan|Varialan]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Varialan|Varialan]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Varialan|Varialan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 0.04%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% || 0.04% || 0.04%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.02% ||  || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% ||  || 0.02% || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 0.03% ||  || 0.02% || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.02% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.07%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Varialan|Varialan]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Ob Lily|Ob Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Varialan|Varialan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Brigantia|Brigantia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Mil Lily|Mil Lily]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (260 to 8,569)''' || [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Del Biter|Del Biter]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (260 to 8,569)''' || [[Enemies and Bosses#Varialan|Varialan]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (260 to 8,569)''' || [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Galaxy's Demise (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

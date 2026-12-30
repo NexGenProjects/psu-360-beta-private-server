@@ -1,0 +1,796 @@
+{{Nav}}
+{{Banner|1=A mission in Agata Islands. Creatures from level 23 to 200.|colour=neudaiz}}
+''A radical Communion faction has occupied an old temple and is secretly continuing its activities. Enter their base and destroy their Adahna Degahna!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Agata Islands<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 47<br>'''Boxes:''' 28<br>'''Keys:''' 4<br>'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 23 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Armed Ozuna.gif|120px|link=Enemies and Bosses#Armed Ozuna|alt=Armed Ozuna]] || '''[[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]''' || 13 || 2 || [[Enemy Drops#Armed Ozuna|What it drops]]
+|-
+| [[File:Enemy Bysha type-Otsu32.gif|120px|link=Enemies and Bosses#Bysha type-Otsu32|alt=Bysha type-Otsu32]] || '''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || 7 || 2 || [[Enemy Drops#Bysha type-Otsu32|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 14 || 1 || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Kamatoze.gif|120px|link=Enemies and Bosses#Kamatoze|alt=Kamatoze]] || '''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || 2 || 1 || [[Enemy Drops#Kamatoze|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 8 || 1 || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Sinow Beat.gif|120px|link=Enemies and Bosses#Sinow Beat|alt=Sinow Beat]] || '''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 2 || [[Enemy Drops#Sinow Beat|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 23 || 318 || 218 || 70 || 75 || 71 || 78
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 23 || 354 || 230 || 70 || 60 || 67 || 97
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 23 || 318 || 218 || 70 || 75 || 71 || 78
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 23 || 1,593 || 345 || 84 || 67 || 75 || 292
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 23 || 212 || 161 || 49 || 63 || 60 || 39
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 23 || 340 || 255 || 91 || 112 || 75 || 130
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 28 || 4,760 || 406 || 200 || 160 || 160 || 5,160
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 70 || 1,070 || 587 || 190 || 179 || 170 || 622
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 70 || 1,190 || 618 || 190 || 143 || 161 || 778
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 70 || 1,070 || 587 || 190 || 179 || 170 || 622
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 70 || 5,355 || 927 || 228 || 161 || 179 || 2,335
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 70 || 713 || 432 || 133 || 152 || 143 || 311
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 70 || 1,143 || 686 || 247 || 268 || 179 || 1,038
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 75 || 13,000 || 970 || 435 || 395 || 395 || 5,160
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 120 || 1,746 || 798 || 258 || 311 || 295 || 3,663
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 120 || 1,941 || 841 || 258 || 248 || 279 || 4,579
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 120 || 1,746 || 798 || 258 || 311 || 295 || 3,663
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 120 || 8,734 || 1,261 || 309 || 279 || 311 || 13,738
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 120 || 1,164 || 588 || 180 || 264 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 120 || 1,866 || 934 || 335 || 466 || 311 || 6,106
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 125 || 24,600 || 1,570 || 685 || 645 || 645 || 5,160
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 170 || 3,048 || 1,045 || 338 || 439 || 417 || 15,192
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 170 || 3,388 || 1,101 || 338 || 351 || 395 || 18,990
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 170 || 3,048 || 1,045 || 338 || 439 || 417 || 15,192
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 170 || 15,246 || 1,651 || 405 || 395 || 439 || 56,970
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 170 || 2,032 || 770 || 236 || 373 || 351 || 7,596
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 170 || 3,256 || 1,223 || 439 || 658 || 439 || 25,320
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 175 || 44,800 || 2,170 || 935 || 895 || 895 || 5,160
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 200 || 4,665 || 1,212 || 372 || 408 || 459 || 93,822
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 200 || 20,992 || 1,818 || 446 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 200 || 2,797 || 848 || 260 || 434 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 200 || 4,485 || 1,346 || 483 || 766 || 511 || 125,096
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 200 || 63,500 || 2,470 || 1,060 || 1,020 || 1,020 || 5,160
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+18 boxes, 3 keys.
+
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]]
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 2 [[Enemies and Bosses#Sageeta|Sageeta]]
+# 3 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+=== Block 2: Sector 2 ===
+10 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] and 4 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+# 5 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+# 1 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] and 4 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 9.45% || 10.8% || 16.2%
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 10.12% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 9% ||  ||  ||  || 
+|-
+| '''[[Rods#Hajirod|Hajirod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 8.1% ||  ||  || 
+|-
+| '''[[Shotguns#Madam Brella|Madam Brella]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 2.48% || 3.78% || 4.41% || 5.04% || 7.56%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Floader|Floader]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1% || 1.8% || 2% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.4% || 1.2% || 1.4% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 2% || 0.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 56.55% || 44.12% || 32.43% || 32.02% || 30.36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.31% || 8.82% || 6.49% || 6.4% || 6.07%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 5% || 1% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 4% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3.96% || 5.04% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3.96% || 5.04% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 3% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 3% || 1% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 1% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 1% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.56% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% || 0.04% || 0.04% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Sageeta|Sageeta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Rainbow Beast (Free)]], [[Rainbow Beast (Infinity)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]], [[The Eastern Peril (Infinity)]], [[Woodland Flames]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

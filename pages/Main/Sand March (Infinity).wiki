@@ -1,0 +1,862 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Training Field. Creatures from level 20 to 200.|colour=colony}}
+''A customized VR simulation once used by the Guardians. It tests the bonds between allies as they march into battle.''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Training Field<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 7<br>'''Creatures in one run:''' 89<br>'''Boxes:''' 27<br>'''Keys:''' 4<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 10 || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 40 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 150 || 190 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 180 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 3 || 6 || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 2 || 4 || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 7 || 5, 6 || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Kog Nadd.gif|120px|link=Enemies and Bosses#Kog Nadd|alt=Kog Nadd]] || '''[[Enemies and Bosses#Kog Nadd|Kog Nadd]]''' || 3 || 1, 2 || [[Enemy Drops#Kog Nadd|What it drops]]
+|-
+| [[File:Enemy Lapucha.gif|120px|link=Enemies and Bosses#Lapucha|alt=Lapucha]] || '''[[Enemies and Bosses#Lapucha|Lapucha]]''' || 33 || 3, 4, 5, 6 || [[Enemy Drops#Lapucha|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 17 || 1 || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Sand Rappy.gif|120px|link=Enemies and Bosses#Sand Rappy|alt=Sand Rappy]] || '''[[Enemies and Bosses#Sand Rappy|Sand Rappy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 2 || [[Enemy Drops#Sand Rappy|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 16 || 3, 4 || [[Enemy Drops#Vanda|What it drops]]
+|-
+| [[File:Enemy Zoona.gif|120px|link=Enemies and Bosses#Zoona|alt=Zoona]] || '''[[Enemies and Bosses#Zoona|Zoona]]''' || 3 || 2 || [[Enemy Drops#Zoona|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 25 || 1,520 || 370 || 106 || 80 || 120 || 272
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 22 || 1,360 || 331 || 88 || 65 || 73 || 288
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 20 || 314 || 204 || 62 || 102 || 68 || 93
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 22 || 1,360 || 287 || 81 || 73 || 109 || 256
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 20 || 113 || 86 || 43 || 61 || 70 || 99
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 20 || 219 || 265 || 62 || 61 || 54 || 93
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 25 || 6,004 || 321 || 133 || 112 || 84 || 1,360
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 75 || 5,000 || 975 || 280 || 189 || 283 || 2,352
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 72 || 4,860 || 946 || 252 || 164 || 183 || 2,457
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 778
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 72 || 4,860 || 820 || 232 || 183 || 274 || 2,184
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 70 || 832 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 70 || 832 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 70 || 427 || 262 || 133 || 162 || 186 || 830
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 70 || 832 || 803 || 190 || 161 || 143 || 778
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 75 || 19,750 || 845 || 350 || 264 || 198 || 11,760
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 125 || 8,004 || 1,300 || 372 || 330 || 495 || 15,304
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 122 || 7,860 || 1,276 || 340 || 287 || 319 || 15,111
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 4,579
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 122 || 7,860 || 1,106 || 314 || 319 || 478 || 13,432
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 120 || 1,357 || 630 || 206 || 279 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 120 || 1,357 || 630 || 206 || 279 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 120 || 697 || 357 || 180 || 282 || 323 || 4,884
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 120 || 1,357 || 1,093 || 258 || 279 || 248 || 4,579
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 125 || 31,615 || 1,127 || 465 || 462 || 346 || 76,520
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 195 || 14,800 || 1,803 || 518 || 496 || 744 || 229,740
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 192 || 14,704 || 1,791 || 475 || 438 || 487 || 155,317
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 190 || 3,660 || 1,189 || 366 || 721 || 481 || 42,975
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 192 || 14,704 || 1,552 || 439 || 487 || 730 || 138,060
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 190 || 2,562 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 190 || 2,562 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 190 || 1,316 || 505 || 256 || 437 || 500 || 45,840
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 190 || 3,660 || 1,189 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 190 || 2,562 || 1,545 || 366 || 432 || 384 || 42,975
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 195 || 58,460 || 1,562 || 647 || 694 || 520 || 1,148,700
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 200 || 18,660 || 1,818 || 520 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 200 || 18,660 || 1,818 || 483 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 93,822
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 200 || 18,660 || 1,575 || 446 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 200 || 1,677 || 515 || 260 || 464 || 531 || 100,076
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 200 || 3,265 || 1,575 || 372 || 459 || 408 || 93,822
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 200 || 73,705 || 1,575 || 651 || 715 || 536 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: VR: West Kugu Desert A ===
+9 boxes, 1 key.
+
+# 7 [[Enemies and Bosses#Naval|Naval]]
+# 10 [[Enemies and Bosses#Naval|Naval]]
+# 2 [[Enemies and Bosses#Kog Nadd|Kog Nadd]]
+
+=== Block 2: VR: West Kugu Desert B ===
+2 boxes.
+
+# 3 [[Enemies and Bosses#Zoona|Zoona]]
+# 1 [[Enemies and Bosses#Kog Nadd|Kog Nadd]] and 5 [[Enemies and Bosses#Sand Rappy|Sand Rappy]]
+
+=== Block 3: VR: West Kugu Desert - Abandoned Coal Mine A ===
+3 boxes, 2 keys.
+
+# 5 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 6 [[Enemies and Bosses#Vanda|Vanda]]
+
+=== Block 4: VR: West Kugu Desert - Abandoned Coal Mine B ===
+6 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 10 [[Enemies and Bosses#Lapucha|Lapucha]], then 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] and 4 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Lapucha|Lapucha]]
+
+=== Block 5: VR: West Kugu Desert - Abandoned Coal Mine C ===
+7 boxes.
+
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]] and 6 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 1 [[Enemies and Bosses#Lapucha|Lapucha]]
+
+=== Block 6: VR: West Kugu Desert - Abandoned Coal Mine D ===
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 3 [[Enemies and Bosses#Lapucha|Lapucha]]
+# 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]] and 4 [[Enemies and Bosses#Lapucha|Lapucha]]
+
+=== Block 7: Sector 7 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 25% || 42% || 63% || 71.21% || 71.21%
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 9% ||  ||  ||  || 
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 6% ||  ||  || 
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 6% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.2% ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Rabol Stella|Rabol Stella]]''' || [[Enemies and Bosses#Naval|Naval]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 31.25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hard / Night|Hard / Night]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 22.5% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Power|Vijerina / Power]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 8.75% || 9.89% || 9.89%
+|-
+| '''[[Find Shields and Units#Cati / Skill PP Save|Cati / Skill PP Save]]''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 3.12% || 5.25% || 7.88% || 8.9% || 8.9%
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 3.61% || 3.43% || 2.95% || 3.38% || 5.06%
+|-
+| '''[[Find Boards and Room Goods#Zoona|Zoona]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.1% || 1.68% || 2.24% || 2.56% || 3.84%
+|-
+| '''[[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.1% || 1.68% || 1.96% || 2.24% || 3.36%
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 1.44% || 1.37% || 1.18% || 1.35% || 2.02%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.1% || 1.68% || 1.96% ||  || 
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 9% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Dori|[B] Dori]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Gudda Brana|[B] Gudda Brana]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.85% || 21.57% || 29.35% || 29.15% || 28.36%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.78% || 14.67% || 14.58% || 14.18%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.88% || 9.78% || 9.72% || 9.46%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.95% || 47.84% || 35.22% || 34.98% || 34.04%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.24% || 8.82% || 6.49% || 6.45% || 6.28%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Zoona|Zoona]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Zoona|Zoona]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.03% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.07% ||  ||  || 0.06%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 0.06%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.04% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.03% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.03% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.03% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.03% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.03% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.03% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.03% ||  ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.03% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.07% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  || 0.05% || 
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.05% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  || 0.09% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.07% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.05% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.07% || 0.09% || 0.05% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.07% || 0.04% || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.05% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.05% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.04% || 0.04% || 0.05% || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.04% || 0.04% || 0.05% || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Zoona|Zoona]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.05% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.05% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 0.04% || 0.04% || 0.05% || 0.04%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (250 to 81,959)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (250 to 81,959)''' || [[Enemies and Bosses#Sand Rappy|Sand Rappy]] || 40.62% || 30.25% || 20.38% || 10% || 10%
+|-
+| '''Meseta (250 to 81,959)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30% || 30%
+|-
+| '''Meseta (250 to 81,959)''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Zoona|Zoona]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (250 to 81,959)''' || [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Azure Symphony (Infinity)]], [[Fiery Fugue (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

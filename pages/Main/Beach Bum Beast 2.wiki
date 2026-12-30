@@ -1,0 +1,499 @@
+{{Nav}}
+{{Banner|1=A mission in Paracabana Coast. Creatures from level 15 to 150.|colour=parum}}
+''Native creatures have begun to settle in one area of the popular seaside resort Paracabana Coast. Eyewitnesses have reported seeing a creature seemingly engulfed in flames! Exterminate the creatures t''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Paracabana Coast<br>'''Start:''' [[Mission Counters|Mission Packs 1 and 2]], or Paracabana Coast<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 112<br>'''Boxes:''' 36<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 8</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 15 || 100% || 100% || 100% || 2,025 / 43 || 1,350 / 28 || 675 / 14
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 125% || 125% || 100% || 4,525 / 83 || 3,000 / 55 || 1,500 / 27
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 40 || 80 || 150% || 150% || 100% || 6,950 / 122 || 4,625 / 81 || 2,300 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 110 || 200% || 200% || 100% || 8,975 / 155 || 5,975 / 103 || 2,975 / 51
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 250% || 250% || 100% || 12,125 / 207 || 8,075 / 137 || 4,025 / 68
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 20 || 1 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Bal Soza.gif|120px|link=Enemies and Bosses#Bal Soza|alt=Bal Soza]] || '''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 15 || 1, 2 ||  || [[Enemy Drops#Bal Soza|What it drops]]
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 18 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Gol Dolva.gif|120px|link=Enemies and Bosses#Gol Dolva|alt=Gol Dolva]] || '''[[Enemies and Bosses#Gol Dolva|Gol Dolva]]''' || 3 || 2 ||  || [[Enemy Drops#Gol Dolva|What it drops]]
+|-
+| [[File:Enemy Gol Dolva (AOTI).gif|120px|link=Enemies and Bosses#Gol Dolva (AOTI)|alt=Gol Dolva (AOTI)]] || '''[[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Gol Dolva (AOTI)|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 22 || 1 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Grass Assassin.gif|120px|link=Enemies and Bosses#Grass Assassin|alt=Grass Assassin]] || '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 4 || 3 ||  || [[Enemy Drops#Grass Assassin|What it drops]]
+|-
+| [[File:Enemy Jaggo.gif|120px|link=Enemies and Bosses#Jaggo|alt=Jaggo]] || '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || 0 to 4 || 3 ||  || [[Enemy Drops#Jaggo|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 12 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 16 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 15 || 176 || 122 || 40 || 49 || 44 || 18
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 15 || 579 || 130 || 50 || 66 || 49 || 62
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 20 || 2,041 || 285 || 80 || 68 || 68 || 310
+|-
+| [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || 20 || 2,041 || 408 || 80 || 68 || 68 || 310
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 15 || 252 || 146 || 50 || 82 || 55 || 31
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 18 || 876 || 283 || 69 || 75 || 50 || 216
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 15 || 151 || 114 || 35 || 49 || 66 || 24
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 15 || 176 || 211 || 50 || 49 || 44 || 46
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 15 || 252 || 163 || 50 || 82 || 55 || 31
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 45 || 553 || 309 || 100 || 116 || 103 || 126
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 45 || 1,822 || 329 || 126 || 154 || 116 || 420
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 50 || 5,622 || 628 || 179 || 139 || 139 || 1,270
+|-
+| [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || 50 || 5,622 || 898 || 179 || 139 || 139 || 1,270
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 45 || 792 || 370 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 48 || 2,505 || 651 || 158 || 162 || 108 || 1,062
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 45 || 475 || 288 || 88 || 116 || 154 || 168
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 45 || 553 || 535 || 126 || 116 || 103 || 315
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 80 || 1,095 || 508 || 166 || 179 || 159 || 396
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 80 || 3,601 || 542 || 208 || 238 || 179 || 1,320
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 85 || 10,549 || 984 || 280 || 209 || 209 || 3,690
+|-
+| [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || 85 || 10,549 || 1,406 || 280 || 209 || 209 || 3,690
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 80 || 1,566 || 610 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 83 || 4,806 || 1,041 || 254 || 246 || 164 || 3,177
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 80 || 939 || 474 || 145 || 179 || 238 || 528
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 80 || 1,095 || 881 || 208 || 179 || 159 || 990
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 110 || 1,724 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 110 || 5,666 || 640 || 246 || 334 || 251 || 3,692
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 115 || 16,406 || 1,148 || 327 || 294 || 294 || 11,930
+|-
+| [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || 115 || 16,406 || 1,640 || 327 || 294 || 294 || 11,930
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 110 || 2,464 || 720 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 113 || 7,500 || 1,218 || 300 || 345 || 230 || 9,702
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 110 || 1,478 || 560 || 172 || 251 || 334 || 1,476
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 110 || 1,724 || 1,040 || 246 || 251 || 223 || 2,769
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 110 || 2,464 || 800 || 246 || 418 || 279 || 1,846
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 150 || 2,682 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 150 || 8,820 || 797 || 306 || 478 || 359 || 16,500
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 155 || 25,577 || 1,432 || 408 || 409 || 409 || 46,240
+|-
+| [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || 155 || 25,577 || 2,046 || 408 || 409 || 409 || 46,240
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 150 || 3,835 || 897 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 153 || 11,685 || 1,518 || 372 || 486 || 324 || 39,798
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 150 || 2,300 || 697 || 214 || 359 || 478 || 6,600
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 150 || 2,682 || 1,296 || 306 || 359 || 319 || 12,375
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+16 boxes.
+
+# 6 [[Enemies and Bosses#Badira|Badira]]
+# 6 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 6 [[Enemies and Bosses#Distova|Distova]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Badira|Badira]], then 3 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]] and 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Badira|Badira]] and 2 [[Enemies and Bosses#Distova|Distova]], then 1 [[Enemies and Bosses#Distova|Distova]] and 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Badira|Badira]] and 3 [[Enemies and Bosses#Distova|Distova]], then 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 4 [[Enemies and Bosses#Badira|Badira]] and 3 [[Enemies and Bosses#Distova|Distova]], then 3 [[Enemies and Bosses#Distova|Distova]] and 4 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Badira|Badira]]
+
+=== Block 2 ===
+12 boxes.
+
+# 6 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 6 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Vahra|Vahra]] and 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 1 [[Enemies and Bosses#Gol Dolva|Gol Dolva]]
+# 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 5 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Shagreece|Shagreece]] and 1 [[Enemies and Bosses#Bal Soza|Bal Soza]], then 1 [[Enemies and Bosses#Vahra|Vahra]] and 2 [[Enemies and Bosses#Shagreece|Shagreece]] and 1 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 2 [[Enemies and Bosses#Gol Dolva|Gol Dolva]]
+
+=== Block 3 ===
+8 boxes.
+
+'''Version 1''' (25%)
+# 2 [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] <span class="psu-el psu-el-fire">Fire</span>, then 4 [[Enemies and Bosses#Jaggo|Jaggo]]
+
+'''Version 2''' (75%)
+# 4 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+# 2 [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] <span class="psu-el psu-el-fire">Fire</span>
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 20% || 24% || 32% || 36% || 36%
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 7.2% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 7.2% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 5.2% ||  ||  || 
+|-
+| '''[[Twin Sabers#Dual Slasher|Dual Slasher]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 5.2% ||  ||  || 
+|-
+| '''[[Double Sabers#Nightwalker|Nightwalker]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 4% || 4.8% || 4.8%
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 4% ||  || 
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#Distova|Distova]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Enemies and Bosses#Distova|Distova]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 2.8% || 2.8%
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 2% ||  || 
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 2% ||  || 
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 2% ||  || 
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 2% ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Hit|Perpa / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  || 20% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  || 10% ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Hit|Vijerina / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  ||  || 5% || 5%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 2.5% || 3% || 4% || 4.5% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 3.85% || 3.45% || 2.65% || 2.25% || 2.25%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 4% || 4% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 2.4% || 2.4% || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 56% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 24% || 28% || 36% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 26% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 2.1% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 18% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 1.2% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 6% || 8% || 12% || 14% || 14%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 61.6% || 55.2% || 42.4% || 36% || 36%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 0.84% || 1.2% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Nanocarbon|Nanocarbon]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Nanoresin|Nanoresin]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.32% || 1.12% || 1.6% || 2.08% || 2.08%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.32% || 1.12% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.24% || 0.84% || 1.2% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Nanosilica|Nanosilica]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Nanopolymer|Nanopolymer]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 16% || 28% || 10% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 10% || 14% || 24% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 16% || 28% || 10% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 10% || 14% || 24% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || Boxes || 24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Par Wood|Par Wood]]''' || Boxes || 24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes ||  || 8% || 16% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes ||  || 8% || 16% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% || 10.35% || 7.95% || 6.75% || 6.75%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 8.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% || 6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.5% || 6%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% || 3% ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.5% || 4.5% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 0.6% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (100 to 61,969)''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (100 to 61,969)''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 50% || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (100 to 61,969)''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Shagreece|Shagreece]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (100 to 61,969)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Beach Bum Beast]], [[Beach Bum Beast (Ultimate)]], [[Beach Bum Beast 2 (Ultimate)]], [[Beach Bum Beast 3]], [[Beach Bum Beast 3 (Ultimate)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

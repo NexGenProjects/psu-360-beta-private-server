@@ -1,0 +1,742 @@
+{{Nav}}
+{{Banner|1=A mission in CoG Laboratory. Creatures from level 25 to 200.|colour=neudaiz}}
+''A Zoal Goug nests near the Communion of Gurhal's Mizuraki C.D. lab, causing the lab's creatures to turn vicious. Defeat the Zoal Goug and secure the lab!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' CoG Laboratory<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 44<br>'''Boxes:''' 14<br>'''Keys:''' 4<br>'''Boss:''' [[Enemies and Bosses#Zoal Goug|Zoal Goug]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 6 || 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Kakuwane.gif|120px|link=Enemies and Bosses#Kakwane|alt=Kakwane]] || '''[[Enemies and Bosses#Kakwane|Kakwane]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 15 || 1 ||  || [[Enemy Drops#Kakwane|What it drops]]
+|-
+| [[File:Enemy Kog Nadd.gif|120px|link=Enemies and Bosses#Kog Nadd|alt=Kog Nadd]] || '''[[Enemies and Bosses#Kog Nadd|Kog Nadd]]''' || 4 || 1 ||  || [[Enemy Drops#Kog Nadd|What it drops]]
+|-
+| [[File:Enemy Murnuha.gif|120px|link=Enemies and Bosses#Murnuha|alt=Murnuha]] || '''[[Enemies and Bosses#Murnuha|Murnuha]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 7 || 1 ||  || [[Enemy Drops#Murnuha|What it drops]]
+|-
+| [[File:Enemy Rappy Gug.gif|120px|link=Enemies and Bosses#Rappy Gugg|alt=Rappy Gugg]] || '''[[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 1 || 2 ||  || [[Enemy Drops#Rappy Gugg|What it drops]]
+|-
+| [[File:Enemy Rappy Poreck.gif|120px|link=Enemies and Bosses#Rappy Polec|alt=Rappy Polec]] || '''[[Enemies and Bosses#Rappy Polec|Rappy Polec]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 11 || 2 ||  || [[Enemy Drops#Rappy Polec|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 25 || 380 || 222 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 25 || 456 || 247 || 60 || 72 || 88 || 68
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 25 || 1,520 || 321 || 91 || 80 || 120 || 272
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 25 || 365 || 197 || 76 || 120 || 80 || 81
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 25 || 1,900 || 494 || 38 || 96 || 96 || 340
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 25 || 456 || 370 || 76 || 72 || 96 || 68
+|-
+| '''[[Enemies and Bosses#Zoal Goug|Zoal Goug]]''' (boss) || 30 || 5,283 || 357 || 132 || 353 || 181 || 3,366
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 70 || 1,190 || 556 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 70 || 1,427 || 618 || 152 || 161 || 196 || 519
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 70 || 4,760 || 803 || 228 || 179 || 268 || 2,076
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 70 || 1,143 || 494 || 190 || 268 || 179 || 622
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 70 || 5,950 || 1,236 || 95 || 214 || 214 || 2,595
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 70 || 1,427 || 927 || 190 || 161 || 214 || 519
+|-
+| '''[[Enemies and Bosses#Zoal Goug|Zoal Goug]]''' (boss) || 75 || 14,875 || 806 || 300 || 718 || 368 || 19,992
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 120 || 1,941 || 756 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 120 || 2,328 || 841 || 206 || 279 || 342 || 3,053
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 120 || 7,764 || 1,093 || 309 || 311 || 466 || 12,212
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 120 || 1,866 || 672 || 258 || 466 || 311 || 3,663
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 120 || 9,705 || 1,682 || 129 || 373 || 373 || 15,265
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 120 || 2,328 || 1,261 || 258 || 279 || 373 || 3,053
+|-
+| '''[[Enemies and Bosses#Zoal Goug|Zoal Goug]]''' (boss) || 125 || 23,811 || 1,075 || 399 || 1,254 || 643 || 130,084
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 170 || 3,388 || 990 || 338 || 658 || 439 || 12,660
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 170 || 4,064 || 1,101 || 270 || 395 || 482 || 12,660
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 170 || 13,552 || 1,431 || 405 || 439 || 658 || 50,640
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 170 || 3,256 || 880 || 338 || 658 || 439 || 15,192
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 170 || 16,940 || 2,202 || 169 || 526 || 526 || 63,300
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 170 || 4,064 || 1,651 || 338 || 395 || 526 || 12,660
+|-
+| '''[[Enemies and Bosses#Zoal Goug|Zoal Goug]]''' (boss) || 175 || 41,268 || 1,397 || 519 || 1,706 || 875 || 480,216
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 200 || 4,665 || 1,090 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 200 || 5,597 || 1,212 || 297 || 459 || 562 || 62,548
+|-
+| [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 200 || 18,660 || 1,575 || 446 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Murnuha|Murnuha]] || 200 || 4,485 || 969 || 372 || 766 || 511 || 75,057
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 200 || 23,325 || 2,424 || 186 || 613 || 613 || 312,740
+|-
+| [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 200 || 5,597 || 1,818 || 372 || 459 || 613 || 62,548
+|-
+| '''[[Enemies and Bosses#Zoal Goug|Zoal Goug]]''' (boss) || 200 || 55,512 || 1,502 || 558 || 1,941 || 996 || 2,126,632
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+11 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Kog Nadd|Kog Nadd]] and 2 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 1 [[Enemies and Bosses#Murnuha|Murnuha]] and 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Murnuha|Murnuha]]
+# 1 [[Enemies and Bosses#Kog Nadd|Kog Nadd]] and 3 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 2 [[Enemies and Bosses#Kakwane|Kakwane]] and 1 [[Enemies and Bosses#Murnuha|Murnuha]]
+# 2 [[Enemies and Bosses#Kakwane|Kakwane]] and 2 [[Enemies and Bosses#Murnuha|Murnuha]]
+# 2 [[Enemies and Bosses#Kog Nadd|Kog Nadd]] and 2 [[Enemies and Bosses#Kakwane|Kakwane]]
+
+=== Block 2: Sector 2 ===
+3 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Rappy Polec|Rappy Polec]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+# 1 [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] and 2 [[Enemies and Bosses#Rappy Polec|Rappy Polec]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Spears#Mukrudi|Mukrudi]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Serafi-senba|Serafi-senba]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Shields and Units#Rappy Mode|Rappy Mode]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.48% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 4.31% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Doll|Kakwane Doll]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.48% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Figure|Kakwane Figure]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.48% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Petrified Rappy|Petrified Rappy]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.48% || 3.36% || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Vish Feara|[B] Vish Feara]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vish|[B] Vish]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 3.8% || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 17.84% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.8% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 8.92% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 3.39% || 1.72% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.4% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 3.96% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.99% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 54.71% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.26% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 1.12% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.84% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 0.84% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Murnuha|Murnuha]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Kog Nadd|Kog Nadd]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% || 0.04% || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.09% || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Murnuha|Murnuha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (210 to 61,459)''' || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (210 to 61,459)''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (210 to 61,459)''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Shape of Evolution (Infinity)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

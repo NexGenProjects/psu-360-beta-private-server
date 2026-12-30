@@ -1,0 +1,758 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Castle Ruins. Creatures from level 25 to 200.|colour=colony}}
+''VR recreation of the subspace Elizion incident. An Orga Spritos awaits, rendered from highlyaccurate data. Face this enemy again and gain true strength!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Castle Ruins<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 38<br>'''Boxes:''' 11<br>'''Keys:''' 1<br>'''Boss:''' Infinity's boss 24 (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Chaos Sorcerer.gif|120px|link=Enemies and Bosses#Chaos Sorcerer|alt=Chaos Sorcerer]] || '''[[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 3 || [[Enemy Drops#Chaos Sorcerer|What it drops]]
+|-
+| [[File:Enemy Dark Belra.gif|120px|link=Enemies and Bosses#Dark Belra|alt=Dark Belra]] || '''[[Enemies and Bosses#Dark Belra|Dark Belra]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 || [[Enemy Drops#Dark Belra|What it drops]]
+|-
+| [[File:Enemy Del Biter.gif|120px|link=Enemies and Bosses#Del Biter|alt=Del Biter]] || '''[[Enemies and Bosses#Del Biter|Del Biter]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 11 || 1, 2, 3 || [[Enemy Drops#Del Biter|What it drops]]
+|-
+| [[File:Enemy Ill Gill.gif|120px|link=Enemies and Bosses#Ill Gill|alt=Ill Gill]] || '''[[Enemies and Bosses#Ill Gill|Ill Gill]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 2, 3 || [[Enemy Drops#Ill Gill|What it drops]]
+|-
+| [[File:Enemy Jedin.gif|120px|link=Enemies and Bosses#Jedin|alt=Jedin]] || '''[[Enemies and Bosses#Jedin|Jedin]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 16 || 1, 2 || [[Enemy Drops#Jedin|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 25 || 728 || 215 || 76 || 80 || 76 || 170
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 25 || 1,900 || 345 || 106 || 96 || 64 || 258
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 25 || 1,399 || 237 || 55 || 80 || 64 || 272
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 25 || 584 || 365 || 91 || 121 || 80 || 258
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 25 || 411 || 237 || 76 || 120 || 40 || 81
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 30 || 7,015 || 374 || 154 || 130 || 97 || 1,980
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 70 || 2,280 || 539 || 190 || 179 || 170 || 1,297
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 70 || 5,950 || 865 || 266 || 214 || 143 || 1,972
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 70 || 4,383 || 593 || 139 || 180 || 143 || 2,076
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 70 || 1,830 || 915 || 228 || 271 || 180 || 1,972
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 70 || 1,288 || 593 || 190 || 268 || 89 || 622
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 75 || 19,750 || 845 || 350 || 264 || 198 || 11,760
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 120 || 3,720 || 733 || 258 || 311 || 295 || 7,632
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 120 || 9,705 || 1,177 || 361 || 373 || 248 || 11,601
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 120 || 7,150 || 807 || 189 || 314 || 248 || 12,212
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 120 || 2,985 || 1,245 || 309 || 471 || 314 || 11,601
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 120 || 2,101 || 807 || 258 || 466 || 155 || 3,663
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 125 || 31,615 || 1,127 || 465 || 462 || 346 || 76,520
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 170 || 6,492 || 960 || 338 || 439 || 417 || 31,650
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 170 || 16,940 || 1,541 || 473 || 526 || 351 || 48,108
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 170 || 12,482 || 1,056 || 247 || 443 || 351 || 50,640
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 170 || 5,212 || 1,631 || 405 || 665 || 443 || 48,108
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 170 || 3,670 || 1,056 || 338 || 658 || 219 || 15,192
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 175 || 54,794 || 1,465 || 605 || 628 || 471 || 282,480
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 200 || 8,940 || 1,057 || 372 || 511 || 485 || 156,370
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 200 || 23,325 || 1,696 || 520 || 613 || 408 || 237,682
+|-
+| [[Enemies and Bosses#Del Biter|Del Biter]] || 200 || 17,185 || 1,163 || 272 || 516 || 408 || 250,192
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 200 || 7,175 || 1,795 || 446 || 774 || 516 || 237,682
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 200 || 5,052 || 1,163 || 372 || 766 || 255 || 75,057
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 200 || 73,705 || 1,575 || 651 || 715 || 536 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+5 boxes.
+
+# 4 [[Enemies and Bosses#Jedin|Jedin]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]] and 2 [[Enemies and Bosses#Jedin|Jedin]]
+# 2 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Jedin|Jedin]]
+# 2 [[Enemies and Bosses#Jedin|Jedin]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]] and 1 [[Enemies and Bosses#Del Biter|Del Biter]]
+
+=== Block 2: Sector 2 ===
+6 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Jedin|Jedin]]
+# 2 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 4 [[Enemies and Bosses#Jedin|Jedin]]
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]] and 2 [[Enemies and Bosses#Ill Gill|Ill Gill]]
+
+=== Block 3: Sector 3 ===
+# 1 [[Enemies and Bosses#Del Biter|Del Biter]]
+# 3 [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]
+# 2 [[Enemies and Bosses#Del Biter|Del Biter]] and 1 [[Enemies and Bosses#Ill Gill|Ill Gill]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 15% ||  ||  || 
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Rods#Hajirod|Hajirod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Hourglass|Hourglass]]''' || Boxes || 5.17% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 17.5% || 20% || 30%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 17.81% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 1.8% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 1.75% || 2.55% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 8.9% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.88% || 1.7% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 2.4% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.33% || 0.57% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 3.96% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 54.6% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.04% || 1.98% || 1.93% || 1.87% || 1.63%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] || 0.99% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 9.56% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 7.08% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 1.42% || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Ill Gill|Ill Gill]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.49% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Jedin|Jedin]] || 1.49% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 1.12% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 0.84% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 0.84% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.88% || 0.85% || 0.82% || 0.8% || 0.7%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.88% || 0.85% || 0.82% || 0.8% || 0.7%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jedin|Jedin]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.03% || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% || 0.03% || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.02% ||  || 0.01% || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.09% ||  || 0.06%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Del Biter|Del Biter]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (180 to 9,389)''' || [[Enemies and Bosses#Del Biter|Del Biter]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (180 to 9,389)''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Jedin|Jedin]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (180 to 9,389)''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (180 to 9,389)''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Forgotten Castle (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

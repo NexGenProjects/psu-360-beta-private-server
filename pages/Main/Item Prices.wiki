@@ -1,0 +1,512 @@
+{{Nav}}
+{{Banner|1=Medicine, traps, food, grinders, materials and room goods. The other lists are on [[Shops]].}}
+
+== Medicine, traps, food and grinders ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| [[Find Items and Materials#Monomate|Monomate]] || Consumable || 30 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Sol Atomizer|Sol Atomizer]] || Consumable || 100 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Dimate|Dimate]] || Consumable || 150 || [[Shops|Every item shop]]
+|-
+| Agtaride || Consumable || 500 || [[Shops|Every item shop]]
+|-
+| Defbaride || Consumable || 500 || [[Shops|Every item shop]]
+|-
+| Moon Atomizer || Consumable || 500 || [[Shops|Every item shop]]
+|-
+| Retaride || Consumable || 500 || [[Shops|Every item shop]]
+|-
+| Zodiaride || Consumable || 500 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Photon Charge|Photon Charge]] || Consumable || 1,000 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Trimate|Trimate]] || Consumable || 1,000 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Star Atomizer|Star Atomizer]] || Consumable || 1,500 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]] || Consumable || 5,000 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Scape Doll|Scape Doll]] || Consumable || 10,000 || [[Shops|Every item shop]]
+|-
+| Fruit Juice || Food and drink || 300 || [[Shops|Every item shop]]
+|-
+| Mixed Juice || Food and drink || 800 || [[Shops|Every item shop]]
+|-
+| Koltova Juice || Food and drink || 1,500 || [[Shops|Every item shop]]
+|-
+| Gourmet Chocolat || Food and drink || 3,000 || [[Shops|Every item shop]]
+|-
+| Specina Candy || Food and drink || 5,000 || [[Shops|Every item shop]]
+|-
+| Fruitcake || Food and drink || 6,000 || [[Shops|Every item shop]]
+|-
+| Puyopuyo Drop || Food and drink || 8,000 || [[Shops|Every item shop]]
+|-
+| Gourmet Cake || Food and drink || 10,000 || [[Shops|Every item shop]]
+|-
+| Ice Candy || Food and drink || 10,000 || [[Shops|Every item shop]]
+|-
+| Kree Mpuff || Food and drink || 15,000 || [[Shops|Every item shop]]
+|-
+| Koltova Sandwich || Food and drink || 16,000 || [[Shops|Every item shop]]
+|-
+| Koltova Noodles || Food and drink || 32,000 || [[Shops|Every item shop]]
+|-
+| Damage Trap || Trap || 50 || [[Shops|Every item shop]]
+|-
+| Confusion Trap || Trap || 60 || [[Shops|Every item shop]]
+|-
+| Freeze Trap || Trap || 60 || [[Shops|Every item shop]]
+|-
+| Shock Trap || Trap || 60 || [[Shops|Every item shop]]
+|-
+| Silence Trap || Trap || 60 || [[Shops|Every item shop]]
+|-
+| Sleep Trap || Trap || 60 || [[Shops|Every item shop]]
+|-
+| Poison Trap || Trap || 70 || [[Shops|Every item shop]]
+|-
+| Burn Trap || Trap || 75 || [[Shops|Every item shop]]
+|-
+| Virus Trap || Trap || 80 || [[Shops|Every item shop]]
+|-
+| De Ragan's Breath || Trap || 200 || [[Shops|Every item shop]]
+|-
+| Fireworks || Trap || 200 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Damage Trap G|Damage Trap G]] || Trap || 300 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Confusion Trap G|Confusion Trap G]] || Trap || 350 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Freeze Trap G|Freeze Trap G]] || Trap || 350 || [[Shops|Every item shop]]
+|-
+| Shock Trap G || Trap || 350 || [[Shops|Every item shop]]
+|-
+| Silence Trap G || Trap || 350 || [[Shops|Every item shop]]
+|-
+| Sleep Trap G || Trap || 350 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Poison Trap G|Poison Trap G]] || Trap || 400 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Burn Trap G|Burn Trap G]] || Trap || 450 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Virus Trap G|Virus Trap G]] || Trap || 500 || [[Shops|Every item shop]]
+|-
+| [[Find Items and Materials#Burn Trap EX|Burn Trap EX]] || Trap || 700 || [[Shops|Every item shop]]
+|-
+| Freeze Trap EX || Trap || 700 || [[Shops|Every item shop]]
+|-
+| Stun Trap EX || Trap || 700 || [[Shops|Every item shop]]
+|}
+</div>
+
+== Materials ==
+For use in [[Synthesis and Grinding|synthesis]].
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| Bitter Berry || Material || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Cold Berry || Material || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Hot Berry|Hot Berry]] || Material || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Stamina Berry|Stamina Berry]] || Material || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Sweet Berry|Sweet Berry]] || Material || 50 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Acenaline|Acenaline]] || Material || 100 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Grinder Base C|Grinder Base C]] || Material || 100 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Trans Acid|Trans Acid]] || Material || 100 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Mot Wood|Mot Wood]] || Material || 150 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Neu Wood|Neu Wood]] || Material || 150 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Par Wood|Par Wood]] || Material || 150 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Carlian|Carlian]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Gamotite|Gamotite]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Harnium|Harnium]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Meganite|Meganite]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Metasilica|Metasilica]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Nanosilica|Nanosilica]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ortasilica|Ortasilica]] || Material || 200 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Soural|Soural]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Wenceline|Wenceline]] || Material || 200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Photon|Photon]] || Material || 300 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Metamor Acid|Metamor Acid]] || Material || 400 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ban-photon|Ban-photon]] || Material || 500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Di-photon|Di-photon]] || Material || 500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ray-photon|Ray-photon]] || Material || 500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Zon-photon|Zon-photon]] || Material || 500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Aporaline|Aporaline]] || Material || 600 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#El-photon|El-photon]] || Material || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ether Acid|Ether Acid]] || Material || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Gra-photon|Gra-photon]] || Material || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Im-photon|Im-photon]] || Material || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Megi-photon|Megi-photon]] || Material || 800 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Giganite|Giganite]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Grinder Base B|Grinder Base B]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Lambda Acid|Lambda Acid]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Metacarbon|Metacarbon]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Mot Ash|Mot Ash]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Nanocarbon|Nanocarbon]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Neu Ash|Neu Ash]] || Material || 1,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ortacarbon|Ortacarbon]] || Material || 1,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Par Ash|Par Ash]] || Material || 1,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Peparian|Peparian]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Soldonium|Soldonium]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Speral|Speral]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Zepotite|Zepotite]] || Material || 1,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Dianaline|Dianaline]] || Material || 1,200 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Grinder Base A|Grinder Base A]] || Material || 2,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Marseline|Marseline]] || Material || 2,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Omega Acid|Omega Acid]] || Material || 2,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Chicotite|Chicotite]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Cyral|Cyral]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Metaresin|Metaresin]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Nanoresin|Nanoresin]] || Material || 4,500 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ortaresin|Ortaresin]] || Material || 4,500 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Slaterian|Slaterian]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Stelnium|Stelnium]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Teranite|Teranite]] || Material || 4,500 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Grinder Base S|Grinder Base S]] || Material || 5,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Upteline|Upteline]] || Material || 5,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Mot Ebon|Mot Ebon]] || Material || 6,400 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Neu Ebon|Neu Ebon]] || Material || 6,400 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Par Ebon|Par Ebon]] || Material || 6,400 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Kerseline|Kerseline]] || Material || 8,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Kubara Wood|Kubara Wood]] || Material || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Metapolymer|Metapolymer]] || Material || 12,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Nanopolymer|Nanopolymer]] || Material || 12,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ortapolymer|Ortapolymer]] || Material || 12,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Vestaline|Vestaline]] || Material || 12,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Catilium|Catilium]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Cladorian|Cladorian]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Hapotite|Hapotite]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Petanite|Petanite]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Vulcaline|Vulcaline]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Ydral|Ydral]] || Material || 16,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Metaceran || Material || 30,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Nanoceran || Material || 30,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Ortaceran || Material || 30,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Junaline|Junaline]] || Material || 32,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Mot Walna|Mot Walna]] || Material || 36,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Neu Walna|Neu Walna]] || Material || 36,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Par Walna|Par Walna]] || Material || 36,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Merculine|Merculine]] || Material || 48,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Exanite || Material || 50,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Gachnium || Material || 50,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Paural || Material || 50,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Mot Ork || Material || 60,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Items and Materials#Neptuline|Neptuline]] || Material || 60,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Neu Ork || Material || 60,000 || [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Par Ork || Material || 60,000 || [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Terseline || Material || 80,000 || [[Shops#Dagora City Shopping District|Dagora City Shopping District]], [[Shops#Holtes City Shop Row|Holtes City Shop Row]], [[Shops#Ohtoku City Shopping District|Ohtoku City Shopping District]], [[Shops#Synthesis Room|Synthesis Room]]
+|}
+</div>
+
+== Room goods ==
+Decorations for [[My Room]].
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Item !! Kind !! Price (Meseta) !! Sold at
+|-
+| Blue Light || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Close Shop || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Container || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Green Light || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Kolbe Trophy || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Maid Tablet || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Open Shop || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Pink Light || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Refreshing Green || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Sunflower|Sunflower]] || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Tan Gerine || Room goods || 1,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Tar Tarre || Room goods || 1,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Bath Set || Room goods || 2,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#White Mushroom Log|White Mushroom Log]] || Room goods || 2,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Gumball Machine || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Hourglass|Hourglass]] || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Modern Light ORN|Modern Light ORN]] || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Modern Light WHT || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Paper Lantern || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Photon Star || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Rahuli Rahule || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Round Lantern || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Scroll || Room goods || 2,500 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Cosmo Fountain || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Dumbell || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Goth Nightstand || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Green Tile || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Neudaiz Stand || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Protein Can || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Red Planter || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Silver Trophy || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Sweet Nightstand || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Torch || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Touro|Touro]] || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| White Planter || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Wood Tile || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Yellow Planter || Room goods || 3,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Barbell || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Chab Dai Table || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Gold Trophy || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Goth Night Light || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Ladean Pillar || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Magic Lamp || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Moatoob Sotets || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Mysterious Meter|Mysterious Meter]] || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Mysterious Skull || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Neudaiz Light || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Okiku Doll || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Purple Flower || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Strange Flower || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Sweet Night Light || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Tea Set || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Trap Panel || Room goods || 5,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Bamboo Water Pipe || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Koltova Doll || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Lautus Flower || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Lunga Doll || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Mushrooms|Mushrooms]] || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Pannon Doll || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Parum Fountain || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Rappy Doll || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Refreshing Jelly || Room goods || 8,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| BR Burning Poster || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Bathtub || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| COG Cargo Shuttle || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| COG Limo Shuttle || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Cushion Jaggo || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Dreamcatcher || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| G. Colony Collectible || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Koltova Transport || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Landeel A || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Landeel B || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]] || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Moatoob Collectible || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Mysterious Grave || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Neudaiz Collectible || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Pahra Figure || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Parum Collectible || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Treasure Chest || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Welcome Arch || Room goods || 10,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Bar Counter || Room goods || 11,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Airboard || Room goods || 12,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Bruce's Cargo || Room goods || 12,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]] || Room goods || 12,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Floader|Floader]] || Room goods || 12,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Moatoob Kazla|Moatoob Kazla]] || Room goods || 12,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Lab Set|Lab Set]] || Room goods || 15,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Mark III || Room goods || 15,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| [[Find Boards and Room Goods#Stateria Figure|Stateria Figure]] || Room goods || 15,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Master System || Room goods || 16,800 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| MegaDrive || Room goods || 21,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Sega Logo Light || Room goods || 24,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Endrum PPT Shuttle || Room goods || 25,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Military PPT Shuttle || Room goods || 25,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| PPT Shuttle || Room goods || 25,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Dreamcast || Room goods || 29,800 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Ori Ori || Room goods || 30,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| G Flyer (Blue) || Room goods || 40,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| G Flyer (Orange) || Room goods || 40,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| SegaSaturn || Room goods || 44,800 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Mirei Photo Stand || Room goods || 100,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|-
+| Room Upgrade Ticket || Room goods || 250,000 || [[Shops#Synthesis Room|Synthesis Room]]
+|}
+</div>
+{{Navbox}}
+[[Category:Shops]]

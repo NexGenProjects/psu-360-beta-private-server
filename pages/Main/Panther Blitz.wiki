@@ -1,0 +1,66 @@
+{{Nav}}
+{{Banner|1=A race on hoverboards across the desert of Moatoob. Alone against the clock, or up to six riders against each other.|colour=moatoob}}
+<div style="float:right;margin:0 0 1em 1em">[[File:Hoverboard.gif|300px|alt=A rider on a hoverboard]]</div>
+
+Panther Blitz was a race in the online game. The beta does not have the mission itself, so we built it again from old videos, on SEGA's own track and with SEGA's own hoverboard. It is always open, costs nothing, and you need no special level.
+
+== Where it is ==
+# Fly to [[Moatoob]] and go to the '''[[Shops#GUARDIANS Dagora Branch|GUARDIANS Dagora Branch]]''' in Dagora City.
+# Talk to the clerk behind the round counter and pick '''Missions'''.
+# Pick '''Panther Blitz''', then your mode.
+
+{| class="wikitable"
+! Mode !! Laps !! Riders !! Full points for
+|-
+| '''Single Player Mode''' || 1 || only you || 1 minute or less
+|-
+| '''Party Mode''' || 3 || 1 to 6 || 3 minutes or less
+|}
+
+== How to ride ==
+{| class="wikitable"
+! Do this !! What happens
+|-
+| Walk up to a board and press '''A''' || You get on
+|-
+| Hold '''B''' || You ride. Let go and you roll to a stop in about 6 seconds
+|-
+| '''Left stick''' || You steer
+|-
+| '''A''' while the board stands still || You get off
+|}
+
+== The race ==
+[[File:Panther Blitz course.png|700px|alt=Map of the track with the start, two check lines and eight speed-ups]]
+
+# '''Wait at the red fence.''' It opens when your whole party is there, or after a minute at the latest. '''Trial start''' appears and the clock runs.
+# '''Take a board''' behind the fence and ride away from where you arrived, along the arrows on the map.
+# '''Cross both check lines''' on every lap, in order. If you miss one, the lap does not count.
+# '''Finish''' where you started. Your result appears about 6 seconds later.
+# '''Leave''' through the cave beside the start.
+
+On the way you see the time of each part of the lap. In Party Mode you also see how far you are behind the first rider.
+
+== Speed-ups ==
+Red crystals float over the track. Ride through one and you go '''twice as fast for 5 seconds'''. There are eight of them, and they stay for every rider and every lap. Some are away from the shortest way, so choose which ones are worth it.
+
+== Points ==
+You start with 1,000 points and lose '''10 for every second''' over the full time. In Single Player Mode, 1:07 gives 930 points.
+
+{{Notice|tip|2=The clock starts with the fence, not with your board. Stand close to the fence and run to a board as soon as it opens.}}
+
+== Fastest laps ==
+{{Notice|players|2=Be the first in this table! Add your character's name, your mode and your time.}}
+{| class="wikitable sortable"
+! Rider !! Mode !! Time !! Date
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
+== Not there yet ==
+* The two columns of fire on the track
+* Prizes. The online game had an exchange counter beside the race
+* Damage to your board, and shooting from it. See [[Vehicles]]
+
+{{Navbox}}
+[[Category:Missions]]

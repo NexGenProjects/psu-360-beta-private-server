@@ -1,0 +1,123 @@
+{{Nav}}
+{{Banner|1=''A super high-end custom shotgun made from the shell of a wild beast.''|colour=hot}}
+
+{{Notice|info|2='''Shigga Pakuda is not on this server yet.''' The numbers here are those of Ambition of the Illuminus. For the shotguns you can get today, see [[Shotguns]].}}
+
+== Details ==
+* Has a unique bullet animation that shoots out '''stars''', regardless of element.
+
+== Weapon stats ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Category
+| [[Shotguns|Shotgun]]
+! Maker
+| [[File:Tenora-logo.png|25x25px|link=|alt=TENORA WORKS|TENORA WORKS]] TENORA WORKS
+|-
+! Rarity
+| 12★
+! Version
+| [[File:Aoti logo.png|link=|alt=Ambition of the Illuminus|Ambition of the Illuminus]] Ambition of the Illuminus
+|-
+! PP
+| 1,296
+! Attack
+| 133
+|-
+! Technic
+| –
+! Accuracy
+| 214
+|-
+! You need
+| 232 ATA
+! Variance
+| 45
+|-
+! Status effect
+| colspan="3" | None
+|-
+! Palette icon
+| colspan="3" | [[File:Shotgun icon.gif|link=Shotguns|alt=Shotgun icon]] from the weapon palette in the game
+|}
+</div>
+
+== Photon arts ==
+Two bullets go with it. Both are bound to your account, so you cannot trade them.
+{| class="wikitable psu-table"
+|-
+! Bullet !! Element !! What it does !! On this server
+|-
+| '''Barada Chamga''' || || Low damage, with a chance to charm enemies. Status effect: '''Taunt''', level 4. || Yes: [[Bullets for Two-Handed Guns and Bows#Barada Chamga|see it in action]]
+|-
+| '''Barada Maga''' || None || Lowers the enemy's ATA and EVP. || Not yet
+|}
+All bullets a shotgun can use here are on [[Shotguns#Bullets for shotguns|Shotguns]].
+
+== Grinding ==
+Ten good grinds add '''274 PP''' and '''41 attack'''. Read [[Synthesis and Grinding#Grinding|the odds]] before you start.
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Grinds !! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10
+|-
+| '''PP''' || 1,296 || 1,315 || 1,334 || 1,356 || 1,378 || 1,403 || 1,428 || 1,455 || 1,491 || 1,529 || '''1,570'''
+|-
+| '''Attack''' || 133 || 136 || 139 || 142 || 145 || 149 || 153 || 157 || 162 || 168 || '''174'''
+|}
+</div>
+
+== Synthesis ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Board
+| [B] Shigga Pakuda
+! Board uses
+| 1
+|-
+! Photon
+| Im-photon ×15
+! Ore
+| Neptunline ×2
+|-
+! Metal
+| Hapotite ×15
+! Wood
+| Mot Walna ×7
+|-
+! Success rate
+| 60–91%
+! Time
+| 5:00
+|}
+</div>
+New to making weapons? Start with [[Synthesis and Grinding]].
+
+== Prices ==
+{| class="wikitable psu-table"
+|-
+! Price !! Weapon !! Board
+|-
+| '''Buy''' || – || –
+|-
+| '''Sell''' || 60,000 || 12,000
+|-
+| '''Shop''' || – || –
+|}
+
+== Where it drops ==
+In Ambition of the Illuminus, from the [[Enemies and Bosses#Bafal Blagga|Bafal Blagga]]:
+{| class="wikitable psu-table"
+|-
+! Creature's level !! What it drops
+|-
+| 150 to 174 || [B] Shigga Pakuda, the board
+|-
+| 175 to 199 || Shigga Pakuda itself [[File:Shotgun icon.gif|link=Shotguns|alt=Shotgun]]
+|}
+
+{{Notice|players|2=Know more about this gun, or have your own screenshot of its stars? Add it here.}}
+{{Navbox}}
+[[Category:Weapons]]

@@ -1,0 +1,840 @@
+{{Nav}}
+{{Banner|1=A mission in RELICS Site. Creatures from level 5 to 200.|colour=colony}}
+''The evolution simulator program Ark that was s'posed to be dormant has been operating, and monsters been poppin' up left and right. Find out what's goin' on before crap hits the fan. Client: Kraz Mueh''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 69<br>'''Boxes:''' 23<br>'''Keys:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 40 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 180 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Go Booma.gif|120px|link=Enemies and Bosses#Go Booma|alt=Go Booma]] || '''[[Enemies and Bosses#Go Booma|Go Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 16 || 3 ||  || [[Enemy Drops#Go Booma|What it drops]]
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 2 || 4 ||  || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Kakuwane.gif|120px|link=Enemies and Bosses#Kakwane|alt=Kakwane]] || '''[[Enemies and Bosses#Kakwane|Kakwane]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 11 || 2 ||  || [[Enemy Drops#Kakwane|What it drops]]
+|-
+| [[File:Enemy Kohmazri.gif|120px|link=Enemies and Bosses#Komazli|alt=Komazli]] || '''[[Enemies and Bosses#Komazli|Komazli]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 14 || 2, 3 ||  || [[Enemy Drops#Komazli|What it drops]]
+|-
+| [[File:Enemy Rappy Gug.gif|120px|link=Enemies and Bosses#Rappy Gugg|alt=Rappy Gugg]] || '''[[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 4 || 3 ||  || [[Enemy Drops#Rappy Gugg|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 16 || 2 || <span class="psu-el psu-el-fire">Fire</span> <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 ||  || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 2 || 1 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 5 || 183 || 79 || 19 || 45 || 24 || 18
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 5 || 768 || 118 || 48 || 30 || 30 || 51
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 5 || 146 || 79 || 19 || 27 || 33 || 12
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 5 || 244 || 71 || 21 || 30 || 24 || 24
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 5 || 610 || 158 || 12 || 36 || 36 || 60
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 5 || 73 || 55 || 16 || 25 || 24 || 7
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 5 || 610 || 134 || 24 || 30 || 30 || 45
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 5 || 585 || 94 || 24 || 36 || 75 || 51
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 40 || 1,076 || 373 || 91 || 177 || 94 || 255
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 40 || 4,520 || 559 || 228 || 118 || 118 || 731
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 40 || 860 || 373 || 91 || 106 || 129 || 170
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 40 || 1,435 || 335 || 102 || 118 || 94 || 340
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 40 || 3,587 || 746 || 57 || 141 || 141 || 850
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 40 || 430 || 261 || 79 || 100 || 94 || 102
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 40 || 3,587 || 634 || 114 || 119 || 118 || 646
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 40 || 3,443 || 447 || 114 || 141 || 295 || 731
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 105 || 2,704 || 781 || 192 || 396 || 211 || 2,128
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 105 || 11,358 || 1,171 || 480 || 264 || 264 || 6,101
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 105 || 2,163 || 781 || 192 || 237 || 290 || 1,419
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 105 || 3,606 || 702 || 216 || 264 || 211 || 2,838
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 105 || 9,015 || 1,562 || 120 || 316 || 316 || 7,095
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 105 || 1,081 || 546 || 168 || 224 || 211 || 851
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 105 || 9,015 || 1,327 || 240 || 266 || 264 || 5,392
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 105 || 8,653 || 937 || 240 || 316 || 660 || 6,101
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 180 || 5,322 || 1,153 || 283 || 688 || 367 || 24,082
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 180 || 22,352 || 1,729 || 708 || 459 || 459 || 69,036
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 180 || 4,256 || 1,153 || 283 || 413 || 504 || 16,055
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 180 || 7,096 || 1,037 || 318 || 459 || 367 || 32,110
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 180 || 17,740 || 2,306 || 177 || 550 || 550 || 80,275
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 180 || 2,128 || 807 || 247 || 390 || 367 || 9,633
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 180 || 17,740 || 1,960 || 354 || 463 || 459 || 61,009
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 180 || 17,030 || 1,383 || 354 || 550 || 1,147 || 69,036
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Go Booma|Go Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 93,822
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 200 || 29,387 || 1,818 || 744 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#Kakwane|Kakwane]] || 200 || 5,597 || 1,212 || 297 || 459 || 562 || 62,548
+|-
+| [[Enemies and Bosses#Komazli|Komazli]] || 200 || 9,330 || 1,090 || 334 || 511 || 408 || 125,096
+|-
+| [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] || 200 || 23,325 || 2,424 || 186 || 613 || 613 || 312,740
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 200 || 2,797 || 848 || 260 || 434 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 200 || 23,325 || 2,060 || 372 || 516 || 511 || 237,682
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 200 || 22,390 || 1,454 || 372 || 613 || 1,277 || 268,956
+|}
+</div>
+
+== Block by block ==
+=== Block 1: RELICS site: Sector 1 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 2 [[Enemies and Bosses#Svaltia|Svaltia]]
+
+=== Block 2: Manifested Space - Saguraki C.D.: Sector 1 ===
+9 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Komazli|Komazli]]
+# 6 [[Enemies and Bosses#Sageeta|Sageeta]], then 5 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Komazli|Komazli]] and 2 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span>, then 3 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-fire">Fire</span> and 4 [[Enemies and Bosses#Kakwane|Kakwane]]
+# 3 [[Enemies and Bosses#Komazli|Komazli]] and 2 [[Enemies and Bosses#Kakwane|Kakwane]] and 5 [[Enemies and Bosses#Sageeta|Sageeta]] <span class="psu-el psu-el-light">Light</span>
+
+=== Block 3: Manifested Space - Saguraki C.D.: Sector 2 ===
+6 boxes, 3 keys.
+
+# 5 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], then 2 [[Enemies and Bosses#Komazli|Komazli]] and 2 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 1 [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]] and 1 [[Enemies and Bosses#Komazli|Komazli]] and 1 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 6 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 2 [[Enemies and Bosses#Komazli|Komazli]] and 2 [[Enemies and Bosses#Go Booma|Go Booma]]
+# 2 [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]]
+
+=== Block 4: Manifested Space - Habirao F.D.: Boss Sector ===
+# 2 [[Enemies and Bosses#Kagajibari|Kagajibari]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Rifles#Mizurakihoh|Mizurakihoh]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 9% || 7.8% ||  ||  || 
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 4.56% ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rods#Slyrod|Slyrod]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Swords#Soda Brekka|Soda Brekka]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 4.81% || 5.17% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 4.81% || 5.17% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Doll|Kakwane Doll]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.2% || 2.98% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Kakwane Figure|Kakwane Figure]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 2.2% || 2.98% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Find Boards and Room Goods#Maiden's Ship|Maiden's Ship]]''' || Boxes || 1.93% || 2.27% || 2.55% || 2.91% || 4.37%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 17.5% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Vish Feara|[B] Vish Feara]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vish|[B] Vish]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 4.56% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 17.27% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 2.1% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.2% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.17% || 1.98% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 8.64% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.3% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 1.13% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kakwane|Kakwane]] || 4.48% || 2.79% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 3.6% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.5% || 1.7% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 3.84% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 67.86% || 59.6% || 38.92% || 38.42% || 36.43%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.32% || 1.12% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 0.84% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 11.57% || 11.36% || 10.93% || 10.93% || 10.93%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.77%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.02% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.59%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 1.98% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 1.98% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.76% || 1.98% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 1.76% || 1.98% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 0.99% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Komazli|Komazli]] || 0.88% || 0.99% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.24% || 0.84% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% || 0.04% || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% || 0.02% || 0.02% || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 0.07%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% || 0.09% || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Komazli|Komazli]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Komazli|Komazli]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Kakwane|Kakwane]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (90 to 61,459)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (90 to 61,459)''' || [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Sageeta|Sageeta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (90 to 61,459)''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Max Attack Cross II (Infinity)]], [[Max Attack Cross III (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

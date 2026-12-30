@@ -1,0 +1,268 @@
+{{Nav}}
+{{Banner|1=A mission in East Kugu Desert. Creatures from level 40 to 120.|colour=moatoob}}
+''The remnants of Endrum Collective have gathered for the East Kugu Desert. They appear to be preparing for a large-scale battle.''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' East Kugu Desert<br>'''Start:''' [[Mission Counters|Dagora City Flyer Base]], or Casino Voloyal<br>'''Ends in:''' W. Kugu Ajis Kugu<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 46<br>'''Boxes:''' 30<br>'''Keys:''' 4<br>'''[[Speed Runs|Time]]:''' full points up to '''12:00'''<br>'''Boss:''' [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 40 || 100% || 100% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 45 || 55 || 125% || 125% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 70 || 150% || 150% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 80 || 90 || 200% || 200% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 110 || 120 || 250% || 250% || 100% || 5,000 / 90 || 3,500 / 60 || 2,000 / 40
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> Sturm Buster and Grom Buster and Endrum PPT Shuttle
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 5 || 1, 2 || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Bul Buna.gif|120px|link=Enemies and Bosses#Bul Buna|alt=Bul Buna]] || '''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || 15 || 1, 2 || [[Enemy Drops#Bul Buna|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 26 || 1, 2 || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 41 || 2,344 || 570 || 162 || 121 || 181 || 712
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 41 || 527 || 361 || 116 || 121 || 114 || 213
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 41 || 586 || 380 || 116 || 181 || 121 || 178
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 45 || 9,500 || 520 || 240 || 155 || 65 || 7,890
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 56 || 3,850 || 750 || 215 || 151 || 226 || 1,392
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 56 || 866 || 475 || 154 || 151 || 143 || 417
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 56 || 962 || 500 || 154 || 226 || 151 || 348
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 60 || 15,250 || 670 || 300 || 200 || 80 || 7,890
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 71 || 5,772 || 937 || 268 || 181 || 271 || 2,132
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 71 || 1,297 || 593 || 192 || 181 || 171 || 639
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 71 || 1,443 || 625 || 192 || 271 || 181 || 533
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 75 || 22,350 || 820 || 360 || 245 || 95 || 7,890
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 91 || 8,944 || 1,089 || 310 || 222 || 333 || 3,400
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 91 || 2,012 || 689 || 222 || 222 || 210 || 1,020
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 91 || 2,236 || 726 || 222 || 333 || 222 || 850
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 95 || 37,000 || 1,020 || 440 || 305 || 115 || 7,890
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 121 || 13,020 || 1,269 || 364 || 315 || 472 || 12,820
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 121 || 2,927 || 803 || 260 || 315 || 299 || 3,846
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 121 || 3,255 || 846 || 260 || 472 || 315 || 3,205
+|-
+| '''[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]''' (boss) || 125 || 59,750 || 1,320 || 560 || 395 || 145 || 7,890
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+13 boxes, 1 key.
+
+# 4 [[Enemies and Bosses#Vanda|Vanda]], then 3 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 3 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+
+=== Block 2 ===
+17 boxes, 3 keys.
+
+# 5 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]]
+# 3 [[Enemies and Bosses#Vanda|Vanda]], then 3 [[Enemies and Bosses#Bul Buna|Bul Buna]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 4 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] and 2 [[Enemies and Bosses#Vanda|Vanda]]
+
+=== Block 3: East Kugu Desert Area 2 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  ||  || 4.8%
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  ||  ||  || 4% || 
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] ||  || 2.4% || 2.4% || 2% || 2.4%
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 2% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Bul Buna|Bul Buna]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 0.99% || 1.12% || 1.12% || 1.2% || 1.12%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 5.2% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 1.8% || 1.2% || 0.6% ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.4% || 2.7% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.5% || 1.8% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 4.5% || 7.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 4.5% || 6%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 6% || 3%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 4.5% || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.84% || 1.2% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.12% || 1.6% || 1.6% || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 0.84% || 1.2% || 1.2% || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (630 to 4,475)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (630 to 4,475)''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (630 to 4,475)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Tunnel Infestation]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

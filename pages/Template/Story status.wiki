@@ -1,0 +1,2 @@
+<includeonly>{{#switch:{{{1|}}}|The Mask 1|The Mask 2|Desert's End 1|Desert's End 2|HIVE Clean-up 1=<span class="psu-rank psu-rank-b">Works, played to the end</span>|#default=<span class="psu-rank psu-rank-a">Not played yet</span>}}</includeonly><noinclude>How far a story part is, for [[Storyline]] and [[Story Missions]]: <code><nowiki>{{Story status|The Mask 1}}</nowiki></code>. It is kept in this one place. Has somebody finished a part in the real game? Then move its name to the first group.
+[[Category:Wiki templates]]</noinclude>

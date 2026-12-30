@@ -1,0 +1,297 @@
+{{Nav}}
+{{Banner|1=A mission in Old Rozenom City. Creatures from level 5 to 150.|colour=parum}}
+''Rozenom City has been reduced to rubble by the G. Colony impact, and its former residents are defenseless against the violent native creatures.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Old Rozenom City<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 86<br>'''Boxes:''' 35<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 25 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 50 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 100 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Ageeta.gif|120px|link=Enemies and Bosses#Ageeta|alt=Ageeta]] || '''[[Enemies and Bosses#Ageeta|Ageeta]]''' || 43 || 1, 2, 3 ||  || [[Enemy Drops#Ageeta|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 13 || 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 20 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 10 || 1 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 5 || 73 || 55 || 16 || 25 || 24 || 7
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 5 || 85 || 102 || 24 || 27 || 24 || 18
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 25 || 285 || 172 || 53 || 68 || 64 || 40
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 25 || 332 || 321 || 76 || 72 || 64 || 102
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 50 || 622 || 314 || 96 || 118 || 111 || 152
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 50 || 726 || 583 || 138 || 125 || 111 || 381
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 100 || 1,406 || 532 || 163 || 211 || 199 || 649
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 100 || 1,640 || 989 || 234 || 224 || 199 || 1,623
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 100 || 2,344 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 100 || 2,344 || 761 || 234 || 373 || 249 || 1,082
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Ageeta|Ageeta]] || 150 || 2,300 || 697 || 214 || 339 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 150 || 2,682 || 1,296 || 306 || 359 || 319 || 12,375
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 5 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]] and 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 2 ===
+8 boxes.
+
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 2 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 2 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+
+=== Block 3 ===
+17 boxes.
+
+# 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 1 [[Enemies and Bosses#Ageeta|Ageeta]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 1 [[Enemies and Bosses#Vahra|Vahra]] and 3 [[Enemies and Bosses#Ageeta|Ageeta]]
+# 3 [[Enemies and Bosses#Shagreece|Shagreece]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gi-senba|Gi-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Baji-senba|Baji-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 4% || 4% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 100% || 100% || 100% || 100% || 100%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 90% || 90% || 90% || 90% || 90%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 3.6% || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 60% || 60% || 60% || 60% || 60%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.2% || 1.8% || 2.4% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.9% || 1.5% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Ageeta|Ageeta]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (50 to 3,689)''' || [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (50 to 3,689)''' || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Scarred Planet (Free)]], [[Scarred Planet (Infinity)]], [[Scarred Planet 2]], [[Scarred Planet 3]]
+* '''In the same area:''' [[Scarred Planet Route 1 (Online)]], [[Scarred Planet Route 3 (Online)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

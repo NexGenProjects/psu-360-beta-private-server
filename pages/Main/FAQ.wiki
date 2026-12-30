@@ -1,0 +1,110 @@
+{{Nav}}
+{{Banner|1=Short answers. The links go to the long ones.}}
+
+== Getting in ==
+; Where do I get the game?
+: You need your own copy of the Xbox 360 demo. We cannot give you one or tell you where to find it.
+; Do I need a real Xbox?
+: No, it runs in the Xenia emulator on a PC. See [[Getting Started]].
+; How do I join a friend?
+: Type their address in the [[Game Launcher]] and press Join. If you do not live in the same home, you need the same private network first: see [[Hosting a Server#How friends reach you|How friends reach you]].
+; It does not connect.
+: Go through [[Troubleshooting#I cannot join my friend|this list]].
+; Do we need the same version?
+: Yes. Update everybody before you meet.
+; Do my friends see the same things as I do?
+: The launcher fetches the host's items, clothes and changes by itself. Maps from other games it does not: everybody needs their own. See [[Tools and Extra Maps]].
+; My friend does not show up.
+: You have to be on the same server and in the same place. See [[Playing Together]].
+; Is there a story?
+: Yes, ten stories in two parts each. See [[Story Missions]].
+; Can I play alone?
+: Yes. Press Play in the launcher. Every mission can be done by one player.
+; What does this word mean?
+: Look in the [[Glossary]].
+
+== Where is it? ==
+; Where do I grind?
+: Clyez City 2F, the GRM, Yohmei and TENORA WORKS shops. Read [[Synthesis and Grinding#Grinding|the odds]] first.
+; Where do I change my type?
+: Guardians Colony 5, or the GUARDIANS branch on any planet. It costs 1,000 Meseta.
+; Where is the counter for a mission?
+: Look it up on [[Missions]], column "Start at".
+; Where is the end game?
+: On [[Clad 6]], from level 100. Take a cube, then the glowing pad to the control room.
+; Where is the casino?
+: On Moatoob. Use the lift button in Dagora City. See [[Casino Voloyal]].
+; A lobby is missing from the lift list.
+: The host's game has no map for it. If you are the host, see [[Tools and Extra Maps]].
+; How do I get to my room quickly?
+: Any cube, the green door on [[Clad 6#The green door: My Room|Clad 6]], or write <code>/room</code> in the chat.
+; Where did the Transfer Terminal's old counters go?
+: To the cities, where the full game has them. See [[Mission Counters]].
+
+== Playing ==
+; I am stuck in a story mission.
+: Look for creatures that are left, boxes, keys and floor switches. See [[Story Missions#What you will meet|the list]].
+; My game hangs.
+: See [[Troubleshooting#My game stands still|My game stands still]].
+; I am stuck behind something.
+: In a city or lobby, write <code>/colony</code> in the chat.
+; Where do rare things drop most often?
+: In the (Infinity) missions on [[Clad 6#Better drops|Clad 6]], at high ranks. For one item, look it up on [[Drops]].
+; Why is this mission so empty?
+: Many missions still lack doors, keys and floor switches the original had. They come back one after another: see [[Doors, Traps and Healing Pads]] and [[Known Gaps#Missions are not complete yet|what is missing]].
+; How much can I carry?
+: 60 different things. Your MAG keeps 300 more.
+; Can I buy casino coins?
+: No. You get free ones every day.
+; What is the highest level?
+: 300, since version 0.6.432. Before that it was 200. Types go up to level 30.
+; Do I lose my type level when I change?
+: No, each type keeps its own.
+; Do I share EXP in a party?
+: No. Everyone gets the full amount for every kill.
+; My weapon is gone after grinding.
+: A failed grind destroys it. Only the first grind, from +0, is sure to work.
+; My synthesis cannot find the materials.
+: Put them in [[MAGs|your MAG]]'s storage. It does not look in your bag.
+; Why can I not equip this weapon?
+: Your type may not reach its rank, or your ATP, ATA or TP is too low. Look the weapon up on [[Weapons]].
+; Where do I find a weapon?
+: [[Weapons]] has them all, with shops, drops and boards.
+; Why did I only get an A?
+: An S needs all 1,000 points. In most missions that means every creature, and nobody down. In others you also have to be done within the mission's own time, for example 12 minutes: see [[Speed Runs]]. How the points work is under [[Controls and Basics#Mission ranks and results|results]].
+
+== Hosting and saving ==
+; Who may host?
+: Anybody with the package and MongoDB. See [[Hosting a Server]].
+; Which ports does the server use?
+: 36000, 12020 and 12061. Friends outside your home come in through a private network such as Radmin VPN or, since version 0.6.426, through these ports: [[Hosting a Server#How friends reach you|how friends reach you]].
+; How many can play?
+: 12 on one server, unless the host changes it. Six in a party.
+; Do I have to save?
+: No. The server saves all the time. Just close the game.
+; Can I take my character to another server?
+: No. Every server has its own characters.
+; I have a new PC. Is my character lost?
+: No, it is on the host's server. It belongs to your Xbox 360 profile, so sign in with the same profile in Xenia.
+; How do I make a backup?
+: That is the host's job: [[Hosting a Server#Saving and backups|Saving and backups]].
+
+== Your own missions ==
+; Can I make missions?
+: Yes, with the Level Editor: [[Making Your Own Missions]].
+; How do I get missions from other players?
+: In [[Mission Explorer Online]]. Pick one and press Get & set up.
+; Can I share all my missions at once?
+: Yes: [[Mission Explorer Online#Share all your missions|Share all my missions]].
+; It finds no other players.
+: Somebody must have the editor open at the same time. [[Mission Explorer Online#It finds nobody|More to try]].
+; Can I bring in my own 3D models?
+: Yes, .fbx, .obj and .3ds files. The editor makes them small enough for the game. See [[Making Your Own Missions#Your own models|Your own models]].
+
+== The server ==
+; Is this Ambition of the Illuminus?
+: It is the Xbox 360 beta on its way there. Types, levels, items, missions and many creatures already follow it. [[Known Gaps]] lists what does not.
+; Something is broken. Where do I say so?
+: Add it to [[Known Gaps#Found by players|Known Gaps]] with the place, the mission and rank, and what you did.
+{{Navbox}}
+[[Category:Guides]]

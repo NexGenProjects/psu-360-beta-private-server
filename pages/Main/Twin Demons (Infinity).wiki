@@ -1,0 +1,715 @@
+{{Nav}}
+{{Banner|1=A mission in Seabed Laboratory. Creatures from level 25 to 200.|colour=parum}}
+''Creatures have broken loose in the Seabed Laboratory and are wreaking havoc. Destroy them and restore the facility to safety!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Seabed Laboratory<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 69<br>'''Boxes:''' 31<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 37 || 1, 2, 3 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Ill Gill.gif|120px|link=Enemies and Bosses#Ill Gill|alt=Ill Gill]] || '''[[Enemies and Bosses#Ill Gill|Ill Gill]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 1, 3 || [[Enemy Drops#Ill Gill|What it drops]]
+|-
+| [[File:Enemy Jellis.gif|120px|link=Enemies and Bosses#Jellis|alt=Jellis]] || '''[[Enemies and Bosses#Jellis|Jellis]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 2, 3 || [[Enemy Drops#Jellis|What it drops]]
+|-
+| [[File:Enemy Kagajibari.gif|120px|link=Enemies and Bosses#Kagajibari|alt=Kagajibari]] || '''[[Enemies and Bosses#Kagajibari|Kagajibari]]''' || 2 || 4 || [[Enemy Drops#Kagajibari|What it drops]]
+|-
+| [[File:Enemy Pal Shark.gif|120px|link=Enemies and Bosses#Pal Shark|alt=Pal Shark]] || '''[[Enemies and Bosses#Pal Shark|Pal Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 21 || 1, 2 || [[Enemy Drops#Pal Shark|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 25 || 292 || 247 || 76 || 121 || 40 || 68
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 25 || 584 || 365 || 91 || 121 || 80 || 258
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 25 || 1,824 || 321 || 76 || 80 || 72 || 258
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 25 || 2,394 || 370 || 152 || 80 || 80 || 292
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 25 || 336 || 274 || 76 || 121 || 40 || 81
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 70 || 915 || 618 || 190 || 271 || 89 || 519
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 70 || 1,830 || 915 || 228 || 271 || 180 || 1,972
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 70 || 5,711 || 803 || 190 || 180 || 161 || 1,972
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 70 || 7,496 || 927 || 380 || 179 || 179 || 2,231
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 70 || 1,052 || 686 || 190 || 271 || 89 || 622
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 120 || 1,492 || 841 || 258 || 471 || 155 || 3,053
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 120 || 2,985 || 1,245 || 309 || 471 || 314 || 11,601
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 120 || 9,316 || 1,093 || 258 || 314 || 279 || 11,601
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 120 || 12,228 || 1,261 || 516 || 311 || 311 || 13,127
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 120 || 1,716 || 934 || 258 || 471 || 155 || 3,663
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 170 || 2,606 || 1,101 || 338 || 665 || 219 || 12,660
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 170 || 5,212 || 1,631 || 405 || 665 || 443 || 48,108
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 170 || 16,262 || 1,431 || 338 || 443 || 395 || 48,108
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 170 || 21,344 || 1,651 || 676 || 439 || 439 || 54,438
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 170 || 2,996 || 1,223 || 338 || 665 || 219 || 15,192
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Ill Gill|Ill Gill]] || 200 || 7,175 || 1,795 || 446 || 774 || 516 || 237,682
+|-
+| [[Enemies and Bosses#Jellis|Jellis]] || 200 || 22,390 || 1,575 || 372 || 516 || 459 || 237,682
+|-
+| [[Enemies and Bosses#Kagajibari|Kagajibari]] || 200 || 29,387 || 1,818 || 744 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#Pal Shark|Pal Shark]] || 200 || 4,125 || 1,346 || 372 || 774 || 255 || 75,057
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+13 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]] and 3 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 3 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]]
+# 5 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Ill Gill|Ill Gill]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+
+=== Block 2: Sector 2 ===
+18 boxes.
+
+# 1 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Jellis|Jellis]] and 4 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Jellis|Jellis]] and 4 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Pal Shark|Pal Shark]]
+# 1 [[Enemies and Bosses#Pal Shark|Pal Shark]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 4 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 1 [[Enemies and Bosses#Jellis|Jellis]]
+
+=== Block 3: Sector 3 ===
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 2 [[Enemies and Bosses#Ill Gill|Ill Gill]] and 1 [[Enemies and Bosses#Jellis|Jellis]]
+
+=== Block 4: Final Sector ===
+# 2 [[Enemies and Bosses#Kagajibari|Kagajibari]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 6% ||  ||  || 
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Mysterious Meter|Mysterious Meter]]''' || Boxes || 5.17% || 5.49% || 4.72% || 5.4% || 8.1%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 17.81% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.8% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.8% || 2.7% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 8.9% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.4% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 3.96% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 54.6% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 9.56% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 7.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 1.5% || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.84% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.99% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.12% || 1.6% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.84% || 1.2% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.18%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 1.12% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 0.84% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jellis|Jellis]] || 0.84% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.05% ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  || 0.05% ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.02% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.02% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.03% ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Pal Shark|Pal Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Jellis|Jellis]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% || 0.03% || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Ill Gill|Ill Gill]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (180 to 14,309)''' || [[Enemies and Bosses#Kagajibari|Kagajibari]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (180 to 14,309)''' || [[Enemies and Bosses#Jellis|Jellis]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (180 to 14,309)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Pal Shark|Pal Shark]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

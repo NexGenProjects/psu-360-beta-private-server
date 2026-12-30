@@ -1,0 +1,128 @@
+{{Nav}}
+{{Banner|1=Some attacks throw you back or knock you off your feet. Here is what they look like, so you can roll away in time.|colour=hot}}
+'''Attacks to Dodge''' | [[Attacks to Dodge, A to D]] | [[Attacks to Dodge, E to G]] | [[Attacks to Dodge, H to R]] | [[Attacks to Dodge, S to Z]] | [[Attacks to Dodge, Bosses]]
+
+The moves run at the speed they have in the game. '''A red bar at the foot of the picture''' means: now it can hurt you. The lights and the dust are the game's own. A few pictures are those of the creature pages: they have no bar.
+
+* '''Throws you back:''' you fly backwards for about a second and have to get up.
+* '''Knocks you down:''' you fall and lie there for about a second and a half.
+* '''Knocks you over:''' you drop where you stand, then get up.
+
+All three also stop what you were doing. You can't be thrown again while you are still lying or getting up. Not every hit does it: when you evade a blow or it does no damage, you keep standing.
+
+[[Controls and Basics#Rolling|Rolling]] takes you out of the way, but a hit still lands during a roll: roll away from where the blow comes down, not through it.
+
+== Robots that blow up ==
+The walking robots ([[Attacks to Dodge, E to G#Gohma Dilla|Gohma Dilla]], [[Attacks to Dodge, E to G#GSM05 Seeker|GSM05 Seeker]], [[Attacks to Dodge, A to D#Bysha type-Koh21|Bysha type-Koh21]] and their kin) have one last attack. When one is beaten, a blue ring closes around it and it spins for '''2 seconds'''. Then it blows up: twice the strength of its normal blow, it can set you on fire, and it throws you back. Finish it and step away.
+
+== The hardest hits ==
+Strength is compared with the same creature's normal blow.
+<div class="psu-table">
+{| class="wikitable"
+! Creature !! Attack !! Strength !! What it does !! Time to the hit
+|-
+| [[Attacks to Dodge, E to G#Gohma Dilla|Gohma Dilla]] || Missiles || x 3 || thrown back || 1.5 s
+|-
+| [[Attacks to Dodge, E to G#GSM05 Seeker|GSM05 Seeker]] || Missiles || x 2.5 || thrown back || 2.0 s
+|-
+| [[Attacks to Dodge, E to G#GSM05b Bomalta|GSM05b Bomalta]] || Missiles || x 2.5 || thrown back || 2.0 s
+|-
+| [[Attacks to Dodge, E to G#GSM05m Tirentos|GSM05m Tirentos]] || Missiles || x 2.5 || thrown back || 2.0 s
+|-
+| [[Attacks to Dodge, H to R#Rygutass|Rygutass]] || Icy Take-Off || x 2.5 || thrown back || 0.2 s
+|-
+| [[Attacks to Dodge, H to R#Rappy Polec|Rappy Polec]] || Somersault Shot || x 2.5 || hits hard || 1.6 s
+|-
+| [[Attacks to Dodge, H to R#Rogue Mazz|Rogue Mazz]] || Earthquake || x 2.5 || thrown back || 4.2 s
+|-
+| [[Attacks to Dodge, A to D#Bysha type-Koh21|Bysha type-Koh21]] || Last Blast || x 2 || thrown back || 2.0 s
+|-
+| [[Attacks to Dodge, A to D#Bysha type-Otsu32|Bysha type-Otsu32]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, A to D#Delnadian|Delnadian]] || Sky Drop || x 2 || thrown back || 4.8 s
+|-
+| [[Attacks to Dodge, A to D#Delp Slami|Delp Slami]] || Spin || x 2 || thrown back || 2.0 s
+|-
+| [[Attacks to Dodge, E to G#GSM05 Seeker|GSM05 Seeker]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, E to G#GSM05b Bomalta|GSM05b Bomalta]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, E to G#GSM05m Tirentos|GSM05m Tirentos]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, E to G#Galvapas|Galvapas]] || Ground Slam || x 2 || thrown back || 1.2 s
+|-
+| [[Attacks to Dodge, E to G#Gohma Dilla|Gohma Dilla]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, E to G#Gohma Methna|Gohma Methna]] || Last Blast || x 2 || thrown back || 2.1 s
+|-
+| [[Attacks to Dodge, E to G#Grinna Bete C|Grinna Bete C]] || Booster Rush || x 2 || thrown back || 1.4 s
+|-
+| [[Attacks to Dodge, E to G#Grinna Bete C|Grinna Bete C]] || Stomp || x 2 || thrown back || 1.2 s
+|-
+| [[Attacks to Dodge, S to Z#Stingy|Stingy]] || Strong Shot || x 1.75 || hits hard || 0.1 s
+|-
+| [[Attacks to Dodge, E to G#Flabbit B1|Flabbit B1]] || Strong Shot || x 1.75 || hits hard || 0.1 s
+|}
+</div>
+
+== The quickest ones ==
+These land in under half a second. Keep your distance or stand to the side.
+<div class="psu-table">
+{| class="wikitable"
+! Creature !! Attack !! What it does !! Time to the hit
+|-
+| [[Attacks to Dodge, H to R#Koltova|Koltova]] || Pounce || thrown back || 0.1 s
+|-
+| [[Attacks to Dodge, S to Z#Sinow Beat|Sinow Beat]] || Spinning Blades || thrown back || 0.2 s
+|-
+| [[Attacks to Dodge, E to G#Galdeen|Galdeen]] || Fireball Roll || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, A to D#Drua Gohra|Drua Gohra]] || Tail Swipe || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, E to G#Evil Shark|Evil Shark]] || Leaping Slash || knocked down || 0.3 s
+|-
+| [[Attacks to Dodge, E to G#Gol Dolva|Gol Dolva]] || Ground Slam || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, E to G#Gol Dolva (AOTI)|Gol Dolva (AOTI)]] || Ground Slam || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, H to R#Jishagara|Jishagara]] || Back Kick || knocked down || 0.3 s
+|-
+| [[Attacks to Dodge, H to R#Ollaka|Ollaka]] || Back Kick || knocked down || 0.3 s
+|-
+| [[Attacks to Dodge, H to R#Orcdillan|Orcdillan]] || Back Kick || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, S to Z#SEED-Guardian Kn|SEED-Guardian Kn]] || First Punch || thrown back || 0.3 s
+|-
+| [[Attacks to Dodge, S to Z#Sendillan|Sendillan]] || Back Kick || knocked down || 0.3 s
+|-
+| [[Attacks to Dodge, E to G#GSM05 Seeker|GSM05 Seeker]] || Shock Ram || knocked over || 0.4 s
+|-
+| [[Attacks to Dodge, E to G#GSM05m Tirentos|GSM05m Tirentos]] || Shock Ram || knocked over || 0.4 s
+|-
+| [[Attacks to Dodge, H to R#Kog Nadd|Kog Nadd]] || Tail Swipe || knocked down || 0.4 s
+|-
+| [[Attacks to Dodge, A to D#Darbelan|Darbelan]] || Lunging Swing || thrown back || 0.4 s
+|-
+| [[Attacks to Dodge, A to D#Bafal Bragga|Bafal Bragga]] || Blow at Full Run || thrown back || 0.4 s
+|-
+| [[Attacks to Dodge, H to R#Jarba|Jarba]] || Lunging Swing || thrown back || 0.4 s
+|-
+| [[Attacks to Dodge, H to R#Rappy Gugg|Rappy Gugg]] || Full Spin || thrown back || 0.4 s
+|}
+</div>
+
+== Every creature ==
+'''[[Attacks to Dodge, A to D]]:''' [[Attacks to Dodge, A to D#Ageeta|Ageeta]], [[Attacks to Dodge, A to D#AMF Assault|AMF Assault]], [[Attacks to Dodge, A to D#AMF Heavy Armed|AMF Heavy Armed]], [[Attacks to Dodge, A to D#AMF Kanohne|AMF Kanohne]], [[Attacks to Dodge, A to D#Armed Servant (Basta)|Armed Servant (Basta)]], [[Attacks to Dodge, A to D#Armed Servant (Obme)|Armed Servant (Obme)]], [[Attacks to Dodge, A to D#Astark|Astark]], [[Attacks to Dodge, A to D#Badira|Badira]], [[Attacks to Dodge, A to D#Bafal Bragga|Bafal Bragga]], [[Attacks to Dodge, A to D#Bal Soza|Bal Soza]], [[Attacks to Dodge, A to D#Barbarous Wolf|Barbarous Wolf]], [[Attacks to Dodge, A to D#Bead Groode|Bead Groode]], [[Attacks to Dodge, A to D#Bil De Melan|Bil De Melan]], [[Attacks to Dodge, A to D#Bil De Vear|Bil De Vear]], [[Attacks to Dodge, A to D#Booma|Booma]], [[Attacks to Dodge, A to D#BUG|BUG]], [[Attacks to Dodge, A to D#Bugge|Bugge]], [[Attacks to Dodge, A to D#Bugges|Bugges]], [[Attacks to Dodge, A to D#Bul Buna|Bul Buna]], [[Attacks to Dodge, A to D#Bunari type-Koh3|Bunari type-Koh3]], [[Attacks to Dodge, A to D#Bysha type-Koh21|Bysha type-Koh21]], [[Attacks to Dodge, A to D#Bysha type-Otsu32|Bysha type-Otsu32]], [[Attacks to Dodge, A to D#Carriguine|Carriguine]], [[Attacks to Dodge, A to D#Darbelan|Darbelan]], [[Attacks to Dodge, A to D#Delnadian|Delnadian]], [[Attacks to Dodge, A to D#Delp Slami|Delp Slami]], [[Attacks to Dodge, A to D#Delsaban|Delsaban]], [[Attacks to Dodge, A to D#DG|DG]], [[Attacks to Dodge, A to D#Dilnazen|Dilnazen]], [[Attacks to Dodge, A to D#Distova|Distova]], [[Attacks to Dodge, A to D#Drua Gohra|Drua Gohra]]
+'''[[Attacks to Dodge, E to G]]:''' [[Attacks to Dodge, E to G#Evil Shark|Evil Shark]], [[Attacks to Dodge, E to G#Flabbit B1|Flabbit B1]], [[Attacks to Dodge, E to G#Gainozeros|Gainozeros]], [[Attacks to Dodge, E to G#Galdeen|Galdeen]], [[Attacks to Dodge, E to G#Galvapas|Galvapas]], [[Attacks to Dodge, E to G#Gaozoran|Gaozoran]], [[Attacks to Dodge, E to G#Go Bajilla|Go Bajilla]], [[Attacks to Dodge, E to G#Go Booma|Go Booma]], [[Attacks to Dodge, E to G#Gohma Dilla|Gohma Dilla]], [[Attacks to Dodge, E to G#Gohma Methna|Gohma Methna]], [[Attacks to Dodge, E to G#Gol Dolva|Gol Dolva]], [[Attacks to Dodge, E to G#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Attacks to Dodge, E to G#Goshin|Goshin]], [[Attacks to Dodge, E to G#Grass Assassin|Grass Assassin]], [[Attacks to Dodge, E to G#Grinna Bete C|Grinna Bete C]], [[Attacks to Dodge, E to G#Grinna Bete S|Grinna Bete S]], [[Attacks to Dodge, E to G#GSM05 Seeker|GSM05 Seeker]], [[Attacks to Dodge, E to G#GSM05b Bomalta|GSM05b Bomalta]], [[Attacks to Dodge, E to G#GSM05m Tirentos|GSM05m Tirentos]]
+'''[[Attacks to Dodge, H to R]]:''' [[Attacks to Dodge, H to R#Jarba|Jarba]], [[Attacks to Dodge, H to R#Jigo Booma|Jigo Booma]], [[Attacks to Dodge, H to R#Jishagara|Jishagara]], [[Attacks to Dodge, H to R#Jusnagun|Jusnagun]], [[Attacks to Dodge, H to R#Kagajibari|Kagajibari]], [[Attacks to Dodge, H to R#Kakwane|Kakwane]], [[Attacks to Dodge, H to R#Kamatoze|Kamatoze]], [[Attacks to Dodge, H to R#Kog Nadd|Kog Nadd]], [[Attacks to Dodge, H to R#Koltova|Koltova]], [[Attacks to Dodge, H to R#Komazli|Komazli]], [[Attacks to Dodge, H to R#Kudetob|Kudetob]], [[Attacks to Dodge, H to R#Lapucha|Lapucha]], [[Attacks to Dodge, H to R#Lutus Jigga|Lutus Jigga]], [[Attacks to Dodge, H to R#Mizura|Mizura]], [[Attacks to Dodge, H to R#Mog Boggo|Mog Boggo]], [[Attacks to Dodge, H to R#Nava Ludda|Nava Ludda]], [[Attacks to Dodge, H to R#Naval|Naval]], [[Attacks to Dodge, H to R#Ollaka|Ollaka]], [[Attacks to Dodge, H to R#Orcdillan|Orcdillan]], [[Attacks to Dodge, H to R#Orgdus|Orgdus]], [[Attacks to Dodge, H to R#Polavohra|Polavohra]], [[Attacks to Dodge, H to R#Rappy Gugg|Rappy Gugg]], [[Attacks to Dodge, H to R#Rappy Polec|Rappy Polec]], [[Attacks to Dodge, H to R#Renvolt Magashi|Renvolt Magashi]], [[Attacks to Dodge, H to R#Rogue (male)|Rogue (male)]], [[Attacks to Dodge, H to R#Rogue Mazz|Rogue Mazz]], [[Attacks to Dodge, H to R#Rogue Wikko|Rogue Wikko]], [[Attacks to Dodge, H to R#Rygutass|Rygutass]]
+'''[[Attacks to Dodge, S to Z]]:''' [[Attacks to Dodge, S to Z#Sageeta|Sageeta]], [[Attacks to Dodge, S to Z#Sand Rappy|Sand Rappy]], [[Attacks to Dodge, S to Z#Savage Wolf|Savage Wolf]], [[Attacks to Dodge, S to Z#SEED-Ardite|SEED-Ardite]], [[Attacks to Dodge, S to Z#SEED-Argine|SEED-Argine]], [[Attacks to Dodge, S to Z#SEED-Guardian Kn|SEED-Guardian Kn]], [[Attacks to Dodge, S to Z#SEED-Guardian Sa|SEED-Guardian Sa]], [[Attacks to Dodge, S to Z#SEED-Guardian Sh|SEED-Guardian Sh]], [[Attacks to Dodge, S to Z#SEED-Magashi|SEED-Magashi]], [[Attacks to Dodge, S to Z#SEED-Vance|SEED-Vance]], [[Attacks to Dodge, S to Z#Sendillan|Sendillan]], [[Attacks to Dodge, S to Z#Shagreece|Shagreece]], [[Attacks to Dodge, S to Z#Shinowa Hidoki|Shinowa Hidoki]], [[Attacks to Dodge, S to Z#Sinow Beat|Sinow Beat]], [[Attacks to Dodge, S to Z#Special Ops (Sparda)|Special Ops (Sparda)]], [[Attacks to Dodge, S to Z#Special Ops (Vobis)|Special Ops (Vobis)]], [[Attacks to Dodge, S to Z#Stingy|Stingy]], [[Attacks to Dodge, S to Z#Svaltia|Svaltia]], [[Attacks to Dodge, S to Z#Svaltus|Svaltus]], [[Attacks to Dodge, S to Z#Tavaras|Tavaras]], [[Attacks to Dodge, S to Z#Tengohg|Tengohg]], [[Attacks to Dodge, S to Z#Ubakrada|Ubakrada]], [[Attacks to Dodge, S to Z#Vahra|Vahra]], [[Attacks to Dodge, S to Z#Volfu|Volfu]], [[Attacks to Dodge, S to Z#Zasharogan|Zasharogan]], [[Attacks to Dodge, S to Z#Zoona|Zoona]]
+
+'''None of these attacks:''' [[Enemies and Bosses#AMF Solda|AMF Solda]], [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jaggo|Jaggo]], [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Rappy|Rappy]], [[Enemies and Bosses#Rogue (female)|Rogue (female)]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Rappy Rizona|Rappy Rizona]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]]. They still hurt, but you stay on your feet.
+
+[[Enemies and Bosses#Ethan Waber|Ethan Waber]] throws you back or knocks you over with most of his sword blows. He has no pictures here.
+
+The bosses have a page of their own: [[Attacks to Dodge, Bosses]].
+
+{{Navbox}}
+[[Category:Enemies]]
+[[Category:Guides]]

@@ -1,0 +1,758 @@
+{{Nav}}
+{{Banner|1=A mission in Mellvore City. Creatures from level 20 to 190.|colour=parum}}
+''Vicious creatures roam the outskirts of Mellvore City, interfering with plans to redevelop the area. Eliminate them!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Mellvore City<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 67<br>'''Boxes:''' 38</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 34 || 1, 2, 3, 4 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Bal Soza.gif|120px|link=Enemies and Bosses#Bal Soza|alt=Bal Soza]] || '''[[Enemies and Bosses#Bal Soza|Bal Soza]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 1 ||  || [[Enemy Drops#Bal Soza|What it drops]]
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 19 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Gaino Zeros.gif|120px|link=Enemies and Bosses#Gainozeros|alt=Gainozeros]] || '''[[Enemies and Bosses#Gainozeros|Gainozeros]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 4 ||  || [[Enemy Drops#Gainozeros|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 2 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 7 || 3, 4 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 20 || 722 || 163 || 62 || 81 || 61 || 124
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 20 || 314 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Gainozeros|Gainozeros]] || 24 || 1,098 || 355 || 86 || 78 || 70 || 297
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 20 || 785 || 306 || 74 || 54 || 61 || 266
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 20 || 219 || 265 || 62 || 61 || 54 || 93
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 65 || 2,546 || 460 || 176 || 202 || 152 || 910
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 455
+|-
+| [[Enemies and Bosses#Gainozeros|Gainozeros]] || 69 || 3,517 || 913 || 223 || 177 || 159 || 2,277
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 65 || 2,768 || 862 || 211 || 135 || 152 || 1,956
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 65 || 775 || 747 || 176 || 152 || 135 || 682
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 115 || 4,353 || 656 || 252 || 352 || 264 || 4,772
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Gainozeros|Gainozeros]] || 119 || 5,787 || 1,252 || 307 || 307 || 276 || 13,086
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 115 || 4,732 || 1,230 || 302 || 235 || 264 || 10,259
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 115 || 1,324 || 1,066 || 252 || 264 || 235 || 3,579
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 165 || 7,608 || 860 || 330 || 514 || 386 || 22,850
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|-
+| [[Enemies and Bosses#Gainozeros|Gainozeros]] || 169 || 10,116 || 1,642 || 403 || 437 || 393 || 55,800
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 165 || 8,270 || 1,612 || 396 || 343 || 386 || 49,127
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 165 || 2,314 || 1,397 || 330 || 386 || 343 || 17,137
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 190 || 3,202 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Bal Soza|Bal Soza]] || 190 || 10,522 || 951 || 366 || 577 || 432 || 57,300
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 190 || 4,575 || 1,189 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Gainozeros|Gainozeros]] || 194 || 13,845 || 1,798 || 441 || 493 || 443 || 189,315
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 190 || 11,437 || 1,783 || 439 || 384 || 432 || 123,195
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 190 || 3,202 || 1,545 || 366 || 432 || 384 || 42,975
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+8 boxes.
+
+# 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Bal Soza|Bal Soza]]
+# 5 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+=== Block 2: Sector 2 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>, then 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 1 [[Enemies and Bosses#Jarba|Jarba]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Shagreece|Shagreece]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span> and 1 [[Enemies and Bosses#Distova|Distova]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Shagreece|Shagreece]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span>
+
+=== Block 4: Sector 4 ===
+14 boxes.
+
+# 3 [[Enemies and Bosses#Shagreece|Shagreece]] <span class="psu-el psu-el-lightning">Lightning</span> and 4 [[Enemies and Bosses#Badira|Badira]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 3 [[Enemies and Bosses#Gainozeros|Gainozeros]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 9% ||  ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#Distova|Distova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Distova|Distova]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Lab Set|Lab Set]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 2.7% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.77%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 7.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 1.5% || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 2.24% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.07%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Shagreece|Shagreece]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% || 0.04% || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.02% || 0.02% || 0.01% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.01% || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% ||  || 0.07% || 0.06%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% ||  || 
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Bal Soza|Bal Soza]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (125 to 5,811)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (125 to 5,811)''' || [[Enemies and Bosses#Bal Soza|Bal Soza]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (125 to 5,811)''' || [[Enemies and Bosses#Badira|Badira]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

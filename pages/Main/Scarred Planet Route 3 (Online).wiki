@@ -1,0 +1,388 @@
+{{Nav}}
+{{Banner|1=A mission in Old Rozenom City. Creatures from level 5 to 150.|colour=parum}}
+''Rozenom City has been reduced to rubble by the G. Colony impact, and its former residents are defenseless against the violent native creatures.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Old Rozenom City<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Old Rozenom City<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 125<br>'''Boxes:''' 44<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 5 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 25 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 50 || 150% || 150% || 100% || 9,050 / 81 || 6,025 / 54 || 3,000 / 27
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 60 || 100 || 200% || 200% || 100% || 17,550 / 151 || 11,700 / 100 || 5,850 / 50
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 150 || 250% || 250% || 100% || 17,550 / 151 || 11,700 / 100 || 5,850 / 50
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-a">A</span> [[Find Items and Materials#Junaline|Junaline]] x3
+* <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> Terseline x2
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 75 || 1, 2, 3 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 10 || 1 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 13 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 6 || 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Volfu.gif|120px|link=Enemies and Bosses#Volfu|alt=Volfu]] || '''[[Enemies and Bosses#Volfu|Volfu]]''' || 21 || 2 ||  || [[Enemy Drops#Volfu|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 5 || 85 || 59 || 19 || 27 || 24 || 7
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 5 || 122 || 71 || 24 || 45 || 30 || 12
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 5 || 85 || 102 || 24 || 27 || 24 || 18
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 5 || 122 || 79 || 24 || 45 || 30 || 12
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 25 || 332 || 185 || 60 || 72 || 64 || 40
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 25 || 475 || 222 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 25 || 332 || 321 || 76 || 72 || 64 || 102
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 25 || 475 || 247 || 76 || 120 || 80 || 68
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 50 || 726 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 50 || 1,038 || 404 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 50 || 726 || 583 || 138 || 125 || 111 || 381
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 50 || 1,038 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 100 || 1,640 || 570 || 187 || 224 || 199 || 649
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 100 || 2,344 || 684 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 100 || 2,344 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 100 || 1,640 || 989 || 234 || 224 || 199 || 1,623
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 100 || 2,344 || 761 || 234 || 373 || 249 || 1,082
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 150 || 2,682 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 150 || 3,835 || 897 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 150 || 2,682 || 1,296 || 306 || 359 || 319 || 12,375
+|-
+| [[Enemies and Bosses#Volfu|Volfu]] || 150 || 3,835 || 997 || 306 || 598 || 399 || 8,250
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+10 boxes.
+
+# 8 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 5 [[Enemies and Bosses#Badira|Badira]]
+# 9 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 8 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+=== Block 2 ===
+17 boxes.
+
+# 5 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Badira|Badira]]
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Badira|Badira]]
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 2 [[Enemies and Bosses#Badira|Badira]]
+# 4 [[Enemies and Bosses#Volfu|Volfu]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 7 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]] and 6 [[Enemies and Bosses#Volfu|Volfu]]
+
+=== Block 3 ===
+17 boxes.
+
+# 3 [[Enemies and Bosses#Badira|Badira]]
+# 2 [[Enemies and Bosses#Shagreece|Shagreece]] and 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Shagreece|Shagreece]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 10 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Shagreece|Shagreece]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 2.4% ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Lab Set|Lab Set]]''' || Boxes || 1.3% || 1.3% || 1.3% || 1.3% || 1.3%
+|-
+| '''[[Find Boards and Room Goods#[B] Hardline|[B] Hardline]]''' || Boxes ||  || 1.25% || 2.5% || 3.75% || 3.75%
+|-
+| '''[[Find Boards and Room Goods#[B] Perpaline|[B] Perpaline]]''' || Boxes || 3.75% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Stellaline|[B] Stellaline]]''' || Boxes || 2.5% || 3.75% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Teroline|[B] Teroline]]''' || Boxes ||  ||  || 3.75% ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Catiline|[B] Catiline]]''' || Boxes ||  ||  || 1.25% || 2.5% || 2.5%
+|-
+| '''[[Find Boards and Room Goods#[B] Gigaline|[B] Gigaline]]''' || Boxes ||  || 2.5% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Megaline|[B] Megaline]]''' || Boxes || 1.25% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpaline|[B] Orpaline]]''' || Boxes ||  ||  ||  || 1.25% || 1.25%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 62% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 3.6% || 2.4% || 1.2% ||  || 
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 22% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 1.2% || 1.8% || 2.4% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 16% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.9% || 1.5% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 1.2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 20% || 28% || 38% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Nanocarbon|Nanocarbon]]''' || Boxes || 32% || 56% || 38% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Nanoresin|Nanoresin]]''' || Boxes || 20% || 28% || 38% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 32% || 56% || 38% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 20% || 28% || 38% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 32% || 56% || 38% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Nanosilica|Nanosilica]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Par Wood|Par Wood]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes ||  || 16% || 24% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Volfu|Volfu]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Nanopolymer|Nanopolymer]]''' || Boxes ||  || 16% || 24% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes ||  || 16% || 24% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 20.8% || 20.8% || 20.8% || 20.8% || 20.8%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 1.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  || 4.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.9% || 3.9% || 3.9% || 3.9% || 3.9%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] ||  ||  || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (50 to 2,604)''' || [[Enemies and Bosses#Sendillan|Sendillan]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Volfu|Volfu]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (50 to 2,604)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Scarred Planet Route 1 (Online)]]
+* '''In the same area:''' [[Scarred Planet (Free)]], [[Scarred Planet (Infinity)]], [[Scarred Planet (Online)]], [[Scarred Planet 2]], [[Scarred Planet 3]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

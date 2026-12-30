@@ -1,0 +1,95 @@
+{{Nav}}
+{{Banner|1=Burning, frozen, asleep: what creatures can do to you, how to get rid of it, and what your own attacks do to them.|colour=hot}}
+
+Since version 0.6.434 some attacks of creatures give you a status effect, by SEGA's own rules. Which attack does it, how often and for how long comes from the game's own tables. The host's version counts.
+
+== The effects ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Effect !! What it does !! HP you lose !! How long !! Creatures that cause it
+|-
+| <span id="Burn"></span>'''Burn''' || You lose HP again and again || 3 to 6% of your full HP every 2 seconds || 11 seconds || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Finjer R|Finjer R]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Ivaras|Ivaras]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Vanda Orga|Vanda Orga]], [[Enemies and Bosses#Volfu|Volfu]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|-
+| <span id="Poison"></span>'''Poison''' || You lose a little HP for a long time || 2% of your full HP every 3 seconds || 21 to 39 seconds || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Dakamazuri|Dakamazuri]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Kakwane|Kakwane]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Mizura|Mizura]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], [[Enemies and Bosses#Zelumon|Zelumon]], [[Enemies and Bosses#Zoona|Zoona]]
+|-
+| <span id="Infection"></span>'''Infection''' || You lose a lot of HP, slowly || 6% of your full HP every 5 seconds || 25 to 40 seconds || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kudetob|Kudetob]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Zasharogan|Zasharogan]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|-
+| <span id="Shock"></span>'''Shock''' || An electric shock that hinders you (nobody has described it to us yet) ||  || 5 to 7 seconds || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Bagu Degga|Bagu Degga]], [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Dakamazuri|Dakamazuri]], [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Finjer R|Finjer R]], [[Enemies and Bosses#Gainozeros|Gainozeros]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|-
+| <span id="Silence"></span>'''Silence''' || You cannot use technics ||  || 5 to 6 seconds || [[Enemies and Bosses#Go Booma|Go Booma]]
+|-
+| <span id="Freeze"></span>'''Freeze''' || You cannot do anything. Hit the buttons quickly to break free sooner ||  || 4 to 7 seconds, or 4 to 7 hits || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Finjer R|Finjer R]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Ivaras|Ivaras]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Zasharogan|Zasharogan]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|-
+| <span id="Sleep"></span>'''Sleep''' || You cannot do anything until you wake or are hit a few times ||  || 5 to 10 seconds, or 3 to 6 hits || [[Enemies and Bosses#Ageeta|Ageeta]], [[Enemies and Bosses#AMF Kanohne|AMF Kanohne]], [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Goshin|Goshin]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Komazli|Komazli]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Ollaka|Ollaka]], [[Enemies and Bosses#Rappy Polec|Rappy Polec]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Tengohg|Tengohg]], [[Enemies and Bosses#Zelumon|Zelumon]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|-
+| <span id="Stun"></span>'''Stun''' || You cannot do anything for a moment ||  || 3 seconds || [[Enemies and Bosses#Bafal Bragga|Bafal Bragga]], [[Enemies and Bosses#Bagu Degga|Bagu Degga]], [[Enemies and Bosses#Bead Groode|Bead Groode]], [[Enemies and Bosses#Bil De Melan|Bil De Melan]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bugges|Bugges]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delnadian|Delnadian]], [[Enemies and Bosses#Delp Slami|Delp Slami]], [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Gainozeros|Gainozeros]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#GSM05b Bomalta|GSM05b Bomalta]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Ivaras|Ivaras]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Guardian Kn|SEED-Guardian Kn]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Svaltus|Svaltus]], [[Enemies and Bosses#Zasharogan|Zasharogan]]
+|-
+| <span id="Confusion"></span>'''Confusion''' || Your character does not do what you want (nobody has described it to us yet) ||  || 5 to 7 seconds, or 4 to 7 hits || [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]], [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Galvapas|Galvapas]], [[Enemies and Bosses#Go Booma|Go Booma]], [[Enemies and Bosses#Gol Dolva (AOTI)|Gol Dolva (AOTI)]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Jigo Booma|Jigo Booma]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Rappy Gugg|Rappy Gugg]], [[Enemies and Bosses#Rygutass|Rygutass]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]], [[Enemies and Bosses#Special Ops (Vobis)|Special Ops (Vobis)]], [[Enemies and Bosses#Zoldillan|Zoldillan]]
+|}
+</div>
+
+Some attacks also lower your ATP, DFP, or your accuracy and evasion for about a minute.
+
+== How to get rid of it ==
+* '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' takes all effects away.
+* '''[[What Items Do#Bruce's Ointment|Bruce's Ointment]]''' cures only you. (0.6.440)
+* '''[[Technics in Action#Reverser|Reverser]]''' is the technic that does the same.
+* '''Wait.''' Every effect ends by itself. Freeze, sleep and confusion also end when you are hit a few times.
+* '''Leave the area,''' or get knocked out: nothing goes with you.
+* '''Step on a [[Doors, Traps and Healing Pads#Healing pads|healing pad]].''' It takes all effects and lowered stats away, even when your HP is full. Raised stats stay. (0.6.436)
+* The unit '''Cati / Maintenance''' keeps most effects off you while you wear it. (0.6.436)
+
+== Good to know ==
+* '''STA''' is your protection. The higher it is, the less often an effect takes hold. See [[Classes]].
+* Burn, poison and infection never take your last point of HP.
+* When a freeze or a sleep is over, the next attack can do it again at once. Get away from the creature first.
+* You see the effects of your friends, and they see yours.
+
+{{Notice|testing|2=The effects passed our tests, but nobody has told us yet how they look in the real game. If one never ends, or if you still cannot move when it is over, please note it on [[Known Gaps]].}}
+
+== What your own attacks do ==
+Since version 0.6.436 your bullets, attack technics, traps and a few weapons give status effects to creatures, by SEGA's own rules.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Effect !! Bullets !! Technics !! Weapons and traps
+|-
+| '''Burn''' || [[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Banga|Barada Banga]], [[Bullets for Two-Handed Guns and Bows#Ensei-sou|Ensei-sou]], [[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Burn|Twin Burn]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Hit|Burning Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Banga|Yak Banga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Fury|Burning Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Ensei-shiki|Ensei-shiki]] || [[Technics in Action#Foie|Foie]], [[Technics in Action#Rafoie|Rafoie]], [[Technics in Action#Damfoie|Damfoie]], [[Technics in Action#Gifoie|Gifoie]] || Burn Trap, Burn Trap G
+|-
+| '''Freeze''' || [[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Riga|Barada Riga]], [[Bullets for Two-Handed Guns and Bows#Reisei-sou|Reisei-sou]], [[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Freeze|Twin Freeze]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Riga|Yak Riga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Fury|Frozen Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Reisei-shiki|Reisei-shiki]] || [[Technics in Action#Barta|Barta]], [[Technics in Action#Rabarta|Rabarta]], [[Technics in Action#Dambarta|Dambarta]], [[Technics in Action#Gibarta|Gibarta]] || Freeze Trap, Freeze Trap G
+|-
+| '''Shock''' || [[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]], [[Bullets for Two-Handed Guns and Bows#Raisei-sou|Raisei-sou]], [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Plasma|Twin Plasma]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Hit|Plasma Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Inga|Yak Inga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Fury|Plasma Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Raisei-shiki|Raisei-shiki]] || [[Technics in Action#Zonde|Zonde]], [[Technics in Action#Razonde|Razonde]], [[Technics in Action#Gizonde|Gizonde]], [[Technics in Action#Noszonde|Noszonde]] || 
+|-
+| '''Silence''' || [[Bullets for Two-Handed Guns and Bows#Grav Shot|Grav Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Diga|Barada Diga]], [[Bullets for Two-Handed Guns and Bows#Jisei-sou|Jisei-sou]], [[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Grav|Twin Grav]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Hit|Grav Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Diga|Yak Diga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Fury|Grav Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Jusei-shiki|Jusei-shiki]] || [[Technics in Action#Diga|Diga]] || [[Spears#Lacanata|Lacanata]], [[Daggers#Deva-zashi|Deva-zashi]]
+|-
+| '''Confusion''' || [[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Yoga|Barada Yoga]], [[Bullets for Two-Handed Guns and Bows#Yousei-sou|Yousei-sou]], [[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Rising|Twin Rising]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Hit|Rising Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Yoga|Yak Yoga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Fury|Rising Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yousei-shiki|Yousei-shiki]] || [[Technics in Action#Ramegid|Ramegid]] || 
+|-
+| '''Infection''' || [[Bullets for Two-Handed Guns and Bows#Dark Shot|Dark Shot]], [[Bullets for Two-Handed Guns and Bows#Barada Megiga|Barada Megiga]], [[Bullets for Two-Handed Guns and Bows#Insei-sou|Insei-sou]], [[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Dark|Twin Dark]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Hit|Dark Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Megiga|Yak Megiga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Fury|Dark Fury]], [[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Insei-shiki|Insei-shiki]] || [[Technics in Action#Dammegid|Dammegid]] || [[Twin Claws#Ran-Misaki|Ran-Misaki]]
+|-
+| '''Poison''' ||  || [[Technics in Action#Damdiga|Damdiga]] || 
+|-
+| '''Sleep''' || [[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]] ||  || [[Daggers#Stina-zashi|Stina-zashi]], [[Knuckles#Gudda Skela|Gudda Skela]]
+|-
+| '''Stun''' ||  || [[Technics in Action#Nosdiga|Nosdiga]] || [[Twin Sabers#Twin Harisen Fans|Twin Harisen Fans]], [[Sabers#Harisen Battle Fan|Harisen Battle Fan]]
+|-
+| '''Charm''' || [[Bullets for Two-Handed Guns and Bows#Barada Chamga|Barada Chamga]] ||  || 
+|-
+| '''Knock out at once''' || [[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]] || [[Technics in Action#Megid|Megid]] || 
+|-
+| '''Lower ATP''' || [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]] || [[Technics in Action#Jellen|Jellen]] || 
+|-
+| '''Lower DFP''' ||  || [[Technics in Action#Zalure|Zalure]] || 
+|-
+| '''Lower accuracy and evasion''' ||  || [[Technics in Action#Zoldeel|Zoldeel]] || 
+|}
+</div>
+
+* '''The chance''' is 14% to 32% a hit on most small creatures and grows with the level of the bullet or technic. Big creatures and bosses resist more. The cards on the photon art pages show the number for each.
+* '''Lowering ATP, DFP or accuracy and evasion''' works nine times out of ten.
+* '''Burn and Freeze Traps''' always work.
+* '''[[Photon Arts#Skills|Skills]]''' have no effect of their own. If the weapon has one, their hits can give it.
+* '''Some creatures do not care:''' big ones mostly shrug off shock, silence, confusion and the instant knock-out, robots mostly burn, poison, silence and sleep. Bosses with a fight of their own never get an effect.
+* Burn, poison and infection never take a creature's last point of HP. You have to finish it.
+{{Navbox}}
+[[Category:Guides]]

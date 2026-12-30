@@ -1,0 +1,990 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Ragol. Creatures from level 25 to 200.|colour=colony}}
+''A VR reproduction of the planet Ragol, rendered based on data collected by Emilia during a test subspace flight. Take heart and explore into the depths of the region!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Ragol<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 6<br>'''Creatures in one run:''' 61<br>'''Boxes:''' 26<br>'''Keys:''' 2<br>'''Boss:''' Olga Flow (final form) (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Barbarous Wolf.gif|120px|link=Enemies and Bosses#Barbarous Wolf|alt=Barbarous Wolf]] || '''[[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 1 || [[Enemy Drops#Barbarous Wolf|What it drops]]
+|-
+| [[File:Enemy Booma.gif|120px|link=Enemies and Bosses#Booma|alt=Booma]] || '''[[Enemies and Bosses#Booma|Booma]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 15 || 1 || [[Enemy Drops#Booma|What it drops]]
+|-
+| [[File:Enemy Chaos Bringer.gif|120px|link=Enemies and Bosses#Chaos Bringer|alt=Chaos Bringer]] || '''[[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 3 || 4 || [[Enemy Drops#Chaos Bringer|What it drops]]
+|-
+| [[File:Enemy Chaos Sorcerer.gif|120px|link=Enemies and Bosses#Chaos Sorcerer|alt=Chaos Sorcerer]] || '''[[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 7 || 4 || [[Enemy Drops#Chaos Sorcerer|What it drops]]
+|-
+| [[File:Enemy Dark Belra.gif|120px|link=Enemies and Bosses#Dark Belra|alt=Dark Belra]] || '''[[Enemies and Bosses#Dark Belra|Dark Belra]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 4 || [[Enemy Drops#Dark Belra|What it drops]]
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 7 || 2 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Grass Assassin.gif|120px|link=Enemies and Bosses#Grass Assassin|alt=Grass Assassin]] || '''[[Enemies and Bosses#Grass Assassin|Grass Assassin]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 1 || 2 || [[Enemy Drops#Grass Assassin|What it drops]]
+|-
+| [[File:Enemy Gyaranzo.gif|120px|link=Enemies and Bosses#Gyaranzo|alt=Gyaranzo]] || '''[[Enemies and Bosses#Gyaranzo|Gyaranzo]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 2 || 3 || [[Enemy Drops#Gyaranzo|What it drops]]
+|-
+| [[File:Enemy Poison Lily.gif|120px|link=Enemies and Bosses#Poison Lily|alt=Poison Lily]] || '''[[Enemies and Bosses#Poison Lily|Poison Lily]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 2 || 2 || [[Enemy Drops#Poison Lily|What it drops]]
+|-
+| [[File:Enemy Savage Wolf.gif|120px|link=Enemies and Bosses#Savage Wolf|alt=Savage Wolf]] || '''[[Enemies and Bosses#Savage Wolf|Savage Wolf]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 || [[Enemy Drops#Savage Wolf|What it drops]]
+|-
+| [[File:Enemy SEED-Magashi.gif|120px|link=Enemies and Bosses#SEED-Magashi|alt=SEED-Magashi]] || '''[[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]''' || 1 || 5 || [[Enemy Drops#SEED-Magashi|What it drops]]
+|-
+| [[File:Enemy Sinow Beat.gif|120px|link=Enemies and Bosses#Sinow Beat|alt=Sinow Beat]] || '''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 3 || [[Enemy Drops#Sinow Beat|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 25 || 570 || 370 || 91 || 80 || 80 || 68
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 25 || 570 || 247 || 60 || 120 || 64 || 68
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 25 || 1,641 || 336 || 101 || 72 || 100 || 306
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 25 || 728 || 215 || 76 || 80 || 76 || 170
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 25 || 1,900 || 345 || 106 || 96 || 64 || 258
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 25 || 292 || 247 || 76 || 121 || 40 || 68
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 25 || 1,140 || 370 || 91 || 96 || 64 || 306
+|-
+| [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 25 || 1,042 || 205 || 98 || 80 || 40 || 230
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 25 || 380 || 251 || 76 || 144 || 40 || 64
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 25 || 570 || 370 || 76 || 80 || 80 || 68
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 25 || 4,180 || 444 || 167 || 80 || 160 || 340
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 25 || 365 || 274 || 98 || 120 || 80 || 136
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 30 || 7,015 || 374 || 154 || 130 || 97 || 1,980
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 70 || 1,785 || 927 || 228 || 180 || 179 || 519
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 70 || 1,785 || 618 || 152 || 268 || 143 || 519
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 70 || 5,140 || 842 || 253 || 161 || 223 || 2,335
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 70 || 2,280 || 539 || 190 || 179 || 170 || 1,297
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 70 || 5,950 || 865 || 266 || 214 || 143 || 1,972
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 70 || 915 || 618 || 190 || 271 || 89 || 519
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 70 || 3,570 || 927 || 228 || 214 || 143 || 2,335
+|-
+| [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 70 || 3,263 || 514 || 247 || 179 || 89 || 1,761
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 70 || 1,190 || 629 || 190 || 322 || 89 || 494
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 70 || 1,785 || 927 || 190 || 180 || 179 || 519
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 70 || 13,090 || 1,112 || 418 || 179 || 358 || 2,595
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 70 || 1,143 || 686 || 247 || 268 || 179 || 1,038
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 75 || 19,750 || 845 || 350 || 264 || 198 || 11,760
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 120 || 2,911 || 1,261 || 309 || 314 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 120 || 2,911 || 841 || 206 || 466 || 248 || 3,053
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 120 || 8,385 || 1,146 || 343 || 279 || 388 || 13,738
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 120 || 3,720 || 733 || 258 || 311 || 295 || 7,632
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 120 || 9,705 || 1,177 || 361 || 373 || 248 || 11,601
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 120 || 1,492 || 841 || 258 || 471 || 155 || 3,053
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 120 || 5,823 || 1,261 || 309 || 373 || 248 || 13,738
+|-
+| [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 120 || 5,323 || 700 || 335 || 311 || 155 || 10,364
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 120 || 1,941 || 856 || 258 || 559 || 155 || 2,907
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 120 || 2,911 || 1,261 || 258 || 314 || 311 || 3,053
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 120 || 21,351 || 1,513 || 567 || 311 || 622 || 15,265
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 120 || 1,866 || 934 || 335 || 466 || 311 || 6,106
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 125 || 31,615 || 1,127 || 465 || 462 || 346 || 76,520
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 170 || 5,082 || 1,651 || 405 || 443 || 439 || 12,660
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 170 || 5,082 || 1,101 || 270 || 658 || 351 || 12,660
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 170 || 14,636 || 1,501 || 450 || 395 || 548 || 56,970
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 170 || 6,492 || 960 || 338 || 439 || 417 || 31,650
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 170 || 16,940 || 1,541 || 473 || 526 || 351 || 48,108
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 170 || 2,606 || 1,101 || 338 || 665 || 219 || 12,660
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 170 || 10,164 || 1,651 || 405 || 526 || 351 || 56,970
+|-
+| [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 170 || 9,292 || 917 || 439 || 439 || 219 || 42,976
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 170 || 3,388 || 1,121 || 338 || 790 || 219 || 12,057
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 170 || 5,082 || 1,651 || 338 || 443 || 439 || 12,660
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 170 || 37,268 || 1,981 || 743 || 439 || 878 || 63,300
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 170 || 3,256 || 1,223 || 439 || 658 || 439 || 25,320
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 175 || 54,794 || 1,465 || 605 || 628 || 471 || 282,480
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] || 200 || 6,997 || 1,818 || 446 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Booma|Booma]] || 200 || 6,997 || 1,212 || 297 || 766 || 408 || 62,548
+|-
+| [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 200 || 20,152 || 1,652 || 495 || 459 || 638 || 281,466
+|-
+| [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 200 || 8,940 || 1,057 || 372 || 511 || 485 || 156,370
+|-
+| [[Enemies and Bosses#Dark Belra|Dark Belra]] || 200 || 23,325 || 1,696 || 520 || 613 || 408 || 237,682
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 200 || 13,995 || 1,818 || 446 || 613 || 408 || 281,466
+|-
+| [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 200 || 12,795 || 1,009 || 483 || 511 || 255 || 212,331
+|-
+| [[Enemies and Bosses#Poison Lily|Poison Lily]] || 200 || 4,665 || 1,234 || 372 || 919 || 255 || 59,570
+|-
+| [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 200 || 6,997 || 1,818 || 372 || 516 || 511 || 62,548
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 200 || 51,315 || 2,181 || 818 || 511 || 1,022 || 312,740
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 200 || 4,485 || 1,346 || 483 || 766 || 511 || 125,096
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 200 || 73,705 || 1,575 || 651 || 715 || 536 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+8 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 3 [[Enemies and Bosses#Booma|Booma]]
+# 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]] and 1 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 3 [[Enemies and Bosses#Booma|Booma]] and 2 [[Enemies and Bosses#Savage Wolf|Savage Wolf]]
+# 3 [[Enemies and Bosses#Booma|Booma]] and 2 [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]]
+# 6 [[Enemies and Bosses#Booma|Booma]]
+
+=== Block 2: Sector 2 ===
+7 boxes, 1 key.
+
+# 3 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Poison Lily|Poison Lily]]
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 1 [[Enemies and Bosses#Grass Assassin|Grass Assassin]]
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 1 [[Enemies and Bosses#Gyaranzo|Gyaranzo]]
+# 5 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+# 1 [[Enemies and Bosses#Gyaranzo|Gyaranzo]] and 2 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+
+=== Block 4: Sector 4 ===
+3 boxes.
+
+# 3 [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]]
+# 1 [[Enemies and Bosses#Dark Belra|Dark Belra]] and 2 [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]]
+# 2 [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] and 2 [[Enemies and Bosses#Dark Belra|Dark Belra]]
+# 1 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], then 2 [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]]
+
+=== Block 5: Sector 5 ===
+# 1 [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]
+
+=== Block 6: Sector 6 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 15% ||  ||  || 
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || [[Enemies and Bosses#Booma|Booma]] ||  || 3.6% || 7% || 8% || 12%
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 4.9% || 5.6% || 8.4%
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  || 6% ||  ||  || 
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Sabers#Durandal Replica|Durandal Replica]]''' || [[Enemies and Bosses#Booma|Booma]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Rods#Hajirod|Hajirod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.31% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 0.91% || 1.09% || 1.22% || 1.4% || 2.1%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 17.5% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Rapid Stream|[B] Rapid Stream]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Stina-zashi|[B] Stina-zashi]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Daga Rippa|[B] Daga Rippa]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 17.84% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.8% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 1.8% || 2.67% || 2.94% || 2.63% || 2.57%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 1.75% || 2.55% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 8.92% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.9% || 1.78% || 2.06% || 2.34% || 2.28%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.88% || 1.7% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.4% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 2.4% || 0.59% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.33% || 0.57% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 3.96% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 54.71% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 2.04% || 1.98% || 1.93% || 1.87% || 1.63%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.99% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 1.12% || 1.6% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 0.84% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.26% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 9.69% || 9.69% || 9.33% || 9.33% || 9.33%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 1.8% || 1.78% || 1.77% || 1.76% || 1.71%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 1.17% || 1.13% || 1.1% || 1.07% || 0.93%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 7.41% || 1.47% || 1.46% || 1.43%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 7.08% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 5.89% || 4.39% || 4.28%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 1.5% || 5.93% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 1.46% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 4.42% || 5.85% || 5.71%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 5.6% || 5.53% || 5.5% || 5.46% || 5.33%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 1.96% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 4.45% || 1.47% || 1.46% || 1.43%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 1.48% || 4.42% || 2.93% || 2.85%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 1.42% || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 1.47% || 2.93% || 2.85%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 2.4% || 2.37% || 2.36% || 2.34% || 2.28%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 0.84% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.84% || 1.2% || 1.56% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.98% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Booma|Booma]] || 1.98% || 2.24% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 0.84% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 1.12% || 1.6% || 2.08% || 2.08% || 2.08%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] || 0.84% || 1.2% || 1.56% || 1.56% || 1.56%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% || 0.3% || 0.29% || 0.29% || 0.28%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Booma|Booma]] || 0.99% || 1.12% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.9% || 0.89% || 0.88% || 0.88% || 0.86%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.03% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.04% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  || 0.03% ||  || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  || 0.04% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.04% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.04% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.04% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.04% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  || 0.04% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.03% ||  || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  || 0.03% ||  || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.03% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  || 0.03% ||  || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.03% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  || 0.2% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.09% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.07%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.2% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.07%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.07% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.15%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.05% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.15%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  || 0.04% ||  || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.15%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.15%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  || 0.1% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.1% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.1% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  || 0.09% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  || 0.07% || 0.09% ||  || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.07%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.07% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  || 0.05% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Booma|Booma]] ||  || 0.07% || 0.09% || 0.05% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  || 0.07% || 0.04% || 0.05% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.07%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  || 0.05% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Booma|Booma]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] ||  ||  ||  || 0.05% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Poison Lily|Poison Lily]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Grass Assassin|Grass Assassin]] ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Savage Wolf|Savage Wolf]] ||  ||  ||  ||  || 0.05%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 62% || 61.24% || 60.86% || 60.48% || 58.95%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#Gyaranzo|Gyaranzo]] || 32% || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Booma|Booma]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Grass Assassin|Grass Assassin]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (180 to 12,259)''' || [[Enemies and Bosses#Dark Belra|Dark Belra]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,738 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Rykros. Creatures from level 23 to 200.|colour=colony}}
+''A VR simulation of Rykros, a planetsized HIVE. Even the terrifying Dark Falz is recreated. Defeat the dark god and purge Rykros of its taint!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: Rykros<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 50<br>'''Boxes:''' 51<br>'''Keys:''' 1</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 23 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 7 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gardin.gif|120px|link=Enemies and Bosses#Galdeen|alt=Galdeen]] || '''[[Enemies and Bosses#Galdeen|Galdeen]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 32 || 1, 2 ||  || [[Enemy Drops#Galdeen|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 6 || 2 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy SEED-Magashi.gif|120px|link=Enemies and Bosses#SEED-Magashi|alt=SEED-Magashi]] || '''[[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]''' || 1 || 3 ||  || [[Enemy Drops#SEED-Magashi|What it drops]]
+|-
+| [[File:Enemy Zoldillan.gif|120px|link=Enemies and Bosses#Zoldillan|alt=Zoldillan]] || '''[[Enemies and Bosses#Zoldillan|Zoldillan]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1, 2 ||  || [[Enemy Drops#Zoldillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 23 || 354 || 230 || 70 || 112 || 75 || 65
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 23 || 247 || 184 || 56 || 67 || 52 || 52
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 23 || 354 || 230 || 70 || 112 || 75 || 65
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 23 || 3,894 || 414 || 154 || 75 || 150 || 325
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 23 || 1,699 || 299 || 70 || 90 || 67 || 247
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 70 || 832 || 494 || 152 || 161 || 125 || 415
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 70 || 13,090 || 1,112 || 418 || 179 || 358 || 2,595
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 70 || 5,711 || 803 || 190 || 214 || 161 || 1,972
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 120 || 1,357 || 672 || 206 || 279 || 217 || 2,442
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 120 || 21,351 || 1,513 || 567 || 311 || 622 || 15,265
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 120 || 9,316 || 1,093 || 258 || 373 || 279 || 11,601
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 170 || 3,388 || 1,101 || 338 || 658 || 439 || 12,660
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 170 || 2,370 || 880 || 270 || 395 || 307 || 10,128
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 170 || 3,388 || 1,101 || 338 || 658 || 439 || 12,660
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 170 || 37,268 || 1,981 || 743 || 439 || 878 || 63,300
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 170 || 16,262 || 1,431 || 338 || 526 || 395 || 48,108
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 200 || 3,265 || 969 || 297 || 459 || 357 || 50,038
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 200 || 51,315 || 2,181 || 818 || 511 || 1,022 || 312,740
+|-
+| [[Enemies and Bosses#Zoldillan|Zoldillan]] || 200 || 22,390 || 1,575 || 372 || 613 || 459 || 237,682
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+17 boxes, 1 key.
+
+# 5 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Zoldillan|Zoldillan]] and 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#Zoldillan|Zoldillan]]
+
+=== Block 2: Sector 2 ===
+34 boxes.
+
+# 4 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Zoldillan|Zoldillan]]
+# 1 [[Enemies and Bosses#Zoldillan|Zoldillan]] and 3 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 2 [[Enemies and Bosses#Galdeen|Galdeen]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+
+=== Block 3: Final Sector ===
+# 1 [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 9% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 6% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 3% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 5.78% || 5.49% || 4.72% || 5.4% || 8.1%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.83% || 21.51% || 29.27% || 29.04% || 28.15%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 1.5% || 2.67% || 2.94% || 2.63% || 2.57%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.92% || 10.76% || 14.63% || 14.52% || 14.07%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% || 1.78% || 2.06% || 2.34% || 2.28%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 3% || 0.59% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.87% || 9.76% || 9.68% || 9.38%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 60.85% || 47.72% || 35.12% || 34.85% || 33.78%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 1.8% || 1.78% || 1.77% || 1.76% || 1.71%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.65% || 8.35% || 6.15% || 6.1% || 5.91%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 7.41% || 1.47% || 1.46% || 1.43%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 5.89% || 4.39% || 4.28%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 5.93% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 4.42% || 5.85% || 5.71%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 5.6% || 5.53% || 5.5% || 5.46% || 5.33%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 4.45% || 1.47% || 1.46% || 1.43%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 1.48% || 4.42% || 2.93% || 2.85%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 3.2% || 2.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 1.47% || 2.93% || 2.85%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 2.4% || 2.37% || 2.36% || 2.34% || 2.28%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.6% || 1.2% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% || 0.3% || 0.29% || 0.29% || 0.28%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.9% || 0.89% || 0.88% || 0.88% || 0.86%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.32% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 0.24% ||  ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.01% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.01% ||  || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.02% || 0.01% ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.01% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.01% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.01% || 
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.01% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.01% ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% ||  || 0.07% || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (168 to 12,259)''' || [[Enemies and Bosses#SEED-Magashi|SEED-Magashi]] || 62% || 61.24% || 60.86% || 60.48% || 58.95%
+|-
+| '''Meseta (168 to 12,259)''' || [[Enemies and Bosses#Zoldillan|Zoldillan]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (168 to 12,259)''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (168 to 12,259)''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[The Black Nest (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

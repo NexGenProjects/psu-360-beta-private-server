@@ -1,0 +1,148 @@
+{{Nav}}
+{{Banner|1=An honest list of what is unfinished, missing or untested. If you ran into something, it may be here.|colour=moatoob}}
+
+== New and not seen in the game yet ==
+These passed our tests, but nobody has seen them work in the real game yet:
+* The planet menu, the (Infinity) missions, the music and the green [[Clad 6#The green door: My Room|My Room door]] of [[Clad 6]]
+* The roulette's running lights and the corner display in [[Casino Voloyal]]
+* The bed, the Vision phone, the [[My Room#A bigger room|bigger room]], [[My Room#Your own shop|shops]], [[My Room#Visits|visits]] and taking off CAST parts in [[My Room]]
+* The roll backwards
+* Photon chargers after their repair
+* Mines, bombs, checkpoints and healing pads: see [[Doors, Traps and Healing Pads]]
+* The keys and doors of [[Evacuation]], [[Annihilation]] and the Fight for Food missions, and the new order of areas in 22 missions
+* The SEED cores in [[Doors, Traps and Healing Pads#SEED cores|Burning Plains]]
+* Joining over the internet through open ports
+* The waves of creatures in the [[Story Missions]]
+* The [[Story Missions]] nobody has played yet: [[Storyline#Does it work?|part by part]]
+* Story partners in other missions, see [[Partner Cards]]
+* The newest people, counters and shops, above all in the field lobbies
+* Most boss arenas, and the bodies of the newest creatures
+* The changing rooms on Paracabana Coast, in Kugo Hot Springs and in W. Kugu Ajis Kugu
+* How well a [[MAGs|MAG]] fights as a partner
+* Moon Atomizer X on a fallen friend
+* Your own models in missions, above all .fbx files
+
+== New since version 0.6.432 ==
+These passed our tests, but nobody has seen them in the real game yet:
+* '''[[Clad 6#Guns and armor with an element|Guns with an element]]:''' does the item window show it, and does a plain shot glow in its colour? (0.6.482)
+* '''[[Panther Blitz]] in a party:''' riding alone works. Do two or more riders see each other well, and are the places and the gaps to the first rider right? (0.6.479)
+* '''[[Vehicles|The faster land bike]]:''' how does it feel at 60, and does a friend's bike look smooth to you? (0.6.479)
+* '''[[Enemies and Bosses#Mother Brain|Mother Brain]]:''' is she there in the last room of Electronic Brain, with both arms? Does an arm hang down when you wear it out, and does the way out appear when she falls? (0.6.477)
+* '''Attacks of creatures''' with SEGA's strength, knocking down and throwing back. Please tell us if a throw looks wrong or if you cannot move after one.
+* '''Levels 201 to 300:''' the moment of levelling up, and the EXP bar past level 200.
+* '''The mission counters:''' long names are no longer cut off, and the text on the right no longer runs over itself. A mission's orders are on the second page (RB).
+* '''Stars and downloads''' between two homes over the internet.
+* '''The launcher's patch window''' when a friend joins.
+* '''[[Status Effects]]''' from creatures' attacks (0.6.434), and from your own bullets, technics and traps: do frozen or sleeping creatures really stop? (0.6.436)
+* '''Healing pads''' that also cure. (0.6.436)
+* '''[[Partner Cards#Their weapons and arts|Photon arts of computer partners and MAGs]]:''' do they start their arts, do you see the effects, and do they still change weapons without trouble? (0.6.452)
+* '''[[Photon Arts#Technics|Technics with their own power]]:''' does every technic hurt, and does it hit about as hard as the list says? (0.6.451)
+* '''The later parts of skills:''' from art level 11, does the second part hit clearly harder than a plain swing? (0.6.450)
+* '''[[Photon Arts|More than 36 photon arts]]:''' does the art window scroll to its end, and does an art you learned late stay linked after a change of place? (0.6.447)
+* '''[[Controls and Basics|Your HP from block to block]]:''' does your HP bar show the right number after a door, and does a friend's? (0.6.476)
+* '''[[Partner Cards#What they do|Partners who fall]]:''' do they lie down and get up again, does your Resta reach them, and does the story go on if a scene starts while one is down? (0.6.475)
+* '''[[Clad 6#The planet menu|Clad 6's mission counter]]:''' do you see the planets in 3D, do they turn with your choice, and is the camera back to normal when you leave? (0.6.474)
+* '''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or a shield]]:''' do you see it on them? (0.6.473)
+* '''[[Partner Cards|Partners and MAGs]]:''' do you see damage numbers on several creatures from one swing, and does a fallen MAG get up after 20 seconds? (0.6.472)
+* '''[[MAGs#A MAG as a partner|A MAG's line shield]]:''' does your MAG look right in a mission, and does she get HP back in forms 16, 20, 24, 28 and 32? (0.6.470)
+* '''[[Drops#Things for an S|Things for an S]]:''' does the result window list them, and are they in your bag? (0.6.468)
+* '''[[Nanoblast]]:''' do Beasts change, do both attacks hit, and do they change back? (0.6.467)
+* '''[[Speed Runs|Each mission's own time]]:''' does the result window show your time and the creatures as plain numbers, and is the time within reach on the high ranks? (0.6.466)
+* '''Meseta and mission points for your result:''' do you get what the result window shows? (0.6.466)
+* '''[[Finding Your Way#The planet select screen|The planet select screen]]''' at the spaceports: does it open at every gate, does the shuttle fly, and do you land where you picked? (0.6.465)
+* '''[[Line Shield Units#SUV weapons|SUV weapons]]:''' does the weapon come when a CAST presses both attack buttons with a full gauge, and can you move right after it? (0.6.461) Do Lucaim Nav, Fulyen Curtz, Lou or a fighting MAG call one by themselves? (0.6.463)
+* '''[[Photon Arts#Bullets and plain shots|Guns with the numbers of AOTI]]:''' do plain shots hit more often, and do grenades still reach far enough? (0.6.459)
+* '''[[Photon Arts#Arts that give or cost health|Arts that give or cost health]]:''' do Megiverse and the cards bring your HP up, and does Regrant take some? (0.6.458)
+* '''The seventh bullet of every gun,''' for example Yak Zagenga and Killer Shot, was invisible. Do you see it now? (0.6.458)
+* '''A weapon put on the ground''' keeps its grinds, element and technics now, and lies there for whoever comes later. Is it still the same after somebody picked it up? (0.6.457)
+* '''[[Technics in Action#Giresta|Giresta]] on a fallen friend:''' do they stand up, on both screens? (0.6.457)
+* '''[[MAGs#A MAG as a partner|A healing MAG]]:''' does it really bring your HP up in a mission? (0.6.457)
+* '''[[Photon Arts#Turn a photon art back into its disk|A photon art back into its disk]]:''' does the window ask, and is the disk in your bag afterwards? Try it with an art you can spare. (0.6.456)
+* '''[[Photon Arts#Arts from the PSP games|The 14 bullets from the PSP games]]:''' do they fly and hit as they should? (0.6.456)
+* '''[[Technics in Action|Boosts]]:''' does Shifta make you hit harder, do Dizas and Rentis swallow a hit, and does Resta gain levels? (0.6.455)
+* '''[[MAG Weapons|T-Mags in the left hand]]:''' do they float beside you, does the cast start at the T-Mag, and does the palette show the right names? (0.6.454)
+* '''Your friends' photon arts:''' do you see the skills, bullets and technics of other players the way they play them? Before, a skill could look like a plain swing and a bullet like a plain shot. (0.6.453)
+* '''[[Photon Arts#Arts from the PSP games|The 8 technics from the PSP games]]:''' does Foverse's ring stay with you, does Diverse give you PP, and does a friend see them too? (0.6.453)
+* '''[[Photon Arts#Arts from the PSP games|The 14 skills from the PSP games]]:''' do the move, the light and the sound look and sound right, above all Dus Skadd, Vivi Dezza and Retsuzan Souhi-jin? Does a friend see them too? (0.6.446)
+* '''[[Line Shield Units#The element of your shield|Shield elements]]:''' does a boss like [[Enemies and Bosses#Dimmagolus|Dimmagolus]] really hurt less with the right shield? (0.6.444)
+* '''[[Line Shield Units]]:''' does the unit window show numbers, and do HP and PP come back with the Restore and Generate units? (0.6.441)
+* '''[[What Items Do|Drinks, gums, boosters, Scape Doll and traps]]:''' does each do what the page says? Do you get up properly after a Scape Doll or a Moon Atomizer? (0.6.440)
+* '''[[Photon Arts#Knock them off their feet|Creatures that fall and fly]]''' from your arts: do they land in the same place on a friend's screen, and does anything odd happen at a wall or a shut door? (0.6.439)
+* '''[[Synthesis and Grinding|Synthesis]]''' with the repaired recipes: does the MAG ask for what the table says? (0.6.439)
+* '''[[Weapons#Weapons nobody had|The 340 unused weapons]]:''' do they look right in your hand, with their glow and sound? (0.6.438, 0.6.443, 0.6.447)
+* '''[[MAG Weapons|Delpi, Shato and Sonichi]]:''' do they float beside you, and does Sonichi fire? (0.6.443)
+* '''[[Classes#Braver|Braver]]:''' walking, being hit and the result screen with empty hands. (0.6.438)
+* '''Yak Maga,''' the new crossbow bullet: does the creature really fall? (0.6.437)
+* '''Dust, fire and trap lights''' of the creatures and maps from Infinity: clouds, not little squares. (0.6.437)
+* '''51 creatures of the (Infinity) missions''' have their own bodies and attacks now, the [[Enemies and Bosses#Evil Shark|Evil Shark]] not counted: wolves, lilies, sharks, oozes, knights, jellyfish and more. (0.6.433 to 0.6.435)
+* '''The Delnadian''' stands up straight. Before version 0.6.433 it was folded up, with its arms and legs in the wrong places.
+
+== Repaired in version 0.6.431 ==
+Players found these. The repairs passed our tests, but only the first one has been seen in the real game so far. Host and guests both need the new version.
+* '''The Evil Shark had no body.''' You could fight it, but not see it. Seen working in version 0.6.431.
+* '''Breaking a box could freeze the game''' in some (Infinity) missions, for example [[Undersea Ruins (Infinity)]].
+* '''A slot machine stopped after a win''' of three red 7s, three blue 7s or three frogs.
+* '''Clothes and CAST parts from the (Infinity) missions''' might not have shown when worn.
+* '''Computer partners''' held a plain sword after they changed weapons.
+* '''A guest's computer partner''' could walk along without ever attacking.
+* '''The type clerks' window''' gave no answer when you picked your own type, one that is not open to you, or one you cannot pay. Now it says so. One player could not move after using it. We do not know yet whether this was the reason, so please tell us if it happens again.
+
+== Seen working in the game ==
+Players told us these work: the jukebox with all its songs, sitting on seats, both parts of The Mask and Desert's End, The Mask 1 with its story scenes on a friend's server, the first part of HIVE Clean-up, turrets that break, the slot machines' close-up view, two players meeting in [[Mission Explorer Online]] and sharing missions over the internet, a friend joining from far away through a private network, keys, terminals and floor switches, [[Beach Bum Beast]] on its own map, the pad and the control room of [[Shops#Clad 6|Clad 6]], casino coins and the slots at the reception desk.
+
+== Lobbies this server does not have yet ==
+{| class="wikitable psu-table"
+|-
+! Lobby !! For now
+|-
+| '''Seabed Plant Base''' || The Train Rescue missions, Cargo Train Rescue and the Mad Beasts missions end somewhere else
+|-
+| '''Denes Lake''' || The Endrum Remnants missions end somewhere else
+|-
+| '''Old Hakura Temple''' || The Grove of Fanatics and Sinners' Banquet missions end somewhere else
+|-
+| '''W. Kugu: Field Base''' || The Citadel of Sand missions end somewhere else
+|-
+| '''Galenigare: Lake''' || The Desert Terror and Mine Defense missions end somewhere else
+|-
+| '''Galenigare: Basin''' || Not here yet
+|}
+Where each mission ends today is in the table on [[Missions]].
+
+== Missions are not complete yet ==
+Our tests can finish the missions, but most of them still lack things the original had:
+* '''Doors, laser fences, keys and terminals.''' Five missions have them all: see [[Doors, Traps and Healing Pads#Locked doors, keys and terminals|Locked doors]]. In most others the way is simply open.
+* '''Floor switches and spots for the goggles''' outside the [[Story Missions]]
+* '''SEED cores''' in all missions but Burning Plains, and the photon reflector for the ice missions
+This is being worked on, mission by mission. You do not need to report these.
+
+== Missing or limited ==
+* '''Infinity Missions''' on Clad 6's counter: the list is still empty. More missions for [[Clad 6]] are coming.
+* '''Clad 6 has no shops''' yet.
+* '''Borrowed looks:''' 1 creatures of the (Infinity) missions look like another creature for now.
+* '''Weapons nobody can get:''' 1 weapons are in the game, but nothing gives them. [[Weapons]] says which.
+* '''Weapons without PP recovery:''' 86 of the newer weapons do not get their PP back by themselves, for example Vish, Hiken, the T-Mags and the R-Mags. Use a PP refill or a photon charger.
+* '''Photon chargers''' take the price of one star for every weapon. Good for you, but not meant to be.
+* '''No picture on the palette''' for whips and slicers
+* '''Joining a friend:''' your launcher gets items, clothes and, since version 0.6.424, the files of the newest creatures from the host. SEGA's maps are not sent. With an older version a creature may not show, and a fight that waits for it cannot end.
+* '''Story extras.''' The story missions have no result pages of their own, and none of the filmed movies.
+* '''Beach Bum Beast at rank C:''' one box in the first block cannot be broken.
+* '''Lumilass.''' The salon on Clyez City 3F is open, but there are no makeovers.
+* '''Transport attendants''' say hello and nothing more. Use the lift buttons.
+* '''Gawik's Pub, upstairs.''' It exists, but no door leads there.
+* '''19 empty lobbies''' named AOTI with a number. They are bare maps.
+* '''Seasonal decorations''' for the lobbies and season Rappies are built but switched off.
+* '''Mother Brain''' fights without her two small flying machines, and she has no scene when you come in or when she falls.
+* '''Photon arts stop at level 30''', although some types may go to 40 or 50.
+* '''Seven types have no unlock level yet''': see [[Classes]].
+* '''Unreleased Mission''' on the Linear Line Platform counter is an empty test entry.
+
+== Missions we do not have ==
+Nobody has found usable data for these, so they are not on any counter: Two-Headed Ruins, Distant Memory, Fantastic Voyage, Dusty Mines, Cost of Research, Red Hot Jungle.
+
+Of these five only the '''(Infinity)''' version is here, on [[Clad 6]]: Duel in the Ruins, The Dark God, Flowery Pursuit, Sakura Blast, Stolen Weapon.
+
+== Found by players ==
+{{Notice|players|2=Add what you find: place or mission, rank, what you did, what happened, and the server version.}}
+{{Navbox}}
+[[Category:Guides]]

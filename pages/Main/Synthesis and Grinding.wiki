@@ -1,0 +1,88 @@
+{{Nav}}
+{{Banner|1=Synthesis makes new things and never fails. Grinding makes a weapon stronger and can destroy it. Read the second half twice.}}
+
+== Synthesis ==
+Your [[MAGs|MAG]] does the work, in [[My Room]].
+<div class="psu-steps">
+# Buy or find a board. Boards are written as [B] and a name: [[Board Prices]].
+# Put the materials in your '''MAG's storage'''. It does not take them from your bag.
+# Talk to your MAG, choose synthesis and insert the board. It holds up to 32 kinds of board.
+# If the board has an open slot, pick the photon. The photon decides the element.
+# Start it and come back when it is ready. Take the result into your bag or the storage.
+</div>
+
+=== How long it takes ===
+* Weapons, line shields and photon art disks take 1 to 5 hours depending on the item, one at a time.
+* Most other things are made at once, several together if you have the materials.
+* Each MAG level takes 0.5% off the time, up to half.
+* You can cancel something that is still being made.
+
+=== Photons and elements ===
+{| class="wikitable psu-table"
+|-
+! Photon !! Element
+|-
+| Ban-photon || <span class="psu-el psu-el-fire">Fire</span>
+|-
+| Ray-photon || <span class="psu-el psu-el-ice">Ice</span>
+|-
+| Zon-photon || <span class="psu-el psu-el-lightning">Lightning</span>
+|-
+| Di-photon || <span class="psu-el psu-el-ground">Ground</span>
+|-
+| Gra-photon || <span class="psu-el psu-el-light">Light</span>
+|-
+| Megi-photon || <span class="psu-el psu-el-dark">Dark</span>
+|}
+How strong the element turns out is luck:
+{| class="wikitable psu-table"
+|-
+! Element strength !! 20% !! 30% !! 40% !! 60% !! 80%
+|-
+| '''Chance''' || 40% || 30% || 18% || 11% || 1%
+|}
+Every board with its materials and time is on [[Synthesis Boards]].
+
+== Grinding ==
+Bring a weapon and a grinder to a grinding counter: the Grinder Room on Clyez City 2F, GRM, Yohmei or TENORA WORKS. Each success adds 1 to the weapon, up to +10.
+
+{{Notice|info|2='''A failed grind destroys the weapon.''' The grinder is used up either way.}}
+
+* The grinder's rank has to be the weapon's rank or higher.
+* The number on the grinder matters. While your weapon is below that number the chance is 90%. At that number it drops to 15%, and two or more steps past it the grinder does not work at all.
+* The very first grind, from +0, always works.
+
+=== Chance of success ===
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small psu-matrix"
+|-
+! Your grinder !! +0 to +1 !! +1 to +2 !! +2 to +3 !! +3 to +4 !! +4 to +5 !! +5 to +6 !! +6 to +7 !! +7 to +8 !! +8 to +9 !! +9 to +10
+|-
+| '''Grinder +1''' || 100% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +2''' || 100% || 90% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +3''' || 100% || 90% || 90% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +4''' || 100% || 90% || 90% || 90% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +5''' || 100% || 90% || 90% || 90% || 90% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +6''' || 100% || 90% || 90% || 90% || 90% || 90% || 15% || 15% || <span class="psu-no">no</span> || <span class="psu-no">no</span>
+|-
+| '''Grinder +7''' || 100% || 90% || 90% || 90% || 90% || 90% || 90% || 15% || 15% || <span class="psu-no">no</span>
+|-
+| '''Grinder +8''' || 100% || 90% || 90% || 90% || 90% || 90% || 90% || 90% || 15% || 15%
+|-
+| '''Grinder +9''' || 100% || 90% || 90% || 90% || 90% || 90% || 90% || 90% || 90% || 15%
+|-
+| '''Grinder +10''' || 100% || 90% || 90% || 90% || 90% || 90% || 90% || 90% || 90% || 90%
+|}
+</div>
+
+=== What the table tells you ===
+* Match the grinder to the step: a +5 grinder for the way to +5, a +8 grinder for the way to +8.
+* Never grind on 15% with something you want to keep.
+* Even at 90% a step, going from +1 to +10 works out only about 39 times in 100. Stop while you are ahead, or have a spare.
+{{Navbox}}
+[[Category:Character]]

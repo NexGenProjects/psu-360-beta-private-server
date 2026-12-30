@@ -1,0 +1,117 @@
+{{Nav}}
+{{Banner|1=Fast routes, good parties, best times. Every mission has its own time to beat. The runs are yours to write.|colour=hot}}
+
+== What the clock does ==
+Since version 0.6.466 every mission is rated by SEGA's own rules, and each has a time of its own.
+* '''Up to the mission's time''' you get full points for it. The game tells you your time and that time at the end.
+* '''Every second over it''' costs points. How many depends on the mission: mostly 1, in some 5, 10 or 25.
+* '''The clock starts''' when you arrive in the first block, in short boss fights with the first blow. It stops with the last creature.
+* An S needs all 1,000 points: the time, every creature, and in many missions nobody down.
+* '''Most missions from the online game do not count your time at all.''' There an S needs every creature and nobody down. A run is for glory, and for more missions an hour.
+* Speed under the time does not raise the score.
+
+== What helps, going by the numbers ==
+* '''EVP is speed.''' Running gets up to 50% faster with it, and stamina for rolls comes back sooner.
+* Hold your line. Sharp turns reset the run.
+* Fewer blocks means a shorter run. The [[Missions|mission pages]] give the count.
+* Bring the opposite element.
+
+== The times to beat ==
+The shortest are on top. A star means that SEGA gave the mission no time, or one for a part we do not have; then the time is ours.
+{{Notice|testing|2=New. Tell us if a time is out of reach on a high rank: SEGA has one time for all ranks.}}
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Planet !! Blocks !! Creatures !! Time for full points
+|-
+| [[Creature Discomfort]] || <span class="psu-pl psu-pl-parum">Parum</span> || 1 || 25 || 01:50
+|-
+| [[SEED-Form Purge]] || <span class="psu-pl psu-pl-colony">Colony</span> || 2 || 20 || 03:00
+|-
+| [[Cargo Train Rescue]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 32 || 06:30
+|-
+| [[Ruler of the Plains]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 25 || 07:00
+|-
+| [[Evacuation]] || <span class="psu-pl psu-pl-colony">Colony</span> || 3 || 72 || 08:00
+|-
+| [[The Mad Beasts (PSU)]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 69 || 08:00
+|-
+| [[Tunnel Infestation]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 2 || 76 || 08:30
+|-
+| [[Annihilation]] || <span class="psu-pl psu-pl-colony">Colony</span> || 3 || 39 || 09:00
+|-
+| [[Burning Plains]] || <span class="psu-pl psu-pl-parum">Parum</span> || 2 || 43 || 09:00
+|-
+| [[Mizuraki Devastation (PSU)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 81 || 09:30
+|-
+| [[Temple of Ice]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 100 || 10:00
+|-
+| [[Temple of Ice (Packs)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 100 || 10:00
+|-
+| [[Temple of Ice (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 100 || 10:00
+|-
+| [[What is in the Ruins]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 82 || 10:00
+|-
+| [[The Demons Above]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 57 || 11:00
+|-
+| [[Absolute Zero]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 2 || 150 || 12:00
+|-
+| [[Absolute Zero (Packs)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 2 || 150 || 12:00
+|-
+| [[Absolute Zero (Ultimate)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 2 || 150 || 12:00
+|-
+| [[Defend Islands]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 79 || 12:00
+|-
+| [[Endrum Underground]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 66 || 12:00
+|-
+| [[Goliath in the Desert]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 3 || 46 || 12:00
+|-
+| [[Grove of Fanatics (PSU)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 57 || 12:00
+|-
+| [[Terror in the Desert]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 3 || 75 || 12:00
+|-
+| [[The pandemonium]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || 2 || 84 || 12:00
+|-
+| [[Two-Headed Sentinel]] || <span class="psu-pl psu-pl-parum">Parum</span> || 3 || 66 || 12:00
+|-
+| [[Frozen Woods]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 2 || 58 || 13:00
+|-
+| [[Frozen Woods (Packs)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 2 || 58 || 13:00
+|-
+| [[Frozen Woods (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 2 || 58 || 13:00
+|-
+| [[The Dark Satellite]] || <span class="psu-pl psu-pl-colony">Colony</span> || 4 || 67 || 14:00
+|-
+| [[Woodland Flames]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || 3 || 57 || 15:00
+|}
+</div>
+
+== The race ==
+[[Panther Blitz]] is a race of its own, on hoverboards, with its own table of times.
+
+== The runs ==
+{{Notice|players|2=No runs yet. Copy the form below, fill it in and be the first.}}
+
+<pre>
+{{Speedrun
+|mission=Unsafe Passage
+|rank=S
+|party=1
+|types=
+|time=
+|by=
+|version=
+|route=
+|tips=
+}}
+</pre>
+
+=== Colony ===
+
+=== Parum ===
+
+=== Neudaiz ===
+
+=== Moatoob ===
+{{Navbox}}
+[[Category:Guides]]

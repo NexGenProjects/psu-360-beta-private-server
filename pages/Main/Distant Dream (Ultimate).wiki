@@ -1,0 +1,571 @@
+{{Nav}}
+{{Banner|1=A mission in Virtual Space. Creatures from level 80 to 190.|colour=colony}}
+''A simulation based upon a beloved game from the earliest days of photon technology. Protect the city from the minions of a mad scientist bent on world domination!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Virtual Space<br>'''Start:''' [[Mission Counters|Mission Packs 4 and 5]]<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 102 to 131<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 3</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 80 || 100% || 100% || 100% || 7,450 / 129 || 4,950 / 86 || 2,475 / 43
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 70 || 110 || 125% || 125% || 100% || 7,450 / 129 || 4,950 / 86 || 2,475 / 43
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 100 || 150 || 150% || 150% || 100% || 7,450 / 129 || 4,950 / 86 || 2,475 / 43
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 180 || 200% || 200% || 100% || 7,450 / 129 || 4,950 / 86 || 2,475 / 43
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 250% || 250% || 100% || 7,450 / 129 || 4,950 / 86 || 2,475 / 43
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy AMF Heavy Armed.gif|120px|link=Enemies and Bosses#AMF Heavy Armed|alt=AMF Heavy Armed]] || '''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || 0 to 32 || 1 ||  || [[Enemy Drops#AMF Heavy Armed|What it drops]]
+|-
+| [[File:Enemy Bead Grude.gif|120px|link=Enemies and Bosses#Bead Groode|alt=Bead Groode]] || '''[[Enemies and Bosses#Bead Groode|Bead Groode]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 6 || 1 ||  || [[Enemy Drops#Bead Groode|What it drops]]
+|-
+| [[File:Enemy Bugge.gif|120px|link=Enemies and Bosses#Bugge|alt=Bugge]] || '''[[Enemies and Bosses#Bugge|Bugge]]''' || 0 to 32 || 1 ||  || [[Enemy Drops#Bugge|What it drops]]
+|-
+| [[File:Enemy Bysha type-Koh21.gif|120px|link=Enemies and Bosses#Bysha type-Koh21|alt=Bysha type-Koh21]] || '''[[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]''' || 0 to 27 || 1 ||  || [[Enemy Drops#Bysha type-Koh21|What it drops]]
+|-
+| [[File:Enemy Gardin.gif|120px|link=Enemies and Bosses#Galdeen|alt=Galdeen]] || '''[[Enemies and Bosses#Galdeen|Galdeen]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 28 to 54 || 2 ||  || [[Enemy Drops#Galdeen|What it drops]]
+|-
+| [[File:Enemy Go Badira.gif|120px|link=Enemies and Bosses#Go Bajilla|alt=Go Bajilla]] || '''[[Enemies and Bosses#Go Bajilla|Go Bajilla]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 32 || 1 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Go Bajilla|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 0 to 32 || 1 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Grinna Bete C.gif|120px|link=Enemies and Bosses#Grinna Bete C|alt=Grinna Bete C]] || '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || 0 to 6 || 1 ||  || [[Enemy Drops#Grinna Bete C|What it drops]]
+|-
+| [[File:Enemy GSM05m Tirentos.gif|120px|link=Enemies and Bosses#GSM05m Tirentos|alt=GSM05m Tirentos]] || '''[[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]''' || 0 to 27 || 1 ||  || [[Enemy Drops#GSM05m Tirentos|What it drops]]
+|-
+| [[File:Enemy Jaggo Acte.gif|120px|link=Enemies and Bosses#Jaggo Acte|alt=Jaggo Acte]] || '''[[Enemies and Bosses#Jaggo Acte|Jaggo Acte]]''' || 0 to 4 || 2 ||  || [[Enemy Drops#Jaggo Acte|What it drops]]
+|-
+| [[File:Enemy Jaggo Amure.gif|120px|link=Enemies and Bosses#Jaggo Amure|alt=Jaggo Amure]] || '''[[Enemies and Bosses#Jaggo Amure|Jaggo Amure]]''' || 0 to 4 || 2 ||  || [[Enemy Drops#Jaggo Amure|What it drops]]
+|-
+| [[File:Enemy Jaggo Sonichi.gif|120px|link=Enemies and Bosses#Jaggo Sonichi|alt=Jaggo Sonichi]] || '''[[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]]''' || 0 to 4 || 2 ||  || [[Enemy Drops#Jaggo Sonichi|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 0 to 4 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy Raigtas.gif|120px|link=Enemies and Bosses#Rygutass|alt=Rygutass]] || '''[[Enemies and Bosses#Rygutass|Rygutass]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 6 || 1 ||  || [[Enemy Drops#Rygutass|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 to 5 || 2 ||  || [[Enemy Drops#SEED-Ardite|What it drops]]
+|-
+| [[File:Enemy SEED-Argine.gif|120px|link=Enemies and Bosses#SEED-Argine|alt=SEED-Argine]] || '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 to 3 || 2 ||  || [[Enemy Drops#SEED-Argine|What it drops]]
+|-
+| [[File:Enemy SEED-Guardian Tw.gif|120px|link=Enemies and Bosses#SEED-Guardian Tw|alt=SEED-Guardian Tw]] || '''[[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]''' || 0 to 27 || 1 ||  || [[Enemy Drops#SEED-Guardian Tw|What it drops]]
+|-
+| [[File:Enemy Sinowa Hidoki.gif|120px|link=Enemies and Bosses#Shinowa Hidoki|alt=Shinowa Hidoki]] || '''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 6 || 1 ||  || [[Enemy Drops#Shinowa Hidoki|What it drops]]
+|-
+| [[File:Enemy Endrum Spada.gif|120px|link=Enemies and Bosses#Special Ops (Sparda)|alt=Special Ops (Sparda)]] || '''[[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 27 || 1 ||  || [[Enemy Drops#Special Ops (Sparda)|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 80 || 1,879 || 1,084 || 208 || 159 || 199 || 924
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 80 || 2,088 || 678 || 208 || 199 || 199 || 2,838
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 80 || 1,044 || 678 || 208 || 199 || 398 || 858
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 80 || 1,044 || 678 || 208 || 159 || 179 || 990
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 80 || 730 || 542 || 166 || 179 || 139 || 528
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 80 || 730 || 508 || 166 || 179 || 159 || 396
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 80 || 1,044 || 610 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 80 || 2,088 || 678 || 208 || 199 || 199 || 2,838
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 80 || 1,044 || 678 || 208 || 159 || 179 || 990
+|-
+| [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]] || 85 || 649 || 492 || 151 || 188 || 250 || 590
+|-
+| [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 85 || 649 || 492 || 151 || 188 || 250 || 590
+|-
+| [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 85 || 649 || 492 || 151 || 188 || 250 || 590
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 85 || 757 || 527 || 172 || 188 || 167 || 442
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 80 || 2,088 || 1,017 || 208 || 179 || 159 || 2,772
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 85 || 3,787 || 1,054 || 216 || 250 || 209 || 2,952
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 85 || 4,328 || 1,054 || 216 || 209 || 209 || 3,690
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 80 || 1,879 || 1,084 || 208 || 159 || 199 || 924
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 80 || 2,610 || 678 || 208 || 298 || 238 || 2,508
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 80 || 1,357 || 1,017 || 208 || 238 || 298 || 660
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 110 || 2,771 || 1,280 || 246 || 223 || 279 || 2,584
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 110 || 3,080 || 800 || 246 || 279 || 279 || 7,937
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 110 || 1,540 || 800 || 246 || 279 || 558 || 2,399
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 110 || 1,540 || 800 || 246 || 223 || 251 || 2,769
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 110 || 1,077 || 640 || 196 || 251 || 195 || 1,476
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 110 || 1,077 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 110 || 1,540 || 720 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 110 || 3,080 || 800 || 246 || 279 || 279 || 7,937
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 110 || 1,540 || 800 || 246 || 223 || 251 || 2,769
+|-
+| [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]] || 115 || 946 || 574 || 176 || 264 || 352 || 1,908
+|-
+| [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 115 || 946 || 574 || 176 || 264 || 352 || 1,908
+|-
+| [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 115 || 946 || 574 || 176 || 264 || 352 || 1,908
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 115 || 1,103 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 110 || 3,080 || 1,200 || 246 || 251 || 223 || 7,753
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 115 || 5,521 || 1,230 || 252 || 352 || 294 || 9,544
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 115 || 6,310 || 1,230 || 252 || 294 || 294 || 11,930
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 110 || 2,771 || 1,280 || 246 || 223 || 279 || 2,584
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 110 || 3,850 || 800 || 246 || 418 || 334 || 7,014
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 110 || 2,001 || 1,200 || 246 || 334 || 418 || 1,846
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 150 || 4,141 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 150 || 4,602 || 997 || 306 || 399 || 399 || 35,475
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 150 || 2,301 || 997 || 306 || 399 || 798 || 10,725
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 150 || 2,301 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 150 || 1,609 || 797 || 244 || 359 || 279 || 6,600
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 150 || 1,609 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 150 || 2,301 || 897 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 150 || 4,602 || 997 || 306 || 399 || 399 || 35,475
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 150 || 2,301 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]] || 155 || 1,416 || 716 || 219 || 368 || 490 || 7,398
+|-
+| [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 155 || 1,416 || 716 || 219 || 368 || 490 || 7,398
+|-
+| [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 155 || 1,416 || 716 || 219 || 368 || 490 || 7,398
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 155 || 1,651 || 767 || 251 || 368 || 327 || 5,548
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 150 || 4,602 || 1,495 || 306 || 359 || 319 || 34,650
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 155 || 8,263 || 1,534 || 314 || 490 || 409 || 36,992
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 155 || 9,444 || 1,534 || 314 || 409 || 409 || 46,240
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 150 || 4,141 || 1,595 || 306 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 150 || 5,752 || 997 || 306 || 598 || 478 || 31,350
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 150 || 2,991 || 1,495 || 306 || 478 || 598 || 8,250
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 180 || 6,386 || 1,844 || 354 || 367 || 459 || 22,477
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 180 || 7,096 || 1,153 || 354 || 459 || 459 || 69,036
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 180 || 3,548 || 1,153 || 354 || 459 || 918 || 20,871
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 180 || 3,548 || 1,153 || 354 || 367 || 413 || 24,082
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 180 || 2,482 || 922 || 283 || 413 || 321 || 12,844
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 180 || 2,482 || 864 || 283 || 413 || 367 || 9,633
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 180 || 3,548 || 1,037 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 180 || 7,096 || 1,153 || 354 || 459 || 459 || 69,036
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 180 || 3,548 || 1,153 || 354 || 367 || 413 || 24,082
+|-
+| [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]] || 185 || 2,172 || 823 || 253 || 422 || 562 || 15,788
+|-
+| [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 185 || 2,172 || 823 || 253 || 422 || 562 || 15,788
+|-
+| [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 185 || 2,172 || 823 || 253 || 422 || 562 || 15,788
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 185 || 2,534 || 882 || 289 || 422 || 375 || 11,841
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 180 || 7,096 || 1,729 || 354 || 413 || 367 || 67,431
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 185 || 12,670 || 1,764 || 362 || 562 || 469 || 78,944
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 185 || 14,480 || 1,764 || 362 || 469 || 469 || 98,680
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 180 || 6,386 || 1,844 || 354 || 367 || 459 || 22,477
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 180 || 8,870 || 1,153 || 354 || 688 || 550 || 61,009
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 180 || 4,612 || 1,729 || 354 || 550 || 688 || 16,055
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 190 || 8,235 || 1,902 || 366 || 384 || 481 || 40,110
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 190 || 9,150 || 1,189 || 366 || 481 || 481 || 123,195
+|-
+| [[Enemies and Bosses#Bugge|Bugge]] || 190 || 4,575 || 1,189 || 366 || 481 || 962 || 37,245
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 190 || 4,575 || 1,189 || 366 || 384 || 432 || 42,975
+|-
+| [[Enemies and Bosses#Galdeen|Galdeen]] || 190 || 3,202 || 951 || 292 || 432 || 336 || 22,920
+|-
+| [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 190 || 3,202 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 190 || 4,575 || 1,070 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 190 || 9,150 || 1,189 || 366 || 481 || 481 || 123,195
+|-
+| [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 190 || 4,575 || 1,189 || 366 || 384 || 432 || 42,975
+|-
+| [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]] || 195 || 2,775 || 841 || 259 || 446 || 595 || 45,948
+|-
+| [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 195 || 2,775 || 841 || 259 || 446 || 595 || 45,948
+|-
+| [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 195 || 2,775 || 841 || 259 || 446 || 595 || 45,948
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 195 || 3,237 || 901 || 296 || 446 || 396 || 34,461
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 190 || 9,150 || 1,783 || 366 || 432 || 384 || 120,330
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 195 || 16,187 || 1,803 || 370 || 595 || 496 || 229,740
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 195 || 18,500 || 1,803 || 370 || 496 || 496 || 287,175
+|-
+| [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 190 || 8,235 || 1,902 || 366 || 384 || 481 || 40,110
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 190 || 11,437 || 1,189 || 366 || 721 || 577 || 108,870
+|-
+| [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]] || 190 || 5,947 || 1,783 || 366 || 577 || 721 || 28,650
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+'''Version 1''' (25%)
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span> and 3 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 4 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>, then 2 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 2 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span> and 2 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], then 1 [[Enemies and Bosses#Rygutass|Rygutass]]
+# 5 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 1 [[Enemies and Bosses#Rygutass|Rygutass]]
+# 4 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]]
+# 3 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span> and 3 [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], then 2 [[Enemies and Bosses#Rygutass|Rygutass]]
+# 4 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 5 [[Enemies and Bosses#Go Bajilla|Go Bajilla]] <span class="psu-el psu-el-lightning">Lightning</span>
+# 2 [[Enemies and Bosses#Rygutass|Rygutass]]
+
+'''Version 2''' (25%)
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 4 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 4 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]], then 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 2 [[Enemies and Bosses#Golmoro|Golmoro]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], then 1 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+# 5 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 1 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+# 4 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 3 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], then 2 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+# 4 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+
+'''Version 3''' (25%)
+# 4 [[Enemies and Bosses#Bugge|Bugge]]
+# 4 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Bugge|Bugge]] and 3 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 4 [[Enemies and Bosses#Bugge|Bugge]]
+# 4 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Bugge|Bugge]], then 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 2 [[Enemies and Bosses#Bugge|Bugge]] and 2 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]], then 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+# 5 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 4 [[Enemies and Bosses#Bugge|Bugge]]
+# 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+# 4 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]]
+# 3 [[Enemies and Bosses#Bugge|Bugge]] and 3 [[Enemies and Bosses#Special Ops (Sparda)|Special Ops (Sparda)]], then 2 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+# 4 [[Enemies and Bosses#Bugge|Bugge]]
+# 5 [[Enemies and Bosses#Bugge|Bugge]]
+# 2 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+
+'''Version 4''' (25%)
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 2 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], then 1 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+# 5 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+# 4 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], then 2 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 5 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 2 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+
+=== Block 2 ===
+'''Version 1''' (25%)
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 9 [[Enemies and Bosses#Galdeen|Galdeen]], then 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 7 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]]
+
+'''Version 2''' (25%)
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 9 [[Enemies and Bosses#Galdeen|Galdeen]], then 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 7 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]]
+
+'''Version 3''' (25%)
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 9 [[Enemies and Bosses#Galdeen|Galdeen]], then 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 7 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Pannon|Pannon]]
+
+'''Version 4''' (25%)
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Galdeen|Galdeen]], then 7 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 9 [[Enemies and Bosses#Galdeen|Galdeen]], then 2 [[Enemies and Bosses#Galdeen|Galdeen]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 9 [[Enemies and Bosses#Galdeen|Galdeen]], then 4 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 8 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 7 [[Enemies and Bosses#Galdeen|Galdeen]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 32% || 36% || 36% || 36% || 36%
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 4% || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4% ||  ||  ||  || 
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 2% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 2% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Longbows#Ulteri|Ulteri]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 2% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 2% ||  ||  ||  || 
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 2% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Shinowa Line|Shinowa Line]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 24% || 22.4% || 22.4% || 22.4% || 22.4%
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 10% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Hit|Vijerina / Hit]]''' || [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] ||  || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 4% || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Bul Buna|Bul Buna]]''' || [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 1.2% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Boards and Room Goods#Walking Pannon|Walking Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Synthesis Boards#Twin Fluor. Bulbs|[B] Twin Fluor. Bulbs]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 8% || 8% || 8% || 8% || 8%
+|-
+| '''[[Synthesis Boards#Ebrozike|[B] Ebrozike]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Frauduke|[B] Frauduke]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 6% || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 3% || 3% || 2.7% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 2.1% || 2.1% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Grinder Base S|Grinder Base S]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 10% || 12% || 12% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 6% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 6% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Inverter Circuit|Inverter Circuit]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 4.8% || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% || 3% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 1.92% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Golmoro|Golmoro]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 1.92% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 1.8% || 1.44% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.24% || 2.56% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.8% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 2.24% || 2.56% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 2% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 1.8% || 1.44% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 1.2% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 2.4% || 1.92% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.2% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 2.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.6% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Go Bajilla|Go Bajilla]] || 1.12% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]] || 1.8% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 0.72% || 0.72% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Bugge|Bugge]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.6% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 0.72% || 0.72% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Bugge|Bugge]], [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#SEED-Guardian Tw|SEED-Guardian Tw]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#Jaggo Acte|Jaggo Acte]], [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] || 50% || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 32% || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 30% || 30% || 30% || 30% || 30%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Go Bajilla|Go Bajilla]], [[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], [[Enemies and Bosses#Jaggo Amure|Jaggo Amure]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (340 to 77,961)''' || [[Enemies and Bosses#Bugge|Bugge]] || 18% || 18% || 18% || 18% || 18%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Distant Dream]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

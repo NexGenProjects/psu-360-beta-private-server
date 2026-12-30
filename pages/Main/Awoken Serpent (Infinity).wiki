@@ -1,0 +1,660 @@
+{{Nav}}
+{{Banner|1=A mission in Granigs Mine. Creatures from level 22 to 200.|colour=moatoob}}
+''The De Rol Le, a giant beast sealed away beneath the ice of the Granigs Mine long ago, has awakened. Defeat it before it reaches the surface!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Granigs Mine<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 54<br>'''Boxes:''' 27<br>'''Keys:''' 3<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 22 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 65 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 115 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 165 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 7 || 1, 2 || <span class="psu-el psu-el-ground">Ground</span> || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 14 || 1 || <span class="psu-el psu-el-ground">Ground</span> || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Lapucha.gif|120px|link=Enemies and Bosses#Lapucha|alt=Lapucha]] || '''[[Enemies and Bosses#Lapucha|Lapucha]]''' || 14 || 2 || <span class="psu-el psu-el-ground">Ground</span> || [[Enemy Drops#Lapucha|What it drops]]
+|-
+| [[File:Enemy Naval (AOTI).gif|120px|link=Enemies and Bosses#Nava Ludda|alt=Nava Ludda]] || '''[[Enemies and Bosses#Nava Ludda|Nava Ludda]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 11 || 1 ||  || [[Enemy Drops#Nava Ludda|What it drops]]
+|-
+| [[File:Enemy Vanda Orga.gif|120px|link=Enemies and Bosses#Vanda Orga|alt=Vanda Orga]] || '''[[Enemies and Bosses#Vanda Orga|Vanda Orga]]''' || 8 || 2 ||  || [[Enemy Drops#Vanda Orga|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 22 || 1,360 || 331 || 88 || 65 || 73 || 288
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 22 || 340 || 221 || 68 || 109 || 73 || 96
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 22 || 238 || 165 || 54 || 65 || 58 || 38
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 22 || 238 || 165 || 54 || 65 || 58 || 38
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 22 || 340 || 221 || 68 || 109 || 73 || 64
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 27 || 6,414 || 341 || 140 || 119 || 89 || 1,600
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 65 || 4,430 || 862 || 228 || 152 || 169 || 2,047
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 682
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 65 || 775 || 431 || 140 || 152 || 135 || 273
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 65 || 1,107 || 575 || 176 || 253 || 169 || 455
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 70 || 18,801 || 803 || 332 || 250 || 187 || 10,380
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 115 || 7,572 || 1,230 || 327 || 264 || 294 || 10,737
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 3,579
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 115 || 1,324 || 615 || 201 || 264 || 235 || 1,431
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 115 || 1,893 || 820 || 252 || 441 || 294 || 2,386
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 120 || 30,667 || 1,093 || 451 || 435 || 326 || 61,060
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 165 || 13,232 || 1,612 || 429 || 386 || 429 || 51,412
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 17,137
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 165 || 2,314 || 806 || 264 || 386 || 343 || 6,855
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 165 || 3,308 || 1,075 || 330 || 643 || 429 || 11,425
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 170 || 53,530 || 1,431 || 591 || 614 || 460 || 253,200
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 200 || 18,660 || 1,818 || 483 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 93,822
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Vanda Orga|Vanda Orga]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 200 || 73,705 || 1,575 || 651 || 715 || 536 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+13 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Nava Ludda|Nava Ludda]] and 3 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-ground">Ground</span>
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-ground">Ground</span>
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-ground">Ground</span>
+# 4 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 3 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Nava Ludda|Nava Ludda]]
+
+=== Block 2: Sector 2 ===
+14 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Vanda Orga|Vanda Orga]] and 2 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span>
+# 2 [[Enemies and Bosses#Vanda Orga|Vanda Orga]] and 2 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Vanda Orga|Vanda Orga]]
+# 4 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span>, then 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Vanda Orga|Vanda Orga]] and 2 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ground">Ground</span>
+# 1 [[Enemies and Bosses#Lapucha|Lapucha]] <span class="psu-el psu-el-ground">Ground</span> and 2 [[Enemies and Bosses#Vanda Orga|Vanda Orga]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#B'duki Magana|B'duki Magana]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 6% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.1% || 1.68% || 1.96% || 2.24% || 3.36%
+|-
+| '''[[Synthesis Boards#Gudda Brana|[B] Gudda Brana]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 4.5% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.32% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 0.24% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.01% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.01% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.01% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.01% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.01% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.05%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% || 0.03% ||  || 0.02%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% ||  || 0.02%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 0.05%
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  || 0.03% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Lapucha|Lapucha]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Nava Ludda|Nava Ludda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (270 to 5,699)''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (270 to 5,699)''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nava Ludda|Nava Ludda]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (270 to 5,699)''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Awoken Serpent (Free)]], [[Awoken Serpent 2]], [[Awoken Serpent 3]]
+* '''In the same area:''' [[Caves of Ice (Infinity)]], [[Grotto Tempest (Infinity)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

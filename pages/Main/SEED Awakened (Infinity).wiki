@@ -1,0 +1,655 @@
+{{Nav}}
+{{Banner|1=A mission in VR: HIVE #3. Creatures from level 3 to 200.|colour=colony}}
+''A VR simulation of HIVE #3 at the time of the Dulk Fakis, a menace capable of spawning the SEED. Infiltrate the HIVE and rout the Dulk Fakis!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: HIVE #3<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 61<br>'''Boxes:''' 19<br>'''Keys:''' 6<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 3 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 80 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 130 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 21 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Dilnazen.gif|120px|link=Enemies and Bosses#Dilnazen|alt=Dilnazen]] || '''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || 5 || 2, 3 ||  || [[Enemy Drops#Dilnazen|What it drops]]
+|-
+| [[File:Enemy Jedin.gif|120px|link=Enemies and Bosses#Jedin|alt=Jedin]] || '''[[Enemies and Bosses#Jedin|Jedin]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 2 || 1 ||  || [[Enemy Drops#Jedin|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 33 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 3 || 96 || 62 || 18 || 37 || 25 || 10
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 3 || 384 || 93 || 25 || 25 || 37 || 40
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 3 || 103 || 59 || 18 || 37 || 12 || 12
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 3 || 96 || 62 || 18 || 37 || 25 || 10
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 8 || 4,050 || 115 || 48 || 45 || 45 || 300
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 30 || 555 || 288 || 88 || 139 || 93 || 99
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 30 || 2,220 || 432 || 123 || 93 || 139 || 396
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 30 || 600 || 276 || 88 || 139 || 46 || 118
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 30 || 555 || 288 || 88 || 139 || 93 || 99
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 35 || 15,937 || 364 || 156 || 124 || 124 || 2,640
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 80 || 6,264 || 1,017 || 291 || 199 || 298 || 2,640
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 80 || 1,695 || 650 || 208 || 298 || 99 || 792
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 80 || 1,566 || 678 || 208 || 298 || 199 || 660
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 85 || 40,575 || 773 || 330 || 248 || 248 || 14,760
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 130 || 2,748 || 893 || 274 || 517 || 345 || 4,635
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 130 || 10,992 || 1,339 || 383 || 345 || 517 || 18,540
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 130 || 2,976 || 857 || 274 || 517 || 172 || 5,562
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 130 || 2,748 || 893 || 274 || 517 || 345 || 4,635
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 135 || 70,700 || 1,010 || 431 || 428 || 428 || 109,660
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 200 || 18,660 || 1,818 || 520 || 511 || 766 || 250,192
+|-
+| [[Enemies and Bosses#Jedin|Jedin]] || 200 || 5,052 || 1,163 || 372 || 766 || 255 || 75,057
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 200 || 116,625 || 1,333 || 569 || 608 || 608 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes, 4 keys.
+
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jedin|Jedin]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+=== Block 2: Sector 2 ===
+6 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+
+=== Block 3: Sector 3 ===
+7 boxes.
+
+# 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 1 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 1 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]]
+
+=== Block 4: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  || 7% || 9.6% || 14.4%
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 1.62% || 1.91% || 2.14% || 2.45% || 3.67%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 7.2% || 10.4% || 12% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.8% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 3.6% || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.9% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 1.2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 17.28% || 16.96% || 16.32% || 16.32% || 16.32%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.02% || 2.97% || 2.86% || 2.86% || 2.86%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 0.32% || 1.12% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 0.88% || 0.99% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 0.24% || 0.84% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 1.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.03% || 0.03% || 0.02% || 0.03%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.03% || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.03% || 0.03% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.03% ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.03% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.01% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  || 0.01% ||  || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.01% || 0.01% || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  || 0.01% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.01% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.01% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.01% || 
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.01%
+|-
+| '''450 Ossoria Set''' || Boxes ||  || 0.07% || 0.06% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Set''' || Boxes ||  || 0.07% || 0.06% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  || 0.06% || 0.05% || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.03% || 0.03% ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% || 0.03% || 0.02% || 0.02%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 0.03% || 0.03% || 0.02% || 0.02%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jedin|Jedin]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  || 0.03% || 0.02%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.02% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.02% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Jedin|Jedin]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (48 to 10,209)''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 40% || 40% || 40% || 40% || 40%
+|-
+| '''Meseta (48 to 10,209)''' || [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (48 to 10,209)''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[SEED Awakened (Free)]], [[SEED Awakened 2]], [[SEED Awakened 3]]
+* '''In the same area:''' [[Dark Satellite (Infinity)]], [[True Darkness (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

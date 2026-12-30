@@ -1,0 +1,105 @@
+{{Nav}}
+{{Banner|1=Something does not work? Find it here. Try the steps from the top, and stop when it works.}}
+
+== The game does not start ==
+Read the line in the middle of the [[Game Launcher]] and the last lines in the box below it. They name what is missing.
+{| class="wikitable psu-table"
+|-
+! It says !! Do this
+|-
+| '''The PSU beta is not in the game folder''' || Your copy of the game has to be in the <code>content</code> folder of the emulator. See [[Getting Started#What you need|What you need]].
+|-
+| '''xenia_canary_netplay.exe is not in the game folder''' || Put the netplay version of Xenia there. The launcher belongs in the same folder.
+|-
+| '''The server did not start''' || Close the launcher, wait a moment and try again. If a server from before is still running, end it first.
+|-
+| '''A server is already running on this PC''' || Then just press Play. The game uses that server.
+|}
+
+== I cannot join my friend ==
+<div class="psu-steps">
+# Is the friend's server running? Their launcher must say so.
+# Is the address right? Copy it, do not type it.
+# Are you in the same home or in the same private network? If not, the host has to open ports on the router, and that needs version 0.6.426 or newer: see [[Hosting a Server#How friends reach you|How friends reach you]].
+# Did the host allow the server when Windows asked? If not, allow it in the Windows firewall.
+# Is the server full? It takes 12 players unless the host changed that.
+# Do you both have the same version? Update both.
+</div>
+'''"Downloading the game patch"''' is normal the first time. Your game needs the same files as the host's, or it could crash. The launcher shows how far it is and how long it still takes; the first time that can be ten minutes or more. Leave it open: the game starts by itself. Next time only what has changed is downloaded.
+
+'''"The game patch isn't complete"?''' A file did not arrive. Press '''Try again''': what you have already is kept. (Since version 0.6.432. Older launchers only show "Checking the host's content" and a few small lines.)
+
+'''Connect failed''' in the game means that it did not reach a server. Go through the same list. If you host yourself, make sure that no other program uses port 36000.
+
+== My game stands still ==
+First decide what kind of standstill it is:
+* '''The picture still moves,''' but you cannot walk and no menu opens. The game waits for an answer. Wait half a minute, then press B.
+* '''A loading screen that does not end.''' Wait a minute. The first visit to a place takes longer.
+* '''Everything is frozen.''' Close the game.
+
+After closing, start it again. The server saved your character, so you lose the mission you were in but hardly anything else.
+
+Then please write it on [[Known Gaps#Found by players|Known Gaps]]: the place, the mission and rank, and the last button you pressed. That is how the photon chargers and the seats were repaired.
+
+=== I am stuck in a wall or cannot reach a cube ===
+In a city, a lobby or your room, write one of these as a normal chat message. Others do not see it.
+{| class="wikitable psu-table"
+|-
+! Write !! Where you go
+|-
+| <code>/room</code> || Your room
+|-
+| <code>/colony</code> || Clyez City 1F
+|}
+In a mission, use the way out. These words were made for the lobbies.
+
+== In a mission ==
+; A door does not open.
+: Creatures are left, a key is missing, or somebody in the party is not there yet. Break the ordinary crates too: one may let the next fight out. More: [[Doors, Traps and Healing Pads]].
+; The way on does not show.
+: Defeat everything first. Then walk through the whole block again: new creatures can come behind you.
+; No creature shows, and the fight does not end.
+: If you joined a friend, your PC may lack the files of the newest creatures. They are sent over since version 0.6.424, so both of you should update. Until then, leave the mission and take another one. Please note which mission it was.
+; Nothing drops.
+: Not every box has something in it. In some missions a few boxes are always empty for now.
+; A healing pad does nothing.
+: They work since version 0.6.428. The host's version counts. See [[Doors, Traps and Healing Pads#Healing pads|Healing pads]].
+; A creature hits me, but I cannot see it.
+: Up to version 0.6.430 the '''Evil Shark''' of the (Infinity) missions has no body. You can lock on to it and beat it. Version 0.6.431 repairs that.
+; The game freezes when I break a box.
+: That happens in some (Infinity) missions up to version 0.6.430. Update to 0.6.431, or leave the boxes there alone.
+; I cannot move after talking to a type clerk.
+: Close the game and start it again. Your character is saved. Version 0.6.431 changes that window, and it now tells you when a type is not open to you or costs more than you have.
+; My computer partner follows me but never attacks.
+: That could happen when you joined a friend. Since version 0.6.431 your game gets the partners' behaviour file from the host when you join.
+; A creature or a boss looks like another one.
+: It borrows its body for now: see [[Enemies and Bosses#Creatures|the list of creatures]].
+
+== A place, a mission or a song is missing ==
+* '''You host:''' the lists leave out every place your own game has no map for.
+* '''You join a friend:''' the lists show what your friend's game has. Do not go to a place your own game lacks: it cannot load it and may stop.
+* '''A song stays silent:''' your game does not have its file.
+Your own copies of other Phantasy Star games can bring the maps: see [[Tools and Extra Maps]]. For a party, everybody needs the map.
+
+== My character is gone ==
+* '''Another profile?''' Characters belong to the Xbox 360 profile that is signed in to Xenia. Sign in with the old one.
+* '''Another server?''' Every server has its own characters.
+* '''The host lost data?''' Join again with the PC you always play on. Its launcher has a copy and hands it over by itself. This works as long as the host still has the server's old folder with its key.
+
+== My things are gone ==
+* '''After grinding:''' a failed grind destroys the weapon. That is how the game works: [[Synthesis and Grinding#Grinding|the odds]].
+* '''After a visit to your MAG:''' look in its storage. What you '''gave''' it to eat is gone for good.
+* '''The bag is full:''' it holds 60 different things. Then you cannot pick up or take back anything new. Put some into your MAG's storage, which holds 300.
+
+== Slow, blurry or silent ==
+* Slow: [[Game Launcher#If the game runs slowly|If the game runs slowly]]
+* Blurry: [[Game Launcher#If the picture looks blurry|If the picture looks blurry]]
+* No sound: look at '''All sound''' and the two volumes in the [[Game Launcher#Settings|settings]].
+* A button does something odd: look at the Controller tab. Every button can have another job.
+
+== Missions from other players ==
+[[Mission Explorer Online#It finds nobody|It finds nobody]] has the steps for the Level Editor.
+
+{{Notice|players|2=A problem you solved yourself: what you saw, and what helped.}}
+{{Navbox}}
+[[Category:Guides]]

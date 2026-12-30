@@ -1,0 +1,157 @@
+{{Nav}}
+{{Banner|1=A mission in Aboard a ship. Creatures from level 1 to 55.|colour=colony}}
+''Clear the area.''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Aboard a ship<br>'''Start:''' [[Mission Counters|Linear Line Platform]], or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 10<br>'''Boxes:''' 8<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 9 || 1 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 1 || 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 1 || 49 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1 || 350 || 67 || 16 || 16 || 18 || 34
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 15 || 220 || 122 || 40 || 49 || 44 || 18
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 15 || 1,575 || 244 || 60 || 44 || 49 || 133
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 25 || 399 || 185 || 60 || 72 || 64 || 40
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 25 || 2,850 || 370 || 91 || 64 || 72 || 292
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 40 || 802 || 279 || 91 || 106 || 94 || 102
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 40 || 5,740 || 559 || 136 || 94 || 106 || 731
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 55 || 1,325 || 369 || 120 || 134 || 119 || 202
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 55 || 9,475 || 738 || 180 || 119 || 134 || 1,449
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 2 ===
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 3.85% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 7% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 61.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% ||  ||  ||  || 
+|-
+| '''Meseta (75 to 200)''' || Any creature || 10% ||  ||  ||  || 
+|}
+</div>
+</div></div>
+
+=== For clearing it ===
+* <span class="psu-rank psu-rank-c">C</span>: [[Swords#Svaltus Sword|Svaltus Sword]]
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

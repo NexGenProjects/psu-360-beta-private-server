@@ -1,0 +1,104 @@
+{{Nav}}
+{{Banner|1=From nothing to your first cleared mission. The short version: open the Game Launcher, join or host, pick a type in your room, walk to a counter.|colour=hot}}
+
+== New to Phantasy Star Universe? ==
+You are a GUARDIAN, a fighter for hire in a system of three planets and a space colony. You make a character, take a mission at a counter in the city, fight your way through it alone or with up to five friends, and come back with better weapons, Meseta (the money) and experience. Then you take a harder one.
+
+'''Nothing you do in your first hours can ruin your character.''' You can change your type later as often as you like, and your levels stay. So pick what looks fun.
+
+You do not have to read this whole wiki. This page is enough for your first evening.
+
+== What you need ==
+* Your own copy of the Xbox 360 demo of Phantasy Star Universe. The server and this wiki do not hand out game files.
+* The private server package, which has the '''Game Launcher''' in it.
+* The Xenia emulator the package asks for: '''xenia_canary''', the '''netplay''' build, version Experimental 308d350ea of 27 October 2026. Other versions may not work.
+* A signed-in Xbox 360 profile in Xenia. Your characters are saved under it.
+* Only if you want to '''host''': MongoDB, the database the server keeps characters and missions in. Players who join someone else do not need it. See [[Hosting a Server]].
+
+Some lobbies and missions use maps from other versions of the game. [[Tools and Extra Maps]] tells how to bring them in from your own copies. For the first missions you do not need them.
+
+== Your first session ==
+<div class="psu-steps">
+# Open '''Game Launcher'''.
+# To play on a friend's server, type the address they gave you in '''Join a server''' and press '''Join'''. To play on your own, press '''Play'''. More on the [[Game Launcher]] page. If you cannot get in, see [[Troubleshooting#I cannot join my friend|Troubleshooting]].
+# When you join, the launcher fetches the host's shared files by itself, so you see the same items and maps as everyone else. Let it finish.
+# Make your character: human, newman, CAST or beast. What each is good at is on [[Experience and Levels#Races|Experience and Levels]].
+# In your room, walk to the '''Type Counter''' at the east end and pick Hunter, Ranger or Force. The counter is only there until you have picked.
+# Leave through the doorway. A list asks where to go: choose Guardians Colony.
+# You are on Clyez City 1F. Use the lift button at the north end of the floor to go straight to '''4F'''.
+# On 4F, step up to the '''Linear Line Platform''' counter and choose '''Unsafe Passage''' at rank C.
+# Clear the creatures, open the boxes, and leave through the last door. You get a rank, Meseta and mission points.
+</div>
+
+== Which type should I pick? ==
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Weapon Saber.gif|link=|alt=a Hunter swings a saber]]</div><div class="psu-card-title">Hunter</div><div class="psu-card-text">Fights up close and can take the most hits. '''The easiest start.''' [[Classes|More on types]].</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Weapon Twin Handgun.gif|link=|alt=a Ranger shoots with two handguns]]</div><div class="psu-card-title">Ranger</div><div class="psu-card-text">Shoots from a distance and stays out of trouble. Guns use up PP, so bring a second one.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Foie.gif|link=|alt=a Force throws a ball of fire]]</div><div class="psu-card-title">Force</div><div class="psu-card-text">Throws fire, ice and lightning, and can learn to heal. Strong, but falls over quickly.</div></div>
+</div>
+
+Your race matters a little too: CASTs are good with guns, newmans with technics, beasts hit hard, and humans can do everything. The numbers are on [[Experience and Levels#Races|Experience and Levels]].
+
+== What you start with ==
+{| class="wikitable psu-table"
+|-
+! Type !! In your bag
+|-
+| '''Hunter''' || Saber, Handgun
+|-
+| '''Ranger''' || Twin Handgun, 2 Photon Charges
+|-
+| '''Force''' || Rayharod, Saber, and the technic Foie already learned
+|-
+| '''Everyone''' || A line shield and 5 Monomates
+|}
+
+== Watch out for these ==
+Some attacks throw you back or knock you down. These are from creatures you meet in your very first missions. '''The red bar at the foot of the picture means: now it hurts.'''
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Attack Koltova, Charge.gif|link=|alt=a Koltova runs at you]]</div><div class="psu-card-title">[[Enemies and Bosses#Koltova|Koltova]]: Charge</div><div class="psu-card-text">It scrapes the ground first. That is your sign: '''step to the side''', not back.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Attack Sendillan, Charge.gif|link=|alt=a Sendillan charges]]</div><div class="psu-card-title">[[Enemies and Bosses#Sendillan|Sendillan]]: Charge</div><div class="psu-card-text">The same trick. Also do not stand behind it: it kicks.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Attack SEED-Vance, Feeler Strikes.gif|link=|alt=a SEED-Vance drives its feelers into the ground]]</div><div class="psu-card-title">[[Enemies and Bosses#SEED-Vance|SEED-Vance]]: Feelers</div><div class="psu-card-text">It drives its feelers into the ground, and they come up '''under you'''. Keep moving.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Attack Shagreece, Breath from Above.gif|link=|alt=a Shagreece breathes from above]]</div><div class="psu-card-title">[[Enemies and Bosses#Shagreece|Shagreece]]: Breath</div><div class="psu-card-text">It hangs in the air and breathes in. You have two seconds to get away.</div></div>
+</div>
+
+Stay at its side rather than in front of it. Every other attack like this is on '''[[Attacks to Dodge]]'''.
+
+== When something goes wrong ==
+* '''Low on HP?''' Use a Monomate early, not when it is almost too late. Every item shop sells more.
+* '''Your weapon stopped shooting or your arts do nothing?''' It is out of PP. PP comes back slowly by itself, so carry a second weapon for the wait. A PP refill in the lobbies or a [[Controls and Basics#Photon chargers|photon charger]] on a mission fills it at once.
+* '''Burning, frozen or poisoned?''' It ends by itself. [[Status Effects]] tells how to get rid of it faster.
+* '''Too hard?''' Try the mission again at rank C, the lowest one, or go with a friend.
+* '''Lost in the city?''' Write <code>/room</code> in the chat and you are back in your room. [[Finding Your Way]] has the maps.
+* '''Stuck, or the game stands still?''' See [[Troubleshooting]].
+
+== Moves to try first ==
+The first city is a safe place to try your buttons. All of them are on [[Controls and Basics]].
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move run.gif|link=|alt=running]]</div><div class="psu-card-title">Run</div><div class="psu-card-text">[[Controls and Basics#Running|You get faster]] when you keep going.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move roll forward.gif|link=|alt=the roll forward]]</div><div class="psu-card-title">Roll</div><div class="psu-card-text">'''RT'''. More ways to roll: [[Controls and Basics#Rolling|Rolling]].</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Move use an item.gif|link=|alt=the green light of a Monomate]]</div><div class="psu-card-title">Heal</div><div class="psu-card-text">A Monomate gives 300 HP. You start with five. See [[Controls and Basics#Healing|Healing]].</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Lobby Wave.gif|link=|alt=waving]]</div><div class="psu-card-title">Say hello</div><div class="psu-card-text">The lobby menu has 48 [[Lobby Actions|gestures and dances]].</div></div>
+</div>
+
+== Good first goals ==
+* '''Learn the basics in the game.''' The clerk at the GUARDIANS counter in Guardians Colony 5 has short lessons on types, photon arts and more. Take 4F's north ramp or the lift to get there.
+* '''Buy photon art disks''' for the weapon you like. See [[Photon Arts]] for the price of each.
+* '''Bring Monomates.''' Every item shop sells them. So do the shops in the field lobbies.
+* '''Play the story.''' It starts at the same clerk, and the first part starts at enemy level 1. See [[Story Missions]].
+* '''Feed your MAG''' the things you do not need. See [[MAGs]].
+* '''Do not grind your only good weapon''' until you have read [[Synthesis and Grinding]]. A failed grind destroys it.
+
+Much later, at level 100, [[Clad 6]] opens. That is where the end game is.
+
+A word you do not know? Look in the [[Glossary]].
+
+== First missions ==
+These start at enemy level 1 and have no level requirement at rank C:
+* [[Unsafe Passage]], from the Linear Line Platform on Clyez City 4F
+* [[Plant Recovery]], from the same counter
+* [[Mad Creatures]], from the Holtes City Flyer Base
+
+Sort the table on [[Missions]] by enemy level to plan the next ones.
+{{Navbox}}
+[[Category:Guides]]

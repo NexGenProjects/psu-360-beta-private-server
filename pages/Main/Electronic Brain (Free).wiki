@@ -1,0 +1,440 @@
+{{Nav}}
+{{Banner|1=A mission in AMF Central HQ. Creatures from level 65 to 125.|colour=parum}}
+''At Alliance Military HQ in Holtes City, the central strategic command computer, Motherbrain, is responsible for outof-control CASTs. Destroy Motherbrain.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' AMF Central HQ<br>'''Start:''' [[Mission Counters|Holtes City Linear Train Platform]], or AMF Metro Platform, AMF Central Command, AMF Headquarters, [[Shops#Clad 6|Clad 6]] Control Room<br>'''Ends in:''' Paracabana Coast<br>'''Blocks:''' 5<br>'''Creatures in one run:''' 119 to 138<br>'''Boxes:''' 43<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Mother Brain|Mother Brain]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 25</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 65 || 100% || 100% || 100% || 10,900 / 97 || 7,250 / 64 || 3,625 / 32
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 125 || 125% || 125% || 100% || 20,300 / 174 || 13,525 / 116 || 6,750 / 58
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Merculine|Merculine]] x3
+* <span class="psu-rank psu-rank-b">B</span> Uranseline x2
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy AMF Heavy Armed.gif|120px|link=Enemies and Bosses#AMF Heavy Armed|alt=AMF Heavy Armed]] || '''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || 0 to 53 || 1, 2, 3, 4 ||  || [[Enemy Drops#AMF Heavy Armed|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 0 to 75 || 1, 2, 3, 4 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 4 || 5 ||  || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Olgohmon.gif|120px|link=Enemies and Bosses#Olgohmon|alt=Olgohmon]] || '''[[Enemies and Bosses#Olgohmon|Olgohmon]]''' || 1 || 5 ||  || [[Enemy Drops#Olgohmon|What it drops]]
+|-
+| [[File:Enemy Orkdiran.gif|120px|link=Enemies and Bosses#Orcdillan|alt=Orcdillan]] || '''[[Enemies and Bosses#Orcdillan|Orcdillan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 65 || 1, 2, 3, 4 ||  || [[Enemy Drops#Orcdillan|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 15 || 1, 2, 3, 4 ||  || [[Enemy Drops#SEED-Ardite|What it drops]]
+|-
+| [[File:Enemy SEED-Argine.gif|120px|link=Enemies and Bosses#SEED-Argine|alt=SEED-Argine]] || '''[[Enemies and Bosses#SEED-Argine|SEED-Argine]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 16 || 1, 2, 3, 4 ||  || [[Enemy Drops#SEED-Argine|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 65 || 1,594 || 920 || 176 || 135 || 169 || 637
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 65 || 886 || 575 || 176 || 253 || 169 || 455
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 65 || 797 || 546 || 176 || 169 || 160 || 546
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 65 || 797 || 546 || 176 || 169 || 160 || 546
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 65 || 886 || 575 || 176 || 253 || 169 || 455
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 65 || 3,101 || 862 || 176 || 202 || 169 || 1,820
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 65 || 3,544 || 862 || 176 || 169 || 169 || 2,275
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 70 || 14,280 || 1,236 || 266 || 179 || 125 || 7,785
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 125 || 3,001 || 1,387 || 266 || 264 || 330 || 5,356
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 125 || 1,667 || 867 || 266 || 495 || 330 || 3,826
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 125 || 1,500 || 823 || 266 || 330 || 313 || 4,591
+|-
+| [[Enemies and Bosses#Olgohmon|Olgohmon]] || 125 || 1,500 || 823 || 266 || 330 || 313 || 4,591
+|-
+| [[Enemies and Bosses#Orcdillan|Orcdillan]] || 125 || 1,667 || 867 || 266 || 495 || 330 || 3,826
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 125 || 5,836 || 1,300 || 266 || 396 || 330 || 15,304
+|-
+| [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 125 || 6,670 || 1,300 || 266 || 330 || 330 || 19,130
+|-
+| '''[[Enemies and Bosses#Mother Brain|Mother Brain]]''' (boss) || 130 || 25,762 || 1,786 || 383 || 345 || 241 || 69,525
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank B. Blocks that belong together play the same version.
+
+=== Block 1 ===
+8 boxes.
+
+'''Version 1''' (33%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+
+'''Version 2''' (33%)
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+'''Version 3''' (34%)
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+=== Block 2 ===
+8 boxes.
+
+'''Version 1''' (33%)
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], then 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+
+'''Version 3''' (34%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+=== Block 3 ===
+9 boxes.
+
+'''Version 1''' (33%)
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]], then 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 2''' (33%)
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 3''' (34%)
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]], then 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 3 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 5 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+
+=== Block 4 ===
+6 boxes.
+
+'''Version 1''' (33%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]], then 5 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 5 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 4 [[Enemies and Bosses#Orcdillan|Orcdillan]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Orcdillan|Orcdillan]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 2 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+
+'''Version 2''' (33%)
+# 6 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 5 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#SEED-Argine|SEED-Argine]] and 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 5 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 4 [[Enemies and Bosses#Orcdillan|Orcdillan]]
+# 2 [[Enemies and Bosses#SEED-Argine|SEED-Argine]]
+
+'''Version 3''' (34%)
+# 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] and 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 6 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+=== Block 5 ===
+12 boxes.
+
+'''The boss waits here.'''
+
+# 1 [[Enemies and Bosses#Olgohmon|Olgohmon]] and 4 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || Boxes || 12% || 
+|-
+| '''Yactdike''' || Boxes || 12% || 
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 4.8%
+|-
+| '''Elsral''' || Boxes ||  || 4%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || Boxes ||  || 4%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] ||  || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 4% || 
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 4% || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 2.4% || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 2.4%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 2.4%
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 2.4% || 
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 2% || 
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 22.4% || 22.4%
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || Boxes || 5% || 5%
+|-
+| '''[[Find Shields and Units#Stun / Resist|Stun / Resist]]''' || Boxes || 5% || 5%
+|-
+| '''[[Find Boards and Room Goods#Crystal Skull|Crystal Skull]]''' || Boxes || 1.4% || 1.3%
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || Boxes || 12% || 
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || Boxes ||  || 4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] ||  || 2.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 62% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.6% || 
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 32% || 40%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 22% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 16% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.8% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 12% || 14%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 70% || 90%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || Boxes || 38% || 56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.6% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 35.5% || 43.5%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || Boxes || 24% || 40%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.2% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || Boxes || 38% || 4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.2% || 1.68%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 19% || 28%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 21.3% || 26.1%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 22.4% || 20.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes || 12% || 20%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 19% || 2%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 14.2% || 17.4%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15%
+|-
+| '''[[Find Items and Materials#Grinder Base S|Grinder Base S]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 12% || 12%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 12% || 4%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || Boxes || 7.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Nanoresin|Nanoresin]]''' || Boxes || 7.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 9% || 3%
+|-
+| '''[[Find Items and Materials#Nanopolymer|Nanopolymer]]''' || Boxes || 4.8% || 8%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || Boxes || 4.8% || 8%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Olgohmon|Olgohmon]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Nanocarbon|Nanocarbon]]''' || Boxes || 7.6% || 0.8%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || Boxes || 7.6% || 0.8%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] ||  || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 2.4% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Orcdillan|Orcdillan]] || 1.2% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]], [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 0.3% || 0.3%
+|-
+| '''Meseta (840 to 9,074)''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 30% || 30%
+|-
+| '''Meseta (840 to 9,074)''' || [[Enemies and Bosses#Orcdillan|Orcdillan]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]] || 26% || 26%
+|-
+| '''Meseta (840 to 9,074)''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Olgohmon|Olgohmon]] || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Electronic Brain (Infinity)]], [[Electronic Brain 2]], [[Electronic Brain 3]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

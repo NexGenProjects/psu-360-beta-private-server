@@ -1,0 +1,14 @@
+music = off
+song =
+volume = 5
+
+HOW TO TURN THE MUSIC ON OR OFF
+Write "music = on" or "music = off" above and save. Off means no sound and no music button for anybody.
+
+HOW TO CHANGE THE MUSIC
+1. Upload your song on Special:Upload. It must be an .ogg file (the wiki takes no mp3 and no midi).
+2. Write its name behind "song =" above, for example: song = My Song.ogg
+3. "volume" is a number from 0 to 100. 5 is very quiet, 10 is quiet.
+4. Save. Visitors hear the new song on the next page they open.
+Leave "song =" empty and the wiki plays its own piano tune from notes.
+Please use only music you are allowed to share: this wiki is public.

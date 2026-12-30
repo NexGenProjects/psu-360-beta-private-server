@@ -1,0 +1,373 @@
+{{Nav}}
+{{Banner|1=Weapons that drop. Each row shows up to three missions with the best chance, for boxes and for creatures.|colour=hot}}
+
+The letters are the ranks with that chance. How to read the numbers: [[Drops#How drops work|How drops work]]. A weapon's name leads to its numbers on [[Weapons]].
+
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Item !! Kind !! Best boxes !! Best creatures
+|-
+| '''[[Axes#Ank Barde|Ank Barde]]''' || [[Axes|Axe]] || [[Snowcap Screamer]] (A) 12%<br>[[Snowcap Screamer (Ultimate)]] (C) 12%<br>[[Snowcap Screamer 2]] (A) 12% || 
+|-
+| '''[[Axes#Ank Buti|Ank Buti]]''' || [[Axes|Axe]] || [[Snowcap Screamer]] (S/S2) 4%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 4%<br>[[Snowcap Screamer 2]] (S/S2) 4% || [[Dark Satellite (Free)]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 8%<br>[[Dark Satellite 2]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 8%<br>[[Dark Satellite 3]] ([[Enemies and Bosses#Darbelan|Darbelan]], C/B/A/S) 8%
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || [[Axes|Axe]] ||  || [[Fiery Onslaught (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], A) 7%<br>[[Shape of Evolution (Infinity)]] ([[Enemies and Bosses#Astark|Astark]], A) 7%<br>[[Absolute Zero]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], B/A) 4%
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Axes|Axe]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], A/S/S2) 19.2%<br>[[Burning Snow (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 14.4%<br>[[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Bil De Vear|Bil De Vear]], S2) 14.4%
+|-
+| '''[[Cards#Ageha-kikami|Ageha-kikami]]''' || [[Cards|Card]] ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], A) 40%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], A) 40%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], A) 40%
+|-
+| '''[[Cards#Kikami|Kikami]]''' || [[Cards|Card]] ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], B) 24%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], B) 24%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], B) 24%
+|-
+| '''[[Cards#Mira-kikami|Mira-kikami]]''' || [[Cards|Card]] ||  || [[Desert Goliath (Free)]] ([[Enemies and Bosses#Bugges|Bugges]], S) 40%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Bugges|Bugges]], S) 40%<br>[[Desert Goliath 3]] ([[Enemies and Bosses#Bugges|Bugges]], S) 40%
+|-
+| '''[[Claws#Falclaw|Falclaw]]''' || [[Claws|Claw]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Jigo Booma|Jigo Booma]], C) 14%
+|-
+| '''[[Claws#Neiclaw|Neiclaw]]''' || [[Claws|Claw]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], C) 14.4%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], C) 4.5%<br>[[Fiery Onslaught (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], C) 4.5%
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Crossbows|Crossbow]] ||  || [[Train Rescue (Infinity)]] ([[Enemies and Bosses#DG|DG]], S2) 14.4%<br>[[Bladed Legacy (Packs)]] ([[Enemies and Bosses#DG|DG]], S/S2) 4.8%<br>[[Bladed Legacy 2]] ([[Enemies and Bosses#DG|DG]], S/S2) 4.8%
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Crossbows|Crossbow]] || [[Snowcap Screamer]] (S/S2) 4%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 4%<br>[[Snowcap Screamer 2]] (S/S2) 4% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], S2) 9.6%<br>[[Desert Goliath (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], S2) 9.6%<br>[[Endrum Remnants (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], S2) 9.6%
+|-
+| '''[[Crossbows#Cubo Upinde|Cubo Upinde]]''' || [[Crossbows|Crossbow]] || [[Train Rescue (Free)]] (S) 10%<br>[[Train Rescue 2]] (S) 10%<br>[[Train Rescue 3]] (S) 10% || 
+|-
+| '''[[Crossbows#Yurasogi|Yurasogi]]''' || [[Crossbows|Crossbow]] ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], A/S/S2) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], A/S/S2) 9.6%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], S2) 7.2%
+|-
+| '''[[Daggers#Asami-zashi|Asami-zashi]]''' || [[Daggers|Dagger]] ||  || [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], B) 3.6%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], B) 3.6%<br>[[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Galvapas|Galvapas]], B) 2.4%
+|-
+| '''[[Daggers#Deva-zashi|Deva-zashi]]''' || [[Daggers|Dagger]] ||  || [[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Galvapas|Galvapas]], A) 2%<br>[[Citadel of Sand 2]] ([[Enemies and Bosses#Galvapas|Galvapas]], A) 2%<br>[[Citadel of Sand 3]] ([[Enemies and Bosses#Galvapas|Galvapas]], A) 2%
+|-
+| '''[[Daggers#Knife|Knife]]''' || [[Daggers|Dagger]] || [[Unsafe Passage]] (C) 2% || [[Plains Overlord]] ([[Enemies and Bosses#Polty|Polty]], C/B/A/S/S2) 5%
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || [[Daggers|Dagger]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], B) 9.6%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], B) 3.6%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Rappy Polec|Rappy Polec]], B) 3.6%
+|-
+| '''[[Daggers#Ripa-zashi|Ripa-zashi]]''' || [[Daggers|Dagger]] ||  || [[The Holy Ground (Free)]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 5.2%<br>[[The Holy Ground 2]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 5.2%<br>[[The Holy Ground 3]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 5.2%
+|-
+| '''[[Daggers#Stina-zashi|Stina-zashi]]''' || [[Daggers|Dagger]] ||  || [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 9%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 9%<br>[[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Galvapas|Galvapas]], C) 7.2%
+|-
+| '''[[Double Sabers#Bone Dance|Bone Dance]]''' || [[Double Sabers|Double saber]] || [[Dark Satellite (Free)]] (B) 10%<br>[[Dark Satellite 2]] (B) 10%<br>[[Dark Satellite 3]] (B) 10% || 
+|-
+| '''[[Double Sabers#Carriguine-Rucar|Carriguine-Rucar]]''' || [[Double Sabers|Double saber]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Carriguine|Carriguine]], S2) 21.6%<br>[[Castle of Monsters]] ([[Enemies and Bosses#Carriguine|Carriguine]], S/S2) 7.2%<br>[[Castle of Monsters (Ultimate)]] ([[Enemies and Bosses#Carriguine|Carriguine]], B/A/S/S2) 7.2%
+|-
+| '''[[Double Sabers#Double Saber|Double Saber]]''' || [[Double Sabers|Double saber]] || [[Dark Satellite (Free)]] (C) 10%<br>[[Dark Satellite 2]] (C) 10%<br>[[Dark Satellite 3]] (C) 10% || [[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], B) 6%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], B) 6%<br>[[The Mad Beasts (Free)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], A) 4%
+|-
+| '''[[Double Sabers#Nightwalker|Nightwalker]]''' || [[Double Sabers|Double saber]] || [[Dark Satellite (Free)]] (A/S) 10%<br>[[Dark Satellite 2]] (A/S) 10%<br>[[Dark Satellite 3]] (A/S) 10% || [[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], S2) 14.4%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], S2) 14.4%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], S/S2) 4.8%
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || [[Double Sabers|Double saber]] || [[Castle of Monsters]] (A) 8%<br>[[Castle of Monsters (Ultimate)]] (C) 8%<br>[[Castle of Monsters 2]] (A) 8% || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], B) 7.8%<br>[[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], B) 6%<br>[[Terror Revisited (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], B) 6%
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || [[Double Sabers|Double saber]] || [[Castle of Monsters]] (S/S2) 4%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 4%<br>[[Castle of Monsters 2]] (S/S2) 4% || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], S2) 14.4%<br>[[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], S2) 14.4%<br>[[Terror Revisited (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], S2) 14.4%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Grenade Launchers|Grenade launcher]] ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], S2) 12%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], S2) 12%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], S2) 12%
+|-
+| '''[[Grenade Launchers#Gur Missal|Gur Missal]]''' || [[Grenade Launchers|Grenade launcher]] ||  || [[The Cerulean Titan (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], A) 7%<br>[[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Mog Boggo|Mog Boggo]], A) 7%<br>[[Absolute Zero]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B/A) 4%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Grenade Launchers|Grenade launcher]] ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B) 6%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B) 6%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B) 6%
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Grenade Launchers|Grenade launcher]] || [[Duel with Ethan Waber]] (C) 20%<br>[[Snowcap Screamer]] (C) 20%<br>[[Snowcap Screamer 2]] (C) 20% || [[Plains Overlord (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], S2) 6.72%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], S2) 6.72%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], S2) 6.72%
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Grenade Launchers|Grenade launcher]] ||  || [[Beach Bum Beast]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 36%<br>[[Beach Bum Beast (Ultimate)]] ([[Enemies and Bosses#Jaggo|Jaggo]], B/A/S/S2) 36%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Jaggo|Jaggo]], S/S2) 36%
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Handguns|Handgun]] ||  || [[SEED Awakened (Infinity)]] ([[Enemies and Bosses#Jedin|Jedin]], B) 4.56%<br>[[Shape of Evolution (Infinity)]] ([[Enemies and Bosses#Gonan|Gonan]], B) 4.56%<br>[[The Dual Sentinel (Infinity)]] ([[Enemies and Bosses#Valgatas|Valgatas]], B) 4.56%
+|-
+| '''[[Handguns#B'duki Be|B'duki Be]]''' || [[Handguns|Handgun]] ||  || [[Train Rescue (Infinity)]] ([[Enemies and Bosses#Rogue (female)|Rogue (female)]], S2) 14.4%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (female)|Rogue (female)]], S2) 4.8%<br>[[Awoken Serpent (Free)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], B) 3.04%
+|-
+| '''[[Handguns#B'duki Had|B'duki Had]]''' || [[Handguns|Handgun]] ||  || [[Train Rescue (Infinity)]] ([[Enemies and Bosses#Rogue (female)|Rogue (female)]], C) 4.5%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (female)|Rogue (female)]], C) 3.6%<br>[[Train Rescue (Free)]] ([[Enemies and Bosses#Rogue (female)|Rogue (female)]], C) 3.6%
+|-
+| '''[[Handguns#B'duki Magana|B'duki Magana]]''' || [[Handguns|Handgun]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], B/A/S/S2) 9.6%<br>[[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], S2) 7.2%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], S2) 7.2%
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || [[Handguns|Handgun]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], C) 14.4%<br>[[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], C) 4.5%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Nava Ludda|Nava Ludda]], C) 4.5%
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || [[Handguns|Handgun]] || [[Rainbow Beast (Free)]] (S) 10%<br>[[Rainbow Beast 2]] (S) 10%<br>[[Rainbow Beast 3]] (S) 10% || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], B) 9.6%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], B) 4.56%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], B) 4.56%
+|-
+| '''[[Handguns#Bimtore|Bimtore]]''' || [[Handguns|Handgun]] || [[Snowcap Screamer]] (S/S2) 10%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 10%<br>[[Snowcap Screamer 3]] (S/S2) 10% || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], B) 9.6%<br>[[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], A/S/S2) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], B) 9.6%
+|-
+| '''[[Handguns#Handgun|Handgun]]''' || [[Handguns|Handgun]] || [[Unsafe Passage]] (C) 2% || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || [[Handguns|Handgun]] || [[Rainbow Beast (Free)]] (A) 10%<br>[[Rainbow Beast 2]] (A) 10%<br>[[Rainbow Beast 3]] (A) 10% || [[Fiery Onslaught (Infinity)]] ([[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], B) 4.56%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Volfu|Volfu]], B) 4.56%<br>[[Shape of Evolution (Infinity)]] ([[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], B) 4.56%
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || [[Handguns|Handgun]] || [[Rainbow Beast (Free)]] (B) 10%<br>[[Rainbow Beast 2]] (B) 10%<br>[[Rainbow Beast 3]] (B) 10% || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], C) 14.4%<br>[[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], C) 14.4%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ollaka|Ollaka]], C) 14.4%
+|-
+| '''[[Handguns#Pistatore|Pistatore]]''' || [[Handguns|Handgun]] || [[Rainbow Beast (Free)]] (C) 10%<br>[[Rainbow Beast 2]] (C) 10%<br>[[Rainbow Beast 3]] (C) 10% || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Handguns|Handgun]] ||  || [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Valgatas|Valgatas]], C) 4.5%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Sendillan|Sendillan]], C) 4.5%<br>[[Fight for Food (Infinity)]] ([[Enemies and Bosses#Jedin|Jedin]], C) 4.5%
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Handguns|Handgun]] ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Jedin|Jedin]], B) 3.6%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Valgatas|Valgatas]], B) 3.6%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Sendillan|Sendillan]], B) 3.6%
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || [[Handguns|Handgun]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], B) 16%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], A) 7%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], B) 6%
+|-
+| '''[[Handguns#Varista|Varista]]''' || [[Handguns|Handgun]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Jigo Booma|Jigo Booma]], C) 30%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Handguns|Handgun]] ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], A/S/S2) 16%<br>[[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], S2) 12%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], S2) 12%
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || [[Knuckles|Knuckles]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Kagajibari|Kagajibari]], C) 28.8%<br>[[Azure Symphony (Infinity)]] ([[Enemies and Bosses#Kagajibari|Kagajibari]], C) 9%<br>[[Fiery Fugue (Infinity)]] ([[Enemies and Bosses#Kagajibari|Kagajibari]], C) 9%
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Knuckles|Knuckles]] ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], C) 9%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], C) 9%<br>[[Castle of Monsters]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], C) 7.2%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Knuckles|Knuckles]] ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], B) 6%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], B) 6%<br>[[Electronic Brain (Free)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], C) 4%
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Knuckles|Knuckles]] ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Jishagara|Jishagara]], B) 3.6%<br>[[Burning Snow (Infinity)]] ([[Enemies and Bosses#Lu Daggo|Lu Daggo]], B) 3.6%<br>[[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Distova|Distova]], B) 3.6%
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Knuckles|Knuckles]] ||  || [[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Distova|Distova]], B) 4.56%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Distova|Distova]], B) 3.04%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Distova|Distova]], B) 3.04%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Knuckles|Knuckles]] ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], S2) 7.2%<br>[[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Jishagara|Jishagara]], S2) 7.2%<br>[[Burning Snow (Infinity)]] ([[Enemies and Bosses#Lu Daggo|Lu Daggo]], S2) 7.2%
+|-
+| '''[[Knuckles#Knuckles|Knuckles]]''' || [[Knuckles|Knuckles]] ||  || [[Plains Overlord]] ([[Enemies and Bosses#Koltova|Koltova]], C/B/A/S/S2) 5%
+|-
+| '''[[Laser Cannons#Laser Cannon|Laser Cannon]]''' || [[Laser Cannons|Laser cannon]] ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Del Biter|Del Biter]], B) 6%<br>[[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], B) 6%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], B) 6%
+|-
+| '''[[Laser Cannons#Thunder Cannon|Thunder Cannon]]''' || [[Laser Cannons|Laser cannon]] ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Del Biter|Del Biter]], S2) 14.4%<br>[[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], S2) 14.4%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], S2) 14.4%
+|-
+| '''[[Longbows#Baybari|Baybari]]''' || [[Longbows|Longbow]] ||  || [[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], B) 4.56%<br>[[Sacred Stream (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], B) 4.56%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], C) 3.8%
+|-
+| '''[[Longbows#Compadri|Compadri]]''' || [[Longbows|Longbow]] ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], C) 4.5%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], C) 4.5%<br>[[Sacred Stream (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], C) 4.5%
+|-
+| '''[[Longbows#Hanmateri|Hanmateri]]''' || [[Longbows|Longbow]] ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], B) 3.6%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], B) 3.6%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], B) 2.4%
+|-
+| '''[[Longbows#Ulteri|Ulteri]]''' || [[Longbows|Longbow]] ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], S2) 7.2%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], S2) 7.2%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], S2) 7.2%
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Machineguns|Machinegun]] || [[Electronic Brain (Free)]] (C) 12%<br>[[Electronic Brain 2]] (C) 12%<br>[[Electronic Brain 3]] (C) 12% || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], S2) 7.2%<br>[[Endrum Remnants (Infinity)]] ([[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], S2) 7.2%<br>[[Machinery Mayhem (Infinity)]] ([[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], S2) 7.2%
+|-
+| '''[[Machineguns#Gatling|Gatling]]''' || [[Machineguns|Machinegun]] ||  || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], B) 4.56%<br>[[The Shelled Giant (Infinity)]] ([[Enemies and Bosses#Finjer B|Finjer B]], B) 4.56%<br>[[Desert Goliath (Free)]] ([[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], C) 3.04%
+|-
+| '''[[Machineguns#Germinus Gun|Germinus Gun]]''' || [[Machineguns|Machinegun]] || [[Electronic Brain (Free)]] (B) 4%<br>[[Electronic Brain 2]] (B) 4%<br>[[Electronic Brain 3]] (B) 4% || [[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], S2) 7.2%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], S2) 7.2%<br>[[The Black Nest (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], S2) 7.2%
+|-
+| '''[[Machineguns#Greasegun|Greasegun]]''' || [[Machineguns|Machinegun]] ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], C) 4.5%<br>[[Desert Goliath (Infinity)]] ([[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], C) 4.5%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#GSM05m Tirentos|GSM05m Tirentos]], C) 4.5%
+|-
+| '''[[Machineguns#Magga Gres|Magga Gres]]''' || [[Machineguns|Machinegun]] || [[Train Rescue (Free)]] (C) 10%<br>[[Train Rescue 2]] (C) 10%<br>[[Train Rescue 3]] (C) 10% || 
+|-
+| '''[[Machineguns#Magga S'bina|Magga S'bina]]''' || [[Machineguns|Machinegun]] ||  || [[Train Rescue (Infinity)]] ([[Enemies and Bosses#DG|DG]], B) 6%<br>[[Bladed Legacy (Packs)]] ([[Enemies and Bosses#DG|DG]], B) 4%<br>[[Bladed Legacy 2]] ([[Enemies and Bosses#DG|DG]], B) 4%
+|-
+| '''[[Machineguns#Muzzlefever|Muzzlefever]]''' || [[Machineguns|Machinegun]] || [[Endrum Remnants (Free)]] (S) 10%<br>[[Endrum Remnants 2]] (S) 10%<br>[[Endrum Remnants 3]] (S) 10% || [[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], B) 3%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], B) 3%<br>[[The Black Nest (Infinity)]] ([[Enemies and Bosses#Orcdillan|Orcdillan]], B) 3%
+|-
+| '''[[Machineguns#Repeater|Repeater]]''' || [[Machineguns|Machinegun]] || [[Endrum Remnants (Free)]] (C) 10%<br>[[Endrum Remnants 2]] (C) 10%<br>[[Endrum Remnants 3]] (C) 10% || 
+|-
+| '''[[Machineguns#Vulcan|Vulcan]]''' || [[Machineguns|Machinegun]] || [[SEED Express (Packs)]] (C) 20%<br>[[SEED Express 2]] (C) 20%<br>[[SEED Express 3]] (C) 20% || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Rifles|Rifle]] ||  || [[Endrum Remnants (Free)]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B) 15%<br>[[Endrum Remnants 2]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B) 15%<br>[[Endrum Remnants 3]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], B) 15%
+|-
+| '''[[Rifles#Blackbull|Blackbull]]''' || [[Rifles|Rifle]] ||  || [[Endrum Remnants (Free)]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], A/S) 15%<br>[[Endrum Remnants 2]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], A/S) 15%<br>[[Endrum Remnants 3]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], A/S) 15%
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Rifles|Rifle]] ||  || [[Plains Overlord]] ([[Enemies and Bosses#Shagreece|Shagreece]], C/B/A/S/S2) 5%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Shagreece|Shagreece]], C) 4.5%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Shagreece|Shagreece]], C) 4.5%
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || [[Rifles|Rifle]] ||  || [[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], B) 3.6%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], B) 3.6%<br>[[Mad Creatures]] ([[Enemies and Bosses#Koltova|Koltova]], S) 2.4%
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || [[Rifles|Rifle]] ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 71.21%<br>[[Mine Defense (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 71.21%<br>[[Sand March (Infinity)]] ([[Enemies and Bosses#Sand Rappy|Sand Rappy]], S/S2) 71.21%
+|-
+| '''[[Rifles#Mizurakihoh|Mizurakihoh]]''' || [[Rifles|Rifle]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], A/S/S2) 16%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], S2) 12%<br>[[Sakura Blast (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], S2) 12%
+|-
+| '''[[Rifles#Shooter|Shooter]]''' || [[Rifles|Rifle]] ||  || [[Plains Overlord (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], B) 4.56%<br>[[Mad Creatures 2]] ([[Enemies and Bosses#Koltova|Koltova]], A) 3.04%<br>[[Mad Creatures Route 2 (Online)]] ([[Enemies and Bosses#Koltova|Koltova]], A) 3.04%
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Rifles|Rifle]] ||  || [[Plains Overlord (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], C) 4.5%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], C) 4.5%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Koltova|Koltova]], C) 4.5%
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Rifles|Rifle]] ||  || [[Endrum Remnants (Free)]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], C) 19.5%<br>[[Endrum Remnants 2]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], C) 19.5%<br>[[Endrum Remnants 3]] ([[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], C) 19.5%
+|-
+| '''[[Rods#Chao Staff|Chao Staff]]''' || [[Rods|Rod]] ||  || [[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Bal Soza|Bal Soza]], S2) 7.2%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Bal Soza|Bal Soza]], S2) 7.2%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Bal Soza|Bal Soza]], S/S2) 2.4%
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Rods|Rod]] ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], B) 3.6%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], B) 3.6%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Gaozoran|Gaozoran]], B) 3.6%
+|-
+| '''[[Rods#Hajirod|Hajirod]]''' || [[Rods|Rod]] ||  || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B) 8.1%<br>[[Woodland Raid (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B) 8.1%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B) 5.4%
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Rods|Rod]] ||  || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], S2) 7.2%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], S2) 7.2%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Gaozoran|Gaozoran]], S2) 7.2%
+|-
+| '''[[Rods#Rabbitwand|Rabbitwand]]''' || [[Rods|Rod]] ||  || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Jigo Booma|Jigo Booma]], C) 28%
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || [[Rods|Rod]] ||  || [[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], C) 10.12%<br>[[Woodland Raid (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], C) 10.12%<br>[[Sinners' Banquet]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], C) 8.1%
+|-
+| '''[[Rods#Rutsularod|Rutsularod]]''' || [[Rods|Rod]] || [[Castle of Monsters]] (S/S2) 4%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 4%<br>[[Castle of Monsters 2]] (S/S2) 4% || 
+|-
+| '''[[Rods#Slyrod|Slyrod]]''' || [[Rods|Rod]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Komazli|Komazli]], C) 14.4%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], B) 10.26%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], C) 8.55%
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Rods|Rod]] ||  || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 16.2%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 16.2%<br>[[Woodland Raid (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 16.2%
+|-
+| '''[[Sabers#Bastara|Bastara]]''' || [[Sabers|Saber]] ||  || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 4.56%<br>[[Annihilation]] ([[Enemies and Bosses#Pannon|Pannon]], C) 3.04%<br>[[Dark Satellite (Free)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 3.04%
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Sabers|Saber]] || [[The Mad Beasts (Free)]] (C) 10%<br>[[The Mad Beasts 2]] (C) 10%<br>[[The Mad Beasts 3]] (C) 10% || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Evil Shark|Evil Shark]], C) 14.4%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 4.5%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], C) 4.5%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Sabers|Saber]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Evil Shark|Evil Shark]], A/S/S2) 9.6%<br>[[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Ill Gill|Ill Gill]], S2) 7.2%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], S2) 7.2%
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Sabers|Saber]] || [[The Mad Beasts (Free)]] (B) 10%<br>[[The Mad Beasts 2]] (B) 10%<br>[[The Mad Beasts 3]] (B) 10% || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], B) 4.56%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Sinow Beat|Sinow Beat]], B) 4.56%<br>[[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Evil Shark|Evil Shark]], B) 4.56%
+|-
+| '''[[Sabers#Durandal Replica|Durandal Replica]]''' || [[Sabers|Saber]] ||  || [[Fiery Onslaught (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], B) 4.56%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], C) 3.8%<br>[[Hill of Spores]] ([[Enemies and Bosses#Booma|Booma]], B) 3.04%
+|-
+| '''[[Sabers#Falchion|Falchion]]''' || [[Sabers|Saber]] || [[The Mad Beasts (Free)]] (A) 10%<br>[[The Mad Beasts 2]] (A) 10%<br>[[The Mad Beasts 3]] (A) 10% || 
+|-
+| '''[[Sabers#Fluorescent Bulb|Fluorescent Bulb]]''' || [[Sabers|Saber]] || [[Mad Creatures]] (C/B/A/S/S2) 100% || 
+|-
+| '''[[Sabers#Harisen Battle Fan|Harisen Battle Fan]]''' || [[Sabers|Saber]] || [[Mad Creatures]] (C/B/A/S/S2) 100% || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Sabers|Saber]] || [[The Mad Beasts (Free)]] (S) 10%<br>[[The Mad Beasts 2]] (S) 10%<br>[[The Mad Beasts 3]] (S) 10% || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Evil Shark|Evil Shark]], B) 9.6%<br>[[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Ill Gill|Ill Gill]], B) 3.6%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Delsaban|Delsaban]], B) 3.6%
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Sabers|Saber]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 3.6%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 3.6%<br>[[SEED Express (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], B) 3.6%
+|-
+| '''[[Sabers#Rapier|Rapier]]''' || [[Sabers|Saber]] ||  || [[SEED Express (Infinity)]] ([[Enemies and Bosses#Mizura|Mizura]], S2) 12%<br>[[The Dual Sentinel (Infinity)]] ([[Enemies and Bosses#Mizura|Mizura]], S2) 12%<br>[[The Dual Sentinel (Free)]] ([[Enemies and Bosses#Mizura|Mizura]], S) 2%
+|-
+| '''[[Sabers#Saber|Saber]]''' || [[Sabers|Saber]] || [[Unsafe Passage]] (C) 5% || 
+|-
+| '''[[Sabers#Sabra|Sabra]]''' || [[Sabers|Saber]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], C) 4.5%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], C) 4.5%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], C) 4.5%
+|-
+| '''[[Sabers#Seva Drada|Seva Drada]]''' || [[Sabers|Saber]] ||  || [[Bladed Legacy (Infinity)]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], B) 3.6%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], A/S) 2.4%<br>[[Duel with Ethan Waber]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], A/S) 2.4%
+|-
+| '''[[Sabers#Seva Sata|Seva Sata]]''' || [[Sabers|Saber]] ||  || [[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], B) 3.04%<br>[[Train Rescue (Free)]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], B) 3.04%<br>[[Train Rescue 2]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], B) 3.04%
+|-
+| '''[[Sabers#Sevara|Sevara]]''' || [[Sabers|Saber]] ||  || [[Bladed Legacy (Infinity)]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], C) 4.5%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], C) 3.6%<br>[[Train Rescue (Free)]] ([[Enemies and Bosses#Rogue (male)|Rogue (male)]], C) 3.6%
+|-
+| '''[[Shotguns#Madam Brella|Madam Brella]]''' || [[Shotguns|Shotgun]] || [[Castle of Monsters]] (B) 5%<br>[[Castle of Monsters 2]] (B) 5% || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 7.56%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 7.56%<br>[[Woodland Raid (Infinity)]] ([[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], S2) 7.56%
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Shotguns|Shotgun]] ||  || [[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], B) 4.56%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], C) 3.8%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Vanda|Vanda]], B) 3.04%
+|-
+| '''[[Shotguns#Shigga Bigul|Shigga Bigul]]''' || [[Shotguns|Shotgun]] || [[Train Rescue (Free)]] (B) 10%<br>[[Train Rescue 2]] (B) 10%<br>[[Train Rescue 3]] (B) 10% || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Shotguns|Shotgun]] ||  || [[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], B) 3.6%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], B) 3.6%<br>[[Flaming Horns (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], B) 3.6%
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Shotguns|Shotgun]] ||  || [[Desert Terror (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 4.8%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 4.8%<br>[[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], S) 4.8%
+|-
+| '''[[Shotguns#Shigga Stam|Shigga Stam]]''' || [[Shotguns|Shotgun]] || [[Train Rescue (Free)]] (A) 10%<br>[[Train Rescue 2]] (A) 10%<br>[[Train Rescue 3]] (A) 10% || 
+|-
+| '''[[Shotguns#Shigga Wadda|Shigga Wadda]]''' || [[Shotguns|Shotgun]] ||  || [[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], C) 4.5%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], C) 4.5%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Vanda|Vanda]], C) 4.5%
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || [[Shotguns|Shotgun]] || [[Duel with Ethan Waber]] (S2) 4%<br>[[Snowcap Screamer]] (S/S2) 4%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 4% || [[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Delnadian|Delnadian]], S2) 61.36%<br>[[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Jigo Booma|Jigo Booma]], B/A/S/S2) 35%<br>[[Castle of Monsters]] ([[Enemies and Bosses#Delnadian|Delnadian]], S/S2) 21%
+|-
+| '''[[Shotguns#Van Brella|Van Brella]]''' || [[Shotguns|Shotgun]] || [[Castle of Monsters]] (B) 16%<br>[[Castle of Monsters 2]] (B) 16% || [[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], S2) 7.56%<br>[[Grove of Fanatics (Infinity)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], S2) 7.56%<br>[[Grove of Fanatics (Free)]] ([[Enemies and Bosses#Armed Taguba|Armed Taguba]], B/A/S) 2.52%
+|-
+| '''[[Slicers#Asura-hiken|Asura-hiken]]''' || [[Slicers|Slicer]] || [[Castle of Monsters]] (S/S2) 4%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 4%<br>[[Castle of Monsters 2]] (S/S2) 4% || 
+|-
+| '''[[Slicers#Sanzu-hiken|Sanzu-hiken]]''' || [[Slicers|Slicer]] ||  || [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S2) 7.2%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S2) 7.2%<br>[[Citadel of Sand (Packs)]] ([[Enemies and Bosses#Galvapas|Galvapas]], S/S2) 2.4%
+|-
+| '''[[Slicers#Shura-hiken|Shura-hiken]]''' || [[Slicers|Slicer]] || [[Castle of Monsters]] (A) 8%<br>[[Castle of Monsters (Ultimate)]] (C) 8%<br>[[Castle of Monsters 2]] (A) 8% || 
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Spears|Spear]] ||  || [[Sacred Stream (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], A) 7%<br>[[Distant Dream]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], A) 4%<br>[[Distant Dream (Ultimate)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], C) 4%
+|-
+| '''[[Spears#Gungnata|Gungnata]]''' || [[Spears|Spear]] ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], B) 6%<br>[[Forgotten Castle (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], B) 6%<br>[[White Beast (Free)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], B) 4%
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Spears|Spear]] ||  || [[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], B) 7.8%<br>[[Sacred Stream (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], B) 7.8%<br>[[The Dual Sentinel (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], B) 7.8%
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Spears|Spear]] ||  || [[Flowery Pursuit (Infinity)]] ([[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], C) 9%<br>[[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], C) 9%<br>[[Lightning Beasts (Infinity)]] ([[Enemies and Bosses#Jarba|Jarba]], C) 9%
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || [[Spears|Spear]] ||  || [[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], B) 6%<br>[[Hurricane Subversion (Infinity)]] ([[Enemies and Bosses#Bora Vrima|Bora Vrima]], B) 6%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Bagu Degga|Bagu Degga]], B) 6%
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || [[Spears|Spear]] ||  || [[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], C) 9%<br>[[Hurricane Subversion (Infinity)]] ([[Enemies and Bosses#Bora Vrima|Bora Vrima]], C) 9%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Bagu Degga|Bagu Degga]], C) 9%
+|-
+| '''[[Spears#Mukrudi|Mukrudi]]''' || [[Spears|Spear]] ||  || [[Shape of Evolution (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], B) 7.8%<br>[[The Cerulean Titan (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], B) 7.8%<br>[[The Shelled Giant (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], B) 7.8%
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || [[Spears|Spear]] ||  || [[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Koko Merodda|Koko Merodda]], S2) 14.4%<br>[[Hurricane Subversion (Infinity)]] ([[Enemies and Bosses#Bora Vrima|Bora Vrima]], S2) 14.4%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Bagu Degga|Bagu Degga]], S2) 14.4%
+|-
+| '''[[Spears#Pike|Pike]]''' || [[Spears|Spear]] ||  || [[Plains Overlord]] ([[Enemies and Bosses#Distova|Distova]], C/B/A/S/S2) 5%<br>[[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C) 2%
+|-
+| '''[[Swords#Ascalon|Ascalon]]''' || [[Swords|Sword]] || [[Sleeping Warriors (Free)]] (S) 10%<br>[[Sleeping Warriors 2]] (S) 10%<br>[[Sleeping Warriors 3]] (S) 10% || 
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Swords|Sword]] || [[Sleeping Warriors (Free)]] (B) 10%<br>[[Sleeping Warriors 2]] (B) 10%<br>[[Sleeping Warriors 3]] (B) 10% || [[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Svaltia|Svaltia]], C) 12.5%<br>[[Festive Brawl (Infinity)]] ([[Enemies and Bosses#Indi Belra|Indi Belra]], C) 12.5%<br>[[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Indi Belra|Indi Belra]], C) 12.5%
+|-
+| '''[[Swords#Brekaud|Brekaud]]''' || [[Swords|Sword]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], C) 28.8%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], C) 9%<br>[[Fiery Fugue (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], C) 9%
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Swords|Sword]] || [[Sleeping Warriors (Free)]] (A) 10%<br>[[Sleeping Warriors 2]] (A) 10%<br>[[Sleeping Warriors 3]] (A) 10% || [[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Svaltia|Svaltia]], B) 15%<br>[[Max Attack Cross II (Infinity)]] ([[Enemies and Bosses#Svaltia|Svaltia]], B) 15%<br>[[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Svaltus|Svaltus]], B) 15%
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || [[Swords|Sword]] || [[Duel with Ethan Waber]] (A/S) 12%<br>[[Snowcap Screamer]] (A) 12%<br>[[Snowcap Screamer (Ultimate)]] (C) 12% || [[Forest of Illusion (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], A/S/S2) 16%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], S2) 12%<br>[[Fiery Onslaught (Infinity)]] ([[Enemies and Bosses#Booma|Booma]], S2) 12%
+|-
+| '''[[Swords#Claymaud|Claymaud]]''' || [[Swords|Sword]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Ubakrada|Ubakrada]], C) 19.2%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], B) 7.8%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Tengohg|Tengohg]], B) 7.8%
+|-
+| '''[[Swords#Gigush|Gigush]]''' || [[Swords|Sword]] || [[Sleeping Warriors (Free)]] (C) 10%<br>[[Sleeping Warriors 2]] (C) 10%<br>[[Sleeping Warriors 3]] (C) 10% || 
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Swords|Sword]] || [[The Holy Ground (Free)]] (S) 10%<br>[[The Holy Ground 2]] (S) 10%<br>[[The Holy Ground 3]] (S) 10% || [[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Dark Belra|Dark Belra]], B) 15%<br>[[Citadel of Sand (Infinity)]] ([[Enemies and Bosses#Svaltia|Svaltia]], B) 15%<br>[[Festive Brawl (Infinity)]] ([[Enemies and Bosses#Indi Belra|Indi Belra]], B) 15%
+|-
+| '''[[Swords#Soda Brekka|Soda Brekka]]''' || [[Swords|Sword]] ||  || [[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 4.5%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 4.5%<br>[[Spore Eaters (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], C) 4.5%
+|-
+| '''[[Swords#Sword|Sword]]''' || [[Swords|Sword]] ||  || [[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C) 1%
+|-
+| '''[[Twin Claws#Mijin-Misaki|Mijin-Misaki]]''' || [[Twin Claws|Twin claws]] ||  || [[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], A) 3.5%<br>[[The Dual Sentinel (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], A) 3.5%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Golmoro|Golmoro]], A) 2%
+|-
+| '''[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Bladed Legacy (Packs)]] ([[Enemies and Bosses#DG|DG]], C) 5.2%<br>[[Bladed Legacy 2]] ([[Enemies and Bosses#DG|DG]], C) 5.2%<br>[[Bladed Legacy 3]] ([[Enemies and Bosses#DG|DG]], C) 5.2%
+|-
+| '''[[Twin Daggers#Aldaga Steg|Aldaga Steg]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Train Rescue (Infinity)]] ([[Enemies and Bosses#DG|DG]], C) 9%<br>[[Cargo Train Rescue]] ([[Enemies and Bosses#DG|DG]], C) 7.2%<br>[[Train Rescue (Free)]] ([[Enemies and Bosses#DG|DG]], C) 7.2%
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[SEED Awakened (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], B) 7.8%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], B) 7.8%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], C) 6.5%
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 9.6%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 9.6%<br>[[Max Attack Cross III (Infinity)]] ([[Enemies and Bosses#Pannon|Pannon]], S2) 9.6%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], S2) 14.4%<br>[[SEED Awakened (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], S2) 14.4%<br>[[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], S2) 7.2%
+|-
+| '''[[Twin Daggers#Ryo-Sagazashi|Ryo-Sagazashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], B) 4.56%<br>[[The Dual Sentinel (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], B) 4.56%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], C) 3.8%
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], C) 28.8%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], C) 9%<br>[[SEED Awakened (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], C) 9%
+|-
+| '''[[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Dark Satellite (Infinity)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], B) 6%<br>[[Dark Satellite (Free)]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], A) 4%<br>[[Dark Satellite 2]] ([[Enemies and Bosses#Dilnazen|Dilnazen]], A) 4%
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], B) 3.6%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], B) 3.6%<br>[[Price of Knowledge (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], B) 3.6%
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Twin Daggers|Twin daggers]] ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], C) 4.5%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], C) 4.5%<br>[[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Golmoro|Golmoro]], C) 4.5%
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || [[Twin Handguns|Twin handguns]] || [[Snowcap Screamer]] (C) 20%<br>[[Snowcap Screamer 2]] (C) 20%<br>[[Snowcap Screamer 3]] (C) 20% || [[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Gyaranzo|Gyaranzo]], C) 6.5%<br>[[Desert Goliath (Free)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], C) 5.2%<br>[[Desert Goliath 2]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], C) 5.2%
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Twin Handguns|Twin handguns]] || [[Snowcap Screamer]] (B) 16%<br>[[Snowcap Screamer 2]] (B) 16%<br>[[Snowcap Screamer 3]] (B) 16% || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Lapucha|Lapucha]], S2) 7.2%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Bul Buna|Bul Buna]], S2) 7.2%<br>[[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Bul Buna|Bul Buna]], S2) 7.2%
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Twin Handguns|Twin handguns]] ||  || [[AMF HQ Recovery (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], C) 9%<br>[[Desert Goliath (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], C) 9%<br>[[Endrum Remnants (Infinity)]] ([[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], C) 9%
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Twin Handguns|Twin handguns]] ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], B) 16%<br>[[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], B) 6%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], B) 6%
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Twin Handguns|Twin handguns]] || [[Fight for Food (Network)]] (B/A/S) 10%<br>[[Fight for Food 2]] (B/A/S) 10%<br>[[Fight for Food 3]] (B/A/S) 10% || [[Twin Demons (Infinity)]] ([[Enemies and Bosses#Jellis|Jellis]], C) 6.5%<br>[[Annihilation]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], C) 5.2%<br>[[Burning Plains]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], B/A) 5.2%
+|-
+| '''[[Twin Handguns#Guld & Milla|Guld & Milla]]''' || [[Twin Handguns|Twin handguns]] ||  || [[Phantom Fissure (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], A/S/S2) 11.2%<br>[[Like in a Dream (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], S2) 8.4%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Grass Assassin|Grass Assassin]], S2) 8.4%
+|-
+| '''[[Twin Handguns#Ryo-Betatore|Ryo-Betatore]]''' || [[Twin Handguns|Twin handguns]] || [[Castle of Monsters]] (C) 20%<br>[[Castle of Monsters 2]] (C) 20% || [[Hill of Spores]] ([[Enemies and Bosses#Kudetob|Kudetob]], B) 3.04%<br>[[Hill of Spores 2]] ([[Enemies and Bosses#Kudetob|Kudetob]], B) 3.04%<br>[[Hill of Spores 3]] ([[Enemies and Bosses#Kudetob|Kudetob]], B) 3.04%
+|-
+| '''[[Twin Handguns#Ryo-Bimtore|Ryo-Bimtore]]''' || [[Twin Handguns|Twin handguns]] || [[Castle of Monsters]] (B) 16%<br>[[Castle of Monsters 2]] (B) 16% || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], B/A/S/S2) 9.6%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], S2) 7.2%<br>[[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], S2) 7.2%
+|-
+| '''[[Twin Handguns#Ryo-Ortotore|Ryo-Ortotore]]''' || [[Twin Handguns|Twin handguns]] ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], C) 14.4%<br>[[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], C) 4.5%<br>[[Grotto Tempest (Infinity)]] ([[Enemies and Bosses#Kudetob|Kudetob]], C) 4.5%
+|-
+| '''[[Twin Handguns#Twin Handgun|Twin Handgun]]''' || [[Twin Handguns|Twin handguns]] ||  || [[Unsafe Passage]] ([[Enemies and Bosses#Pannon|Pannon]], C) 2%
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Twin Handguns|Twin handguns]] || [[Fight for Food (Network)]] (C) 10%<br>[[Fight for Food 2]] (C) 10%<br>[[Fight for Food 3]] (C) 10% || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], C) 28.8%<br>[[Caves of Ice (Infinity)]] ([[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], C) 9%<br>[[Dark Satellite (Infinity)]] ([[Enemies and Bosses#SEED-Vance|SEED-Vance]], C) 9%
+|-
+| '''[[Twin Sabers#Death Dancer|Death Dancer]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (B) 16%<br>[[Castle of Monsters 2]] (B) 16% || 
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (C) 20%<br>[[Castle of Monsters 2]] (C) 20% || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 3.6%<br>[[Hurricane Subversion (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 3.6%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], B) 3.6%
+|-
+| '''[[Twin Sabers#Dual Slasher|Dual Slasher]]''' || [[Twin Sabers|Twin sabers]] ||  || [[Beach Bum Beast]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], B) 5.2%<br>[[Beach Bum Beast 2]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], B) 5.2%<br>[[Beach Bum Beast 3]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], B) 5.2%
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Twin Sabers|Twin sabers]] ||  || [[Plains Overlord (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], A) 3.5%<br>[[Scarred Planet (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], A) 3.5%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Vahra|Vahra]], A) 2%
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (C) 20%<br>[[Castle of Monsters 2]] (C) 20% || [[Galaxy's Demise (Infinity)]] ([[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], C) 9%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Kamatoze|Kamatoze]], C) 9%<br>[[Rainbow Beast (Infinity)]] ([[Enemies and Bosses#Kamatoze|Kamatoze]], C) 9%
+|-
+| '''[[Twin Sabers#Ryo-Palasra|Ryo-Palasra]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (B) 16%<br>[[Castle of Monsters 2]] (B) 16% || [[Electronic Brain (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], C) 9%<br>[[Military Subway (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], C) 9%<br>[[Terror Revisited (Infinity)]] ([[Enemies and Bosses#SEED-Argine|SEED-Argine]], C) 9%
+|-
+| '''[[Twin Sabers#Tiga De Ragan|Tiga De Ragan]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (S/S2) 4%<br>[[Castle of Monsters (Ultimate)]] (B/A/S/S2) 4%<br>[[Castle of Monsters 2]] (S/S2) 4% || 
+|-
+| '''[[Twin Sabers#Twin Brand|Twin Brand]]''' || [[Twin Sabers|Twin sabers]] ||  || [[Plains Overlord]] ([[Enemies and Bosses#Vahra|Vahra]], C/B/A/S/S2) 5%
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || [[Twin Sabers|Twin sabers]] ||  || [[Roar of Flames (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], C) 9%<br>[[The Mad Beasts (Infinity)]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], C) 9%<br>[[Beach Bum Beast]] ([[Enemies and Bosses#Gol Dolva|Gol Dolva]], C) 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Twin Sabers|Twin sabers]] || [[Castle of Monsters]] (A) 8%<br>[[Castle of Monsters (Ultimate)]] (C) 8%<br>[[Castle of Monsters 2]] (A) 8% || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], S2) 7.2%<br>[[Hurricane Subversion (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], S2) 7.2%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Vahra|Vahra]], S2) 7.2%
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Wands|Wand]] ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], C) 14.4%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], C) 14.4%<br>[[Demons Above (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], C) 4.5%
+|-
+| '''[[Wands#Canara|Canara]]''' || [[Wands|Wand]] ||  || [[Demons Above (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 4.56%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 4.56%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 4.56%
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Wands|Wand]] ||  || [[Flower of Flames (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 9.6%<br>[[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 9.6%<br>[[Fiery Fugue (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], B) 3.6%
+|-
+| '''[[Wands#Prest|Prest]]''' || [[Wands|Wand]] ||  || [[Shape of Evolution (Infinity)]] ([[Enemies and Bosses#Gorangaran|Gorangaran]], B) 7.8%<br>[[Sleeping Warriors (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], B) 7.8%<br>[[Ancient Invader (Infinity)]] ([[Enemies and Bosses#Del Biter|Del Biter]], C) 6.5%
+|-
+| '''[[Wands#Staff|Staff]]''' || [[Wands|Wand]] ||  || [[Crimson Beast (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], C) 9%<br>[[Duel in the Ruins (Infinity)]] ([[Enemies and Bosses#Polavohra|Polavohra]], C) 9%<br>[[Festive Brawl (Infinity)]] ([[Enemies and Bosses#Gorangaran|Gorangaran]], C) 9%
+|-
+| '''[[Wands#Uransara|Uransara]]''' || [[Wands|Wand]] ||  || [[Demons Above (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], A) 3.5%<br>[[Electronic Brain (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], A) 3.5%<br>[[Moonlight Beast (Infinity)]] ([[Enemies and Bosses#Gohmon|Gohmon]], A) 3.5%
+|-
+| '''[[Wands#W'gacan|W'gacan]]''' || [[Wands|Wand]] ||  || [[The Cerulean Titan (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B) 7.8%<br>[[Valley of Carnage (Infinity)]] ([[Enemies and Bosses#Mog Boggo|Mog Boggo]], B) 7.8%<br>[[Absolute Zero (Packs)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], B) 5.2%
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || [[Wands|Wand]] ||  || [[Awoken Serpent (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C) 9%<br>[[Desert Terror (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C) 9%<br>[[Jungle Charger (Infinity)]] ([[Enemies and Bosses#Drua Gohra|Drua Gohra]], C) 9%
+|-
+| <span id="Duke"></span>'''Duke''' || Weapon || [[SEED Express (Packs)]] (C) 20%<br>[[SEED Express 2]] (C) 20%<br>[[SEED Express 3]] (C) 20% || 
+|-
+| <span id="Elsral"></span>'''Elsral''' || Weapon || [[Electronic Brain (Free)]] (B) 4%<br>[[Electronic Brain 2]] (B) 4%<br>[[Electronic Brain 3]] (B) 4% || 
+|-
+| <span id="Pegi"></span>'''Pegi''' || Weapon ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], B) 9.6%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], B) 3.6%<br>[[Rainbow Beast (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], B) 3.6%
+|-
+| <span id="Pit"></span>'''Pit''' || Weapon ||  || [[Frozen Flowers (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], C) 14.4%<br>[[Lonely Laboratory (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], C) 4.5%<br>[[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Sageeta|Sageeta]], C) 4.5%
+|-
+| <span id="Yactdike"></span>'''Yactdike''' || Weapon || [[SEED Express (Packs)]] (B) 16%<br>[[SEED Express 2]] (B) 16%<br>[[SEED Express 3]] (B) 16% || 
+|-
+| '''[[Whips#Vish|Vish]]''' || [[Whips|Whip]] || [[Duel with Ethan Waber]] (C) 20%<br>[[Snowcap Screamer]] (C) 20%<br>[[Snowcap Screamer 2]] (C) 20% || 
+|-
+| '''[[Whips#Vish Diraga|Vish Diraga]]''' || [[Whips|Whip]] || [[Duel with Ethan Waber]] (S2) 4%<br>[[Snowcap Screamer]] (S/S2) 4%<br>[[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 4% || 
+|}
+</div>
+{{Navbox}}
+[[Category:Drops]]

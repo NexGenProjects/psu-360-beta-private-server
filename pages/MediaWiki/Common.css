@@ -1,0 +1,248 @@
+/* Phantasy Star Universe Private Server MA: the wiki's look.
+   Everything of ours is named .psu-*. Panels are always dark; tables follow the reader's light or dark theme. No outside images or fonts. */
+
+:root {
+	--psu-void: #050a1c;
+	--psu-deep: #0a1533;
+	--psu-panel: #0e1d44;
+	--psu-line: #2b5fa8;
+	--psu-cyan: #56dcff;
+	--psu-orange: #ffa24a;
+	--psu-text: #e6f1ff;
+	--psu-soft: #b4c8ea;
+	--psu-colony: #56dcff;
+	--psu-parum: #ffc24d;
+	--psu-neudaiz: #5fe8b4;
+	--psu-moatoob: #ff8b66;
+}
+
+/* ---- dark panels: text and links ---- */
+.psu-hero, .psu-card, .psu-nav, .psu-box, .psu-navbox, .psu-info, .psu-facts, .psu-banner { color: var( --psu-text ); color-scheme: dark; }
+.psu-hero a, .psu-card a, .psu-nav a, .psu-box a, .psu-navbox a, .psu-info a, .psu-facts a, .psu-banner a,
+.psu-hero a:visited, .psu-card a:visited, .psu-nav a:visited, .psu-box a:visited, .psu-navbox a:visited, .psu-info a:visited, .psu-facts a:visited, .psu-banner a:visited { color: #9be8ff !important; }
+.psu-hero a.new, .psu-card a.new, .psu-nav a.new, .psu-box a.new, .psu-navbox a.new, .psu-info a.new, .psu-facts a.new { color: #ffb3a1 !important; }
+.psu-hero a:hover, .psu-card a:hover, .psu-nav a:hover, .psu-box a:hover, .psu-navbox a:hover, .psu-info a:hover, .psu-facts a:hover { color: #fff !important; }
+
+/* ---- the big banner on the Main Page ---- */
+.psu-hero {
+	position: relative;
+	overflow: hidden;
+	margin: 0 0 1.2em;
+	padding: 3.2em 2em 2.4em;
+	border: 1px solid var( --psu-line );
+	border-radius: 14px;
+	background:
+		radial-gradient( ellipse 60% 90% at 82% 8%, rgba( 86, 220, 255, 0.34 ), transparent 70% ),
+		radial-gradient( ellipse 50% 80% at 8% 105%, rgba( 255, 140, 50, 0.34 ), transparent 70% ),
+		repeating-linear-gradient( 0deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		repeating-linear-gradient( 90deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		linear-gradient( 160deg, #04081a 0%, #0b1a44 55%, #091230 100% );
+	box-shadow: inset 0 0 60px rgba( 40, 120, 255, 0.25 ), 0 6px 26px rgba( 0, 20, 70, 0.35 );
+}
+.psu-hero-kicker { position: relative; z-index: 2; color: var( --psu-orange ); font-size: 0.85em; font-weight: bold; letter-spacing: 0.22em; text-transform: uppercase; }
+.psu-hero-title {
+	position: relative; z-index: 2;
+	margin: 0.15em 0 0.2em;
+	max-width: 15em;
+	color: #fff;
+	font-size: 2.7em;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+	text-shadow: 0 0 10px rgba( 86, 220, 255, 0.9 ), 0 0 34px rgba( 40, 130, 255, 0.8 );
+}
+.psu-hero-text { position: relative; z-index: 2; max-width: 34em; font-size: 1.08em; line-height: 1.55; }
+.psu-hero-actions { position: relative; z-index: 2; margin-top: 1.3em; }
+.psu-btn { display: inline-block; margin: 0 0.5em 0.5em 0; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); box-shadow: 0 0 12px rgba( 86, 220, 255, 0.35 ); }
+.psu-btn a { display: block; padding: 0.5em 1.25em; font-weight: bold; text-decoration: none; }
+.psu-btn-hot { border-color: var( --psu-orange ); background: linear-gradient( 180deg, #ffb45f, #f0801f ); box-shadow: 0 0 16px rgba( 255, 150, 60, 0.55 ); }
+.psu-btn-hot a, .psu-btn-hot a:visited, .psu-btn-hot a:hover { color: #1a0e02 !important; }
+
+/* planets drawn with gradients only */
+.psu-orb { position: absolute; z-index: 1; border-radius: 50%; }
+.psu-orb-1 { top: 1.6em; right: 4em; width: 11em; height: 11em; background: radial-gradient( circle at 32% 30%, #d8f6ff 0%, #55b8e8 26%, #1b5aa8 58%, #06153a 100% ); box-shadow: 0 0 50px rgba( 86, 200, 255, 0.55 ); }
+.psu-orb-2 { right: 17.5em; bottom: 2.4em; width: 3.6em; height: 3.6em; background: radial-gradient( circle at 34% 30%, #ffe9c2 0%, #f0a13c 38%, #7a3408 100% ); box-shadow: 0 0 22px rgba( 255, 170, 80, 0.55 ); }
+.psu-orb-3 { right: 2.2em; bottom: 1.6em; width: 2.6em; height: 2.6em; background: radial-gradient( circle at 34% 30%, #d9ffe9 0%, #42cf98 40%, #0a4a3a 100% ); box-shadow: 0 0 20px rgba( 95, 232, 180, 0.5 ); }
+.psu-ring { position: absolute; z-index: 1; top: 5.4em; right: 0.6em; width: 18em; height: 3.6em; border: 2px solid rgba( 160, 230, 255, 0.6 ); border-radius: 50%; transform: rotate( -18deg ); }
+
+/* ---- page banner under the menu ---- */
+.psu-banner {
+	margin: 0 0 1em; padding: 1em 1.3em;
+	border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 8px;
+	background: radial-gradient( ellipse 45% 140% at 100% 0%, rgba( 86, 220, 255, 0.2 ), transparent 70% ), linear-gradient( 100deg, #0b1839, #0f2350 );
+	font-size: 1.05em; line-height: 1.5;
+}
+
+/* ---- menu at the top of every page ---- */
+.psu-nav { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0 0 1em; padding: 0.55em 0.6em; border: 1px solid var( --psu-line ); border-radius: 10px; background: linear-gradient( 180deg, #10224f, #081230 ); box-shadow: 0 0 14px rgba( 40, 130, 255, 0.22 ); }
+.psu-nav span { border-radius: 6px; background: rgba( 120, 190, 255, 0.1 ); }
+.psu-nav a, .psu-nav .selflink { display: block; padding: 0.3em 0.75em; font-size: 0.92em; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.psu-nav span:hover { background: rgba( 86, 220, 255, 0.24 ); }
+.psu-nav .selflink { border-radius: 6px; background: var( --psu-orange ); color: #1a0e02 !important; }
+
+/* ---- classes: a class and its weapons (added 2026-12-26) ---- */
+.psu-class { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; margin: 0.4em 0 0.8em; }
+.psu-class-text { flex: 1 1 20em; }
+.psu-class-bars { flex: 0 1 15em; }
+.psu-class-bars > div { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px solid var( --psu-line ); padding: 0.1em 0; }
+.psu-dots { color: #ffb347; letter-spacing: 0.12em; white-space: nowrap; }
+.psu-dots i { color: rgba( 130, 150, 190, 0.35 ); font-style: normal; }
+.psu-wgrid { display: grid; grid-template-columns: repeat( auto-fill, minmax( 96px, 1fr ) ); gap: 0.6em; margin: 0.3em 0 1.1em; }
+.psu-w { border: 1px solid var( --psu-line ); border-radius: 8px; background: #0a1533; text-align: center; padding: 0 0 0.35em; overflow: hidden; line-height: 1.35; min-width: 0; color: var( --psu-soft ); }
+.psu-w img { display: block; width: 100% !important; max-width: 150px; height: auto !important; margin: 0 auto; }
+.psu-w a { color: #9be8ff !important; font-weight: 700; text-decoration: none; }
+
+/* ---- the music button (added 2026-12-26) ---- */
+#psu-music { position: fixed; right: 12px; bottom: 12px; z-index: 60; padding: 0.35em 0.8em; border: 1px solid var( --psu-line, #2f6fb8 ); border-radius: 999px; background: #0a1533; color: #9be8ff; font: 600 13px sans-serif; cursor: pointer; }
+#psu-music:hover { opacity: 1 !important; border-color: #56dcff; }
+@media print { #psu-music { display: none; } }
+
+/* ---- cards ---- */
+.psu-grid { display: grid; grid-template-columns: repeat( auto-fill, minmax( max( 11.5em, calc( ( 100% - 2.7em ) / 4 ) ), 1fr ) ); gap: 0.9em; margin: 0.8em 0 1.4em; }
+.psu-card { display: flex; flex-direction: column; border: 1px solid var( --psu-line ); border-top: 3px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 10px; background: linear-gradient( 170deg, #122654 0%, #0a1533 75% ); box-shadow: 0 2px 10px rgba( 0, 15, 60, 0.25 ); }
+/* a wide picture on a card shrinks with it (shops, added 2026-12-26) */
+.psu-card img { max-width: 100%; height: auto; }
+.psu-card { min-width: 0; overflow: hidden; }
+.psu-card:hover { border-color: var( --psu-accent, var( --psu-cyan ) ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-card-title { padding: 0.8rem 1rem 0.1rem; font-size: 1.12em; font-weight: 700; }
+.psu-card-title a { text-decoration: none; }
+/* the logo of the game a creature comes from, on its picture (added 2026-12-29) */
+.psu-from { position: relative; width: 200px; max-width: 100%; margin: 0 auto; }
+.psu-from .psu-game { position: absolute; top: 5px; right: 5px; width: 46%; max-width: 92px; line-height: 0; text-align: right; pointer-events: none; }
+.psu-from .psu-game img { width: 100%; height: auto; }
+.psu-logos { display: flex; flex-wrap: wrap; gap: 0.8em; margin: 0.6em 0 0.8em; }
+.psu-logos > div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 9.5em; padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: #e8f2ff; font-size: 0.9em; line-height: 1.35; text-align: center; }
+.psu-logos br { display: none; }
+.psu-card-text { padding: 0.15rem 1rem 0.95rem; color: var( --psu-soft ); font-size: 0.94em; line-height: 1.5; }
+.psu-colony { --psu-accent: var( --psu-colony ); }
+.psu-parum { --psu-accent: var( --psu-parum ); }
+.psu-neudaiz { --psu-accent: var( --psu-neudaiz ); }
+.psu-moatoob { --psu-accent: var( --psu-moatoob ); }
+.psu-hot { --psu-accent: var( --psu-orange ); }
+
+/* ---- numbers strip ---- */
+.psu-stats { display: grid; grid-template-columns: repeat( auto-fit, minmax( 7.5em, 1fr ) ); gap: 0.7em; margin: 0 0 1.4em; }
+.psu-stat { padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: var( --psu-soft ); font-size: 0.88em; text-align: center; }
+.psu-stat b { display: block; color: var( --psu-cyan ); font-size: 1.9em; line-height: 1.2; text-shadow: 0 0 12px rgba( 86, 220, 255, 0.6 ); }
+/* the whole box leads where its words do (added 2026-12-29) */
+.psu-stat { position: relative; }
+.psu-stat a, .psu-stat a:visited { color: var( --psu-soft ); text-decoration: none; }
+.psu-stat a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+.psu-stat:hover { border-color: var( --psu-cyan ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-stat a:focus-visible::after { outline: 2px solid var( --psu-cyan ); }
+/* the letters over the creatures (added 2026-12-29) */
+.psu-letters { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.8em 0 1em; }
+.psu-letters a { min-width: 1.4em; padding: 0.3em 0.55em; border: 1px solid var( --psu-line ); border-radius: 6px; background: #0a1533; color: #9be8ff !important; font-weight: 700; text-align: center; text-decoration: none; }
+.psu-letters a:hover { border-color: var( --psu-cyan ); color: #fff !important; }
+.psu-letter { margin: 1.1em 0 0.5em; font-size: 1.5em; font-weight: 700; color: var( --psu-cyan ); }
+/* the missions in a creature's card (added 2026-12-29) */
+.psu-card-missions { margin: 0.6em 0 0; padding: 0.5em 0 0; border-top: 1px solid var( --psu-line ); }
+.psu-card-missions .mw-collapsible { overflow: visible; }
+.psu-card-missions .mw-collapsible-toggle { float: none; display: block; text-align: left; }
+/* the numbers by rank in a card: two ranks, the rest behind a button; an open card takes the whole row (added 2026-12-29) */
+.psu-ranks { width: 100%; margin: 0.5em 0 0.4em; font-size: 0.94em; }
+.psu-ranks th, .psu-ranks td { padding: 0.2em 0.5em; white-space: nowrap; }
+/* the short table on a card is a little wider than its text, so that a boss's HP fits (added 2026-12-29) */
+.psu-card-text > .psu-ranks { display: table; width: calc( 100% + 1.2rem ); margin-left: -0.6rem; margin-right: -0.6rem; font-size: 0.84em; }
+.psu-card-text > .psu-ranks th, .psu-card-text > .psu-ranks td { padding: 0.25em 0.28em !important; }
+.psu-card table.wikitable.psu-ranks, .psu-card .psu-ranks th, .psu-card .psu-ranks td { background: #0d1c42 !important; color: #e8f2ff !important; border-color: #35508c !important; }
+.psu-card .psu-ranks th { background: #18306a !important; }
+.psu-card-text > .psu-ranks .psu-rank { min-width: 0; padding-left: 0.5em; padding-right: 0.5em; }
+.psu-ranks-full { margin: 0 0 0.6em; overflow: visible; }
+.psu-ranks-full > .mw-collapsible-toggle { float: none; display: block; padding: 0.4em 0.8em; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); font-weight: 700; text-align: center; cursor: pointer; }
+.psu-ranks-full > .mw-collapsible-toggle::before, .psu-ranks-full > .mw-collapsible-toggle::after { content: '' !important; }
+.psu-ranks-full > .mw-collapsible-toggle:hover { box-shadow: 0 0 12px rgba( 86, 220, 255, 0.45 ); }
+.psu-card:has( .psu-ranks-full:not( .mw-collapsed ) ) { grid-column: 1 / -1; }
+.psu-card-text:has( .psu-ranks-full:not( .mw-collapsed ) ) > .psu-ranks { display: none; }
+.mw-parser-output .psu-btn a.external { display: block; padding: 0.5em 1.25em !important; background-image: none !important; }
+
+/* ---- notice boxes ---- */
+.psu-box { margin: 0.9em 0; padding: 0.75em 1em; border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-cyan ); border-radius: 8px; background: #0d1b40; line-height: 1.5; }
+.psu-box-label { margin-right: 0.5em; color: var( --psu-cyan ); font-size: 0.82em; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; }
+.psu-box-unfinished { border-left-color: var( --psu-orange ); }
+.psu-box-unfinished .psu-box-label { color: var( --psu-orange ); }
+.psu-box-players { border-left-color: var( --psu-neudaiz ); border-style: dashed; border-left-style: solid; }
+.psu-box-players .psu-box-label { color: var( --psu-neudaiz ); }
+
+/* ---- fact boxes ---- */
+.psu-facts { margin: 0.4em 0; padding: 0.6em 0.9em; border: 1px solid #23457f; border-radius: 8px; background: #0d1b40; font-size: 0.94em; line-height: 1.6; }
+.psu-info { float: right; width: 18em; margin: 0 0 1em 1.4em; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-info-title { padding: 0.55em 0.9em; background: linear-gradient( 90deg, var( --psu-accent, var( --psu-cyan ) ), #14306a 130% ); color: #06112c; font-size: 1.1em; font-weight: 800; text-align: center; }
+.psu-info-art { line-height: 0; background: #050a1c; }
+.psu-info-art img, .psu-card-pic img { display: block; width: 100%; height: auto; }
+.psu-card-pic { line-height: 0; background: #050a1c; }
+.psu-info-row { padding: 0.4em 0.9em; border-top: 1px solid #1e3c74; line-height: 1.45; }
+.psu-info-row b { display: block; color: var( --psu-accent, var( --psu-cyan ) ); font-size: 0.85em; }
+
+/* ---- tables: they follow the reader's theme ---- */
+.psu-scroll { max-width: 100%; margin: 0.6em 0 1.2em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.psu-scroll > table.psu-table { margin: 0; }
+/* a window on one cell of a picture sheet: the sheet keeps its size, also on phones, and stands on a dark plate day and night */
+.psu-pic { display: inline-block; overflow: hidden; border-radius: 6px; background: #0a1533; vertical-align: middle; line-height: 0; }
+.psu-pic > div { width: max-content; }
+.psu-pic img, .psu-pic .lazy-image-placeholder { max-width: none !important; height: auto; }
+/* under a weapon's name in the big table: its picture, smaller, and its palette icon beside it */
+.psu-weap { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.psu-weap .psu-pic:first-child:not( :only-child ) { zoom: 0.58; }
+table.psu-table { border: 1px solid #2b5fa8; border-collapse: collapse; font-size: 0.93em; }
+table.psu-table > * > tr > th { padding: 0.5em 0.8em; border: 1px solid #2b5fa8; background-color: #0f2350; color: #d9f4ff; text-align: left; vertical-align: bottom; }
+table.psu-table.sortable > * > tr > th.headerSort { padding-right: 1.9em; }
+table.psu-table > * > tr > td { padding: 0.4em 0.8em; border: 1px solid rgba( 70, 120, 190, 0.45 ); }
+table.psu-table > tbody > tr:nth-child( even ) > td { background-color: rgba( 70, 140, 230, 0.09 ); }
+table.psu-table > tbody > tr:hover > td { background-color: rgba( 86, 200, 255, 0.18 ); }
+table.psu-top > * > tr > td { vertical-align: top; }
+table.psu-small > * > tr > td, table.psu-small > * > tr > th { padding: 0.25em 0.65em; }
+table.psu-matrix > * > tr > td + td { text-align: center; }
+.psu-no { opacity: 0.6; }
+
+/* ---- small badges ---- */
+.psu-rank, .psu-pl, .psu-el { display: inline-block; padding: 0.05em 0.55em; border-radius: 5px; background: #0d1b40; font-size: 0.88em; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.psu-rank { min-width: 1.1em; border: 1px solid currentcolor; text-align: center; }
+.psu-rank-c { color: #b9c9e6; } .psu-rank-b { color: #7fe39a; } .psu-rank-a { color: #6fd3ff; } .psu-rank-s { color: #ffc24d; } .psu-rank-s2 { color: #ff9d85; }
+.psu-pl { border-left: 4px solid currentcolor; }
+.psu-pl-colony { color: #56dcff; } .psu-pl-parum { color: #ffc24d; } .psu-pl-neudaiz { color: #5fe8b4; } .psu-pl-moatoob { color: #ff9a7a; }
+.psu-el-fire { color: #ff9a7a; } .psu-el-ice { color: #8fdcff; } .psu-el-lightning { color: #ffe066; } .psu-el-ground { color: #e3b98a; } .psu-el-light { color: #fff6d0; } .psu-el-dark { color: #d3a8ff; }
+
+/* ---- lists in columns, steps ---- */
+.psu-cols { columns: 15em; column-gap: 2em; }
+.psu-steps > ol { margin-left: 0; padding: 0; list-style: none; counter-reset: psu; }
+.psu-steps > ol > li { position: relative; margin: 0 0 0.8em; padding: 0.15em 0 0.15em 3em; min-height: 2.1em; counter-increment: psu; }
+.psu-steps > ol > li::before { content: counter( psu ); position: absolute; top: 0; left: 0; width: 2em; height: 2em; border-radius: 50%; background: linear-gradient( 180deg, #17408a, #0a1533 ); box-shadow: 0 0 0 2px var( --psu-cyan ), 0 0 12px rgba( 86, 220, 255, 0.5 ); color: #fff; font-weight: bold; line-height: 2em; text-align: center; }
+
+/* ---- links at the foot of every page ---- */
+.psu-navbox { clear: both; margin: 2em 0 0; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-navbox-title { padding: 0.45em 1em; background: linear-gradient( 90deg, #17408a, #0b1a44 ); font-weight: 700; text-align: center; }
+.psu-navbox-row { display: flex; gap: 0.9em; padding: 0.45em 1em; border-top: 1px solid #1e3c74; }
+.psu-navbox-row > b { flex: 0 0 7.5em; color: var( --psu-orange ); }
+
+/* ---- light skin touches ---- */
+.page-Main_Page .firstHeading { display: none; }
+.mw-body h1.firstHeading { border-bottom: 0; }
+.mw-body h1.firstHeading::after { content: ''; display: block; height: 3px; margin-top: 0.25em; border-radius: 2px; background: linear-gradient( 90deg, #1f9fd6, #f0801f 45%, transparent ); }
+.skin-vector-2022 .vector-header-container { border-bottom: 2px solid #1f9fd6; box-shadow: 0 2px 14px rgba( 31, 159, 214, 0.35 ); }
+
+/* ---- phones ---- */
+@media ( max-width: 720px ) {
+	.psu-hero { padding: 1.7em 1.1em 1.3em; }
+	.psu-hero-title { font-size: 1.85em; }
+	.psu-orb-1 { top: -2.4em; right: -2.4em; width: 8em; height: 8em; opacity: 0.75; }
+	.psu-orb-2, .psu-orb-3, .psu-ring { display: none; }
+	.psu-nav { flex-wrap: nowrap; overflow-x: auto; }
+	.psu-nav span { flex: 0 0 auto; }
+	.psu-grid { grid-template-columns: 1fr; gap: 0.7em; }
+	.psu-stats { grid-template-columns: repeat( 3, 1fr ); gap: 0.5em; }
+	.psu-stat b { font-size: 1.4em; }
+	.psu-info { float: none; width: auto; margin: 0 0 1em; }
+	.psu-navbox-row { display: block; }
+	.psu-navbox-row > b { display: block; }
+	table.psu-table { font-size: 0.88em; }
+}
+@media ( prefers-reduced-motion: no-preference ) {
+	.psu-card, .psu-nav span { transition: box-shadow 0.2s, border-color 0.2s, background 0.2s; }
+}
+
+/* Weapon pictures: version 0.6.421 */
+
+/* pages that change without a stop, so that the music plays on (Common.js, added 2026-12-26) */
+.psu-loading, .psu-loading a { cursor: progress; }
+.psu-swapped #vector-sticky-header { display: none; }

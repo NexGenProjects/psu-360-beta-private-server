@@ -1,0 +1,398 @@
+{{Nav}}
+{{Banner|1=A mission in HIVE #3. Creatures from level 70 to 130.|colour=colony}}
+''It's been reported that SEED can fuse with large A-Photon reactors to form a Dulk Fakis that can control other SEED forms. Purify the Dulk Fakis and HIVE!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' HIVE #3<br>'''Start:''' [[Mission Counters|Space Dock]], or HIVE #3, Rykros, Falz Memoria, [[Shops#Clad 6|Clad 6]] Control Room<br>'''Ends in:''' Dallgun View Plaza<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 106 to 140<br>'''Boxes:''' 20<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 99</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 40 || 70 || 100% || 100% || 100% || 16,100 / 142 || 10,725 / 94 || 5,350 / 47
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 130 || 125% || 125% || 100% || 29,050 / 249 || 19,350 / 165 || 9,675 / 82
+|}
+</div>
+Pay is Meseta / mission points.
+
+'''An [[Drops#Things for an S|S also gives]]:'''
+* <span class="psu-rank psu-rank-c">C</span> [[Find Items and Materials#Neptuline|Neptuline]] x3
+* <span class="psu-rank psu-rank-b">B</span> Chronoseline x2
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Darbelan.gif|120px|link=Enemies and Bosses#Darbelan|alt=Darbelan]] || '''[[Enemies and Bosses#Darbelan|Darbelan]]''' || 0 to 4 || 3 ||  || [[Enemy Drops#Darbelan|What it drops]]
+|-
+| [[File:Enemy Delsaban.gif|120px|link=Enemies and Bosses#Delsaban|alt=Delsaban]] || '''[[Enemies and Bosses#Delsaban|Delsaban]]''' || 26 to 84 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Delsaban|What it drops]]
+|-
+| [[File:Enemy Dilnazen.gif|120px|link=Enemies and Bosses#Dilnazen|alt=Dilnazen]] || '''[[Enemies and Bosses#Dilnazen|Dilnazen]]''' || 0 to 19 || 1, 2, 3 ||  || [[Enemy Drops#Dilnazen|What it drops]]
+|-
+| [[File:Enemy Gaozoran.gif|120px|link=Enemies and Bosses#Gaozoran|alt=Gaozoran]] || '''[[Enemies and Bosses#Gaozoran|Gaozoran]]''' || 7 to 33 || 1, 2, 3 ||  || [[Enemy Drops#Gaozoran|What it drops]]
+|-
+| [[File:Enemy Jusnagun.gif|120px|link=Enemies and Bosses#Jusnagun|alt=Jusnagun]] || '''[[Enemies and Bosses#Jusnagun|Jusnagun]]''' || 0 to 21 || 1, 2, 3 ||  || [[Enemy Drops#Jusnagun|What it drops]]
+|-
+| [[File:Enemy Pannon.gif|120px|link=Enemies and Bosses#Pannon|alt=Pannon]] || '''[[Enemies and Bosses#Pannon|Pannon]]''' || 0 to 27 || 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Pannon|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 0 to 9 || 1, 2 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|-
+| [[File:Enemy Sendillan.gif|120px|link=Enemies and Bosses#Sendillan|alt=Sendillan]] || '''[[Enemies and Bosses#Sendillan|Sendillan]]''' || 0 to 76 || 1, 2, 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#Sendillan|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Darbelan|Darbelan]] || 70 || 5,712 || 1,236 || 247 || 179 || 268 || 2,076
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 70 || 952 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 70 || 3,808 || 927 || 266 || 179 || 268 || 2,076
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 70 || 2,189 || 587 || 190 || 179 || 170 || 1,297
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 70 || 3,808 || 1,236 || 228 || 161 || 143 || 2,179
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 70 || 666 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 70 || 4,760 || 927 || 228 || 143 || 161 || 2,231
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 70 || 952 || 618 || 190 || 268 || 179 || 519
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 75 || 25,000 || 715 || 306 || 224 || 224 || 11,760
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Darbelan|Darbelan]] || 130 || 10,305 || 1,786 || 356 || 345 || 517 || 18,540
+|-
+| [[Enemies and Bosses#Delsaban|Delsaban]] || 130 || 1,717 || 893 || 274 || 517 || 345 || 4,635
+|-
+| [[Enemies and Bosses#Dilnazen|Dilnazen]] || 130 || 6,870 || 1,339 || 383 || 345 || 517 || 18,540
+|-
+| [[Enemies and Bosses#Gaozoran|Gaozoran]] || 130 || 3,950 || 848 || 274 || 345 || 327 || 11,587
+|-
+| [[Enemies and Bosses#Jusnagun|Jusnagun]] || 130 || 6,870 || 1,786 || 328 || 310 || 276 || 19,467
+|-
+| [[Enemies and Bosses#Pannon|Pannon]] || 130 || 1,201 || 669 || 219 || 310 || 276 || 2,781
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 130 || 8,587 || 1,339 || 328 || 276 || 310 || 19,930
+|-
+| [[Enemies and Bosses#Sendillan|Sendillan]] || 130 || 1,717 || 893 || 274 || 517 || 345 || 4,635
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 135 || 44,187 || 1,010 || 431 || 428 || 428 || 109,660
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank B. Blocks that belong together play the same version.
+
+=== Block 1 ===
+6 boxes.
+
+'''Version 1''' (33%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]], then 2 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]], then 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 4 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Versions 3 and 4''' (34%)
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Sendillan|Sendillan]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 4 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 2 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+=== Block 2 ===
+7 boxes.
+
+'''Version 1''' (33%)
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 2 [[Enemies and Bosses#SEED-Vance|SEED-Vance]]
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 4 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 2 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+
+'''Version 2''' (33%)
+# 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 2 [[Enemies and Bosses#Sendillan|Sendillan]]
+
+'''Versions 3 and 4''' (34%)
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 3 [[Enemies and Bosses#Delsaban|Delsaban]], then 2 [[Enemies and Bosses#Jusnagun|Jusnagun]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+=== Block 3 ===
+7 boxes.
+
+'''Version 1''' (33%)
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 3 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Dilnazen|Dilnazen]], then 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Dilnazen|Dilnazen]] and 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 2''' (33%)
+# 5 [[Enemies and Bosses#Pannon|Pannon]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Jusnagun|Jusnagun]], then 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Jusnagun|Jusnagun]], then 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Jusnagun|Jusnagun]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 3''' (1%)
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Darbelan|Darbelan]], then 6 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]], then 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 5 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]], then 4 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 8 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Darbelan|Darbelan]] and 5 [[Enemies and Bosses#Sendillan|Sendillan]]
+# 1 [[Enemies and Bosses#Sendillan|Sendillan]] and 4 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 2 [[Enemies and Bosses#Sendillan|Sendillan]] and 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+
+'''Version 4''' (33%)
+# 7 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 2 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]]
+# 2 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 5 [[Enemies and Bosses#Pannon|Pannon]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]], then 3 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 8 [[Enemies and Bosses#Pannon|Pannon]]
+# 3 [[Enemies and Bosses#Gaozoran|Gaozoran]] and 5 [[Enemies and Bosses#Delsaban|Delsaban]]
+# 1 [[Enemies and Bosses#Delsaban|Delsaban]] and 4 [[Enemies and Bosses#Pannon|Pannon]]
+# 2 [[Enemies and Bosses#Delsaban|Delsaban]] and 3 [[Enemies and Bosses#Pannon|Pannon]]
+
+=== Block 4 ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Axes#Ank Buti|Ank Buti]]''' || [[Enemies and Bosses#Darbelan|Darbelan]] || 8% || 8%
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 4% || 4.8%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] ||  || 4.8%
+|-
+| '''[[Twin Daggers#Shintsuki-zashi|Shintsuki-zashi]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 4% || 
+|-
+| '''[[Twin Daggers#Dagger of Serafi|Dagger of Serafi]]''' || [[Enemies and Bosses#Pannon|Pannon]] ||  || 3.2%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] ||  || 2.4%
+|-
+| '''[[Rods#Granarod|Granarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.4% || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Delsaban|Delsaban]] || 2.4% || 
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.4% || 
+|-
+| '''[[Rods#Okarod|Okarod]]''' || [[Enemies and Bosses#Gaozoran|Gaozoran]] ||  || 2.4%
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 2.4%
+|-
+| '''[[Find Shields and Units#Orpa / TECH PP Save|Orpa / TECH PP Save]]''' || [[Enemies and Bosses#Darbelan|Darbelan]] || 40% || 40%
+|-
+| '''[[Find Shields and Units#Black Heart|Black Heart]]''' || [[Enemies and Bosses#Darbelan|Darbelan]] || 24% || 24%
+|-
+| '''[[Find Boards and Room Goods#HIVE|HIVE]]''' || Boxes || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Hopping Bel Pannon|Hopping Bel Pannon]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 1.12% || 0.96%
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 4% || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] ||  || 4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 45% || 45%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 8.8% || 12%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 10% || 10%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 8.8% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.6% || 
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 8% || 8%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.8% || 2.4%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% || 2%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 70% || 90%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 32% || 32%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || Boxes || 19% || 28%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || Boxes || 12% || 20%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || Boxes || 19% || 2%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 12% || 4%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 7.6% || 11.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.24% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 9% || 3%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 9% || 3%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes || 4.8% || 8%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 2.24% || 1.92%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 7.6% || 0.8%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Gaozoran|Gaozoran]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Jusnagun|Jusnagun]] || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 7.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] ||  || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Sendillan|Sendillan]] || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.6% || 1.28%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 1.2% || 0.96%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Sendillan|Sendillan]] || 0.3% || 0.3%
+|-
+| '''Meseta (900 to 53,973)''' || [[Enemies and Bosses#Jusnagun|Jusnagun]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 42% || 42%
+|-
+| '''Meseta (900 to 53,973)''' || [[Enemies and Bosses#Dilnazen|Dilnazen]] || 40% || 40%
+|-
+| '''Meseta (900 to 53,973)''' || [[Enemies and Bosses#Gaozoran|Gaozoran]], [[Enemies and Bosses#Sendillan|Sendillan]] || 26% || 26%
+|-
+| '''Meseta (900 to 53,973)''' || [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Delsaban|Delsaban]], [[Enemies and Bosses#Pannon|Pannon]] || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[SEED Awakened (Infinity)]], [[SEED Awakened 2]], [[SEED Awakened 3]]
+* '''In the same area:''' [[Dark Satellite (Free)]], [[Dark Satellite 2]], [[Dark Satellite 3]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

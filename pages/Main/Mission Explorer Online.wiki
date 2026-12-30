@@ -1,0 +1,170 @@
+{{Nav}}
+{{Banner|1=Missions made by other players, one press away. Mission Explorer Online is a window of the [[Making Your Own Missions|Level Editor]]: a wall of map pictures, each with its maker's name.|colour=neudaiz}}
+
+There is no website behind it. Every open Level Editor shares its missions straight with the others, so a mission is there as long as '''somebody who has it keeps the editor open'''.
+
+== What you need ==
+{| class="wikitable psu-table"
+|-
+! To !! You need
+|-
+| '''Look''' || The Level Editor, from the <code>dev</code> folder of the package. Take the newest version, and ask your friends to do the same.
+|-
+| '''Play what you find''' || Your own server with MongoDB, because the mission is saved there. See [[Hosting a Server]]. If you play on a friend's server, the friend gets the mission.
+|-
+| '''Share''' || An Xbox 360 profile in Xenia. Make one and sign in to it once. Your missions carry its name.
+|}
+
+== Open it ==
+<div class="psu-steps">
+# Start the '''Level Editor'''.
+# Press '''Mission Explorer Online (shared missions)...''' under the mission list on the left. It is also in the '''File''' menu, the round button at the top left.
+# Editors on your home network are found by themselves, within seconds.
+# To meet players anywhere else, tick '''Share and find missions over the internet too''' and answer Yes. Read [[#The internet box|the internet box]] first.
+</div>
+The lines at the top tell you how it is going: how many missions your PC shares, how many editors it found, and the name you sign with. After the first time, sharing starts together with the Level Editor.
+
+== What a tile tells you ==
+Each mission is a tile with a picture of its map.
+* '''by ...''' is the maker. Next to it stands ''yours'', ''seen before'' or ''new creator''.
+* '''NAME CLASH''' means somebody else used that name before. It may not be the player you know, so ask them first.
+* '''Stars''' and '''downloads:''' how players liked it and how many got it. See [[#Stars and downloads|Stars and downloads]].
+* '''The size,''' the number of blocks and imported models, and how many editors have it right now.
+* '''Ready to play''' in green: your PC has all it needs. '''Needs ...''' in yellow: it names the maps that are missing and the game they come from.
+* '''NEW VERSION:''' you have this mission, and its maker has shared a newer one.
+
+Type in '''Find:''' to search by mission or maker.
+
+== Look before you take it ==
+<div class="psu-steps">
+# Pick a tile and press '''View map'''. If the mission is not on your PC yet, it is downloaded first. Nothing is added to your missions.
+# Pick a block on the left. The dots are the start, enemies, boxes, doors and ways on, keys and fences, and models.
+# The mouse wheel zooms, dragging moves, a double click shows the whole map. Point at a dot to read what it is.
+</div>
+A map your PC does not have cannot be shown. The window says so.
+
+== Get a mission: Get & set up ==
+<div class="psu-steps">
+# Pick a tile and press the green '''Get & set up'''.
+# It downloads the mission with its models and checks every piece.
+# Is something missing? A window lists it, game by game. See [[#Maps from other games|below]].
+# The mission goes into your list and is saved for your server.
+# '''Start your server again.''' Then take the mission at its counter. The line at the bottom of the window tells you which one.
+</div>
+* If you already have a mission of that name, yours stays, and the new one gets the maker's name behind it.
+* If you got it from the same maker before, you are asked: put the new version in its place, or keep both. Replacing it loses your own changes to it.
+* Is it a '''pack of many missions'''? You get a list with ticks. Missions you have already are not ticked. '''Tick all shown''' and '''Untick all shown''' work together with the search box.
+
+'''Download''' and '''Import''' do it in two steps. Import puts the mission into your list and asks if you want to save it now.
+
+== Maps from other games ==
+Many missions play on maps from other Phantasy Star games. Those maps belong to SEGA. They are '''never''' in a shared mission, so everybody needs their own copy of the game.
+
+The window for missing parts has three ways on:
+* '''Open the folder my copy goes in''' shows where to put your copy.
+* '''Add them from my copy''' starts the DLC Importer, which takes the maps out of it. Close the game first, and wait until the importer's window closes.
+* '''Set it up anyway''' saves the mission without them. The server leaves it out until the maps are there.
+
+More on this: [[Tools and Extra Maps#Maps from your other games|Maps from your other games]].
+
+== Stars and downloads ==
+New in version 0.6.432.
+Every shared mission shows its stars, how many players rated it, and how many players got it. Use them to pick what to download.
+
+=== Finding a good mission ===
+The buttons above the list put it in order:
+* '''Highest rated''': best stars first. One rating of five stars counts for less than many good ones, so a mission needs a few happy players to get to the top. Missions nobody has rated yet stand in the middle.
+* '''Most downloaded''': the missions most players got.
+* '''Newest''': the ones shared last.
+Tick '''Only ones I haven't got''' to hide missions you have already. Click a mission to see more about it on the right: how the stars are spread, how many of them were for this version, and the newest ratings by players who show their name.
+
+=== Rating a mission ===
+# Press '''Get & set up''' and play the mission.
+# Click it in Mission Explorer Online.
+# Click one to five stars under '''Your rating'''. With the keyboard: pick the mission with the arrow keys and press 1 to 5.
+You can change your rating at any time; the newest one counts. '''Take my rating back''' removes the stars. You can't rate your own missions, or one you haven't set up. You need an Xbox 360 profile, the same one your own missions are signed with.
+
+=== What others see ===
+The first time, a small window asks two things: whether you count as a download of missions you get, and whether your profile name is shown beside your stars. The name is off unless you tick it. Others can see the mission and its version, your stars, the date and your public key, and nothing else. If you share missions yourself, the same key is on them, so somebody who looks closely can tell that a rating is yours. '''What others see of me...''' changes your choices later.
+
+=== What the numbers mean ===
+* '''4.4 (65)''' means 65 players rated it, 4.4 stars on average.
+* '''70 downloads''' means 70 players got it. Each player counts once.
+* '''500+''' means your Level Editor stopped counting at 500.
+* A new version of a mission keeps its stars.
+
+=== Good to know ===
+There is no server. Ratings travel from Level Editor to Level Editor, so your numbers can differ a little from a friend's until your editors have met. They stay when the player who gave them is offline. The very first time you open the window they need a moment to arrive.
+
+Because there is no server, nobody can fully stop a person who makes many profiles to vote for a mission. Your editor gives players it has known for two weeks more weight, and tells you when many ratings come from new ones. Five stars from three players say less than four stars from sixty.
+
+Level Editors older than this feature still share missions with yours, but show no stars and don't pass them on.
+
+== Share one mission ==
+<div class="psu-steps">
+# Open the mission in the Level Editor and press '''Check'''. Repair what it finds.
+# Open Mission Explorer Online and press '''Share my mission...'''
+# '''Yes''' draws a map picture for you. '''No''' lets you pick a picture of your own.
+# Leave the Level Editor open. Others get the mission from your PC.
+</div>
+Once somebody has downloaded it, their editor shares it too. Changed something? Share it again. Players who have the old one see '''NEW VERSION'''.
+
+== Share all your missions ==
+<div class="psu-steps">
+# Press '''Share all my missions...'''
+# Every mission of your list is ticked. Untick what you want to keep to yourself.
+# Press '''Share them'''. They all go into '''one pack''' with your name on it.
+</div>
+* Even hundreds of missions are only a few MB.
+* '''Missions you got from others are in your list too.''' Untick them, or they go out under your name.
+* Unsafe Passage, Mad Creatures and Plains Overlord come with every server. They are left out unless you changed them.
+* Sharing again takes the old pack off the list, so others only see the newest.
+* If a mission cannot go in, the window names it and says why. The rest are shared all the same.
+* Others need version 0.6.420 or newer to see such a pack.
+* Missions you got from other players are in the list too. Untick them, if you do not want to share them again.
+
+== What travels, and what does not ==
+{| class="wikitable psu-table"
+|-
+! Goes along !! Stays home
+|-
+| The mission: blocks, creatures, boxes, doors, keys, drops, rewards, words || SEGA's maps, from any game
+|-
+| Your imported models, in their small game version || The original .fbx, .obj or .3ds file
+|-
+| The map picture || Music. If yours is missing, the mission still plays.
+|-
+| Your Xbox 360 profile's name and number, and a signature, so that nobody can change the mission under your name || Everything else on your PC
+|}
+One pack can be up to 64 MB.
+
+== The internet box ==
+It is off until you tick it. Over the internet the editors find each other through BitTorrent's public network.
+* '''Your internet address and one port can be seen''' by anybody who looks, as with every BitTorrent program. The window warns you before it starts.
+* The editor asks your router to open the port while it is open. The port is a new one each time. If the router does not do that, both editors call each other at the same moment instead, and that usually works too.
+* No internet, or you do not like it? Leave the box empty. The home network works without it, and so do private networks such as Radmin VPN, Hamachi or Tailscale.
+
+== Rules of the house ==
+* '''Block creator''' hides everything by one maker, whatever name they use later. The same button unblocks them.
+* '''Remove from this PC''' stops sharing a mission from your PC. Missions already in your list stay.
+* '''Share up to ... MB''' sets how much space shared missions may take. At the start it is 512 MB.
+* Share only models you made or may use.
+
+== It finds nobody ==
+<div class="psu-steps">
+# '''Is another editor open right now?''' Somebody has to be there. With a friend: both open the window at the same time.
+# '''Same version?''' Older editors cannot see packs made from a whole list.
+# '''Read the line "This network".''' If it says NOT WORKING, the reason stands behind it. Windows may be asking whether the Level Editor may use the network: allow it.
+# '''Read the line "Internet".''' It must say '''working''', not off or joining. Both of you need the tick.
+# '''Give it a few minutes.''' New players are looked for every few minutes, not all the time. If it says CAN'T BE REACHED, it tries again every 2 minutes.
+# '''Both need version 0.6.427 or newer.''' Older editors do not find anybody over the internet any more.
+# '''Still nothing?''' Join the same private network, such as Radmin VPN. Then you find each other like two PCs at home.
+# '''The way that always works:''' choose '''Export mission''' in the File menu, send the file, and let your friend use '''Import mission'''.
+</div>
+If a download stops with "no editor that lists it sent the whole mission", its owner went away. Try again later.
+
+{{Notice|testing|2=Getting single missions works between players. New and not seen by many yet: packs with a whole list, and shared missions with imported models in the real game.}}
+
+{{Notice|players|2=Missions worth getting: name, maker, how many players, and how hard it is.}}
+{{Navbox}}
+[[Category:Guides]]

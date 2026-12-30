@@ -1,0 +1,53 @@
+{{Nav}}
+{{Banner|1=The newman planet, home of the Communion of Gurhal. Yohmei is the place for TECHNIC weapons, and the wild creatures here cast back.|colour=neudaiz}}
+{{Planet|name=Neudaiz|colour=neudaiz|city=Ohtoku City|travel=The Neudaiz gate on Clyez City 4F|counters=Ohtoku City Flyer Base, Communion of Gurhal|lift=Ohtoku City|missions=[[Missions on Neudaiz|63 missions]]}}
+
+== Getting around ==
+* You arrive in '''Ohtoku City'''. The gate behind you is the spaceport: it opens the [[Finding Your Way#The planet select screen|planet select screen]], also back to the Colony.
+* From the city, doors lead to the '''[[Shops#Yohmei Shop|Yohmei Shop]]''', the '''Shopping District''' (clothes, CAST parts, materials, boards) and the '''[[Shops#GUARDIANS Ohtoku Branch|GUARDIANS Ohtoku Branch]]''', which has a [[Classes|type clerk]].
+* Two [[Mission Counters|mission counters]] stand in the city: the Flyer Base, and the Communion of Gurhal with the [[Temple of Ice]] missions.
+* The lift button in the city lists the field lobbies.
+
+== Everything in the city ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Place !! What is there
+|-
+| '''Ohtoku City''' || '''Mission counter''' (Ohtoku City Flyer Base)<br>'''Mission counter''' (Communion of Gurhal)<br>save point<br>PP refill
+|-
+| '''Yohmei Shop''' || Shops: grinding, items, line shields, photon art disks, units, weapons
+|-
+| '''GUARDIANS Ohtoku Branch''' || Type clerk<br>Shops: items
+|-
+| '''Ohtoku City Shopping District''' || Shops: men's parts, women's parts, boards, men's clothes, women's clothes, materials
+|}
+</div>
+
+== Field lobbies ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Field lobby !! What is there !! Missions that end here
+|-
+| '''Kego Clearing''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Duel with Ethan Waber]], [[Mizuraki Devastation]], [[Mizuraki Devastation (PSU)]]
+|-
+| '''Ohtoku Shitenkaku''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[White Beast (Free)]], [[White Beast 2]], [[White Beast 3]]
+|-
+| '''Pavilion of Air Top''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|-
+| '''Habirao F.D. Village''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Hill of Spores]], [[Hill of Spores 2]], [[Hill of Spores 3]]
+|-
+| '''Saguraki C.D.''' || '''Mission counter'''<br>Shops: items<br>PP refill || none yet: use the lift list
+|-
+| '''Shikon Tanze Route''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Defend Islands]]
+|-
+| '''Agata Islands Egam''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Castle of Monsters]], [[Castle of Monsters (Ultimate)]], [[Castle of Monsters 2]], [[Castle of Monsters 2 (Ultimate)]], [[Moonlight Beast (Free)]], [[Moonlight Beast 2]], [[Moonlight Beast 3]], [[Rainbow Beast (Free)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]], [[The Holy Ground (Free)]], [[The Holy Ground 2]], [[The Holy Ground 3]]
+|-
+| '''Kugo Hot Springs''' || '''Mission counter'''<br>Shops: items<br>PP refill || [[Demons Above]], [[Flying Beast]], [[Flying Beast 2]], [[Flying Beast 3]], [[The Demons Above]]
+|}
+</div>
+
+Kugo Hot Springs has a changing room. Nobody has tested it yet.
+{{Navbox}}
+[[Category:Places]]

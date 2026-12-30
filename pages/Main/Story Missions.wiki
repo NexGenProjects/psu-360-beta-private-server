@@ -1,0 +1,103 @@
+{{Nav}}
+{{Banner|1=Ten stories in two parts each, with scenes, partners at your side and things to find. This page tells you how to play them. What happens in them is on [[Storyline]].|colour=hot}}
+
+== How to start ==
+<div class="psu-steps">
+# Leave your party. These missions are for '''one player'''.
+# Go to '''Guardians Colony 5''': take the lift, or walk up the north ramp on Clyez City 4F.
+# Talk to the '''GUARDIANS clerk''' at the counter.
+# Choose '''Missions''', then '''Story missions'''.
+# Pick a name that '''ends in "Story"''', then a rank: C, B or A.
+</div>
+There is no level you must have, and every part is open from the start. For the story, play them in the order below. When a part is over, you are back in Guardians Colony 5.
+
+{{Notice|tip|2=The same list also has entries without "Story" at the end. ''The Mask 1'' is only the fights, for up to six players. ''The Mask 1 Story'' is the one with the scenes. The older story missions on the list have no scenes.}}
+
+== All 20 parts, in order ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! No. !! Mission !! Blocks !! Enemy level C / B / A !! Meseta for an S (C / B / A) !! Time for full points !! Partners !! Look out for !! State
+|-
+| 1 || '''The Mask 1 Story''' || 9 || 1&nbsp;/&nbsp;15&nbsp;/&nbsp;30 || 300&nbsp;/&nbsp;800&nbsp;/&nbsp;1,500 || 7:00 || 1 || keys, goggles || {{Story status|The Mask 1}}
+|-
+| 2 || '''The Mask 2 Story''' || 7 || 2&nbsp;/&nbsp;16&nbsp;/&nbsp;31 || 150&nbsp;/&nbsp;400&nbsp;/&nbsp;750 || 3:20 || 1 || keys, floor switches, goggles, traps or turrets, boxes that start something || {{Story status|The Mask 2}}
+|-
+| 3 || '''Desert's End 1 Story''' || 8 || 13&nbsp;/&nbsp;27&nbsp;/&nbsp;42 || 450&nbsp;/&nbsp;1,200&nbsp;/&nbsp;2,250 || 18:00 || 2 || keys, floor switches, boxes that start something || {{Story status|Desert's End 1}}
+|-
+| 4 || '''Desert's End 2 Story''' || 8 || 14&nbsp;/&nbsp;28&nbsp;/&nbsp;43 || 200&nbsp;/&nbsp;500&nbsp;/&nbsp;800 || 2:45 || 2 || keys, floor switches, traps or turrets || {{Story status|Desert's End 2}}
+|-
+| 5 || '''HIVE Clean-up 1 Story''' || 6 || 5&nbsp;/&nbsp;24&nbsp;/&nbsp;44 || 700&nbsp;/&nbsp;1,500&nbsp;/&nbsp;2,200 || 25:00 || 2 || keys, floor switches, traps or turrets, boxes that start something || {{Story status|HIVE Clean-up 1}}
+|-
+| 6 || '''HIVE Clean-up 2 Story''' || 8 || 6&nbsp;/&nbsp;25&nbsp;/&nbsp;45 || 350&nbsp;/&nbsp;750&nbsp;/&nbsp;1,100 || 10:00 || 1 || floor switches || {{Story status|HIVE Clean-up 2}}
+|-
+| 7 || '''Shadow Conspiracy 1 Story''' || 7 || 7&nbsp;/&nbsp;21&nbsp;/&nbsp;36 || 500&nbsp;/&nbsp;1,000&nbsp;/&nbsp;1,500 || 11:00 || 2 || keys, boxes that start something || {{Story status|Shadow Conspiracy 1}}
+|-
+| 8 || '''Shadow Conspiracy 2 Story''' || 5 || 8&nbsp;/&nbsp;22&nbsp;/&nbsp;37 || 700&nbsp;/&nbsp;1,200&nbsp;/&nbsp;2,100 || 13:57 || 2 || keys, floor switches, goggles, boxes that start something || {{Story status|Shadow Conspiracy 2}}
+|-
+| 9 || '''Valley of Suspicion 1 Story''' || 7 || 9&nbsp;/&nbsp;23&nbsp;/&nbsp;38 || 600&nbsp;/&nbsp;2,000&nbsp;/&nbsp;3,800 || 20:00 || 2 || keys, goggles, boxes that start something || {{Story status|Valley of Suspicion 1}}
+|-
+| 10 || '''Valley of Suspicion 2 Story''' || 6 || 10&nbsp;/&nbsp;24&nbsp;/&nbsp;39 || 720&nbsp;/&nbsp;2,400&nbsp;/&nbsp;4,560 || 25:00 || 2 || keys, floor switches, goggles, traps or turrets, boxes that start something || {{Story status|Valley of Suspicion 2}}
+|-
+| 11 || '''Rescuing Hyuga 1 Story''' || 12 || 10&nbsp;/&nbsp;24&nbsp;/&nbsp;39 || 660&nbsp;/&nbsp;2,200&nbsp;/&nbsp;4,180 || 20:00 || 1 || keys, floor switches, traps or turrets, boxes that start something || {{Story status|Rescuing Hyuga 1}}
+|-
+| 12 || '''Rescuing Hyuga 2 Story''' || 5 || 11&nbsp;/&nbsp;25&nbsp;/&nbsp;40 || 790&nbsp;/&nbsp;2,420&nbsp;/&nbsp;4,600 || 22:00 || 2 || keys, floor switches, goggles, boxes that start something || {{Story status|Rescuing Hyuga 2}}
+|-
+| 13 || '''Protect the Festa 1 Story''' || 7 || 13&nbsp;/&nbsp;27&nbsp;/&nbsp;42 || 700&nbsp;/&nbsp;1,600&nbsp;/&nbsp;2,700 || 17:30 || 2 || keys, floor switches, goggles, traps or turrets, boxes that start something || {{Story status|Protect the Festa 1}}
+|-
+| 14 || '''Protect the Festa 2 Story''' || 9 || 14&nbsp;/&nbsp;28&nbsp;/&nbsp;43 || 770&nbsp;/&nbsp;1,760&nbsp;/&nbsp;2,970 || 18:00 || 2 || keys, floor switches, goggles, traps or turrets, boxes that start something || {{Story status|Protect the Festa 2}}
+|-
+| 15 || '''Flash of Ruin 1 Story''' || 7 || 15&nbsp;/&nbsp;29&nbsp;/&nbsp;44 || 1,950&nbsp;/&nbsp;2,600&nbsp;/&nbsp;5,000 || 13:30 || 2 || keys, floor switches, traps or turrets, boxes that start something || {{Story status|Flash of Ruin 1}}
+|-
+| 16 || '''Flash of Ruin 2 Story''' || 5 || 16&nbsp;/&nbsp;30&nbsp;/&nbsp;45 || 1,200&nbsp;/&nbsp;1,700&nbsp;/&nbsp;3,000 || 8:00 || 2 || keys || {{Story status|Flash of Ruin 2}}
+|-
+| 17 || '''Price of Genocide 1 Story''' || 7 || 17&nbsp;/&nbsp;31&nbsp;/&nbsp;46 || 1,900&nbsp;/&nbsp;3,200&nbsp;/&nbsp;4,500 || 28:00 || 2 || keys || {{Story status|Price of Genocide 1}}
+|-
+| 18 || '''Price of Genocide 2 Story''' || 7 || 18&nbsp;/&nbsp;32&nbsp;/&nbsp;47 || 700&nbsp;/&nbsp;1,400&nbsp;/&nbsp;2,100 || 11:30 || 2 || keys, floor switches || {{Story status|Price of Genocide 2}}
+|-
+| 19 || '''Illuminus Ambition 1 Story''' || 14 || 19&nbsp;/&nbsp;33&nbsp;/&nbsp;48 || 400&nbsp;/&nbsp;800&nbsp;/&nbsp;1,200 || 1:30 || 2 || mostly fights || {{Story status|Illuminus Ambition 1}}
+|-
+| 20 || '''Illuminus Ambition 2 Story''' || 9 || 20&nbsp;/&nbsp;34&nbsp;/&nbsp;49 || 1,500&nbsp;/&nbsp;2,500&nbsp;/&nbsp;4,000 || 3:00 || 2 || keys, floor switches, traps or turrets, boxes that start something || {{Story status|Illuminus Ambition 2}}
+|}
+</div>
+'''Blocks''' counts every place you pass through. Some of them are only a scene.
+
+'''Works, played to the end''' means somebody finished it in the real game. '''Not played yet''' means it passed our tests, but nobody has told us that they finished it. [[Storyline#Does it work?|What we know about each part]] is on [[Storyline]], and so is the whole plot, if you do not mind spoilers.
+
+{{Notice|testing|2=The parts nobody has played yet may still stop, or have something out of place. If one does, write the part, the rank and the place on [[Known Gaps#Found by players|Known Gaps]].}}
+
+== What you will meet ==
+=== Scenes ===
+Scenes play once, when you first come into a place. Read, press the button to go on, and let them finish. Creatures wait until the scene is over.
+
+=== Partners ===
+One or two partners join you by themselves. They fight, their hits count, and some can heal you. Who they are is on [[Partner Cards]]. Finish the '''second part''' of a story and you keep a partner's card.
+
+=== Fights and fences ===
+A closed fence usually opens when every creature has fallen. More creatures can come after the first ones, so look around before you go on.
+
+=== Boxes ===
+Break them all. Some hold a key, and some start a fight when they break.
+
+=== Keys and terminals ===
+# Pick up the key. Its picture stands by the small map: grey when you still need it, green when you have it.
+# Take it to the terminal by the locked door.
+# Some doors need a key in '''several pieces''', up to four. Find every piece first.
+
+=== Floor switches and dark rooms ===
+Step on the plate on the floor. It can open a door or change which way is open. If a room is dark, look for the switch: it turns the light on.
+
+=== Goggles ===
+Your goggles are always on your item palette. They cannot be sold or lost. Put them on where the mission asks you to look at something, and search the spot.
+
+=== Traps and turrets ===
+Traps shoot straight ahead, so step to the side. A hit takes a share of your '''full''' health. Good armor does not help against it.
+
+=== Going on ===
+Some places take you further by themselves after a fight or a scene. If nothing happens, walk to the exit. A few exits only show when the fight is won. One kind of fight ends by itself after a while: just hold out.
+
+{{Notice|testing|2=New in the last versions: creatures come in the original waves, turrets you can lock on to break with one hit, and creatures stay away until a scene is over.}}
+
+{{Notice|players|2=Tips for each part, without telling the story: where the keys are, what hits hard, which element helps.}}
+{{Navbox}}
+[[Category:Missions]]

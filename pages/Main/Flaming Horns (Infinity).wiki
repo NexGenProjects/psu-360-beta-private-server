@@ -1,0 +1,686 @@
+{{Nav}}
+{{Banner|1=A mission in Underground Tunnel. Creatures from level 25 to 200.|colour=moatoob}}
+''A magma displacement under the West Kugu Desert is causing earthquakes. Follow the tunnel and stop the Bil De Golus, the root of the quakes!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Underground Tunnel<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 40<br>'''Boxes:''' 16<br>'''Keys:''' 4<br>'''Boss:''' Bil De Golus (played by [[Enemies and Bosses#De Ragan|De Ragan]])</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 8 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Nano Dragon.gif|120px|link=Enemies and Bosses#Nano Dragon|alt=Nano Dragon]] || '''[[Enemies and Bosses#Nano Dragon|Nano Dragon]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 1, 2 ||  || [[Enemy Drops#Nano Dragon|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 21 || 1, 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 5 || 2 ||  || [[Enemy Drops#Vanda|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 25 || 380 || 247 || 76 || 120 || 80 || 102
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 25 || 1,520 || 529 || 118 || 72 || 64 || 285
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 25 || 266 || 185 || 60 || 72 || 64 || 40
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 25 || 380 || 247 || 76 || 120 || 80 || 68
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 30 || 8,880 || 345 || 88 || 93 || 46 || 2,970
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 778
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 70 || 4,760 || 1,324 || 296 || 161 || 143 || 2,179
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 70 || 832 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 70 || 1,190 || 618 || 190 || 268 || 179 || 519
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 75 || 25,000 || 780 || 200 || 189 || 94 || 17,640
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 4,579
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 120 || 7,764 || 1,802 || 402 || 279 || 248 || 12,822
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 120 || 1,357 || 630 || 206 || 279 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 120 || 1,941 || 841 || 258 || 466 || 311 || 3,053
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 125 || 40,020 || 1,040 || 266 || 330 || 165 || 114,780
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 170 || 3,388 || 1,101 || 338 || 658 || 439 || 18,990
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 170 || 13,552 || 2,359 || 527 || 395 || 351 || 53,172
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 170 || 2,370 || 825 || 270 || 395 || 351 || 7,596
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 170 || 3,388 || 1,101 || 338 || 658 || 439 || 12,660
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 175 || 69,360 || 1,352 || 346 || 449 || 224 || 423,720
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 93,822
+|-
+| [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 200 || 18,660 || 2,597 || 580 || 459 || 408 || 262,701
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+7 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span> and 2 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Jishagara|Jishagara]] <span class="psu-el psu-el-fire">Fire</span>
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 2: Sector 2 ===
+9 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span> and 1 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Vanda|Vanda]] and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Vanda|Vanda]]
+# 1 [[Enemies and Bosses#Nano Dragon|Nano Dragon]] and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-fire">Fire</span>
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.2% ||  || 
+|-
+| '''[[Shotguns#Shigga Amza|Shigga Amza]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Rabol Giga|Rabol Giga]]''' || [[Enemies and Bosses#Naval|Naval]] || 3.8% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.31% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.24% || 1.68% || 1.96% ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Orpa-senba|[B] Orpa-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 7% || 8% || 12%
+|-
+| '''[[Find Boards and Room Goods#[B] Gi-senba|[B] Gi-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 6.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#[B] Har-senba|[B] Har-senba]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 6% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gudda Ribat|[B] Gudda Ribat]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 3.8% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 17.84% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.8% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 8.92% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.9% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 10.4% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 3.96% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 54.71% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 10.26% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.84% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 1.12% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.98% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.98% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 0.84% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 0.99% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''Daiga Bigges''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Rosentreim''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.01% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.01% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.01% ||  || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.01% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.01% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''470 Ossoria Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.01% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.02% || 0.01% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  || 0.01% ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.01% ||  ||  || 0.01%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% || 0.01% || 0.01% || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.01% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.01% ||  || 0.01% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  || 0.01% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.01% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.01% || 0.01% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.01% || 0.01% ||  || 0.01%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  || 0.01% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.01% || 0.01%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.01%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.01% || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% || 0.03% ||  || 0.03%
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  || 0.03% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Naval|Naval]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.03% || 0.03% || 0.03% || 0.02%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.03% || 0.03% || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Naval|Naval]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Meseta (330 to 6,109)''' || [[Enemies and Bosses#Nano Dragon|Nano Dragon]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (330 to 6,109)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30% || 30%
+|-
+| '''Meseta (330 to 6,109)''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (330 to 6,109)''' || [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,758 @@
+{{Nav}}
+{{Banner|1=A mission in Seabed RELICS Site. Creatures from level 1 to 175.|colour=parum}}
+''A newly-discovered underwater RELICS site provides many fresh places to explore. Assess the area for danger so that future exploration teams can enter in safety.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Seabed RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 34<br>'''Boxes:''' 18<br>'''Keys:''' 1</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 30 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 75 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 125 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 175 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 2 || 1 || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 15 || 1, 2, 3 || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 1 || 3 || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Tavaras.gif|120px|link=Enemies and Bosses#Tavaras|alt=Tavaras]] || '''[[Enemies and Bosses#Tavaras|Tavaras]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 2 || [[Enemy Drops#Tavaras|What it drops]]
+|-
+| [[File:Enemy Valgatas.gif|120px|link=Enemies and Bosses#Valgatas|alt=Valgatas]] || '''[[Enemies and Bosses#Valgatas|Valgatas]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 1, 2 || [[Enemy Drops#Valgatas|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 1 || 49 || 33 || 11 || 18 || 16 || 4
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1 || 53 || 45 || 14 || 30 || 10 || 8
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 5 || 610 || 134 || 24 || 30 || 30 || 45
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 1 || 50 || 28 || 13 || 15 || 20 || 5
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 1 || 70 || 45 || 13 || 30 || 10 || 9
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 30 || 387 || 216 || 70 || 83 || 74 || 59
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 30 || 426 || 288 || 88 || 140 || 46 || 99
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 34 || 3,100 || 547 || 98 || 104 || 103 || 475
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 30 || 396 || 181 || 86 || 70 || 93 || 68
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 30 || 555 || 288 || 83 || 140 || 46 || 118
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 75 || 1,050 || 487 || 160 || 170 || 151 || 352
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 75 || 1,153 || 650 || 200 || 286 || 94 || 588
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 79 || 7,770 || 1,144 || 206 || 198 || 197 || 2,451
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 75 || 1,071 || 409 || 196 || 143 || 189 || 407
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 75 || 1,500 || 650 || 190 || 286 || 94 || 705
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 125 || 1,866 || 650 || 212 || 297 || 264 || 2,295
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 125 || 2,052 || 867 || 266 || 499 || 165 || 3,826
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 129 || 13,660 || 1,507 || 272 || 345 || 342 || 16,986
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 125 || 1,904 || 545 || 260 || 250 || 330 || 2,648
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 125 || 2,668 || 867 || 252 || 499 || 165 || 4,591
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 175 || 3,032 || 845 || 276 || 404 || 359 || 8,474
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 175 || 3,332 || 1,127 || 346 || 680 || 224 || 14,124
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 179 || 22,075 || 1,949 || 352 || 461 || 457 || 59,344
+|-
+| [[Enemies and Bosses#Tavaras|Tavaras]] || 175 || 3,095 || 709 || 339 || 341 || 449 || 9,778
+|-
+| [[Enemies and Bosses#Valgatas|Valgatas]] || 175 || 4,335 || 1,127 || 328 || 680 || 224 || 16,948
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+3 boxes.
+
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+
+=== Block 2: Sector 2 ===
+7 boxes, 1 key.
+
+# 2 [[Enemies and Bosses#Valgatas|Valgatas]]
+# 2 [[Enemies and Bosses#Valgatas|Valgatas]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 1 [[Enemies and Bosses#Evil Shark|Evil Shark]] and 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 2 [[Enemies and Bosses#Tavaras|Tavaras]]
+# 4 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+
+=== Block 3: Sector 3 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Svaltia|Svaltia]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 15% ||  ||  || 
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 3.5% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 3.5% ||  || 
+|-
+| '''[[Find Boards and Room Goods#Bugeater Cactus|Bugeater Cactus]]''' || Boxes || 4.81% || 5.17% || 4.64% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 13.12% || 20% || 30%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 17.62% || 25.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.2% || 1.8% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 1.17% || 1.7% || 2.82% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 8.81% || 12.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.9% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.29% || 0.85% || 1.97% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 7.2% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 3.6% || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 3.5% || 2.27% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 3.92% || 7.81% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 2.33% || 2.27% || 2.25% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 60.98% || 54.04% || 41.38% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 2.04% || 1.98% || 1.97% || 1.87% || 1.63%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 15.56% || 15.11% || 15.97% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 0.88% || 0.99% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 11.67% || 11.33% || 11.97% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 10.13% || 7.76% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 1.46% || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 5.63% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Acenaline|Acenaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 4.38% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 1.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 1.41% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 4.23% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 4.23% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Tavaras|Tavaras]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Valgatas|Valgatas]] || 1.32% || 1.49% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 1.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 1.42% || 1.41% ||  || 
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 1.17% || 1.13% || 1.13% || 1.07% || 0.93%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.58% || 0.57% || 0.56% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% || 0.04% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% || 0.04% || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.04% ||  || 0.03% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikumiko Set''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Ragis Gearadi''' || Boxes ||  || 0.04% ||  ||  || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.01% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.01% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.01% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.01% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 0.06%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.03% ||  || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Valgatas|Valgatas]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Tavaras|Tavaras]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (30 to 8,244)''' || [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (30 to 8,244)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Evil Shark|Evil Shark]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (30 to 8,244)''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 19.44% || 18.89% || 18.78% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,111 @@
+{{Nav}}
+{{Banner|1=The Level Editor comes with the server package. Build a mission from the game's own maps, fill it with creatures, and put it on a counter.|colour=neudaiz}}
+
+<div class="psu-grid">
+{{Card|link=Mission Explorer Online|text=Get missions other players made, and share yours: one, or all of them at once.|colour=neudaiz}}
+{{Card|link=Tools and Extra Maps|text=More maps to build with, from your own copies of other games.|colour=neudaiz}}
+{{Card|link=Hosting a Server|text=Your server plays what you save.|colour=neudaiz}}
+</div>
+
+== Find your way in the editor ==
+Start '''Level Editor''' in the <code>dev</code> folder of the package. If the top right corner says '''MongoDB connected''', it can save to your server.
+{| class="wikitable psu-table"
+|-
+! Where !! What is there
+|-
+| '''File''', the round button at the top left || New mission, Copy as new mission, Import mission, Export mission, [[Mission Explorer Online]], Restore server's original
+|-
+| '''Home''' || Check, the automatic helpers, everything you can place, the view, moving and turning
+|-
+| '''Server''' || Save to MongoDB, Delete from MongoDB
+|-
+| '''Change mode''' || Mission Editor or Lobby Editor
+|-
+| '''Left side''' || The missions of your server, and below them all maps in your game
+|-
+| '''Middle''' || The map of the block you are working on
+|-
+| '''Right side''' || Five tabs: Mission, Blocks, In this block, Drops and rewards, Counter and NPCs
+|}
+
+== Your first mission ==
+<div class="psu-steps">
+# '''File''', then '''New mission'''. On the '''Mission''' tab, write its name and set the highest rank. Below are the levels and the Meseta of each rank.
+# Pick a map in the list on the left and press '''Add the selected map as the next block'''. Add more maps for a longer mission. On the '''Blocks''' tab, '''Up''' and '''Down''' change their order, and you choose the music.
+# Press '''Auto-fill block''' for each block. It puts in what is missing: where players start, doors, creatures and boxes.
+# Look at every block and move things to better places. '''Select / move''' picks a thing up. The other '''Place''' buttons add new ones.
+# On '''Drops and rewards''', set what creatures and boxes give, and what players get at the end. Leave it empty for the usual drops.
+# On '''Counter and NPCs''', choose the counter that lists the mission.
+# Press '''Check'''. It tells you what is missing.
+# '''Server''', then '''Save to MongoDB'''.
+# Start your server again. It reads new missions when it starts.
+</div>
+
+{{Notice|tip|2=Do not want to start from nothing? Pick a mission you like and choose '''Copy as new mission'''. Unsafe Passage, Mad Creatures and Plains Overlord come with the server. If you changed one of them, '''Restore server's original''' brings it back.}}
+
+=== What you can place ===
+* '''For fights:''' Enemy group, Box, Debris
+* '''For the way:''' Player spawn, Next door, Back door, Start, End, Door, Warp pad and where it leads
+* '''For puzzles:''' Key, Laser fence with its terminal
+* '''For looks and help:''' Scenery, Checkpoint, Healing pad, PP refill, [[#Your own models|your own models]]
+* '''In the lobby:''' a counter of its own and people
+Healing pads heal since version 0.6.428, and checkpoints light up for the party since 0.6.429: see [[Doors, Traps and Healing Pads]]. PP refills work too.
+
+=== What a block can hold ===
+* At most '''4 kinds of creatures''' in one block
+* At most '''10 creatures''' in a group. With '''Sequencing''' they come one at a time, or in waves of up to 10 with 30 in all.
+* At most 16 laser fences and 256 boxes in a block
+* A key can have up to 4 pieces.
+* The last block needs an '''End''', or nobody can finish the mission.
+* No creature groups in a block that has a boss
+
+== No server? ==
+Saving needs the host's database. If you play on somebody else's server, choose '''Export mission''' and send the file to the host. The host uses '''Import mission''' and saves it. Or share it with [[Mission Explorer Online]].
+
+== Finding the right counter ==
+Type part of a counter's name, its place, its city or its number, and the list narrows as you type.
+* '''Up''', '''Down''' and '''Page''' keys move through the list.
+* '''Enter''', '''Tab''' or a click takes the entry.
+* '''Escape''' keeps the one you had.
+The counters are the ones on [[Mission Counters]]. A mission set to a field lobby's counter shows up there.
+
+== The view ==
+* Switch between the view from above and the '''3D View'''. '''Fit''' shows the whole map.
+* '''Door Models''' and '''Box Models''' draw the real shapes.
+* '''Snapping''', '''Rotate Y''' and '''Lock''' help with exact placing.
+* '''Ctrl+Z''' takes back a step.
+
+== Your own models ==
+<div class="psu-steps">
+# Open a mission that has a block.
+# Press '''Import model...''' and pick a '''.fbx''', '''.obj''' or '''.3ds''' file. You can also drop the file on the map.
+# Look at the preview and set the '''height'''. A barrel in the game is about 21 units tall.
+# Press '''Place in this block'''. The editor makes the model ready for the game, stands it on the floor and shows it to you.
+# Drag it where it belongs, then save.
+</div>
+* Pictures belong beside the model file: .png, .jpg, .tga, .dds or .bmp. The preview tells you if one is missing.
+* Projects from Blender, Maya, 3ds Max or Cinema 4D have to be exported as .fbx first. So do .glb, .dae and .stl files.
+* If a file cannot be read, the editor tells you why.
+* Only bring in models you made or may use.
+
+=== Low poly: small enough for the game ===
+The Xbox 360 draws small models. The editor cuts yours down by itself, to about '''1,500 triangles''' and pictures of 256 pixels. If it does not look right, try it by hand:
+<div class="psu-steps">
+# Pick the model and press '''Convert to low poly...'''
+# Set the limits for triangles, vertices (the corners) and picture size.
+# Press '''Convert'''. The original is on the left, the result on the right.
+# Happy with it? Press '''Save package'''.
+</div>
+The game's own things have between a hundred and a thousand triangles. Fewer triangles are kinder to everybody's PC.
+
+{{Notice|testing|2=Importing works in the editor. Nobody has seen an imported model in the game yet. Please tell us when you do.}}
+
+== Changing a lobby ==
+The '''Lobby Editor''' moves counters, lift buttons and people. '''Edit talk...''' changes what people say: a greeting, choice windows, lessons, or a talk before a shop opens. '''Put back as the server has it''' undoes your changes to one of the server's own things.
+
+== Sharing ==
+[[Mission Explorer Online]] has its own page: finding missions, looking at their maps, '''Get & set up''', sharing one mission or your whole list, and what to do when it finds nobody.
+
+{{Notice|players|2=Missions you made, and tricks you learned making them.}}
+{{Navbox}}
+[[Category:Guides]]

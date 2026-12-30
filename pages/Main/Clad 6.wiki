@@ -1,0 +1,343 @@
+{{Nav}}
+{{Banner|1=The end-game area, open from level 100. A big lobby with its own control room, where you pick missions from all over Gurhal.|colour=hot}}
+
+== What is here now ==
+* '''The lobby.''' You arrive on its upper side, next to the cube.
+* '''A Photon Arts counter''' in the shop room in the southeast. It sells [[Photon Arts#Arts from the PSP games|the arts from the PSP games]]. (0.6.442)
+* '''The control room,''' with a [[Mission Counters|mission counter]] of its own: 89 missions, sorted by planet.
+* '''Its own music.'''
+* '''Chairs''' in the control room, to sit down between missions.
+* '''A green door to your room.''' See [[#The green door: My Room|below]].
+
+78 of the missions are new and '''only here'''. They have '''(Infinity)''' behind their name, and at rank ∞ their creatures go up to level 200. '''Most of the newest ones end with a boss.''' There are no shops yet, so buy your medicine before you come.
+
+== How to get there ==
+'''You need level 100.''' Below it, [[Shops#Clad 6|Clad 6]] is in no list, not even at the door of your room, and you can't follow your party into its missions. The moment you reach level 100, a chat line tells you that it is open. (0.6.481)
+
+<div class="psu-steps">
+# Use a '''cube''': the doorway of [[My Room]], or one of the four in the back rooms of Clyez City 1F.
+# Pick '''[[Shops#Clad 6|Clad 6]]''' from the list.
+# Walk to the '''glowing pad in the middle''' of the lobby and press the button. It takes you to the control room.
+# Go to the '''planet console''' in the middle of the room and press the button.
+</div>
+The pad in the control room takes you back to the lobby. The cube in the lobby takes you to your room, the Colony or the Transfer Terminal.
+
+{{Notice|info|2=You are level 100 and [[Shops#Clad 6|Clad 6]] is not on the list? Then the host's game has no map for it. If you join a friend, your own game needs the map as well. The map and the music come from your own copy of Phantasy Star Portable 2 Infinity: see [[Tools and Extra Maps]].}}
+
+== The green door: My Room ==
+On the '''east side''' of the lobby, one level below the place where you arrive, is a green door with the sign '''My Room'''. Walk up to it and press '''A'''. You are in your own room.
+
+To come back, use the cube at the doorway of your room and pick '''[[Shops#Clad 6|Clad 6]]'''. So you can empty your bag, feed your [[MAGs|MAG]] or change your clothes, and go straight on.
+
+{{Notice|testing|2=The door works since version 0.6.422. It passed our tests, but nobody has told us yet how it looks in the game. If the picture goes dark and stays dark, please write it on [[Known Gaps#Found by players|Known Gaps]].}}
+
+== The planet menu ==
+Behind the window you see the planets themselves in 3D, with [[Shops#Clad 6|Clad 6]] among them, as in Phantasy Star Portable 2 Infinity (0.6.474). Move through the list, and the ring of planets turns with you.
+
+The console asks for a planet first: '''Parum, Moatoob, Neudaiz, [[Shops#Clad 6|Clad 6]]''' or '''Infinity Missions'''. Then it asks for the kind of mission: '''Free, Extra''' or '''Urgent'''. The missions of a kind load when you pick it, which takes a moment. B goes one step back. When a mission is over, you are back in the control room and can start the next one.
+
+{{Notice|testing|2=The pad, the control room and its counter work in the real game. The planet menu, the (Infinity) missions and the music are new and being tested. If you see one long list, your server has an older version.}}
+
+== Ranks ==
+The (Infinity) missions have ranks of their own since version 0.6.424, as in Phantasy Star Portable 2 Infinity: '''C, B, A, S and ∞'''. All other missions keep S2 as the hardest one. Tables on other pages of this wiki still say S2 for ∞.
+
+Your result is rated differently too. In most of them two things count: how many creatures you defeated, and how often somebody went down.
+{| class="wikitable psu-table"
+|-
+! Result !! What it takes !! Meseta
+|-
+| '''S''' || Every creature defeated and nobody down || three times the B pay
+|-
+| '''A''' || One player down once, or some creatures missed || twice the B pay
+|-
+| '''B''' || Two of those slips, or many creatures missed || the B pay, for example 100 in Undersea Ruins C
+|-
+| '''C''' || Less || nothing
+|}
+{{Notice|testing|2=The new ranks and the result window passed our tests. Nobody has told us yet how they look in the game.}}
+
+== Real creatures from Infinity ==
+Many creatures of these missions still borrow another one's body. The '''Evil Shark''' is the first that is itself, with its own body, moves and attacks (0.6.424). Meet it in the first fight of [[Undersea Ruins (Infinity)]]. Its body shows since version 0.6.431. A player has met it there: you can see it, and on the higher ranks its hits hurt. Since version 0.6.435 there are 52 of them, each with its own body, moves and attacks: [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Bagu Degga|Bagu Degga]], [[Enemies and Bosses#Barbarous Wolf|Barbarous Wolf]], [[Enemies and Bosses#Begga|Begga]], [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Bunari type-Koh3|Bunari type-Koh3]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Chaos Sorcerer|Chaos Sorcerer]], [[Enemies and Bosses#Dago Gujeri|Dago Gujeri]], [[Enemies and Bosses#Dakamazuri|Dakamazuri]], [[Enemies and Bosses#Danoamaz|Danoamaz]], [[Enemies and Bosses#Dark Belra|Dark Belra]], [[Enemies and Bosses#Del Biter|Del Biter]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Finjer B|Finjer B]], [[Enemies and Bosses#Finjer G|Finjer G]], [[Enemies and Bosses#Finjer R|Finjer R]], [[Enemies and Bosses#Flabbit B1|Flabbit B1]], [[Enemies and Bosses#Flamblume|Flamblume]], [[Enemies and Bosses#Gol Lily|Gol Lily]], [[Enemies and Bosses#Gonan|Gonan]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Grabbit S7|Grabbit S7]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Ill Gill|Ill Gill]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Ivaras|Ivaras]], [[Enemies and Bosses#Jedin|Jedin]], [[Enemies and Bosses#Jellis|Jellis]], [[Enemies and Bosses#Koko Merodda|Koko Merodda]], [[Enemies and Bosses#Lu Daggo|Lu Daggo]], [[Enemies and Bosses#Mil Lily|Mil Lily]], [[Enemies and Bosses#Mog Boggo|Mog Boggo]], [[Enemies and Bosses#Murnuha|Murnuha]], [[Enemies and Bosses#Nano Dragon|Nano Dragon]], [[Enemies and Bosses#Nar Lily|Nar Lily]], [[Enemies and Bosses#Ob Lily|Ob Lily]], [[Enemies and Bosses#Pal Shark|Pal Shark]], [[Enemies and Bosses#Poison Lily|Poison Lily]], [[Enemies and Bosses#Rappy Rizona|Rappy Rizona]], [[Enemies and Bosses#Sand Rappy|Sand Rappy]], [[Enemies and Bosses#Savage Wolf|Savage Wolf]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Tavaras|Tavaras]], [[Enemies and Bosses#Valgatas|Valgatas]], [[Enemies and Bosses#Varialan|Varialan]], [[Enemies and Bosses#Warums|Warums]], [[Enemies and Bosses#Zelumon|Zelumon]], [[Enemies and Bosses#Zoldillan|Zoldillan]].
+
+== Better drops ==
+Rare things drop more often in the (Infinity) missions: weapons, shields, units, room goods and boards, from creatures and from boxes. The higher the rank, the better. Materials and medicine drop as anywhere else.
+{| class="wikitable psu-table"
+|-
+! Rank !! C !! B !! A !! S !! ∞
+|-
+| '''(Infinity) missions''' || +25% || +50% || +75% || +100% || +200%
+|-
+| '''Urgent Missions with (Infinity)''' || +300% || +300% || +300% || +300% || +300%
+|}
+The bonus multiplies the chance: +200% turns 4 in 100 into 12 in 100. The [[Drops|drop tables]] already count it.
+
+== Guns and armor with an element ==
+Since version 0.6.482, guns and line shields that drop in the (Infinity) missions can have an element of their own. It happens nowhere else. When you pick one up, the chat tells you, for example '''Viper: Fire 5%'''.
+
+{| class="wikitable"
+! !! Guns !! Line shields
+|-
+| '''Chance of an element''' || 20% || 90%
+|-
+| '''Usual percentage''' || about 9% || about 26%
+|-
+| '''Very rare''' || 30% and more || more than 60%
+|-
+| '''The most''' || 50%, one gun in 1,000,000,000,000 || 100%
+|}
+
+'''Which guns:''' rifles, machineguns, handguns, twin handguns, shotguns, longbows, crossbows and laser cannons.
+
+'''What the gun's element does:'''
+* '''Without an elemental bullet,''' your shot has the gun's element.
+* '''With a bullet of the same element,''' both add up. This is the strongest you can have.
+* '''With a bullet of another element,''' the shot splits and has both, each at half. Against a creature that only your bullet is good against, that is weaker than an ordinary gun.
+* '''The opposite element''' hurts a creature more, the same element less. Many creatures there have none, and then no element matters. See [[Controls and Basics#Elements|Elements]].
+
+What the element of a shield does is on [[Line Shield Units#The element of your shield|this page]].
+
+{{Notice|testing|2=New. It passed our tests, but nobody has found one in the game yet. Tell us what you find!}}
+
+== Clothes and CAST parts ==
+The (Infinity) missions give clothes and parts from Phantasy Star Portable 2 Infinity, from creatures and boxes, since version 0.6.426. There are 62 outfits and 38 sets for CASTs, for example [[CAST Parts#Riser Frame men|Riser Frame]], [[CAST Parts#Divine Kaiser men|Divine Kaiser]] and [[CAST Parts#Gurren Lagann Set men|Gurren Lagann]]. All of them: [[Clothes]] and [[CAST Parts]].
+{| class="wikitable psu-table"
+|-
+! Rank !! Chance to find any of them in a run !! A set for CASTs
+|-
+| '''C''' || none || none
+|-
+| '''B''' || about 16% || about 9%
+|-
+| '''A''' || about 18% || about 10%
+|-
+| '''S''' || about 20% || about 11%
+|-
+| '''∞''' || about 28% || about 15%
+|}
+One certain outfit is really rare, less than 1% in a run.
+
+{{Notice|testing|2=Wear them only with version 0.6.431 or newer. A fault in the older models may make them invisible. Everybody who plays with you needs the new version too, or they may not see what you wear.}}
+
+== The missions ==
+'''Your level''' is what you need for each rank, from C upward, and 0 means any level. It belongs to the mission. To come to Clad 6 at all, you need level 100. The high ranks are what makes this the end game.
+
+In many (Infinity) missions a creature or a boss looks and fights like another one, because its own body is not in this version yet. So you may go after one boss and meet another. See [[Enemies and Bosses#Creatures|the list of creatures]].
+
+=== Parum ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Kind !! Area !! Ranks !! Your level !! Enemy level
+|-
+| [[Hurricane Subversion (Infinity)]] || Free Missions || Denes RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 12 / 50 / 100 / 150 / 200
+|-
+| [[Machinery Mayhem (Infinity)]] || Free Missions || Freight Train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 18 / 60 / 110 / 160 / 200
+|-
+| [[Seabed Echoes (Infinity)]] || Free Missions || Seabed Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 12 / 50 / 100 / 150 / 200
+|-
+| [[Undersea Ruins (Infinity)]] || Free Missions || Seabed RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 1 / 30 / 75 / 125 / 175
+|-
+| [[Sleeping Warriors (Infinity)]] || Free Missions || Raffon RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 4 / 35 / 80 / 130 / 175
+|-
+| [[Scarred Planet (Infinity)]] || Free Missions || Old Rozenom City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 5 / 35 / 85 / 135 / 200
+|-
+| [[Plains Overlord]] || Free Missions || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 15 / 30 / 50 / 70 || 15 / 25 / 35 / 55 / 100
+|-
+| [[Plains Overlord (Infinity)]] || Free Missions || Raffon Meadow || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 6 / 40 / 85 / 135 / 200
+|-
+| [[The Dual Sentinel (Free)]] || Free Missions || Denes RELICS || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 10 / 35 / 40 / 50 || 20 / 45 / 70 / 95
+|-
+| [[The Dual Sentinel (Infinity)]] || Free Missions || Denes RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 8 / 45 / 90 / 140 / 200
+|-
+| [[The Mad Beasts (Infinity)]] || Free Missions || Raffon Lakeshore || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 11 / 50 / 100 / 150 / 200
+|-
+| [[Crimson Beast (Infinity)]] || Free Missions || Raffon RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 12 / 50 / 100 / 150 / 200
+|-
+| [[Endrum Remnants (Infinity)]] || Free Missions || Seabed Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 13 / 50 / 100 / 150 / 185
+|-
+| [[Multiped Threat (Infinity)]] || Free Missions || Inhelt Laboratory || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 14 / 55 / 105 / 155 / 200
+|-
+| [[Lightning Beasts (Infinity)]] || Free Missions || Mellvore City || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 20 / 65 / 115 / 165 / 190
+|-
+| [[Train Rescue (Infinity)]] || Free Missions || Freight Train || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 21 / 65 / 115 / 165 / 195
+|-
+| [[Duel in the Ruins (Infinity)]] || Free Missions || Denes RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 22 / 65 / 115 / 165 / 200
+|-
+| [[Twin Demons (Infinity)]] || Free Missions || Seabed Laboratory || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[Roar of Flames (Infinity)]] || Extra Missions || VR: Denes RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 15 / 50 / 90 / 140 / 170 || 20 / 70 / 120 / 180 / 200
+|-
+| [[Illusionary Shaft (Online)]] || Urgent Missions || Illusionary Shaft || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 30 / 45 / 75 || 20 / 50 / 80 / 125
+|}
+</div>
+
+=== Moatoob ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Kind !! Area !! Ranks !! Your level !! Enemy level
+|-
+| [[The Valley's Guardian (Infinity)]] || Free Missions || Deep Rainforest || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 15 / 55 / 105 / 155 / 200
+|-
+| [[Grotto Tempest (Infinity)]] || Free Missions || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 15 / 55 / 105 / 155 / 200
+|-
+| [[Stolen Weapon (Infinity)]] || Free Missions || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 2 / 30 / 75 / 125 / 175
+|-
+| [[Valley of Carnage (Infinity)]] || Free Missions || Galenigare Canyon || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 7 / 40 / 90 / 140 / 180
+|-
+| [[Jungle Charger (Infinity)]] || Free Missions || Crodog Rain Forest || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 180
+|-
+| [[Desert Terror (Free)]] || Free Missions || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 20 / 40 / 40 / 50 || 30 / 55 / 80 / 115
+|-
+| [[Desert Terror (Infinity)]] || Free Missions || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 11 / 50 / 100 / 150 / 200
+|-
+| [[Mine Defense (Infinity)]] || Free Missions || Galenigare Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 12 / 50 / 100 / 150 / 200
+|-
+| [[Citadel of Sand (Infinity)]] || Free Missions || West Kugu Desert || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 14 / 55 / 105 / 155 / 200
+|-
+| [[Desert Goliath (Infinity)]] || Free Missions || Abandoned Coal Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 15 / 55 / 105 / 155 / 200
+|-
+| [[Burning Snow (Infinity)]] || Free Missions || Granigs Mountain || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 16 / 55 / 105 / 155 / 200
+|-
+| [[Caves of Ice (Infinity)]] || Free Missions || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 18 / 60 / 110 / 160 / 200
+|-
+| [[Lonely Laboratory (Infinity)]] || Free Missions || Il Cabo Base || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 20 / 65 / 115 / 165 / 190
+|-
+| [[Awoken Serpent (Infinity)]] || Free Missions || Granigs Mine || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 22 / 65 / 115 / 165 / 200
+|-
+| [[Polar Rumblings (Infinity)]] || Free Missions || Granigs Mountain || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 24 / 70 / 120 / 170 / 200
+|-
+| [[Flaming Horns (Infinity)]] || Free Missions || Underground Tunnel || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[Forest of Illusion (Infinity)]] || Urgent Missions || ??? || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 200
+|}
+</div>
+
+=== Neudaiz ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Kind !! Area !! Ranks !! Your level !! Enemy level
+|-
+| [[Festive Brawl (Infinity)]] || Free Missions || Castle || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 24 / 70 / 120 / 170 / 200
+|-
+| [[Shape of Evolution (Infinity)]] || Free Missions || CoG Laboratory || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 8 / 45 / 90 / 140 / 200
+|-
+| [[Grove of Fanatics (PSU)]] || Free Missions || Old Hakura Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 35 / 40 / 55 / 75 / 105 || 35 / 50 / 65 / 85 / 115
+|-
+| [[Grove of Fanatics (Infinity)]] || Free Missions || Abandoned Temple || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 5 / 35 / 85 / 135 / 200
+|-
+| [[Sacred Stream (Infinity)]] || Free Missions || Lower Pavilion of Air || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 7 / 40 / 90 / 140 / 180
+|-
+| [[Demons Above]] || Free Missions || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || 1 / 15 / 25 / 40 / 55
+|-
+| [[Demons Above (Infinity)]] || Free Missions || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 8 / 45 / 90 / 140 / 200
+|-
+| [[Moonlight Beast (Free)]] || Free Missions || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 5 / 30 / 40 / 50 || 15 / 40 / 65 / 90
+|-
+| [[Moonlight Beast (Infinity)]] || Free Missions || Mizuraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 9 / 45 / 95 / 145 / 200
+|-
+| [[Sakura Blast (Infinity)]] || Free Missions || Saguraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 15 / 55 / 105 / 155 / 200
+|-
+| [[White Beast (Free)]] || Free Missions || Pavilion of Air: Top || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 25 / 40 / 40 / 50 || 35 / 60 / 85 / 110
+|-
+| [[White Beast (Infinity)]] || Free Missions || Upper Pavilion of Air || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 16 / 55 / 105 / 155 / 200
+|-
+| [[The Eastern Peril (Infinity)]] || Free Missions || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 17 / 60 / 110 / 160 / 200
+|-
+| [[Flowery Pursuit (Infinity)]] || Free Missions || Saguraki C.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 18 / 60 / 110 / 160 / 200
+|-
+| [[Rainbow Beast (Infinity)]] || Free Missions || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 19 / 60 / 110 / 160 / 185
+|-
+| [[Dancing Birds (Infinity)]] || Free Missions || Habirao F.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 20 / 65 / 115 / 165 / 190
+|-
+| [[Spore Eaters (Infinity)]] || Free Missions || Habirao F.D. || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 22 / 65 / 115 / 165 / 200
+|-
+| [[Woodland Raid (Infinity)]] || Free Missions || Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 23 / 70 / 120 / 170 / 200
+|-
+| [[The Holy Ground (Infinity)]] || Free Missions || Agata RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 24 / 70 / 120 / 170 / 200
+|-
+| [[Price of Knowledge (Infinity)]] || Free Missions || CoG Laboratory || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[Phantom Fissure (Infinity)]] || Urgent Missions || ??? || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 200
+|-
+| [[Flower of Flames (Infinity)]] || Urgent Missions || VR: Agata Islands || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 200
+|}
+</div>
+
+=== Clad 6 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Mission !! Kind !! Area !! Ranks !! Your level !! Enemy level
+|-
+| [[The Cerulean Titan (Infinity)]] || Free Missions || Beach: VR Training Zone || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 5 / 35 / 85 / 135 / 200
+|-
+| [[The Shelled Giant (Infinity)]] || Free Missions || Beach: VR Training Zone || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 8 / 45 / 90 / 140 / 200
+|-
+| [[Like in a Dream (Infinity)]] || Free Missions || VR: Ragol || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[The Sacred Gallery (Infinity)]] || Free Missions || VR: Ark Crowley || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 21 / 65 / 115 / 165 / 200
+|-
+| [[Galaxy's Demise (Infinity)]] || Free Missions || VR: Ark Crowley || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 21 / 65 / 115 / 165 / 200
+|-
+| [[Terror Revisited (Infinity)]] || Free Missions || VR: Black Hole || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 18 / 60 / 110 / 160 / 200
+|-
+| [[SEED Awakened (Free)]] || Free Missions || HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || 70 / 130
+|-
+| [[SEED Awakened (Infinity)]] || Free Missions || VR: HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 3 / 30 / 80 / 130 / 200
+|-
+| [[Electronic Brain (Free)]] || Free Missions || AMF Central HQ || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> || 40 / 50 || 65 / 125
+|-
+| [[Electronic Brain (Infinity)]] || Free Missions || VR: AMF Central || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 6 / 40 / 85 / 135 / 200
+|-
+| [[Military Subway (Infinity)]] || Free Missions || VR: Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 180
+|-
+| [[AMF HQ Recovery (Infinity)]] || Free Missions || VR: AMF HQ Sublevel || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 14 / 55 / 105 / 155 / 200
+|-
+| [[SEED Express (Packs)]] || Free Missions || Military Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 25 / 60 / 100 || 15 / 35 / 60 / 110 / 160
+|-
+| [[SEED Express (Infinity)]] || Free Missions || VR: Metro Linear || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 18 / 60 / 110 / 160 / 200
+|-
+| [[Fight for Food (Infinity)]] || Free Missions || VR: Agro Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 20 / 65 / 115 / 165 / 190
+|-
+| [[Dark Satellite (Infinity)]] || Free Missions || VR: HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 21 / 65 / 115 / 165 / 195
+|-
+| [[True Darkness (Infinity)]] || Free Missions || VR: HIVE #3 || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 22 / 65 / 115 / 165 / 200
+|-
+| [[The Black Nest (Infinity)]] || Free Missions || VR: Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 23 / 70 / 120 / 170 / 200
+|-
+| [[The Dark God (Infinity)]] || Free Missions || VR: Rykros || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 23 / 70 / 120 / 170 / 200
+|-
+| [[Bladed Legacy (Infinity)]] || Free Missions || VR: Il Cabo Base || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 24 / 70 / 120 / 170 / 200
+|-
+| [[Forgotten Castle (Infinity)]] || Free Missions || VR: Castle Ruins || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[Ancient Invader (Infinity)]] || Free Missions || VR: Castle Ruins || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 25 / 70 / 120 / 170 / 200
+|-
+| [[Fiery Onslaught (Infinity)]] || Extra Missions || VR: Forest || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 5 / 35 / 85 / 135 / 200
+|-
+| [[Max Attack Cross I (Infinity)]] || Extra Missions || RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 10 / 50 / 100 / 150 || 5 / 40 / 105 / 180 / 200
+|-
+| [[Max Attack Cross II (Infinity)]] || Extra Missions || RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 10 / 50 / 100 / 150 || 10 / 45 / 110 / 185 / 200
+|-
+| [[Max Attack Cross III (Infinity)]] || Extra Missions || RELICS Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 10 / 50 / 100 / 150 || 15 / 50 / 115 / 190 / 200
+|-
+| [[Sand March (Infinity)]] || Extra Missions || VR: Training Field || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 10 / 40 / 80 / 150 / 180 || 20 / 70 / 120 / 190 / 200
+|-
+| [[Fiery Fugue (Infinity)]] || Extra Missions || VR: Training Field || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 10 / 40 / 80 / 150 / 180 || 20 / 70 / 120 / 190 / 200
+|-
+| [[Azure Symphony (Infinity)]] || Extra Missions || VR: Training Field || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 10 / 40 / 80 / 150 / 180 || 20 / 70 / 120 / 190 / 200
+|-
+| [[Frozen Flowers (Infinity)]] || Urgent Missions || VR: Old Hakura Site || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">∞</span> || 0 / 20 / 60 / 100 / 150 || 10 / 50 / 100 / 150 / 200
+|}
+</div>
+
+=== Infinity Missions ===
+Nothing here yet. This list is waiting for its first missions.
+
+
+{{Notice|players|2=Good parties and gear for the high ranks, and screenshots of the lobby.}}
+{{Navbox}}
+[[Category:Places]]
+[[Category:Missions]]

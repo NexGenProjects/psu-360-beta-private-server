@@ -1,0 +1,57 @@
+{{Nav}}
+{{Banner|1=A mission in Transfer Terminal. Creatures from level 1 to 55.|colour=colony}}
+''Clear the area.''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Transfer Terminal<br>'''Start:''' [[Mission Counters|Linear Line Platform]], or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 7<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 1 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 15 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 20 || 25 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 35 || 40 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 50 || 55 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+== Block by block ==
+=== Block 1 ===
+No creatures here.
+
+=== Block 2 ===
+No creatures here.
+
+=== Block 3 ===
+No creatures here.
+
+=== Block 4 ===
+No creatures here.
+
+=== Block 5 ===
+No creatures here.
+
+=== Block 6 ===
+No creatures here.
+
+=== Block 7 ===
+No creatures here.
+
+== What drops here ==
+This mission has no list of its own: the creatures drop what they drop everywhere. See [[Enemy Drops]].
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

@@ -1,0 +1,378 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon Meadow. Creatures from level 10 to 95.|colour=parum}}
+''The SEED influence has caused many of the native creatures in Raffon Meadow to become vicious and as a result, they are causing damage in the local area.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon Meadow<br>'''Start:''' [[Mission Counters|Holtes City Flyer Base]], or Foran Waterfall, Old Rozenom City<br>'''Ends in:''' Raffon Field Base<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 59<br>'''Boxes:''' 36<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 7</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 20 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 25 || 30 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 45 || 50 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 95 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 12 || 2, 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Koltova.gif|120px|link=Enemies and Bosses#Koltova|alt=Koltova]] || '''[[Enemies and Bosses#Koltova|Koltova]]''' || 5 || 1 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Koltova|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 4 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy SEED-Vance.gif|120px|link=Enemies and Bosses#SEED-Vance|alt=SEED-Vance]] || '''[[Enemies and Bosses#SEED-Vance|SEED-Vance]]''' || 1 || 3 || <span class="psu-el psu-el-dark">Dark</span> || [[Enemy Drops#SEED-Vance|What it drops]]
+|-
+| [[File:Enemy Shagreece.gif|120px|link=Enemies and Bosses#Shagreece|alt=Shagreece]] || '''[[Enemies and Bosses#Shagreece|Shagreece]]''' || 2 || 1 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Shagreece|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 35 || 1, 2, 3 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 10 || 188 || 122 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 10 || 188 || 122 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 10 || 131 || 91 || 28 || 38 || 34 || 11
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 10 || 940 || 183 || 43 || 34 || 38 || 81
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 10 || 131 || 158 || 36 || 38 || 34 || 28
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 10 || 188 || 122 || 36 || 64 || 43 || 19
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 20 || 392 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 20 || 392 || 204 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 20 || 273 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 20 || 1,962 || 306 || 74 || 54 || 61 || 266
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 20 || 273 || 265 || 62 || 61 || 54 || 93
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 20 || 392 || 204 || 62 || 102 || 68 || 62
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 30 || 666 || 288 || 88 || 139 || 93 || 99
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 30 || 666 || 288 || 88 || 139 || 93 || 99
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 30 || 465 || 216 || 70 || 83 || 74 || 59
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 30 || 3,330 || 432 || 105 || 74 || 83 || 425
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 30 || 465 || 374 || 88 || 83 || 74 || 148
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 30 || 666 || 288 || 88 || 139 || 93 || 99
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 50 || 1,384 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 50 || 1,384 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 50 || 968 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 50 || 6,920 || 673 || 165 || 111 || 125 || 1,092
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 50 || 968 || 583 || 138 || 125 || 111 || 381
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 50 || 1,384 || 449 || 138 || 208 || 139 || 254
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 95 || 2,855 || 742 || 228 || 351 || 234 || 941
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 95 || 2,855 || 742 || 228 || 351 || 234 || 941
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 95 || 1,997 || 556 || 182 || 210 || 187 || 564
+|-
+| [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 95 || 14,275 || 1,113 || 273 || 187 || 210 || 4,046
+|-
+| [[Enemies and Bosses#Shagreece|Shagreece]] || 95 || 1,997 || 964 || 228 || 210 || 187 || 1,411
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 95 || 2,855 || 742 || 228 || 351 || 234 || 941
+|}
+</div>
+
+== Block by block ==
+=== Block 1 ===
+19 boxes.
+
+# 2 [[Enemies and Bosses#Koltova|Koltova]]
+# 3 [[Enemies and Bosses#Koltova|Koltova]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 2 [[Enemies and Bosses#Shagreece|Shagreece]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 2 ===
+10 boxes.
+
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Polty|Polty]]
+# 4 [[Enemies and Bosses#Distova|Distova]]
+# 7 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 3 ===
+7 boxes.
+
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Distova|Distova]] and 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 3 [[Enemies and Bosses#Vahra|Vahra]]
+# 1 [[Enemies and Bosses#SEED-Vance|SEED-Vance]] and 4 [[Enemies and Bosses#Distova|Distova]]
+# 7 [[Enemies and Bosses#Vahra|Vahra]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 7.2% || 7.2% ||  ||  || 
+|-
+| '''[[Twin Handguns#Dual Railgun|Dual Railgun]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 5.2% ||  || 
+|-
+| '''[[Twin Handguns#Bulletmaster|Bulletmaster]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 4% || 
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  ||  || 4%
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#Distova|Distova]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 3.04% ||  || 
+|-
+| '''[[Rifles#Shooter|Shooter]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 3.04% ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  || 3.04% ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] ||  ||  ||  || 2.4% || 2.4%
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 1.08% || 1.08% || 1.06% || 1.06% || 1.02%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 4% || 4% || 4% ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 80% || 80% || 80% || 80% || 80%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 12% || 10.4% || 8.8% || 7.2%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 3% || 2.4% || 1.2% || 
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 5.6% || 5.6% || 7.2% || 8.8% || 10.4%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.8% || 2.4% || 3%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 0.6% || 0.9% || 1.5% || 2.1%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 0.8% || 0.8% || 1.2% || 1.2% || 2%
+|-
+| '''[[Find Items and Materials#Neu Ash|Neu Ash]]''' || Boxes || 32% || 32% || 56% || 38% || 20%
+|-
+| '''[[Find Items and Materials#Neu Ebon|Neu Ebon]]''' || Boxes || 20% || 20% || 28% || 38% || 48%
+|-
+| '''[[Find Items and Materials#Neu Wood|Neu Wood]]''' || Boxes || 48% || 48% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neu Walna|Neu Walna]]''' || Boxes ||  ||  || 16% || 24% || 32%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 17.28% || 17.28% || 16.96% || 16.96% || 16.32%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Par Ash|Par Ash]]''' || Boxes || 6.4% || 6.4% || 11.2% || 7.6% || 4%
+|-
+| '''[[Find Items and Materials#Par Ebon|Par Ebon]]''' || Boxes || 4% || 4% || 5.6% || 7.6% || 9.6%
+|-
+| '''[[Find Items and Materials#Par Wood|Par Wood]]''' || Boxes || 9.6% || 9.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 8% || 8% || 8% || 8% || 8%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% || 7.5% || 4.5% ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% || 4.5% || 7.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 7.5% || 
+|-
+| '''[[Find Items and Materials#Par Walna|Par Walna]]''' || Boxes ||  ||  || 3.2% || 4.8% || 6.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 6.4% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 6.4% ||  || 
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 6% || 6% || 6% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 6%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 4.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 4.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 4.5% || 4.5% || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 1.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% || 3.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 3.24% || 3.24% || 3.18% || 3.18% || 3.06%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 3.2% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 3.04% ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.24% || 0.24% || 0.84% ||  || 
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 2.4% || 
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.32% || 0.32% || 1.12% ||  || 
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.76% || 1.98% || 2.24% || 2.4%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.32% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 2%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 0.24% || 0.24% || 0.84% ||  || 
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.32% || 1.49% || 1.68% || 1.8%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 1.5%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 0.88% || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 0.88% || 0.99% || 1.12% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Shagreece|Shagreece]] || 0.88% || 0.88% || 0.99% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]], [[Enemies and Bosses#Shagreece|Shagreece]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (75 to 5,980)''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (75 to 5,980)''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Shagreece|Shagreece]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (75 to 5,980)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|-
+| '''Meseta (75 to 5,980)''' || [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Burning Plains]], [[Creature Discomfort]], [[Mad Creatures]], [[Mad Creatures 2]], [[Plains Overlord]], [[Plains Overlord (Infinity)]], [[Plains Overlord (Network)]], [[Plains Overlord 2]], [[Plains Overlord 3]], [[Ruler of the Plains]], [[The Mad Beasts (PSU)]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

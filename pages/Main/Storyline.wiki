@@ -1,0 +1,185 @@
+{{Nav}}
+{{Banner|1=What happens in the ten stories, part by part, and which parts work on this server.|colour=hot}}
+
+{{Notice|info|2='''Spoilers!''' The first table is safe: it only says what works. Everything below [[#The story|The story]] tells the whole plot, up to the ending. If you want to play it first, go to [[Story Missions]].}}
+
+== Does it work? ==
+{| class="wikitable psu-table"
+|-
+! No. !! Part !! Status !! What we know
+|-
+| 1 || '''The Mask 1''' || {{Story status|The Mask 1}} || Finished in the real game. Confirmed for guests too: a player who is not the host was able to play it on a friend's server.
+|-
+| 2 || '''The Mask 2''' || {{Story status|The Mask 2}} || Finished in the real game, traps included
+|-
+| 3 || '''Desert's End 1''' || {{Story status|Desert's End 1}} || Finished in the real game
+|-
+| 4 || '''Desert's End 2''' || {{Story status|Desert's End 2}} || Finished in the real game. Your partners are missing in the boss fight.
+|-
+| 5 || '''HIVE Clean-up 1''' || {{Story status|HIVE Clean-up 1}} || Finished in the real game, with scenes, the dark room, turrets that break and both partners.
+|-
+| 6 || '''HIVE Clean-up 2''' || {{Story status|HIVE Clean-up 2}} || Passed our tests. Its areas are in SEGA's order since version 0.6.429, with the boss that was missing. One person is missing from a scene.
+|-
+| 7 || '''Shadow Conspiracy 1''' || {{Story status|Shadow Conspiracy 1}} || Passed our tests
+|-
+| 8 || '''Shadow Conspiracy 2''' || {{Story status|Shadow Conspiracy 2}} || Passed our tests
+|-
+| 9 || '''Valley of Suspicion 1''' || {{Story status|Valley of Suspicion 1}} || Passed our tests
+|-
+| 10 || '''Valley of Suspicion 2''' || {{Story status|Valley of Suspicion 2}} || Passed our tests
+|-
+| 11 || '''Rescuing Hyuga 1''' || {{Story status|Rescuing Hyuga 1}} || Passed our tests
+|-
+| 12 || '''Rescuing Hyuga 2''' || {{Story status|Rescuing Hyuga 2}} || Passed our tests
+|-
+| 13 || '''Protect the Festa 1''' || {{Story status|Protect the Festa 1}} || Passed our tests
+|-
+| 14 || '''Protect the Festa 2''' || {{Story status|Protect the Festa 2}} || Tested up to the boss. What comes after it is not proven.
+|-
+| 15 || '''Flash of Ruin 1''' || {{Story status|Flash of Ruin 1}} || Passed our tests
+|-
+| 16 || '''Flash of Ruin 2''' || {{Story status|Flash of Ruin 2}} || Passed our tests
+|-
+| 17 || '''Price of Genocide 1''' || {{Story status|Price of Genocide 1}} || Passed our tests
+|-
+| 18 || '''Price of Genocide 2''' || {{Story status|Price of Genocide 2}} || Passed our tests. One fight in block 4 starts too early.
+|-
+| 19 || '''Illuminus Ambition 1''' || {{Story status|Illuminus Ambition 1}} || Passed our tests
+|-
+| 20 || '''Illuminus Ambition 2''' || {{Story status|Illuminus Ambition 2}} || Tested up to the boss. What comes after it is not proven. One fight in block 6 starts too early.
+|}
+* '''Works, played to the end:''' somebody finished it in the real game.
+* '''Not played yet:''' it passed our own tests, but no player has told us that they finished it. It may still stop somewhere.
+* '''In no part yet:''' the filmed movies, the clock and the result pages.
+
+{{Notice|players|2=Did you finish a part, or did it stop? Write the part, the rank and the place on [[Known Gaps#Found by players|Known Gaps]]. Every report helps.}}
+
+== Who is who ==
+{| class="wikitable psu-table"
+|-
+! Person !! Who that is
+|-
+| '''You''' || A new GUARDIANS recruit
+|-
+| '''Laia Martinez''' || Your instructor. A Beast with a short temper and a good heart.
+|-
+| '''Ethan Waber''' || Once a famous Guardian, now wanted for trying to kill the president
+|-
+| '''The Divine Maiden''' || The holy leader of the Communion of Gurhal on Neudaiz, known as Mirei Mikuna
+|-
+| '''Izuma Rutsu''' || The Communion's highest photon master
+|-
+| '''Lou''' || A CAST who counts in percent. There are many of her.
+|-
+| '''Hyuga Ryght, Maya Shidow, Leo Berafort, Tonnio Rhima''' || Guardians and old friends of Ethan
+|-
+| '''Lucaim Nav''' || The headmaster of the GUARDIANS
+|-
+| '''Obel Dallgun''' || The president of the GUARDIANS
+|-
+| '''Fulyen Curtz''' || A CAST captain of the Alliance Military
+|-
+| '''Kanal Tomrain''' || The professor who knows the most about A-Photons
+|-
+| '''Renvolt Magashi''' || A CAST who was thought dead. He serves the Illuminus.
+|-
+| '''The Vol brothers''' || Three rogues who are not as scary as they think
+|-
+| '''The Illuminus''' || A secret society that wants a world for humans only
+|}
+
+== The story ==
+=== 1. The Mask ===
+'''Part 1''' {{Story status|The Mask 1}}
+
+Your training begins on Neudaiz. Laia Martinez takes you into the woods of Mizuraki to collect samples of plants the SEED has infected. Between two lessons you find a masked girl from the Communion, unconscious and without her memory. The Vol brothers want her handed over. Laia makes them apologize to every Beast woman there is and sends them away. A crashed shuttle tells you how the girl got here, and then the beast that brought it down comes back: a Zoal Goug. When the fight is over, the girl is gone.
+
+'''Part 2''' {{Story status|The Mask 2}}
+
+You chase the brothers through their traps. On the way comes the news that the girl is the Divine Maiden herself. You corner the brothers, and Ethan Waber steps in to let them get away. You fight him, until the Maiden ends it: she tells Ethan to give up, and he leaves. Rutsu comes to fetch her. Why would she protect the man who kidnapped her?
+
+=== 2. Desert's End ===
+'''Part 1''' {{Story status|Desert's End 1}}
+
+On Moatoob you look for Ethan, together with Lou. In a pub in Dagora City the Vol brothers let slip that his hideout is in the Kugu Desert. The old coal mine there is full of creatures that do not belong on this planet. At its end sits a rogue boss named Tyle. He is not Tylor, the one you wanted. But Lou has picked up a strange signal from another mine close by.
+
+'''Part 2''' {{Story status|Desert's End 2}}
+
+That mine hides a laboratory where living things were turned into SEED-Forms on purpose. Soldiers of the Endrum Collective hunt you through it, though that army no longer exists. Outside waits Renvolt Magashi, who should be dead. He says he belongs to the Illuminus now. You survive, but Ethan is still missing, so the mission counts as a failure.
+
+=== 3. HIVE Clean-up ===
+'''Part 1''' {{Story status|HIVE Clean-up 1}}
+
+Your training is over. Your first real mission is so secret that everybody has to sign for it. With Hyuga and Captain Curtz you board a HIVE, a power satellite that the SEED have taken over, to shut down its reactor. The Guardians who went in before you are dead, and one of them was once Laia's student. Only Leo is still alive, badly hurt. He once was Laia's instructor. Hyuga wonders why there is so much equipment from the company GRM that has no place in a power plant.
+
+'''Part 2''' {{Story status|HIVE Clean-up 2}}
+
+You start five terminals within a minute, so that Curtz can enter the control room. Then a survivor turns into a SEED-Form before your eyes. There is a SEED-Virus, and it works on people. In the control room the SEED have grown together with the reactor. Curtz lives, his troops do not. On the way home Laia remembers where she has seen those terminals before: in the laboratory on Moatoob. And the client for this mission was GRM.
+
+=== 4. Shadow Conspiracy ===
+'''Part 1''' {{Story status|Shadow Conspiracy 1}}
+
+Everybody from the HIVE has to see a doctor. Only Hyuga is asked to stay. Maya is working on a vaccine there, because she lost someone to the virus. Then the test creatures break out and run through the Colony. Somebody opened the locks. Maya is sure it was the Illuminus.
+
+'''Part 2''' {{Story status|Shadow Conspiracy 2}}
+
+Six people are trapped in a part of the Colony that will be cut off and thrown into space in fifteen minutes. You get them out, and on the way you meet Lumia, Ethan's little sister. After that you meet President Dallgun, and Laia's secret comes out: he raised her as his daughter, and she left to be judged for herself. Then the real aim of the attack becomes clear. Professor Tomrain has been taken, and somebody inside the GUARDIANS helped.
+
+=== 5. Valley of Suspicion ===
+'''Part 1''' {{Story status|Valley of Suspicion 1}}
+
+A spy has been caught, and Ethan's name is on his list. You search for the professor on Moatoob with Headmaster Nav, who tells you about the past of this planet: humans made the Beasts as slaves, and the Illuminus want those days back. In the canyon Laia sees Ethan for a moment. Nav does not want to talk about it.
+
+'''Part 2''' {{Story status|Valley of Suspicion 2}}
+
+Deep in the mine stands what is left of a bomb factory, and next to it stands Ethan. He says the Illuminus have built an A-Photon bomb called Sochee, and that they want to wipe out everybody who is not human. Nav lets him go. Laia cannot believe it. Before she can calm down, Maya calls: Hyuga has disappeared.
+
+=== 6. Rescuing Hyuga ===
+'''Part 1''' {{Story status|Rescuing Hyuga 1}}
+
+Maya is always one step ahead of you, all the way to a freight train on Parum. The hospital that should have Hyuga belongs to GRM, and its records are false. He carries the virus, and without his vaccine he will turn into a SEED-Form. A wrong button calls a hundred guard machines. Then Magashi comes on board to check on some capsules in the cargo. You stay hidden and ride along to where they are going.
+
+'''Part 2''' {{Story status|Rescuing Hyuga 2}}
+
+The train ends at a GRM laboratory. SEED-Forms are let loose on you, and for a terrible moment it seems that one of them was Hyuga. Then you find him, alive. The director calls it all a mistake and says the research is for the Alliance Military. Nobody can prove anything. Hyuga decides to look into GRM himself.
+
+=== 7. Protect the Festa ===
+'''Part 1''' {{Story status|Protect the Festa 1}}
+
+The Holy Light Festa on Neudaiz is in danger, so you guard it with Leo. Laia is unusually polite around him. At night you meet the Maiden, and afterwards Laia has a hunch: perhaps nobody kidnapped her, and she wanted to get away. Then SEED-Forms appear everywhere, the festival is called off, and the holy Ohtoku Mountain is simply gone. The next target is the Communion's headquarters.
+
+'''Part 2''' {{Story status|Protect the Festa 2}}
+
+The guard machines of the headquarters turn on everybody. You see Ethan there, and it almost looks as if he wanted to be followed. Behind a broken door lie the girls who are training to be the next Maiden, unconscious in capsules. Rutsu calls it training. Lou finds that the machine makes a shield out of the life force of living people. The mountain comes back, the Communion blames Ethan, and Laia starts to wonder what he was really trying to show them.
+
+=== 8. Flash of Ruin ===
+'''Part 1''' {{Story status|Flash of Ruin 1}}
+
+Your secret partner on the next mission is Ethan himself. He knows where the Sochee is made: in a ruin on Moatoob. On the way he tells Laia the truth. The Illuminus hold his father, who was thought dead, and forced Ethan to attack the president. Laia decides to believe him.
+
+'''Part 2''' {{Story status|Flash of Ruin 2}}
+
+It is a trap. Magashi has a finished bomb, and it is already counting down. Ethan holds him off while you find the professor, and a rogue ship picks all of you up at the last moment. In between comes a call from Hyuga that is only screams, and later he remembers nothing of it. The professor confesses that the Illuminus threatened him, and that GRM has long known how dangerous A-Photons are and got rich on them. Ethan asks Laia to join him. She wants to fight in her own way.
+
+=== 9. Price of Genocide ===
+'''Part 1''' {{Story status|Price of Genocide 1}}
+
+SEED-Forms overrun Dagora City, and you are the 107th team to be sent. With Tonnio you clear out three hundred of them. Then Captain Curtz says what he fears: they were the people of this city. The Illuminus have released the virus, there is not enough vaccine, and the president himself agreed to the plan.
+
+'''Part 2''' {{Story status|Price of Genocide 2}}
+
+Curtz quietly sends you to a mine to look for survivors. Soldiers there are hunting a Beast boy who has not had his vaccine. You save him from them, but not from the virus. He turns, and you have to stop him. There is no time to grieve: all over the system, machines begin to attack people.
+
+=== 10. Illuminus Ambition ===
+'''Part 1''' {{Story status|Illuminus Ambition 1}}
+
+After the machines, the CASTs lose control. A poison made from the virus steers them. Tonnio goes to Moatoob to help the Lou there, and you go home to the Colony, where even Headmaster Nav attacks you. Hyuga is found badly hurt. Then Curtz's ship rams the Colony, the SEED pour in, and Curtz is no longer himself. Ethan comes to help, but Laia sends him to his sister. She has someone of her own to save.
+
+'''Part 2''' {{Story status|Illuminus Ambition 2}}
+
+You reach the president in time, but the Colony is falling towards Parum. The homes of a million people must be cut loose, and only the last working Lou can do it. On the way Magashi tells you the real plan. He is a copy of Howzer, the head of the Illuminus, and Howzer wants all of civilization gone, humans too. You beat him, and the homes are saved. But somebody had to stay behind to hold the lock open, and the president had not told Laia. They say goodbye over the radio, as father and daughter.
+
+This is where the story ends on this server for now.
+
+{{Navbox}}
+[[Category:Missions]]

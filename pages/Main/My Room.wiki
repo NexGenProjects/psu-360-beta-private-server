@@ -1,0 +1,178 @@
+{{Nav}}
+{{Banner|1=Your own place. New characters begin here, and every cube leads back. So does the green door on [[Clad 6#The green door: My Room|Clad 6]].|colour=colony}}
+
+== What is in it ==
+* '''The bed:''' walk to its edge and press the button to sit down.
+* '''The Vision phone''' on the desk: news and help.
+* '''Your MAG:''' storage, synthesis, music and more. See [[MAGs]].
+* '''The doorway cube:''' pick where to go, Guardians Colony, [[Clad 6]] or the Transfer Terminal.
+* '''The east doorway:''' at first the Type Counter where you choose Hunter, Ranger or Force. Once you have, it is your dressing room.
+
+== Dressing room ==
+Put on and take off the clothes or CAST parts in your bag. CAST parts can be put on and taken off again. The new look is saved. Shops for them: [[Clothes and Parts Prices]]. What they look like: [[Clothes]] and [[CAST Parts]].
+
+== Vision phone ==
+Press the button at the desk. '''View information''' lists the news of the server, and '''Help''' explains the rest.
+
+The phone also finds other players' rooms and shops, and shows who visited you: see [[#Visits|Visits]] and [[#Your own shop|Your own shop]].
+
+{{Notice|testing|2=The bed, the Vision phone and taking off CAST parts are new. Nobody has tried them in the game yet.}}
+
+== A bigger room ==
+The '''Room Upgrade Ticket''' turns your room into the one of Ambition of the Illuminus: the same room with a lounge added, for good.
+<div class="psu-steps">
+# Buy it for '''250,000 Meseta''' where room goods are sold: the [[Shops#Synthesis Room|Synthesis Room]] on Clyez City 2F.
+# Go to your partner machine and use the ticket under '''Redecorate'''.
+</div>
+Everything you have placed stays where it is. You and your visitors need the maps of that add-on on your own PCs. Without them the room looks like the old one. If the new room does not finish loading twice, you get the old one, so you cannot be locked out.
+
+== Your own shop ==
+With the bigger room you can sell to other players.
+<div class="psu-steps">
+# Buy an '''Open Shop''' ticket (1,000 Meseta, the same counter) and use it under '''Redecorate'''. A shop now stands in front of your room.
+# At its counter, put items from your storage up for sale, set the prices and write a few words for the list.
+# Others find you on their Vision phone, walk in and buy, even while you are away. The Meseta wait in your partner machine.
+# A '''Close Shop''' ticket (1,000 Meseta) ends it. Your goods stay yours and come back when you open again.
+</div>
+
+== Visits ==
+Pick a player's room or shop on the Vision phone. You can lock your own room with a number. Whoever types five wrong numbers has to wait a minute. Visitors cannot use your storage, your Meseta or your decorations.
+
+{{Notice|testing|2=The bigger room, shops and visits came with version 0.6.425. Fake players bought and sold without losing anything, but no real player has told us about it yet.}}
+
+== Come home from anywhere ==
+Use a cube, or write <code>/room</code> in the chat: see [[Controls and Basics#Words the chat understands|words the chat understands]].
+
+== Decorating ==
+Room goods come from the [[Shops#Synthesis Room|Synthesis Room]] on Clyez City 2F ([[Item Prices#Room goods|prices]]) and from missions ([[Find Boards and Room Goods|where they drop]]).
+
+<!-- pictures: goods -->
+'''See them all in moving pictures:''' [[Room Goods A to H]] • [[Room Goods J to O]] • [[Room Goods P to Z]]
+<!-- end of pictures: goods -->
+
+== Jukebox ==
+Ask your MAG for the jukebox. The room remembers your pick. There are 115 songs, and players have heard them all in the game:
+
+<div class="psu-cols">
+* [[Mad Creatures]] - Raffon Meadow
+* [[Mizuraki Devastation]]
+* [[Unsafe Passage]]
+* [[Plains Overlord]] - [[Enemies and Bosses#De Ragan|De Ragan]]
+* Relics
+* Gyaos Battle
+* Mission Cleared
+* Mission Failed
+* Tricktrack
+* A Longing for Ancient Times
+* You Have Nowhere to Go
+* Nostalgia in Solitude PART2
+* Rose Confession
+* Day Dawns
+* SONIC HEROES
+* Clyez City - GUARDIANS Colony
+* Holtes City - PARUM
+* Ohtoku City - NEUDAIZ
+* Dagora City - MOATOOB
+* PSO - Forest
+* PSO - Cave
+* PSO - Machine
+* PSO - Ship
+* Illuminus
+* Theme of AOTI (vocal)
+* Casino Voloyal
+* Paracabana Coast
+* Habirao Forest District
+* Ruined Parum
+* [[Enemies and Bosses#Mother Brain|Mother Brain]]
+* THIS IS MY HAPPINESS
+* Feel the Magic
+* The Rub Rabbits
+* Dreams Dreams
+* Burning Hearts - Angel of Fire
+* I Just Smile
+* The Whole New World
+* World and Me
+* Wedding
+* Carnival
+* New Year
+* Valentine
+* Cherry Blossoms
+* Halloween
+* Christmas
+* Linear Line
+* Train (SEED Express)
+* Plant ([[Endrum Underground]])
+* Relics 2 (The Dual Sentinel)
+* Neudaiz Islands (Rainbow Beast)
+* Temple (Grove of Fanatics)
+* Neudaiz Peaks (Saguraki C.D.)
+* Ravine (Desert Goliath)
+* Desert (Desert Terror)
+* Inside the HIVE
+* SEED Infection: Fire
+* SEED Infection: Ice
+* Small Boss 1 (The Mask)
+* Small Boss 2 (Moonlight Beast)
+* Machine Boss (Desert Goliath)
+* Magashi 1 ([[The Dark Satellite]])
+* Magashi 2 (The Dark Satellite)
+* New Magashi Battle
+* Dragon Battle 2
+* Worm Battle (Awoken Serpent)
+* Online Boss Battle
+* Ethan ([[Duel with Ethan Waber]])
+* Laia
+* Mico 1
+* Mico 2
+* Mico
+* Story: GUARDIANS
+* Story: Governor
+* Story: Endrum Collective
+* Story: Parum
+* Story: Neudaiz
+* Story: Moatoob
+* Story: SEED
+* Story: Relics
+* Story: Ancient
+* Story: Tylor
+* Event: Brave Fight
+* Event: Violent
+* Event: Tension
+* Event: Uneasiness
+* Event: Mystery
+* Event: Sadness
+* Event: Resolution
+* Event: Comedy
+* Event: Comedy 1
+* Event: Comedy 2
+* Event: Comedy 3
+* Event: Comedy 4
+* Event: Epilogue 1
+* Event: Epilogue 2
+* Vehicle: Bike
+* Vehicle: Car
+* Vehicle: Animal
+* Character Creation
+* File Select
+* G March
+* Main Theme (long version)
+* Main Theme (short version)
+* Main Theme (vocal)
+* Main Theme (ballad)
+* Main Theme (E3 version)
+* Ending 1 (vocal)
+* Ending 1 (orchestra)
+* Ending 1 (piano)
+* Ending 1 (75 seconds)
+* Ending 2 (vocal)
+* Ending 2 (orchestra)
+* Ending 2 (remix)
+* Ending 2 (75 seconds)
+* Ending 2 (remix, 75 seconds)
+</div>
+The last choice, '''My Room''', brings back the room's own music. The list shows the songs the '''host's''' game has. If your own game lacks a file, that song is on the list but stays silent.
+
+{{Notice|players|2=Screenshots of your best rooms.}}
+{{Navbox}}
+[[Category:Places]]
+[[Category:Character]]

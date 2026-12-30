@@ -1,0 +1,911 @@
+{{Nav}}
+{{Banner|1=A mission in VR: Denes RELICS Site. Creatures from level 20 to 200.|colour=parum}}
+''A training program that recreates the contamination at the Denes RELICS site. Eliminate the contaminated creatures and defeat the De Ragan!''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' VR: Denes RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 5<br>'''Creatures in one run:''' 127<br>'''Boxes:''' 40<br>'''Boss:''' [[Enemies and Bosses#De Ragan|De Ragan]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 15 || 20 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 90 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 140 || 180 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 170 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Badira.gif|120px|link=Enemies and Bosses#Badira|alt=Badira]] || '''[[Enemies and Bosses#Badira|Badira]]''' || 51 || 1, 2 ||  || [[Enemy Drops#Badira|What it drops]]
+|-
+| [[File:Enemy Gol Dolva.gif|120px|link=Enemies and Bosses#Gol Dolva|alt=Gol Dolva]] || '''[[Enemies and Bosses#Gol Dolva|Gol Dolva]]''' || 3 || 4 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Gol Dolva|What it drops]]
+|-
+| [[File:Enemy Golmoro.gif|120px|link=Enemies and Bosses#Golmoro|alt=Golmoro]] || '''[[Enemies and Bosses#Golmoro|Golmoro]]''' || 28 || 1, 2 || <span class="psu-el psu-el-light">Light</span> || [[Enemy Drops#Golmoro|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 7 || 1, 2 ||  || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Koltova.gif|120px|link=Enemies and Bosses#Koltova|alt=Koltova]] || '''[[Enemies and Bosses#Koltova|Koltova]]''' || 11 || 4 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Koltova|What it drops]]
+|-
+| [[File:Enemy Raigtas.gif|120px|link=Enemies and Bosses#Rygutass|alt=Rygutass]] || '''[[Enemies and Bosses#Rygutass|Rygutass]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 5 || 3 ||  || [[Enemy Drops#Rygutass|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 5 || 3 ||  || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 17 || 4 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 20 || 219 || 153 || 49 || 61 || 54 || 37
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 24 || 2,379 || 331 || 93 || 78 || 78 || 330
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 20 || 314 || 183 || 62 || 102 || 68 || 62
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 23 || 885 || 345 || 84 || 60 || 67 || 279
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 21 || 328 || 213 || 64 || 105 || 70 || 63
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 24 || 732 || 355 || 72 || 70 || 62 || 277
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 24 || 1,830 || 402 || 72 || 78 || 78 || 250
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 22 || 340 || 221 || 68 || 109 || 73 || 64
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 25 || 7,600 || 296 || 76 || 80 || 40 || 2,040
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 70 || 832 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 74 || 8,043 || 900 || 257 || 187 || 187 || 2,870
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 70 || 1,190 || 556 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 73 || 3,062 || 955 || 235 || 148 || 166 || 2,408
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 71 || 1,202 || 625 || 192 || 271 || 181 || 533
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 74 || 2,475 || 964 || 198 || 168 || 149 || 2,410
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 74 || 6,187 || 1,093 || 198 || 188 || 187 || 2,181
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 72 || 1,215 || 631 || 194 || 274 || 183 || 546
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 75 || 25,000 || 780 || 200 || 189 || 94 || 17,640
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 120 || 1,357 || 630 || 206 || 279 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 124 || 12,928 || 1,205 || 343 || 327 || 327 || 18,340
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 120 || 1,941 || 756 || 258 || 466 || 311 || 3,053
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 123 || 4,942 || 1,284 || 314 || 258 || 290 || 15,101
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 121 || 1,953 || 846 || 260 || 472 || 315 || 3,205
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 124 || 3,978 || 1,291 || 264 || 294 || 261 || 15,405
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 124 || 9,945 || 1,463 || 264 || 330 || 327 || 13,938
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 122 || 1,965 || 851 || 262 || 478 || 319 || 3,358
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 125 || 40,020 || 1,040 || 266 || 330 || 165 || 114,780
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 180 || 2,482 || 864 || 283 || 413 || 367 || 9,633
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 184 || 23,478 || 1,642 || 468 || 467 || 467 || 93,510
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 180 || 3,548 || 1,037 || 354 || 688 || 459 || 16,055
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 183 || 8,990 || 1,752 || 429 || 372 || 418 || 76,737
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 181 || 3,564 || 1,158 || 356 || 691 || 461 || 16,553
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 184 || 7,224 || 1,759 || 360 || 420 || 373 || 78,548
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 184 || 18,060 || 1,994 || 360 || 471 || 467 || 71,067
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 182 || 3,580 || 1,163 || 358 || 694 || 463 || 17,140
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 185 || 72,400 || 1,411 || 362 || 469 || 234 || 592,080
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Badira|Badira]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 200 || 30,322 || 1,696 || 483 || 511 || 511 || 312,740
+|-
+| [[Enemies and Bosses#Golmoro|Golmoro]] || 200 || 4,665 || 1,090 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 200 || 11,662 || 1,818 || 446 || 408 || 459 || 268,956
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Rygutass|Rygutass]] || 200 || 9,330 || 1,818 || 372 || 459 || 408 || 262,701
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 200 || 23,325 || 2,060 || 372 || 516 || 511 || 237,682
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#De Ragan|De Ragan]]''' (boss) || 200 || 93,300 || 1,454 || 372 || 511 || 255 || 1,876,440
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+6 boxes.
+
+# 8 [[Enemies and Bosses#Badira|Badira]]
+# 3 [[Enemies and Bosses#Golmoro|Golmoro]] and 7 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]] and 2 [[Enemies and Bosses#Golmoro|Golmoro]]
+
+=== Block 2: Sector 2 ===
+14 boxes.
+
+# 8 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 10 [[Enemies and Bosses#Badira|Badira]], then 2 [[Enemies and Bosses#Badira|Badira]]
+# 1 [[Enemies and Bosses#Jarba|Jarba]]
+# 10 [[Enemies and Bosses#Badira|Badira]], then 3 [[Enemies and Bosses#Badira|Badira]]
+# 10 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 2 [[Enemies and Bosses#Jarba|Jarba]] and 8 [[Enemies and Bosses#Badira|Badira]], then 3 [[Enemies and Bosses#Badira|Badira]] and 5 [[Enemies and Bosses#Golmoro|Golmoro]]
+# 3 [[Enemies and Bosses#Jarba|Jarba]]
+
+=== Block 3: Sector 3 ===
+10 boxes.
+
+# 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 1 [[Enemies and Bosses#Rygutass|Rygutass]]
+# 2 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 2 [[Enemies and Bosses#Rygutass|Rygutass]]
+# 2 [[Enemies and Bosses#Svaltia|Svaltia]] and 2 [[Enemies and Bosses#Rygutass|Rygutass]]
+
+=== Block 4: Sector 4 ===
+10 boxes.
+
+# 5 [[Enemies and Bosses#Koltova|Koltova]]
+# 1 [[Enemies and Bosses#Gol Dolva|Gol Dolva]] <span class="psu-el psu-el-fire">Fire</span> and 4 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 5 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span> and 3 [[Enemies and Bosses#Koltova|Koltova]]
+# 8 [[Enemies and Bosses#Vahra|Vahra]] <span class="psu-el psu-el-fire">Fire</span>
+# 2 [[Enemies and Bosses#Gol Dolva|Gol Dolva]] <span class="psu-el psu-el-fire">Fire</span> and 3 [[Enemies and Bosses#Koltova|Koltova]]
+
+=== Block 5: De Ragan's Lair ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Hanzo|Hanzo]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 15% ||  ||  || 
+|-
+| '''[[Double Sabers#Nightwalker|Nightwalker]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 9% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 9% ||  ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Daggers#Gizaha-zashi|Gizaha-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 2.2% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Double Sabers#Double Saber|Double Saber]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 6% ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Twin Knife|Twin Knife]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Twin Daggers#Tsisava-zashi|Tsisava-zashi]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Storm Line|Storm Line]]''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || [[Enemies and Bosses#Badira|Badira]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || [[Enemies and Bosses#Badira|Badira]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 2.89% || 2.75% || 2.36% || 2.7% || 4.05%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 2.89% || 2.75% || 2.36% || 2.7% || 4.05%
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 1.93% || 1.83% || 1.57% || 1.8% || 2.7%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 17.5% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Gungnata|[B] Gungnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 3.6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.77% || 21.37% || 29.05% || 28.75% || 27.57%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 2.7% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 1.46% || 2.55% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.88% || 10.68% || 14.53% || 14.38% || 13.79%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.58% || 1.7% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 2.92% || 0.57% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.97% || 5.83% || 9.68% || 9.59% || 9.19%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 45.44% || 35.55% || 26.15% || 25.88% || 24.82%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 24.24% || 18.96% || 13.94% || 13.8% || 13.23%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 7.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 7.08% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 4.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 4.25% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.3%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 3.3% || 3.3% || 3.3% || 3.3% || 3.25%
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 3.21% || 3.12% || 3.02% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 1.5% || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 1.42% || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Golmoro|Golmoro]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Meganite|Meganite]]''' || [[Enemies and Bosses#Badira|Badira]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 2.24% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 1.68% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 1.46% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Badira|Badira]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.59%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  || 0.06% || 0.04% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% ||  ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  || 0.06% ||  || 0.04%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  || 0.05% || 0.06% ||  || 0.05%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.02% || 
+|-
+| '''Maya Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || Boxes ||  || 0.05% ||  ||  || 0.04%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.05% ||  || 0.04% || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.03% ||  ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% || 0.02% || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.02% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 0.07%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.05% || 
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.04%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Golmoro|Golmoro]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.03% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Badira|Badira]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (125 to 12,259)''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (125 to 12,259)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (125 to 12,259)''' || [[Enemies and Bosses#Koltova|Koltova]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (125 to 12,259)''' || [[Enemies and Bosses#Badira|Badira]], [[Enemies and Bosses#Golmoro|Golmoro]], [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (125 to 12,259)''' || [[Enemies and Bosses#Svaltia|Svaltia]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

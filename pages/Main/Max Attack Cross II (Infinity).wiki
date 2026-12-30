@@ -1,0 +1,902 @@
+{{Nav}}
+{{Banner|1=A mission in RELICS Site. Creatures from level 10 to 200.|colour=colony}}
+''A new route has popped up in this RELICS site, but we can't make heads or tails of it. Maybe you have better luck. Client: Kraz Muehler''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' RELICS Site<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 74<br>'''Boxes:''' 28<br>'''Keys:''' 3<br>'''Boss:''' [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 10 || 45 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 50 || 110 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 185 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Astark.gif|120px|link=Enemies and Bosses#Astark|alt=Astark]] || '''[[Enemies and Bosses#Astark|Astark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 6 || 2 ||  || [[Enemy Drops#Astark|What it drops]]
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 13 || 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Evil Shark.gif|120px|link=Enemies and Bosses#Evil Shark|alt=Evil Shark]] || '''[[Enemies and Bosses#Evil Shark|Evil Shark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 10 || 3 ||  || [[Enemy Drops#Evil Shark|What it drops]]
+|-
+| [[File:Enemy Jarba.gif|120px|link=Enemies and Bosses#Jarba|alt=Jarba]] || '''[[Enemies and Bosses#Jarba|Jarba]]''' || 7 || 3 ||  || [[Enemy Drops#Jarba|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 21 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy Svaltia.gif|120px|link=Enemies and Bosses#Svaltia|alt=Svaltia]] || '''[[Enemies and Bosses#Svaltia|Svaltia]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1 ||  || [[Enemy Drops#Svaltia|What it drops]]
+|-
+| [[File:Enemy Svaltus.gif|120px|link=Enemies and Bosses#Svaltus|alt=Svaltus]] || '''[[Enemies and Bosses#Svaltus|Svaltus]]''' || 2 || 1 ||  || [[Enemy Drops#Svaltus|What it drops]]
+|-
+| [[File:Enemy Vahra.gif|120px|link=Enemies and Bosses#Vahra|alt=Vahra]] || '''[[Enemies and Bosses#Vahra|Vahra]]''' || 11 || 2 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Vahra|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 10 || 940 || 172 || 50 || 43 || 60 || 76
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 10 || 188 || 122 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 10 || 144 || 122 || 36 || 65 || 21 || 19
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 10 || 470 || 183 || 43 || 34 || 38 || 81
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 10 || 131 || 91 || 28 || 38 || 34 || 11
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 10 || 940 || 207 || 36 || 43 || 43 || 72
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 10 || 902 || 146 || 36 || 51 || 107 || 81
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 10 || 188 || 122 || 36 || 64 || 43 || 19
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 15 || 6,300 || 179 || 76 || 65 || 65 || 620
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 45 || 3,962 || 581 || 176 || 129 || 182 || 840
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 45 || 608 || 412 || 126 || 195 || 64 || 210
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 45 || 1,981 || 618 || 151 || 103 || 116 || 903
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 45 || 553 || 309 || 100 || 116 || 103 || 126
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 45 || 3,962 || 700 || 126 || 130 || 129 || 798
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 45 || 3,803 || 494 || 126 || 154 || 322 || 903
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 45 || 792 || 412 || 126 || 193 || 129 || 210
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 50 || 21,625 || 493 || 211 || 165 || 165 || 5,080
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 110 || 9,240 || 1,129 || 344 || 279 || 393 || 7,384
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 110 || 1,420 || 800 || 246 || 422 || 139 || 1,846
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 110 || 4,620 || 1,200 || 295 || 223 || 251 || 7,937
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 110 || 1,293 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 110 || 9,240 || 1,360 || 246 || 281 || 279 || 7,014
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 110 || 8,869 || 960 || 246 || 334 || 697 || 7,937
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 110 || 1,848 || 800 || 246 || 418 || 279 || 1,846
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 115 || 47,325 || 902 || 385 || 349 || 349 || 47,720
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 185 || 18,100 || 1,660 || 506 || 469 || 662 || 78,944
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 185 || 3,620 || 1,176 || 362 || 703 || 469 || 19,736
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 185 || 2,784 || 1,176 || 362 || 710 || 234 || 19,736
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 185 || 9,050 || 1,764 || 434 || 375 || 422 || 84,864
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 185 || 2,534 || 882 || 289 || 422 || 375 || 11,841
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 185 || 18,100 || 1,999 || 362 || 473 || 469 || 74,996
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 185 || 17,376 || 1,411 || 362 || 562 || 1,172 || 84,864
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 185 || 3,620 || 1,176 || 362 || 703 || 469 || 19,736
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 190 || 91,500 || 1,307 || 559 || 572 || 572 || 573,000
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 200 || 23,325 || 1,711 || 520 || 511 || 721 || 250,192
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Evil Shark|Evil Shark]] || 200 || 3,587 || 1,212 || 372 || 774 || 255 || 62,548
+|-
+| [[Enemies and Bosses#Jarba|Jarba]] || 200 || 11,662 || 1,818 || 446 || 408 || 459 || 268,956
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Svaltia|Svaltia]] || 200 || 23,325 || 2,060 || 372 || 516 || 511 || 237,682
+|-
+| [[Enemies and Bosses#Svaltus|Svaltus]] || 200 || 22,390 || 1,454 || 372 || 613 || 1,277 || 268,956
+|-
+| [[Enemies and Bosses#Vahra|Vahra]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| '''[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]''' (boss) || 200 || 116,625 || 1,333 || 569 || 608 || 608 || 1,250,960
+|}
+</div>
+
+== Block by block ==
+=== Block 1: RELICS site: Sector 1 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]]
+# 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 1 [[Enemies and Bosses#Svaltus|Svaltus]] and 1 [[Enemies and Bosses#Svaltia|Svaltia]]
+# 2 [[Enemies and Bosses#Svaltia|Svaltia]]
+
+=== Block 2: Manifested Space - Raffon Meadow: Sector 1 ===
+13 boxes, 1 key.
+
+# 8 [[Enemies and Bosses#Polty|Polty]], then 2 [[Enemies and Bosses#Astark|Astark]], then 4 [[Enemies and Bosses#Vahra|Vahra]]
+# 9 [[Enemies and Bosses#Polty|Polty]], then 2 [[Enemies and Bosses#Astark|Astark]] and 2 [[Enemies and Bosses#Vahra|Vahra]]
+# 4 [[Enemies and Bosses#Vahra|Vahra]] and 4 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Astark|Astark]], then 1 [[Enemies and Bosses#Vahra|Vahra]]
+
+=== Block 3: Manifested Space - Raffon Meadow: Sector 2 ===
+7 boxes, 2 keys.
+
+# 6 [[Enemies and Bosses#Distova|Distova]], then 5 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 2 [[Enemies and Bosses#Jarba|Jarba]] and 3 [[Enemies and Bosses#Distova|Distova]], then 2 [[Enemies and Bosses#Jarba|Jarba]] and 3 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+# 3 [[Enemies and Bosses#Jarba|Jarba]] and 4 [[Enemies and Bosses#Distova|Distova]] and 2 [[Enemies and Bosses#Evil Shark|Evil Shark]]
+
+=== Block 4: Manifested Space - A-Photon Reactor/Control Room ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Swords#Calibur|Calibur]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 15% ||  ||  || 
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Swords#Breaker|Breaker]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 12.5% ||  ||  ||  || 
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 9% ||  ||  ||  || 
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 7.8% ||  ||  || 
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Sabers#Durandal|Durandal]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || [[Enemies and Bosses#Distova|Distova]] ||  || 4.56% ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#Distova|Distova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Ano Relic|Ano Relic]]''' || Boxes || 3.21% || 3.45% || 2.62% || 3% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Stateria Figure|Stateria Figure]]''' || Boxes || 3.21% || 3.45% || 2.62% || 3% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 1.6% || 1.73% || 1.36% || 1.55% || 2.33%
+|-
+| '''[[Synthesis Boards#Svaltus Sword|[B] Svaltus Sword]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 17.5% || 20% || 30%
+|-
+| '''[[Synthesis Boards#Gekitsnata|[B] Gekitsnata]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 9.8% || 11.2% || 16.8%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Astark|Astark]] || 9% || 7.8% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Vahra Claw|[B] Vahra Claw]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 5% || 6% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.76% || 17.39% || 29.01% || 28.71% || 27.48%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 2.1% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 2.1% || 3% || 2.7% || 2.66%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 1.98% || 2.75% || 2.4% || 2.1%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.88% || 8.7% || 14.51% || 14.35% || 13.74%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 0.6% || 1.2% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.6% || 1.2% || 2.1% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 1.13% || 1.93% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 10.4% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 3% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.92% || 1.7% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.97% || 3.87% || 9.67% || 9.57% || 9.16%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.37%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 2.33% || 2.27% || 2.2% || 2.13% || 1.87%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 49.19% || 43.34% || 28.29% || 27.99% || 26.79%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 20.18% || 17.78% || 12.4% || 12.4% || 12.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 15.56% || 15.11% || 14.67% || 14.22% || 12.44%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 3.2% || 3.2% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 0.88% || 0.99% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Svaltus Edge|Svaltus Edge]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 11.67% || 11.33% || 11% || 10.67% || 9.33%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 7.29% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 1.46% || 7.08% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Vahra Nail|Vahra Nail]]''' || [[Enemies and Bosses#Vahra|Vahra]] || 6.4% || 6.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 6% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 5.5% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 4.5% || 4.5% || 4.44%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 4.12% || 4% || 3.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 4.25% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 4.38% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Gra-photon|Gra-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 3.21% || 3.12% || 3.02% || 2.93% || 2.57%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 0.84% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 3% || 3% || 2.96%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 2.75% || 2.67% || 2.33%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 0.84% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.24% || 0.84% || 0.72% || 0.72% || 0.71%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 1.98% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] || 1.76% || 1.98% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 1.5% || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 1.42% || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 1.5% || 1.5% || 1.48%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 1.38% || 1.33% || 1.17%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.32% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.32% || 1.12% || 0.96% || 0.96% || 0.95%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 0.99% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.89%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.58% || 0.57% || 0.55% || 0.53% || 0.47%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Vahra|Vahra]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Jarba|Jarba]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 0.29% || 0.28% || 0.28% || 0.27% || 0.23%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.07% ||  ||  || 0.05%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.03% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.07% ||  || 0.05% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.06% || 0.05% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.03% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.03% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  ||  || 0.05% || 0.05%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.03% ||  || 
+|-
+| '''Viju Skyline''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Yoshino Tefura''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.03% ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  ||  || 0.05% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% || 0.03% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.03% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.03% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.03% || 0.02% || 0.02% || 0.03%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.03% || 0.02% || 0.02% || 0.03%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.03% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.03% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.03% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 0.03%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Set''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  || 0.07% ||  ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''480 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 0.1%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  || 0.09% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.07% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.05% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.1%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  || 0.09% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  || 0.07% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  || 0.09% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  || 0.07% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% || 0.04% || 0.05% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  || 0.05% || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  || 0.05% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Jarba|Jarba]] ||  || 0.04% ||  ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  || 0.04% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Svaltus|Svaltus]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Jarba|Jarba]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Evil Shark|Evil Shark]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Svaltia|Svaltia]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Vahra|Vahra]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Astark|Astark]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Jarba|Jarba]] || 52% || 52% || 52% || 52% || 51.26%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Distova|Distova]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Evil Shark|Evil Shark]], [[Enemies and Bosses#Vahra|Vahra]] || 20% || 20% || 20% || 20% || 20%
+|-
+| '''Meseta (75 to 9,389)''' || [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]] || 19.44% || 18.89% || 18.33% || 17.78% || 15.56%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''In the same area:''' [[Max Attack Cross I (Infinity)]], [[Max Attack Cross III (Infinity)]]
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

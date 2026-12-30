@@ -1,0 +1,780 @@
+{{Nav}}
+{{Banner|1=A mission in Raffon Lakeshore. Creatures from level 11 to 200.|colour=parum}}
+''Each evening, a Gol Dolva is rumored to visit Raffon Meadow Lakeshore. Defeat the creature and collect its hooves, a prized medicinal ingredient.''
+
+<div class="psu-facts">'''Planet:''' [[Parum]]<br>'''Area:''' Raffon Lakeshore<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 60<br>'''Boxes:''' 63<br>'''Keys:''' 5</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 11 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 50 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 100 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 150 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Astark.gif|120px|link=Enemies and Bosses#Astark|alt=Astark]] || '''[[Enemies and Bosses#Astark|Astark]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 4 || 1, 2 ||  || [[Enemy Drops#Astark|What it drops]]
+|-
+| [[File:Enemy Distova.gif|120px|link=Enemies and Bosses#Distova|alt=Distova]] || '''[[Enemies and Bosses#Distova|Distova]]''' || 22 || 1, 3 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Distova|What it drops]]
+|-
+| [[File:Enemy Gol Dolva.gif|120px|link=Enemies and Bosses#Gol Dolva|alt=Gol Dolva]] || '''[[Enemies and Bosses#Gol Dolva|Gol Dolva]]''' || 1 || 3 ||  || [[Enemy Drops#Gol Dolva|What it drops]]
+|-
+| [[File:Enemy Koltova.gif|120px|link=Enemies and Bosses#Koltova|alt=Koltova]] || '''[[Enemies and Bosses#Koltova|Koltova]]''' || 5 || 2 || <span class="psu-el psu-el-fire">Fire</span> || [[Enemy Drops#Koltova|What it drops]]
+|-
+| [[File:Enemy Polty.gif|120px|link=Enemies and Bosses#Polty|alt=Polty]] || '''[[Enemies and Bosses#Polty|Polty]]''' || 12 || 1 || <span class="psu-el psu-el-lightning">Lightning</span> || [[Enemy Drops#Polty|What it drops]]
+|-
+| [[File:Enemy Stingy.gif|120px|link=Enemies and Bosses#Stingy|alt=Stingy]] || '''[[Enemies and Bosses#Stingy|Stingy]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 7 || 2 ||  || [[Enemy Drops#Stingy|What it drops]]
+|-
+| [[File:Enemy Warums.gif|120px|link=Enemies and Bosses#Warums|alt=Warums]] || '''[[Enemies and Bosses#Warums|Warums]]'''<br><span class="psu-pl" style="color:#c9a6ff">Portable 2 Infinity</span> || 9 || 3 ||  || [[Enemy Drops#Warums|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 11 || 1,000 || 183 || 56 || 45 || 63 || 84
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 11 || 200 || 130 || 40 || 67 || 45 || 21
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 15 || 1,638 || 228 || 65 || 55 || 55 || 155
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 11 || 200 || 130 || 40 || 67 || 45 || 21
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 11 || 140 || 97 || 32 || 40 || 36 || 12
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 11 || 114 || 81 || 34 || 35 || 45 || 14
+|-
+| [[Enemies and Bosses#Warums|Warums]] || 11 || 200 || 130 || 38 || 68 || 22 || 25
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 50 || 4,325 || 633 || 193 || 139 || 196 || 1,016
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 54 || 6,045 || 676 || 192 || 147 || 147 || 1,465
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 50 || 865 || 449 || 138 || 208 || 139 || 254
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 50 || 605 || 336 || 110 || 125 || 111 || 152
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 50 || 493 || 282 || 117 || 110 || 140 || 175
+|-
+| [[Enemies and Bosses#Warums|Warums]] || 50 || 865 || 449 || 131 || 210 || 69 || 304
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 100 || 8,790 || 1,074 || 327 || 249 || 351 || 4,328
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 100 || 1,758 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 104 || 11,661 || 1,087 || 309 || 261 || 261 || 6,725
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 100 || 1,758 || 761 || 234 || 373 || 249 || 1,082
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 100 || 1,230 || 570 || 187 || 224 || 199 || 649
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 100 || 1,003 || 479 || 198 || 197 || 251 || 749
+|-
+| [[Enemies and Bosses#Warums|Warums]] || 100 || 1,758 || 761 || 222 || 377 || 124 || 1,298
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 150 || 15,340 || 1,407 || 428 || 399 || 563 || 33,000
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 150 || 3,068 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 154 || 20,358 || 1,423 || 405 || 407 || 407 || 45,230
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 150 || 3,068 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 150 || 2,146 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 150 || 1,752 || 627 || 260 || 316 || 402 || 5,711
+|-
+| [[Enemies and Bosses#Warums|Warums]] || 150 || 3,068 || 997 || 290 || 604 || 199 || 9,900
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Astark|Astark]] || 200 || 23,325 || 1,711 || 520 || 511 || 721 || 250,192
+|-
+| [[Enemies and Bosses#Distova|Distova]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 200 || 30,322 || 1,696 || 483 || 511 || 511 || 312,740
+|-
+| [[Enemies and Bosses#Koltova|Koltova]] || 200 || 4,665 || 1,212 || 372 || 766 || 511 || 62,548
+|-
+| [[Enemies and Bosses#Polty|Polty]] || 200 || 3,265 || 909 || 297 || 459 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Stingy|Stingy]] || 200 || 2,665 || 763 || 316 || 404 || 516 || 43,301
+|-
+| [[Enemies and Bosses#Warums|Warums]] || 200 || 4,665 || 1,212 || 353 || 774 || 255 || 75,057
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+18 boxes, 2 keys.
+
+# 1 [[Enemies and Bosses#Polty|Polty]] and 1 [[Enemies and Bosses#Distova|Distova]]
+# 2 [[Enemies and Bosses#Polty|Polty]] and 1 [[Enemies and Bosses#Distova|Distova]]
+# 2 [[Enemies and Bosses#Distova|Distova]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Astark|Astark]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 1 [[Enemies and Bosses#Distova|Distova]] and 2 [[Enemies and Bosses#Polty|Polty]]
+# 3 [[Enemies and Bosses#Polty|Polty]] and 2 [[Enemies and Bosses#Distova|Distova]]
+# 1 [[Enemies and Bosses#Astark|Astark]] and 2 [[Enemies and Bosses#Distova|Distova]]
+
+=== Block 2: Sector 2 ===
+24 boxes, 2 keys.
+
+# 3 [[Enemies and Bosses#Stingy|Stingy]]
+# 1 [[Enemies and Bosses#Koltova|Koltova]] and 2 [[Enemies and Bosses#Stingy|Stingy]]
+# 1 [[Enemies and Bosses#Astark|Astark]] and 2 [[Enemies and Bosses#Stingy|Stingy]]
+# 1 [[Enemies and Bosses#Astark|Astark]] and 4 [[Enemies and Bosses#Koltova|Koltova]]
+
+=== Block 3: Sector 3 ===
+21 boxes, 1 key.
+
+# 5 [[Enemies and Bosses#Distova|Distova]]
+# 3 [[Enemies and Bosses#Warums|Warums]] and 2 [[Enemies and Bosses#Distova|Distova]]
+# 1 [[Enemies and Bosses#Warums|Warums]] and 2 [[Enemies and Bosses#Distova|Distova]]
+# 1 [[Enemies and Bosses#Distova|Distova]] and 3 [[Enemies and Bosses#Warums|Warums]]
+# 3 [[Enemies and Bosses#Distova|Distova]] and 2 [[Enemies and Bosses#Warums|Warums]]
+# 1 [[Enemies and Bosses#Gol Dolva|Gol Dolva]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Double Sabers#Nightwalker|Nightwalker]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 9% ||  ||  ||  || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Handguns#Viper|Viper]]''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Grenade Launchers#Koltova Gun|Koltova Gun]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 2.2% || 3.36% || 3.92% || 4.48% || 6.72%
+|-
+| '''[[Double Sabers#Double Saber|Double Saber]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#Distova|Distova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || [[Enemies and Bosses#Warums|Warums]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Distova|Distova]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || [[Enemies and Bosses#Warums|Warums]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Sunflower|Sunflower]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Soda Caliba|[B] Soda Caliba]]''' || [[Enemies and Bosses#Astark|Astark]] || 9% ||  ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 1.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Polty|Polty]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Polty|Polty]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Warums|Warums]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Polty|Polty]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.32% || 1.6% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Koltova|Koltova]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Warums|Warums]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Warums|Warums]] || 1.32% || 1.68% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Stingy|Stingy]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Astark|Astark]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Distova|Distova]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#Polty|Polty]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zon-photon|Zon-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Polty|Polty]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''430 Ossoria Dress''' || Boxes ||  ||  || 0.06% ||  || 0.04%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% ||  ||  || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Warums|Warums]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || Boxes ||  ||  || 0.06% ||  || 0.05%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.06% ||  || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  || 0.02% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Warums|Warums]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  ||  || 0.05%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  || 0.02% || 
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rifra Biscana''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Happy Noel''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.02% || 
+|-
+| '''Neo-Hyuga Replica''' || Boxes ||  ||  ||  || 0.04% || 0.04%
+|-
+| '''Angel Perfume''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.03% || 0.02% || 0.02% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.03% ||  ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.03% || 0.02% || 0.02% || 0.02%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Warums|Warums]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.03% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.02% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.02% || 
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.02% || 
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Chelsea Replica''' || Boxes ||  ||  || 0.17% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.05% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Rosen Schwart''' || Boxes ||  || 0.15% || 0.17% ||  || 0.07%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.05% || 
+|-
+| '''Divarius Frame''' || Boxes ||  || 0.15% ||  || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  || 0.04% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% ||  ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Oratorio Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Polty|Polty]] ||  || 0.07% || 0.09% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  || 0.05% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''420 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.04% ||  ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  || 0.07% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Castmiko Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Warums|Warums]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  || 0.05% || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  || 0.04% || 0.04% ||  || 0.04%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  || 0.05% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  || 0.05% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.04%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Warums|Warums]] ||  || 0.04% ||  ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% || 0.04% || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  || 0.04% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Distova|Distova]] ||  || 0.04% ||  ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.04%
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Astark|Astark]] ||  || 0.04% || 0.04% || 0.03% || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  || 0.04% ||  ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Koltova|Koltova]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Warums|Warums]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Neo-Magashi Replica''' || [[Enemies and Bosses#Polty|Polty]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Stingy|Stingy]] ||  ||  ||  ||  || 0.04%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Astark|Astark]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Distova|Distova]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (89 to 12,259)''' || [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Gol Dolva|Gol Dolva]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (89 to 12,259)''' || [[Enemies and Bosses#Distova|Distova]], [[Enemies and Bosses#Koltova|Koltova]], [[Enemies and Bosses#Stingy|Stingy]], [[Enemies and Bosses#Warums|Warums]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (89 to 12,259)''' || [[Enemies and Bosses#Polty|Polty]] || 22% || 22% || 22% || 22% || 22%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[The Mad Beasts (Free)]], [[The Mad Beasts (PSU)]], [[The Mad Beasts 2]], [[The Mad Beasts 3]]
+* [[Missions on Parum|All missions on Parum]] and [[Mission Drops on Parum|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

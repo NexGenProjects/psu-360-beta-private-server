@@ -1,0 +1,441 @@
+{{Nav}}
+{{Banner|1=A mission in Ohtori Castle. Creatures from level 10 to 150.|colour=neudaiz}}
+''Reports indicate that excommunicated COG members have been studying the SEED factor at Ohtori Castle, a long-forgotten landmark. Break through the castle walls and make your way to the tower!''
+
+<div class="psu-facts">'''Planet:''' [[Neudaiz]]<br>'''Area:''' Ohtori Castle<br>'''Start:''' [[Mission Counters|Mission Packs 4 and 5]], or Agata Islands Egam<br>'''Ends in:''' Club Commune (Clyez City 3F)<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 104 to 108<br>'''Boxes:''' 44<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 10 || 100% || 100% || 100% || 1,700 / 39 || 1,125 / 25 || 550 / 12
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 15 || 45 || 125% || 125% || 100% || 4,675 / 86 || 3,100 / 57 || 1,550 / 28
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 30 || 80 || 150% || 150% || 100% || 7,800 / 137 || 5,200 / 91 || 2,600 / 45
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 50 || 110 || 200% || 200% || 100% || 9,675 / 167 || 6,450 / 111 || 3,225 / 55
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 70 || 150 || 250% || 250% || 100% || 12,325 / 210 || 8,200 / 140 || 4,100 / 70
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Armed Ozuna.gif|120px|link=Enemies and Bosses#Armed Ozuna|alt=Armed Ozuna]] || '''[[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]''' || 9 || 1 || [[Enemy Drops#Armed Ozuna|What it drops]]
+|-
+| [[File:Enemy Grarl Basta.gif|120px|link=Enemies and Bosses#Armed Servant (Basta)|alt=Armed Servant (Basta)]] || '''[[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 13 || 1 || [[Enemy Drops#Armed Servant (Basta)|What it drops]]
+|-
+| [[File:Enemy Grarl Obume.gif|120px|link=Enemies and Bosses#Armed Servant (Obme)|alt=Armed Servant (Obme)]] || '''[[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 21 to 28 || 1, 2, 3 || [[Enemy Drops#Armed Servant (Obme)|What it drops]]
+|-
+| [[File:Enemy Armed Taguba.gif|120px|link=Enemies and Bosses#Armed Taguba|alt=Armed Taguba]] || '''[[Enemies and Bosses#Armed Taguba|Armed Taguba]]''' || 22 to 25 || 1, 2, 3 || [[Enemy Drops#Armed Taguba|What it drops]]
+|-
+| [[File:Enemy Bysha type-Koh21.gif|120px|link=Enemies and Bosses#Bysha type-Koh21|alt=Bysha type-Koh21]] || '''[[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]''' || 15 || 2 || [[Enemy Drops#Bysha type-Koh21|What it drops]]
+|-
+| [[File:Enemy Bysha type-Otsu32.gif|120px|link=Enemies and Bosses#Bysha type-Otsu32|alt=Bysha type-Otsu32]] || '''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || 12 to 22 || 2, 3 || [[Enemy Drops#Bysha type-Otsu32|What it drops]]
+|-
+| [[File:Enemy Jaggo.gif|120px|link=Enemies and Bosses#Jaggo|alt=Jaggo]] || '''[[Enemies and Bosses#Jaggo|Jaggo]]''' || 0 to 4 || 3 || [[Enemy Drops#Jaggo|What it drops]]
+|-
+| [[File:Enemy Sinowa Hidoki.gif|120px|link=Enemies and Bosses#Shinowa Hidoki|alt=Shinowa Hidoki]] || '''[[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 2 || 3 || [[Enemy Drops#Shinowa Hidoki|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 10 || 169 || 115 || 36 || 43 || 40 || 22
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 10 || 188 || 183 || 36 || 64 || 43 || 19
+|-
+| [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] || 10 || 150 || 146 || 21 || 34 || 43 || 26
+|-
+| [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 10 || 169 || 115 || 36 || 43 || 40 || 22
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 10 || 188 || 122 || 36 || 34 || 38 || 28
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 10 || 188 || 122 || 36 || 34 || 38 || 28
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 10 || 112 || 85 || 25 || 38 || 51 || 15
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 15 || 630 || 163 || 50 || 82 || 66 || 117
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 45 || 712 || 391 || 126 || 129 || 122 || 252
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 45 || 792 || 618 || 126 || 193 || 129 || 210
+|-
+| [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] || 45 || 633 || 494 || 75 || 103 || 129 || 294
+|-
+| [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 45 || 712 || 391 || 126 || 129 || 122 || 252
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 45 || 792 || 412 || 126 || 103 || 116 || 315
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 45 || 792 || 412 || 126 || 103 || 116 || 315
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 45 || 475 || 288 || 88 || 116 || 154 || 168
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 50 || 2,162 || 449 || 138 || 208 || 166 || 965
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 80 || 1,408 || 644 || 208 || 199 || 189 || 792
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 80 || 1,566 || 1,017 || 208 || 298 || 199 || 660
+|-
+| [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] || 80 || 1,252 || 813 || 124 || 159 || 199 || 924
+|-
+| [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 80 || 1,408 || 644 || 208 || 199 || 189 || 792
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 80 || 1,566 || 678 || 208 || 159 || 179 || 990
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 80 || 1,566 || 678 || 208 || 159 || 179 || 990
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 80 || 939 || 474 || 145 || 179 || 238 || 528
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 85 || 4,057 || 703 || 216 || 313 || 250 || 2,804
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 110 || 2,216 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 110 || 2,464 || 1,200 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] || 110 || 1,970 || 960 || 147 || 223 || 279 || 2,584
+|-
+| [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 110 || 2,216 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 110 || 2,464 || 800 || 246 || 223 || 251 || 2,769
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 110 || 2,464 || 800 || 246 || 223 || 251 || 2,769
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 110 || 1,478 || 560 || 172 || 251 || 334 || 1,476
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 115 || 6,310 || 820 || 252 || 441 || 352 || 9,066
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 150 || 3,450 || 947 || 306 || 399 || 379 || 9,900
+|-
+| [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] || 150 || 3,835 || 1,495 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] || 150 || 3,067 || 1,196 || 183 || 319 || 399 || 11,550
+|-
+| [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 150 || 3,450 || 947 || 306 || 399 || 379 || 9,900
+|-
+| [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 150 || 3,835 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 150 || 3,835 || 997 || 306 || 319 || 359 || 12,375
+|-
+| [[Enemies and Bosses#Jaggo|Jaggo]] || 150 || 2,300 || 697 || 214 || 359 || 478 || 6,600
+|-
+| [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 155 || 9,837 || 1,023 || 314 || 613 || 490 || 35,142
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+8 boxes.
+
+# 4 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 4 [[Enemies and Bosses#Armed Taguba|Armed Taguba]]
+# 6 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+# 6 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]]
+# 4 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 4 [[Enemies and Bosses#Armed Taguba|Armed Taguba]]
+# 3 [[Enemies and Bosses#Armed Servant (Basta)|Armed Servant (Basta)]] and 3 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 3 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 1 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], then 2 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+
+=== Block 2 ===
+8 boxes.
+
+# 3 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] and 3 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 2 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 2 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]
+# 2 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 2 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 3 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 3 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]]
+# 4 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], then 4 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 1 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 2 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 1 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] and 1 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], then 1 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]] and 2 [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] and 2 [[Enemies and Bosses#Armed Taguba|Armed Taguba]]
+
+=== Block 3 ===
+28 boxes.
+
+'''Version 1''' (10%)
+# 3 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 3 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]
+# 8 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]
+# 4 [[Enemies and Bosses#Armed Taguba|Armed Taguba]]
+# 2 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]], then 4 [[Enemies and Bosses#Jaggo|Jaggo]]
+
+'''Version 2''' (90%)
+# 6 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 4 [[Enemies and Bosses#Armed Taguba|Armed Taguba]] and 4 [[Enemies and Bosses#Armed Servant (Obme)|Armed Servant (Obme)]]
+# 4 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 2 [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 20% || 24% || 32% || 36% || 36%
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 8.1% ||  ||  ||  || 
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 7.2% ||  ||  ||  || 
+|-
+| '''[[Rods#Slyrod|Slyrod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 6.84% ||  ||  || 
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 5.4% || 5.4% || 5.4%
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 5.2% ||  ||  || 
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 4% ||  || 
+|-
+| '''[[Longbows#Compadri|Compadri]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 3.6% ||  ||  ||  || 
+|-
+| '''[[Longbows#Baybari|Baybari]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  || 3.04% ||  ||  || 
+|-
+| '''[[Shotguns#Madam Brella|Madam Brella]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1.98% || 2.23% || 2.52% || 2.52% || 2.52%
+|-
+| '''[[Shotguns#Van Brella|Van Brella]]''' || [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 1.98% || 2.23% || 2.52% || 2.52% || 2.52%
+|-
+| '''[[Longbows#Ulteri|Ulteri]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Shinowa Line|Shinowa Line]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 5.6% || 5.6%
+|-
+| '''[[Find Shields and Units#Perpa / Hit|Perpa / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 25% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Mega / Knight|Mega / Knight]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  || 20% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Cati / Hit|Cati / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  || 10% ||  || 
+|-
+| '''[[Find Shields and Units#Vijerina / Hit|Vijerina / Hit]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] ||  ||  ||  || 5% || 5%
+|-
+| '''[[Find Shields and Units#Cati / Bullet PP Save|Cati / Bullet PP Save]]''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 2.5% || 3% || 4% || 4.5% || 4.5%
+|-
+| '''[[Find Boards and Room Goods#Touro|Touro]]''' || Boxes || 3.85% || 3.45% || 2.65% || 2.25% || 2.25%
+|-
+| '''[[Synthesis Boards#Rayharod|[B] Rayharod]]''' || [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 8.1% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Slyrod|[B] Slyrod]]''' || [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  || 6.84% ||  ||  || 
+|-
+| '''[[Synthesis Boards#Granarod|[B] Granarod]]''' || [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  || 5.4% || 5.4% || 5.4%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 74% || 68% || 56% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 3% || 1.8% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 2% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 58% || 56% || 52% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 30% || 30% || 36% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% || 18% || 26% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 2.1% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 1% || 1.4% || 2% || 2% || 1.8%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 12% || 14% || 18% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 12% || 14% || 18% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.6% || 1.2% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 0.4% || 0.8% || 1.4% || 1.4% || 1.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 61.6% || 55.2% || 42.4% || 36% || 36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 1% || 1% || 1% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Ortacarbon|Ortacarbon]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Ortaresin|Ortaresin]]''' || Boxes || 20% || 28% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || Boxes || 32% || 56% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Ortasilica|Ortasilica]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || Boxes || 48% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ortapolymer|Ortapolymer]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || Boxes ||  || 16% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Neu Ash|Neu Ash]]''' || Boxes || 16% || 28% || 10% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Neu Ebon|Neu Ebon]]''' || Boxes || 10% || 14% || 24% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Neu Wood|Neu Wood]]''' || Boxes || 24% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neu Walna|Neu Walna]]''' || Boxes ||  || 8% || 16% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% || 10.35% || 7.95% || 6.75% || 6.75%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.5% || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 1% || 5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 1.5% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  || 1% || 4% || 3%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  || 4% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 3.96% || 4.46% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 3.96% || 4.46% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 3% || 3% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 1.5% || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  || 1% || 3% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  ||  || 3% || 3%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  || 4.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  || 3% || 1% ||  || 
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  || 3% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 3% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 1.76% || 1.98% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] ||  ||  ||  || 1% || 2%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]] || 0.88% || 0.99% || 1.2% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.32% || 1.12% || 1.6% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.24% || 0.84% || 1.2% || 0.72% || 0.72%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]], [[Enemies and Bosses#Armed Taguba|Armed Taguba]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''Meseta (180 to 61,969)''' || [[Enemies and Bosses#Jaggo|Jaggo]] || 50% || 50% || 50% || 50% || 50%
+|-
+| '''Meseta (180 to 61,969)''' || [[Enemies and Bosses#Bysha type-Koh21|Bysha type-Koh21]], [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Sinners' Banquet]], [[Sinners' Banquet (Ultimate)]], [[Sinners' Banquet 2]], [[Sinners' Banquet 2 (Ultimate)]], [[Sinners' Banquet 3 (Ultimate)]]
+* '''In the same area:''' [[Castle of Monsters]], [[Castle of Monsters (Ultimate)]], [[Castle of Monsters 2]], [[Castle of Monsters 2 (Ultimate)]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

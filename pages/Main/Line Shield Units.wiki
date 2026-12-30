@@ -1,0 +1,428 @@
+{{Nav}}
+{{Banner|1=Small parts for your armor that make you hit harder, last longer or cast for less.}}
+
+Your line shield can have slots. Each slot takes one kind of unit: '''head''', '''arm''', '''body''' or '''extra'''. A shield shows which slots it has, and better shields have more. Since version 0.6.441 every unit works as SEGA made it.
+
+* A unit's rank can't be higher than the shield's rank.
+* You can wear all four kinds at once, one of each.
+* When you put on another shield, units it has no slot for come out. They stay in your bag.
+* Points of ATP or TP add a flat bit of damage to every hit: 100 points are about 20 damage. That is a lot for a new character and less for a strong one.
+
+New here? '''Car / Power''' for your arm slot and '''Car / Guard''' for your body slot cost little. Later, '''Me / HP Restore''' keeps healing you by itself.
+
+== Head units ==
+TP also makes your [[Technics in Action#Resta|Resta]] and Giresta heal more. (0.6.444)
+
+For technics: TP makes them stronger, MST protects you from creatures' technics.
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Unit !! Rank !! What it does !! Where to get it
+|-
+| <span id="Cara_/_Force"></span>'''Cara / Force''' || <span class="psu-rank psu-rank-c">C</span> || +6 TP || 1,500 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Cara_/_Mind"></span>'''Cara / Mind''' || <span class="psu-rank psu-rank-c">C</span> || +3 MST || 1,500 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hel_/_Force"></span>'''Hel / Force''' || <span class="psu-rank psu-rank-c">C</span> || +14 TP || 2,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hel_/_Mind"></span>'''Hel / Mind''' || <span class="psu-rank psu-rank-c">C</span> || +5 MST || 1,800 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sta_/_Force"></span>'''Sta / Force''' || <span class="psu-rank psu-rank-c">C</span> || +20 TP || 3,200 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sta_/_Mind"></span>'''Sta / Mind''' || <span class="psu-rank psu-rank-c">C</span> || +10 MST || 2,800 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Me_/_Quick"></span>'''Me / Quick''' || <span class="psu-rank psu-rank-b">B</span> || -14 TP, technics charge in half the time || 8,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Me_/_Concentrate"></span>'''Me / Concentrate''' || <span class="psu-rank psu-rank-b">B</span> || +42 TP, technics charge 1.5 times as long || the box at the end of the [[Rainbow Beast (Free)|Rainbow Beast]] missions (8%)
+|-
+| <span id="Gi_/_Smart"></span>'''Gi / Smart''' || <span class="psu-rank psu-rank-b">B</span> || Technics reach 40% less wide, technics charge in half the time || 12,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gi_/_Magic"></span>'''Gi / Magic''' || <span class="psu-rank psu-rank-b">B</span> || +28 TP, +12 MST || 12,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Te_/_Force_S"></span>'''Te / Force S''' || <span class="psu-rank psu-rank-b">B</span> || +28 TP, -12 MST || 18,000 Meseta: [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Te_/_TECH_Charge"></span>'''Te / TECH Charge''' || <span class="psu-rank psu-rank-b">B</span> || +82 TP, technics cost 10% less PP || 18,000 Meseta: [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Har_/_Force_S"></span>'''Har / Force S''' || <span class="psu-rank psu-rank-a">A</span> || +70 TP, -15 MST || 30,000 Meseta: [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Orpa_/_Force"></span>'''Orpa / Force''' || <span class="psu-rank psu-rank-s">S</span> || +108 TP || 250,000 Meseta: [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Te_/_Mind_S"></span>'''Te / Mind S''' || <span class="psu-rank psu-rank-b">B</span> || -90 TP, +50 MST || the box at the end of the [[Rainbow Beast (Free)|Rainbow Beast]] missions (10%, from level 50)
+|-
+| <span id="Te_/_TECH_PP_Save"></span>'''Te / TECH PP Save''' || <span class="psu-rank psu-rank-a">A</span> || Technics cost 20% less PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Har_/_Magic"></span>'''Har / Magic''' || <span class="psu-rank psu-rank-a">A</span> || +70 TP, +30 MST || the box at the end of the [[Sinners' Banquet]] missions (8%, from level 75)
+|-
+| <span id="Har_/_Quick"></span>'''Har / Quick''' || <span class="psu-rank psu-rank-a">A</span> || -100 TP, technics charge in a third of the time || [[Enemies and Bosses#Bosses|Onmagoug]] (2%, from level 75)
+|-
+| <span id="Har_/_Smart"></span>'''Har / Smart''' || <span class="psu-rank psu-rank-a">A</span> || Technics reach 30% less wide, technics charge in a third of the time || the box at the end of the [[Rainbow Beast (Free)|Rainbow Beast]] missions (2%, from level 75)
+|-
+| <span id="Sori_/_Magic"></span>'''Sori / Magic''' || <span class="psu-rank psu-rank-a">A</span> || +80 TP, +50 MST || [[Enemies and Bosses#Bosses|Adahna Degahna]] (6%, from level 75)
+|-
+| <span id="Sori_/_Force"></span>'''Sori / Force''' || <span class="psu-rank psu-rank-a">A</span> || +110 TP || [[Enemies and Bosses#Bosses|Onmagoug]] (8%, from level 50)
+|-
+| <span id="Sori_/_Mind"></span>'''Sori / Mind''' || <span class="psu-rank psu-rank-a">A</span> || +75 MST || [[Enemies and Bosses#Shinowa Hidoki|Shinowa Hidoki]] (1%, from level 100)
+|-
+| <span id="Sori_/_TECH_Charge"></span>'''Sori / TECH Charge''' || <span class="psu-rank psu-rank-a">A</span> || +280 TP, technics cost 10% less PP || [[Enemies and Bosses#Bosses|Zoal Goug]] (6%, from level 50)
+|-
+| <span id="Cati_/_Concentrate"></span>'''Cati / Concentrate''' || <span class="psu-rank psu-rank-a">A</span> || +160 TP, technics charge 2 times as long || [[Enemies and Bosses#Gaozoran|Gaozoran]] (1.5%, from level 75)
+|-
+| <span id="Cati_/_Spread"></span>'''Cati / Spread''' || <span class="psu-rank psu-rank-a">A</span> || Technics reach 20% wider, technics charge 2 times as long || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] (1%, from level 75)
+|-
+| <span id="Cati_/_Force_S"></span>'''Cati / Force S''' || <span class="psu-rank psu-rank-a">A</span> || +160 TP, -40 MST || [[Enemies and Bosses#Rappy Polec|Rappy Polec]] (1.5%, from level 75)
+|-
+| <span id="Cati_/_Mind_S"></span>'''Cati / Mind S''' || <span class="psu-rank psu-rank-a">A</span> || -80 TP, +80 MST || [[Enemies and Bosses#Svaltus|Svaltus]] (1%, from level 75)
+|-
+| <span id="Orpa_/_Mind"></span>'''Orpa / Mind''' || <span class="psu-rank psu-rank-s">S</span> || +90 MST || the box at the end of the [[Scarred Planet (Free)|Scarred Planet]] missions (4%, from level 100)
+|-
+| <span id="Orpa_/_TECH_PP_Save"></span>'''Orpa / TECH PP Save''' || <span class="psu-rank psu-rank-s">S</span> || Technics cost 30% less PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Lumira_/_Magic"></span>'''Lumira / Magic''' || <span class="psu-rank psu-rank-s">S</span> || +160 TP, +80 MST || [[Enemies and Bosses#Kamatoze|Kamatoze]] (1%, from level 100)
+|-
+| <span id="Lumira_/_Spread"></span>'''Lumira / Spread''' || <span class="psu-rank psu-rank-s">S</span> || Technics reach 50% wider, technics charge 3 times as long || [[Enemies and Bosses#Bosses|Dulk Fakis (second form)]] (3%, from level 100)
+|-
+| <span id="Lumira/TECH_Charge"></span>'''Lumira/TECH Charge''' || <span class="psu-rank psu-rank-s">S</span> || +600 TP, technics cost 50% more PP || [[Enemies and Bosses#Olgohmon|Olgohmon]] (0.3%, from level 150)
+|-
+| <span id="Hizeri_/_Force"></span>'''Hizeri / Force''' || <span class="psu-rank psu-rank-s">S</span> || +340 TP || [[Enemies and Bosses#Rogue (male)|Rogue (male)]] (1%, from level 100)
+|-
+| <span id="Hizeri_/_Mind"></span>'''Hizeri / Mind''' || <span class="psu-rank psu-rank-s">S</span> || +170 MST || [[Enemies and Bosses#Bosses|Dulk Fakis (first form)]] (3%, from level 100)
+|-
+| <span id="Hizeri_/_Concentrate"></span>'''Hizeri / Concentrate''' || <span class="psu-rank psu-rank-s">S</span> || +320 TP, +160 MST, technics reach 20% wider, technics charge 4 times as long || [[Enemies and Bosses#Bosses|Dulk Fakis (second form)]] (3%, from level 100)
+|}
+</div>
+
+== Arm units ==
+For weapons: ATP makes you hit harder, ATA makes you hit more often.
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Unit !! Rank !! What it does !! Where to get it
+|-
+| <span id="Car_/_Power"></span>'''Car / Power''' || <span class="psu-rank psu-rank-c">C</span> || +6 ATP || 200 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Car_/_Hit"></span>'''Car / Hit''' || <span class="psu-rank psu-rank-c">C</span> || +6 ATA || 200 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Perpa_/_Power"></span>'''Perpa / Power''' || <span class="psu-rank psu-rank-c">C</span> || +14 ATP || 2,500 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Perpa_/_Hit"></span>'''Perpa / Hit''' || <span class="psu-rank psu-rank-c">C</span> || +10 ATA || 2,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Stella_/_Power_S"></span>'''Stella / Power S''' || <span class="psu-rank psu-rank-c">C</span> || +24 ATP, -8 ATA || 2,800 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Stella_/_Hit_S"></span>'''Stella / Hit S''' || <span class="psu-rank psu-rank-c">C</span> || -12 ATP, +24 ATA || 2,800 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mega_/_Knight"></span>'''Mega / Knight''' || <span class="psu-rank psu-rank-b">B</span> || +14 ATP, +14 ATA || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Mega_/_Power"></span>'''Mega / Power''' || <span class="psu-rank psu-rank-b">B</span> || +20 ATP || 13,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Giga_/_Skill_PP_Save"></span>'''Giga / Skill PP Save''' || <span class="psu-rank psu-rank-b">B</span> || -200 ATP, -100 ATA, skills cost 20% less PP, bullets cost 50% more PP || 25,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Giga/Bullet_PP_Save"></span>'''Giga/Bullet PP Save''' || <span class="psu-rank psu-rank-b">B</span> || -200 ATP, -100 ATA, skills cost 50% more PP, bullets cost 20% less PP || 25,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Tero_/_Hit"></span>'''Tero / Hit''' || <span class="psu-rank psu-rank-b">B</span> || +20 ATA || 35,000 Meseta: [[Shops#GRM Shop|GRM Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Tero_/_All_Save"></span>'''Tero / All Save''' || <span class="psu-rank psu-rank-b">B</span> || -100 ATP, -60 ATA, skills cost 20% less PP, bullets cost 20% less PP || 35,000 Meseta: [[Shops#GRM Shop|GRM Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Hard_/_Night"></span>'''Hard / Night''' || <span class="psu-rank psu-rank-a">A</span> || +20 ATP, +20 ATA || 30,000 Meseta: [[Shops#GRM Shop|GRM Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Orpa_/_Power_Charge"></span>'''Orpa / Power Charge''' || <span class="psu-rank psu-rank-s">S</span> || +150 ATP, skills cost 50% more PP, bullets cost 50% more PP || 250,000 Meseta: [[Shops#GRM Shop|GRM Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Hard_/_Power_Charge"></span>'''Hard / Power Charge''' || <span class="psu-rank psu-rank-a">A</span> || +160 ATP, skills cost 10% less PP, bullets cost 10% less PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Hard_/_Hit_Charge"></span>'''Hard / Hit Charge''' || <span class="psu-rank psu-rank-a">A</span> || +95 ATA, skills cost 10% less PP, bullets cost 10% less PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Solid_/_Power_S"></span>'''Solid / Power S''' || <span class="psu-rank psu-rank-a">A</span> || +145 ATP, -80 ATA || [[Enemies and Bosses#Bosses|De Ragan]] (8%, from level 50)
+|-
+| <span id="Solid_/_Hit_S"></span>'''Solid / Hit S''' || <span class="psu-rank psu-rank-a">A</span> || -100 ATP, +100 ATA || [[Enemies and Bosses#Bosses|De Ragnus]] (8%, from level 50)
+|-
+| <span id="Solid_/_Knight"></span>'''Solid / Knight''' || <span class="psu-rank psu-rank-a">A</span> || +80 ATP, +40 ATA || the box at the end of the [[Scarred Planet (Free)|Scarred Planet]] missions (6%, from level 75)
+|-
+| <span id="Solid_/_Concentrate"></span>'''Solid / Concentrate''' || <span class="psu-rank psu-rank-a">A</span> || Shots fly 20% farther || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] (1%, from level 50)
+|-
+| <span id="Cati_/_Power"></span>'''Cati / Power''' || <span class="psu-rank psu-rank-a">A</span> || +120 ATP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Cati_/_Hit"></span>'''Cati / Hit''' || <span class="psu-rank psu-rank-a">A</span> || +90 ATA || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Cati_/_Skill_PP_Save"></span>'''Cati / Skill PP Save''' || <span class="psu-rank psu-rank-s">S</span> || Skills cost 30% less PP, bullets cost 100% more PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Cati_/_Bullet_PP_Save"></span>'''Cati / Bullet PP Save''' || <span class="psu-rank psu-rank-s">S</span> || Skills cost 100% more PP, bullets cost 30% less PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Orpa_/_Hit_Charge"></span>'''Orpa / Hit Charge''' || <span class="psu-rank psu-rank-s">S</span> || +160 ATA, skills cost 50% more PP, bullets cost 50% more PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Orpa_/_Concentrate"></span>'''Orpa / Concentrate''' || <span class="psu-rank psu-rank-s">S</span> || Shots fly 40% farther || [[Enemies and Bosses#Kagajibari|Kagajibari]] (1%, from level 100)
+|-
+| <span id="Lumirus/Kaos_Knight"></span>'''Lumirus/Kaos Knight''' || <span class="psu-rank psu-rank-s">S</span> || +300 ATP, -100 ATA || the box at the end of the [[Scarred Planet (Free)|Scarred Planet]] missions (3%, from level 100)
+|-
+| <span id="Lumirus/Power_Chrg."></span>'''Lumirus/Power Chrg.''' || <span class="psu-rank psu-rank-s">S</span> || +330 ATP, skills cost 50% more PP, bullets cost 50% more PP || [[Enemies and Bosses#Bosses|Dimmagolus]] (3%, from level 100)
+|-
+| <span id="Lumirus_/_Hit_Charge"></span>'''Lumirus / Hit Charge''' || <span class="psu-rank psu-rank-s">S</span> || +220 ATA, skills cost 50% more PP, bullets cost 50% more PP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Vijerina_/_Power"></span>'''Vijerina / Power''' || <span class="psu-rank psu-rank-s">S</span> || +280 ATP || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Vijerina_/_Hit"></span>'''Vijerina / Hit''' || <span class="psu-rank psu-rank-s">S</span> || +180 ATA || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Vijerina_/_Cronos"></span>'''Vijerina / Cronos''' || <span class="psu-rank psu-rank-s">S</span> || +320 ATP, +240 ATA || [[Enemies and Bosses#Bosses|De Ragnus]] (1.5%, from level 150)
+|}
+</div>
+
+== Body units ==
+DFP makes hits hurt less, EVP lets you avoid them.
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Unit !! Rank !! What it does !! Where to get it
+|-
+| <span id="Car_/_Guard"></span>'''Car / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +6 DFP || 100 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Car_/_Legs"></span>'''Car / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +6 EVP || 100 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Perpa_/_Guard"></span>'''Perpa / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +12 DFP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Perpa_/_Legs"></span>'''Perpa / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +12 EVP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Stella_/_Guard"></span>'''Stella / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +18 DFP || 2,800 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Stella_/_Legs"></span>'''Stella / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +18 EVP || 2,800 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mega_/_Wall"></span>'''Mega / Wall''' || <span class="psu-rank psu-rank-b">B</span> || +14 DFP, +14 EVP || 17,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Mega_/_Rainbow"></span>'''Mega / Rainbow''' || <span class="psu-rank psu-rank-b">B</span> || +5% to your shield's element || 17,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Giga_/_Guard_S"></span>'''Giga / Guard S''' || <span class="psu-rank psu-rank-b">B</span> || +30 DFP, -14 EVP || 25,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Giga_/_Legs_S"></span>'''Giga / Legs S''' || <span class="psu-rank psu-rank-b">B</span> || -14 DFP, +36 EVP || 25,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Tero_/_Rainbow"></span>'''Tero / Rainbow''' || <span class="psu-rank psu-rank-b">B</span> || +10% to your shield's element || 35,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Tero_/_Wall"></span>'''Tero / Wall''' || <span class="psu-rank psu-rank-b">B</span> || +24 DFP, +36 EVP || 35,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Cati_/_Maintenance"></span>'''Cati / Maintenance''' || <span class="psu-rank psu-rank-a">A</span> || -120 DFP, keeps [[Status Effects|status effects]] off you || [[Enemies and Bosses#Polavohra|Polavohra]] (1.5%, from level 75)
+|-
+| <span id="Orpad_/_Guard"></span>'''Orpad / Guard''' || <span class="psu-rank psu-rank-s">S</span> || +100 DFP || 650,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Tero_/_Guard"></span>'''Tero / Guard''' || <span class="psu-rank psu-rank-b">B</span> || +48 DFP || 35,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Tero_/_Legs"></span>'''Tero / Legs''' || <span class="psu-rank psu-rank-b">B</span> || +66 EVP || [[Enemies and Bosses#Bosses|Dimmagolus]] (10%, from level 50)
+|-
+| <span id="Burn_/_Resist"></span>'''Burn / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|burn]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Enemies and Bosses#Bosses|De Ragan]] (5%), [[Enemies and Bosses#Bosses|De Ragnus]] (5%), [[Enemies and Bosses#Bosses|Zoal Goug]] (5%)
+|-
+| <span id="Poison_/_Resist"></span>'''Poison / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|poison]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Enemies and Bosses#Bosses|Dulk Fakis (first form)]] (5%), [[Enemies and Bosses#Bosses|Dulk Fakis (second form)]] (5%)
+|-
+| <span id="Virus_/_Resist"></span>'''Virus / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|infection]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Enemies and Bosses#Bosses|Dulk Fakis (first form)]] (5%), [[Enemies and Bosses#Bosses|Dulk Fakis (second form)]] (5%)
+|-
+| <span id="Shock_/_Resist"></span>'''Shock / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|shock]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Enemies and Bosses#Bosses|Onmagoug]] (5%), [[Enemies and Bosses#Bosses|Dimmagolus]] (5%)
+|-
+| <span id="Silence_/_Resist"></span>'''Silence / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|silence]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Freeze_/_Resist"></span>'''Freeze / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|freeze]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Sleep_/_Resist"></span>'''Sleep / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|sleep]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Enemies and Bosses#Bosses|Adahna Degahna]] (5%), [[Enemies and Bosses#Bosses|Magas Maggahna]] (5%), [[Enemies and Bosses#Bosses|Mother Brain]] (5%)
+|-
+| <span id="Stun_/_Resist"></span>'''Stun / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|stun]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Confuse_/_Resist"></span>'''Confuse / Resist''' || <span class="psu-rank psu-rank-a">A</span> || +3% to your shield's element, keeps [[Status Effects|confusion]] off you || 50,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Guardless_/_Rainbow"></span>'''Guardless / Rainbow''' || <span class="psu-rank psu-rank-a">A</span> || -50 DFP, +18% to your shield's element || the box at the end of the [[Mine Defense (Free)|Mine Defense]] missions (8%, from level 50)
+|-
+| <span id="Legsless_/_Rainbow"></span>'''Legsless / Rainbow''' || <span class="psu-rank psu-rank-a">A</span> || -50 EVP, +18% to your shield's element || the box at the end of the [[Citadel of Sand (Infinity)|Citadel of Sand]] missions (8%, from level 75)
+|-
+| <span id="Solid_/_Anti_Up"></span>'''Solid / Anti Up''' || <span class="psu-rank psu-rank-a">A</span> || +70 DFP, keeps [[Status Effects|status effects]] off you || [[Enemies and Bosses#Kog Nadd|Kog Nadd]] (1.5%, from level 50)
+|-
+| <span id="Cati_/_Rainbow"></span>'''Cati / Rainbow''' || <span class="psu-rank psu-rank-a">A</span> || -25 DFP, -25 EVP, +20% to your shield's element || the box at the end of the [[Citadel of Sand (Infinity)|Citadel of Sand]] missions (5%, from level 100)
+|-
+| <span id="Cati_/_Anti_Down"></span>'''Cati / Anti Down''' || <span class="psu-rank psu-rank-s">S</span> || Keeps [[Status Effects|status effects]] off you || [[Enemies and Bosses#Galvapas|Galvapas]] (1%, from level 75)
+|-
+| <span id="Orpad_/_Legs"></span>'''Orpad / Legs''' || <span class="psu-rank psu-rank-s">S</span> || +120 EVP || [[Enemies and Bosses#Bosses|Dimmagolus]] (6%, from level 75)
+|-
+| <span id="Lumirus/Maintenance"></span>'''Lumirus/Maintenance''' || <span class="psu-rank psu-rank-s">S</span> || -160 EVP, keeps [[Status Effects|status effects]] off you || [[Enemies and Bosses#Jusnagun|Jusnagun]] (1%, from level 100)
+|-
+| <span id="Lumirus_/_Wall"></span>'''Lumirus / Wall''' || <span class="psu-rank psu-rank-s">S</span> || +85 DFP, +125 EVP || [[Enemies and Bosses#Bosses|Magas Maggahna]] (4%, from level 100)
+|-
+| <span id="Vijeri_/_Resist"></span>'''Vijeri / Resist''' || <span class="psu-rank psu-rank-s">S</span> || +5% to your shield's element, keeps [[Status Effects|status effects]] off you || the box at the end of the [[The Black Nest (Infinity)|The Black Nest]] missions (4%, from level 100)
+|-
+| <span id="Vijeri_/_Rainbow"></span>'''Vijeri / Rainbow''' || <span class="psu-rank psu-rank-s">S</span> || +25% to your shield's element || [[Enemies and Bosses#Bosses|Zoal Goug]] (3%, from level 90)
+|}
+</div>
+* They add to your shield's element. Read [[#The element of your shield|what that does]].
+
+== Extra units ==
+Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-top"
+|-
+! Unit !! Rank !! What it does !! Where to get it
+|-
+| <span id="Mega_/_Stamina"></span>'''Mega / Stamina''' || <span class="psu-rank psu-rank-b">B</span> || +4 STA || 15,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Safety_Heart"></span>'''Safety Heart''' || <span class="psu-rank psu-rank-b">B</span> || Gives back 8% of your HP every 4 seconds, you glow || 38,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Tero_/_HP_Restore"></span>'''Tero / HP Restore''' || <span class="psu-rank psu-rank-b">B</span> || Gives back 9% of your HP every 4 seconds || 60,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Electro_Heart"></span>'''Electro Heart''' || <span class="psu-rank psu-rank-b">B</span> || +6 STA, you glow || 23,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Te_/_PP_Generate"></span>'''Te / PP Generate''' || <span class="psu-rank psu-rank-b">B</span> || Gives back 2 more PP every 5 seconds || 60,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Whitill_Wing"></span>'''Whitill Wing''' || <span class="psu-rank psu-rank-s">S</span> || +12 STA, you glow || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Giga_/_Stamina"></span>'''Giga / Stamina''' || <span class="psu-rank psu-rank-b">B</span> || +6 STA || 23,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Black_Heart"></span>'''Black Heart''' || <span class="psu-rank psu-rank-b">B</span> || +9 STA, you glow || 45,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>[[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Hegel_Buster"></span>'''Hegel Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rafal_Buster"></span>'''Rafal Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Blitz_Buster"></span>'''Blitz Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Grom_Buster"></span>'''Grom Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sturm_Buster"></span>'''Sturm Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Meteor_Buster"></span>'''Meteor Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Hard_/_Stamina"></span>'''Hard / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +8 STA || [[Enemies and Bosses#Jarba|Jarba]] (2%, from level 50)
+|-
+| <span id="Secrit_Cross"></span>'''Secrit Cross''' || <span class="psu-rank psu-rank-a">A</span> || +6 STA, you glow || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Cati_/_Stamina"></span>'''Cati / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +10 STA || [[Enemies and Bosses#Jarba|Jarba]] (1.5%, from level 100)
+|-
+| <span id="Orpa_/_HP_Restore"></span>'''Orpa / HP Restore''' || <span class="psu-rank psu-rank-s">S</span> || Gives back 10% of your HP every 4 seconds || [[Enemies and Bosses#Distova|Distova]] (0.5%, from level 150)
+|-
+| <span id="Lumira_/_HP_Restore"></span>'''Lumira / HP Restore''' || <span class="psu-rank psu-rank-s">S</span> || Gives back 10% of your HP every 4 seconds || [[Enemies and Bosses#Bugges|Bugges]] (0.7%, from level 100)
+|-
+| <span id="Hizeri_/_Stamina"></span>'''Hizeri / Stamina''' || <span class="psu-rank psu-rank-s">S</span> || +10 STA || [[Enemies and Bosses#Gol Dolva|Gol Dolva]] (1.5%, from level 100)
+|-
+| <span id="Me_/_HP_Restore"></span>'''Me / HP Restore''' || <span class="psu-rank psu-rank-b">B</span> || Gives back 8% of your HP every 4 seconds || 10,000 Meseta: [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Aura_Field"></span>'''Aura Field''' || <span class="psu-rank psu-rank-a">A</span> || +6 STA, you glow || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Sori_/_PP_Generate"></span>'''Sori / PP Generate''' || <span class="psu-rank psu-rank-a">A</span> || Gives back 5 more PP every 5 seconds || [[Enemies and Bosses#Svaltus|Svaltus]] (0.8%, from level 75)
+|-
+| <span id="Puyoment_Aura"></span>'''Puyoment Aura''' || <span class="psu-rank psu-rank-a">A</span> || +6 STA, you glow || [[Enemies and Bosses#Jaggo Sonichi|Jaggo Sonichi]] (5%)
+|-
+| <span id="Dark_Wing"></span>'''Dark Wing''' || <span class="psu-rank psu-rank-s">S</span> || +12 STA, you glow || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Hize_/_PP_Generate"></span>'''Hize / PP Generate''' || <span class="psu-rank psu-rank-s">S</span> || Gives back 10 more PP every 5 seconds || [[Enemies and Bosses#Darbelan|Darbelan]] (1.5%, from level 100)
+|-
+| <span id="Garment_Aura"></span>'''Garment Aura''' || <span class="psu-rank psu-rank-b">B</span> || +6 STA, you glow || 30,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Hard_/_HP_Restore"></span>'''Hard / HP Restore''' || <span class="psu-rank psu-rank-a">A</span> || Gives back 10% of your HP every 4 seconds || [[Enemies and Bosses#Tengohg|Tengohg]] (0.8%, from level 75)
+|-
+| <span id="Solid_/_Stamina"></span>'''Solid / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +12 STA || Fulyen Curtz in the story of [[Story Missions|Illuminus Ambition]] (24%)
+|-
+| <span id="Rappy_Mode"></span>'''Rappy Mode''' || <span class="psu-rank psu-rank-a">A</span> || +6 STA, you glow || [[Find Shields and Units|Dropped in missions]]
+|-
+| <span id="Heart_of_Onma"></span>'''Heart of Onma''' || <span class="psu-rank psu-rank-s">S</span> || +6 STA, you glow || [[Enemies and Bosses#Bosses|Onmagoug]] (4%, from level 100)
+|-
+| <span id="Killing_Hearts"></span>'''Killing Hearts''' || <span class="psu-rank psu-rank-s">S</span> || +6 STA, you glow || [[Enemies and Bosses#Rogue (female)|Rogue (female)]] (1.5%, from level 75)
+|-
+| <span id="Heart_of_Dulk"></span>'''Heart of Dulk''' || <span class="psu-rank psu-rank-s">S</span> || +6 STA, you glow || [[Enemies and Bosses#Bosses|Dulk Fakis (second form)]] (4%, from level 100)
+|-
+| <span id="Hegel_Attacker"></span>'''Hegel Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 38,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rafal_Attacker"></span>'''Rafal Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 38,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Blitz_Attacker"></span>'''Blitz Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Grom_Attacker"></span>'''Grom Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Meteor_Attacker"></span>'''Meteor Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Sturm_Attacker"></span>'''Sturm Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]]
+|}
+</div>
+* The '''Busters''' and '''Attackers''' call down a huge weapon: see below.
+
+== SUV weapons ==
+'''CASTs''' from level 20 can call down a huge weapon that hits everything in front of them (0.6.461). You need a Buster or Attacker in the extra slot of your line shield.
+<div class="psu-steps">
+# Fight in a mission. Every hit you deal or take fills a gauge, big hits more than small ones. With normal fighting it is full after about 100 hits, or two to three minutes.
+# When it is full, press '''normal attack and photon art together.'''
+# The weapon strikes several times and goes away by itself.
+</div>
+* It hits with your own '''ATP''', times the number below. Your weapon does not count.
+* While it is out, creatures cannot reach you.
+* Beasts have a [[Nanoblast]] instead.
+* The gauge stays from block to block. It is emptied when you fall and when you go back to a city.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Unit !! Each hit, in % of your ATP !! What it may leave behind
+|-
+| <b>Hegel Buster</b> || 550 to 650% || weaker attack
+|-
+| <b>Rafal Buster</b> || 580 to 680% || weaker defence
+|-
+| <b>Blitz Buster</b> || 600 to 720% || stun
+|-
+| <b>Grom Buster</b> || 730 to 850% || shock
+|-
+| <b>Meteor Buster</b> || 900 to 1000% || confusion
+|-
+| <b>Sturm Buster</b> || 300 to 450% || burning
+|-
+| <b>Hegel Attacker</b> || 650 to 750% || weaker attack
+|-
+| <b>Rafal Attacker</b> || 680 to 780% || weaker defence
+|-
+| <b>Blitz Attacker</b> || 700 to 820% || stun
+|-
+| <b>Grom Attacker</b> || 830 to 950% || shock
+|-
+| <b>Meteor Attacker</b> || 1000 to 1200% || confusion
+|-
+| <b>Sturm Attacker</b> || 400 to 550% || burning
+|}
+</div>
+{{Notice|testing|2=New, and nobody has called one in the real game yet. Tell us where you see the gauge, and whether you can move freely afterwards.}}
+'''Where to buy them:''' the Busters and Attackers are at the G.R.M. shop on [[Parum]] and at the unit counters on the [[Guardians Colony]]. The Sturm Attacker is only at the G.R.M. shop. An Attacker costs 38,000 or 80,000 Meseta (0.6.463). See [[Shield and Unit Prices]].
+
+'''Partners call them too''' (0.6.463): Lucaim Nav, Fulyen Curtz and Lou carry a Buster, and so do some [[MAGs#A MAG as a partner|MAG forms]]. They call it by themselves when their gauge is full. This only works for the partners of the player who came into the block first.
+
+== The element of your shield ==
+Since version 0.6.444 the element of your line shield counts, exactly as in SEGA's game:
+* A blow of the '''same element''' hurts you less, by the shield's percent. A shield with 40% fire takes 40% off the strength of a fire blow.
+* A blow of the '''opposite element''' hurts you more, by the same percent. Fire and ice are opposites, and so are lightning and ground, and light and dark.
+* Most blows of ordinary creatures have no element. Their technics do, and so do all blows of these four bosses:
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Boss !! Its element !! Wear a shield of !! Never wear !! Hit it with a weapon of
+|-
+| '''Dimmagolus''' || <span class="psu-el psu-el-ground">Ground</span> || <span class="psu-el psu-el-ground">Ground</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-lightning">Lightning</span>
+|-
+| '''Adahna Degahna''' || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-dark">Dark</span>
+|-
+| '''Magas Maggahna''' || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-lightning">Lightning</span> || <span class="psu-el psu-el-ground">Ground</span> || <span class="psu-el psu-el-ground">Ground</span>
+|-
+| '''Dulk Fakis (second form)''' || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-dark">Dark</span> || <span class="psu-el psu-el-light">Light</span> || <span class="psu-el psu-el-light">Light</span>
+|}
+</div>
+With a strong shield of the right element these bosses can hardly hurt you. With the wrong one they hit up to twice as hard.
+
+Where does a good element come from? '''Make the shield yourself:''' its board lets you choose the photons, and so the element. The percent is luck: 20% to 40% most of the time, 60% now and then, 80% almost never.
+
+== Weapon and shield sets ==
+Six weapons belong to a line shield. Wear both and you are stronger. (0.6.444)
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+! Weapon !! Line shield !! Together they give
+|-
+| '''[[Spears#Mukpat|Mukpat]]''' || '''Rabol Patte''' || +26 ATA
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || '''Busterline''' || +18 ATP, +18 ATA
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || '''Assino-senba''' || +18 STA, +18 MST
+|-
+| '''[[Sabers#Brand|Brand]]''' || '''Brandline''' || +16 ATP, +16 ATA
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || '''Zeetline''' || +27 ATP, +27 ATA
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || '''Reiha-senba''' || +35 TP, +18 MST
+|}
+</div>
+The game does not show that a set is active, but it counts.
+
+{{Notice|testing|2=The units passed our tests in version 0.6.441, but nobody has told us yet how they look in the real game. Does the unit window show their numbers? Do your HP or PP come back? Please note it on [[Known Gaps]].}}
+{{Navbox}}
+[[Category:Guides]]

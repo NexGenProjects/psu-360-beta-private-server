@@ -1,0 +1,368 @@
+{{Nav}}
+{{Banner|1=A mission in Il Cabo Base. Creatures from level 25 to 155.|colour=moatoob}}
+''Rogues have infiltrated a former Illuminus base to steal arms left behind. Find and destroy the weapons first!''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Il Cabo Base<br>'''Start:''' [[Mission Counters|Mission Packs 1 and 2]], or Il Cabo Base<br>'''Ends in:''' Granigs Mine<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 72 to 83<br>'''Boxes:''' 32<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 25 || 100% || 100% || 100% || 3,650 / 71 || 2,425 / 47 || 1,200 / 23
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 30 || 55 || 125% || 125% || 100% || 6,775 / 122 || 4,500 / 81 || 2,250 / 40
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 45 || 85 || 150% || 150% || 100% || 9,175 / 160 || 6,100 / 106 || 3,050 / 53
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 70 || 115 || 200% || 200% || 100% || 10,725 / 185 || 7,150 / 123 || 3,575 / 61
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 100 || 155 || 250% || 250% || 100% || 12,025 / 205 || 8,000 / 136 || 4,000 / 68
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Bead Grude.gif|120px|link=Enemies and Bosses#Bead Groode|alt=Bead Groode]] || '''[[Enemies and Bosses#Bead Groode|Bead Groode]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 9 || 1, 2 || [[Enemy Drops#Bead Groode|What it drops]]
+|-
+| [[File:Enemy DG.gif|120px|link=Enemies and Bosses#DG|alt=DG]] || '''[[Enemies and Bosses#DG|DG]]''' || 0 to 9 || 1, 2 || [[Enemy Drops#DG|What it drops]]
+|-
+| [[File:Enemy Gohma Dilla.gif|120px|link=Enemies and Bosses#Gohma Dilla|alt=Gohma Dilla]] || '''[[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]''' || 0 to 28 || 1, 2 || [[Enemy Drops#Gohma Dilla|What it drops]]
+|-
+| [[File:Enemy Gohma Methna.gif|120px|link=Enemies and Bosses#Gohma Methna|alt=Gohma Methna]] || '''[[Enemies and Bosses#Gohma Methna|Gohma Methna]]''' || 0 to 19 || 1, 2 || [[Enemy Drops#Gohma Methna|What it drops]]
+|-
+| [[File:Enemy Magashi.gif|120px|link=Enemies and Bosses#Renvolt Magashi|alt=Renvolt Magashi]] || '''[[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 7 || 3 || [[Enemy Drops#Renvolt Magashi|What it drops]]
+|-
+| [[File:Enemy Rogues Mazzu.gif|120px|link=Enemies and Bosses#Rogue Mazz|alt=Rogue Mazz]] || '''[[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 53 || 1, 2 || [[Enemy Drops#Rogue Mazz|What it drops]]
+|-
+| [[File:Enemy Rogues Wikko.gif|120px|link=Enemies and Bosses#Rogue Wikko|alt=Rogue Wikko]] || '''[[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 64 || 1, 2 || [[Enemy Drops#Rogue Wikko|What it drops]]
+|-
+| [[File:Enemy SEED Lab Staff.gif|120px|link=Enemies and Bosses#SEED Lab Staff|alt=SEED Lab Staff]] || '''[[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]''' || 0 to 4 || 2 || [[Enemy Drops#SEED Lab Staff|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 25 || 760 || 247 || 76 || 80 || 80 || 292
+|-
+| [[Enemies and Bosses#DG|DG]] || 25 || 760 || 370 || 76 || 80 || 80 || 292
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 25 || 380 || 247 || 76 || 64 || 72 || 102
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 25 || 380 || 247 || 76 || 64 || 72 || 102
+|-
+| [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]] || 35 || 1,530 || 595 || 153 || 210 || 105 || 1,056
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 25 || 684 || 494 || 76 || 64 || 80 || 68
+|-
+| [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] || 25 || 228 || 247 || 60 || 120 || 120 || 68
+|-
+| [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 25 || 684 || 395 || 76 || 64 || 80 || 95
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 55 || 1,895 || 492 || 150 || 149 || 149 || 1,449
+|-
+| [[Enemies and Bosses#DG|DG]] || 55 || 1,895 || 738 || 150 || 149 || 149 || 1,449
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|-
+| [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]] || 65 || 3,322 || 1,035 || 264 || 338 || 169 || 3,640
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 55 || 1,705 || 984 || 150 || 119 || 149 || 337
+|-
+| [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] || 55 || 567 || 492 || 120 || 223 || 223 || 337
+|-
+| [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 55 || 1,705 || 787 || 150 || 119 || 149 || 471
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 85 || 3,246 || 703 || 216 || 209 || 209 || 3,173
+|-
+| [[Enemies and Bosses#DG|DG]] || 85 || 3,246 || 1,054 || 216 || 209 || 209 || 3,173
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 85 || 1,623 || 703 || 216 || 167 || 188 || 1,107
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 85 || 1,623 || 703 || 216 || 167 || 188 || 1,107
+|-
+| [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]] || 95 || 5,139 || 1,335 || 342 || 468 || 234 || 7,528
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 85 || 2,920 || 1,406 || 216 || 167 || 209 || 738
+|-
+| [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] || 85 || 973 || 703 || 172 || 313 || 313 || 738
+|-
+| [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 85 || 2,920 || 1,124 || 216 || 167 || 209 || 1,033
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 115 || 5,048 || 820 || 252 || 294 || 294 || 10,259
+|-
+| [[Enemies and Bosses#DG|DG]] || 115 || 5,048 || 1,230 || 252 || 294 || 294 || 10,259
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 115 || 2,524 || 820 || 252 || 235 || 264 || 3,579
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 115 || 2,524 || 820 || 252 || 235 || 264 || 3,579
+|-
+| [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]] || 125 || 8,004 || 1,560 || 399 || 660 || 330 || 30,608
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 115 || 4,542 || 1,640 || 252 || 235 || 294 || 2,386
+|-
+| [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] || 115 || 1,514 || 820 || 201 || 441 || 441 || 2,386
+|-
+| [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 115 || 4,542 || 1,312 || 252 || 235 || 294 || 3,340
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bead Groode|Bead Groode]] || 155 || 7,870 || 1,023 || 314 || 409 || 409 || 39,766
+|-
+| [[Enemies and Bosses#DG|DG]] || 155 || 7,870 || 1,534 || 314 || 409 || 409 || 39,766
+|-
+| [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]] || 155 || 3,935 || 1,023 || 314 || 327 || 368 || 13,872
+|-
+| [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 155 || 3,935 || 1,023 || 314 || 327 || 368 || 13,872
+|-
+| [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]] || 165 || 12,405 || 1,935 || 495 || 858 || 429 || 91,400
+|-
+| [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] || 155 || 7,082 || 2,046 || 314 || 327 || 409 || 9,248
+|-
+| [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] || 155 || 2,360 || 1,023 || 251 || 613 || 613 || 9,248
+|-
+| [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 155 || 7,082 || 1,636 || 314 || 327 || 409 || 12,947
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+12 boxes.
+
+'''Versions 1 and 3''' (50%)
+# 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 4 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 1 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 1 [[Enemies and Bosses#Gohma Methna|Gohma Methna]] and 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 9 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 1 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], then 4 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+
+'''Version 2''' (25%)
+# 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 4 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 2 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+# 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Bead Groode|Bead Groode]] and 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 9 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]] and 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], then 4 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Bead Groode|Bead Groode]] and 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+
+'''Version 4''' (25%)
+# 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 6 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 4 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#DG|DG]]
+# 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 1 [[Enemies and Bosses#DG|DG]] and 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 10 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], then 4 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 1 [[Enemies and Bosses#DG|DG]] and 1 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+
+=== Block 2 ===
+12 boxes.
+
+'''Version 1''' (25%)
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 1 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 3 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 1 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 1 [[Enemies and Bosses#Bead Groode|Bead Groode]] and 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 2 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+# 7 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 3 [[Enemies and Bosses#Gohma Methna|Gohma Methna]], then 4 [[Enemies and Bosses#Gohma Methna|Gohma Methna]]
+
+'''Version 2''' (25%)
+# 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 4 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 5 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 2 [[Enemies and Bosses#DG|DG]]
+# 3 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 1 [[Enemies and Bosses#DG|DG]] and 4 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 10 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]], then 4 [[Enemies and Bosses#Rogue Mazz|Rogue Mazz]]
+# 2 [[Enemies and Bosses#DG|DG]]
+
+'''Version 3''' (25%)
+# 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 5 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]
+# 3 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 5 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 10 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]], then 4 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]]
+
+'''Version 4''' (25%)
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 4 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]]
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 2 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+# 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 1 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 1 [[Enemies and Bosses#Bead Groode|Bead Groode]] and 2 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 2 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 7 [[Enemies and Bosses#Rogue Wikko|Rogue Wikko]] and 3 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], then 4 [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]]
+# 2 [[Enemies and Bosses#Bead Groode|Bead Groode]]
+
+=== Block 3 ===
+8 boxes.
+
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+# 1 [[Enemies and Bosses#Renvolt Magashi|Renvolt Magashi]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]''' || [[Enemies and Bosses#DG|DG]] || 5.2% ||  ||  ||  || 
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || [[Enemies and Bosses#DG|DG]] ||  ||  || 4% || 4.8% || 4.8%
+|-
+| '''[[Machineguns#Magga S'bina|Magga S'bina]]''' || [[Enemies and Bosses#DG|DG]] ||  || 4% ||  ||  || 
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 1.8% || 2.4% || 3% || 3% || 2.7%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 2.4% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 0.9% || 1.5% || 2.1% || 2.1% || 2.4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || Boxes || 56% || 38% || 20% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || Boxes || 28% || 38% || 48% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || Boxes || 16% || 24% || 32% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 1.5% || 7.5% || 1.5% ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  ||  || 1.5% || 6% || 4.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  || 1.5% || 6% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  || 4.5% || 4.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 4.5% || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 4.5% || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  ||  ||  || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 3.04% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#DG|DG]], [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]], [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  ||  ||  || 1.5% || 3%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  || 2.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 1.98% || 2.24% || 2.4% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] ||  ||  || 2% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 1.49% || 1.68% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED Lab Staff|SEED Lab Staff]] || 1.49% || 1.68% || 1.8% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#DG|DG]] || 1.12% || 1.6% || 1.6% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.84% || 1.2% || 1.2% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#DG|DG]] || 0.84% || 1.2% || 1.2% || 0.96% || 0.96%
+|-
+| '''Meseta (360 to 7,968)''' || [[Enemies and Bosses#DG|DG]] || 42% || 42% || 42% || 42% || 42%
+|-
+| '''Meseta (360 to 7,968)''' || [[Enemies and Bosses#Gohma Dilla|Gohma Dilla]], [[Enemies and Bosses#Gohma Methna|Gohma Methna]] || 26% || 26% || 26% || 26% || 26%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Bladed Legacy (Infinity)]], [[Bladed Legacy (Packs)]], [[Bladed Legacy 3]]
+* '''In the same area:''' [[Lonely Laboratory (Infinity)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

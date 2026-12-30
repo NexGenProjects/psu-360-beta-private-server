@@ -1,0 +1,738 @@
+{{Nav}}
+{{Banner|1=A mission in VR: AMF HQ Sublevel. Creatures from level 14 to 200.|colour=colony}}
+''VR training program that recreates a sublevel of AMF Headquarters. Make your way through the infected cast soldiers and free AMF HQ!''
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' VR: AMF HQ Sublevel<br>'''Start:''' [[Mission Counters|Clad 6 Control Room]]<br>'''Ends in:''' [[Shops#Clad 6|Clad 6]]<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 27<br>'''Boxes:''' 22<br>'''Keys:''' 2</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || any || 14 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 20 || 55 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 60 || 105 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 100 || 155 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy AMF Heavy Armed.gif|120px|link=Enemies and Bosses#AMF Heavy Armed|alt=AMF Heavy Armed]] || '''[[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]''' || 11 || 1, 2 || [[Enemy Drops#AMF Heavy Armed|What it drops]]
+|-
+| [[File:Enemy BUG.gif|120px|link=Enemies and Bosses#BUG|alt=BUG]] || '''[[Enemies and Bosses#BUG|BUG]]''' || 7 || 2 || [[Enemy Drops#BUG|What it drops]]
+|-
+| [[File:Enemy Grinna Bete C.gif|120px|link=Enemies and Bosses#Grinna Bete C|alt=Grinna Bete C]] || '''[[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]''' || 3 || 1 || [[Enemy Drops#Grinna Bete C|What it drops]]
+|-
+| [[File:Enemy GSM05 Seeker.gif|120px|link=Enemies and Bosses#GSM05 Seeker|alt=GSM05 Seeker]] || '''[[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]''' || 3 || 1 || [[Enemy Drops#GSM05 Seeker|What it drops]]
+|-
+| [[File:Enemy SEED-Ardite.gif|120px|link=Enemies and Bosses#SEED-Ardite|alt=SEED-Ardite]] || '''[[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 3 || 2 || [[Enemy Drops#SEED-Ardite|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 14 || 432 || 249 || 48 || 42 || 53 || 37
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 14 || 240 || 156 || 48 || 53 || 106 || 35
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 14 || 480 || 156 || 48 || 53 || 53 || 116
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 14 || 240 || 156 || 48 || 42 || 47 || 40
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 18 || 1,022 || 283 || 58 || 75 || 63 || 192
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 55 || 1,705 || 787 || 150 || 119 || 149 || 471
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 55 || 947 || 492 || 150 || 149 || 298 || 438
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 55 || 1,895 || 492 || 150 || 149 || 149 || 1,449
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 55 || 947 || 492 || 150 || 119 || 134 || 505
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 59 || 3,535 || 787 || 160 || 188 || 157 || 1,528
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 105 || 3,244 || 1,249 || 240 || 211 || 264 || 1,986
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 105 || 1,803 || 781 || 240 || 264 || 528 || 1,844
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 105 || 3,606 || 781 || 240 || 264 || 264 || 6,101
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 105 || 1,803 || 781 || 240 || 211 || 237 || 2,128
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 109 || 6,436 || 1,194 || 244 || 331 || 276 || 7,004
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 155 || 5,666 || 1,636 || 314 || 327 || 409 || 12,947
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 155 || 3,148 || 1,023 || 314 || 409 || 818 || 12,022
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 155 || 6,296 || 1,023 || 314 || 409 || 409 || 39,766
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 155 || 3,148 || 1,023 || 314 || 327 || 368 || 13,872
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 159 || 11,242 || 1,564 || 320 || 500 || 417 || 40,332
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 200 || 8,395 || 1,939 || 372 || 408 || 511 || 87,567
+|-
+| [[Enemies and Bosses#BUG|BUG]] || 200 || 4,665 || 1,212 || 372 || 511 || 1,022 || 81,312
+|-
+| [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 200 || 9,330 || 1,212 || 372 || 511 || 511 || 268,956
+|-
+| [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 200 || 4,665 || 1,212 || 372 || 408 || 459 || 93,822
+|-
+| [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 200 || 16,327 || 1,818 || 372 || 613 || 511 || 250,192
+|}
+</div>
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+5 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] and 2 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]]
+# 1 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+# 4 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]]
+# 2 [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]]
+
+=== Block 2: Sector 2 ===
+17 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#BUG|BUG]]
+# 1 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 2 [[Enemies and Bosses#BUG|BUG]]
+# 3 [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] and 3 [[Enemies and Bosses#BUG|BUG]]
+# 1 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], then 2 [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]]
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 5.6% || 6.4% || 9.6%
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 9% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Brana|Gudda Brana]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 9% ||  ||  ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 6% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 6% ||  ||  || 
+|-
+| '''[[Machineguns#Greasegun|Greasegun]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Electro Heart|Electro Heart]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 22% || 33.6% || 39.2% || 44.8% || 67.2%
+|-
+| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 4.81% || 4.58% || 3.94% || 4.5% || 6.75%
+|-
+| '''[[Synthesis Boards#Crea Doubles|[B] Crea Doubles]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]], [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 3.6% || 4.2% || 4.8% || 7.2%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.86% || 21.59% || 29.38% || 29.19% || 28.43%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.5% || 2.4% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.42% || 2% || 2.26% || 1.81% || 0.92%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.93% || 10.79% || 14.69% || 14.59% || 14.22%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.6% || 1.5% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% || 1.25% || 1.58% || 1.61% || 0.82%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 3% || 1.2% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 2.84% || 1% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.98% || 5.89% || 9.79% || 9.73% || 9.48%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 4.17% || 4.68% || 4.21% || 3.75% || 1.91%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 60.98% || 47.88% || 35.25% || 35.02% || 34.12%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.7% || 1.5% || 1.35% || 1.21% || 0.61%
+|-
+| '''[[Find Items and Materials#Grinder Base B|Grinder Base B]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 17.04% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.43% || 8.98% || 6.61% || 6.57% || 6.4%
+|-
+| '''[[Find Items and Materials#Grinder Base S|Grinder Base S]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 10.02% || 9.03% || 8.04% || 4.08%
+|-
+| '''[[Find Items and Materials#Inverter Circuit|Inverter Circuit]]''' || [[Enemies and Bosses#BUG|BUG]] || 9.6% || 9.6% || 9.6% || 9.6% || 9.6%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 8.4% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 7.95% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 7.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 6.26% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 4.52% || 3.02% || 1.53%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 1.5% || 6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 1.42% || 5.01% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 4.5% || 6% || 6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 3.39% || 4.02% || 2.04%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 5.68% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 4.26% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 3.76% || 1.13% || 1% || 0.51%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 4.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 3.39% || 2.01% || 1.02%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#BUG|BUG]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#BUG|BUG]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 1.13% || 2.01% || 1.02%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.24% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.32% || 1.6% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.32% || 1.6% || 1.92% || 1.92% || 1.92%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] || 0.88% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.2% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Petanite|Petanite]]''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.24% || 1.2% || 1.68% || 1.68% || 1.68%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 1.25% || 1.13% || 1% || 0.51%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 0.24% || 1.2% || 1.44% || 1.44% || 1.44%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.85% || 0.75% || 0.68% || 0.6% || 0.31%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#BUG|BUG]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 0.6% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 0.57% || 0.25% || 0.23% || 0.2% || 0.1%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bonba Bonba''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.01% || 
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.02% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.01% || 
+|-
+| '''Quinty Lieses''' || Boxes ||  ||  || 0.04% || 0.03% || 0.04%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.02% ||  ||  || 
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ursula Replica''' || Boxes ||  ||  || 0.04% || 0.03% || 0.03%
+|-
+| '''480 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.01% || 
+|-
+| '''490 Ossoria Suit''' || Boxes ||  || 0.04% ||  ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.02% || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Frontier Wing''' || Boxes ||  || 0.04% || 0.04% ||  || 0.03%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.01% || 
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.01% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.03% || 0.04%
+|-
+| '''Pizza Hut Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.02% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Daiga Bigges''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.02% ||  ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.02% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.02% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  ||  || 0.04% ||  || 0.03%
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.02% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosentreim''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  ||  || 0.03% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.02% ||  ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.02% ||  ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.02% || 
+|-
+| '''Luka Megurine Dress''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.03%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.02% ||  ||  || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.02% || 0.02% || 0.01% || 0.02%
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.02% || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.01% || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.02% ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.02% ||  ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% || 0.01% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.02% ||  || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  || 0.02% || 0.01% || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hyuga Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.01% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.01% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.01% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || Boxes ||  || 0.07% || 0.09% || 0.07% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  || 0.09% || 0.07% || 0.06%
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.04% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || Boxes ||  || 0.07% ||  ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  || 0.03% || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Alice Reaper''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.07% || 0.06%
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.04% || 0.03% ||  || 
+|-
+| '''Ogi Replica''' || Boxes ||  ||  ||  || 0.07% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% ||  ||  || 
+|-
+| '''Hanhel Tsunagin''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Jagras Frame''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Lovely Feathers''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.06%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.03% || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  || 0.04% || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#BUG|BUG]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.03% || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] ||  || 0.04% || 0.03% || 0.03% || 0.03%
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  || 0.03% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  || 0.03% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  || 0.03% || 
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Gurren Lagann Set''' || [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Mikunas Set''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#BUG|BUG]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (114 to 10,209)''' || [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]] || 32% || 32% || 32% || 32% || 32%
+|-
+| '''Meseta (114 to 10,209)''' || [[Enemies and Bosses#AMF Heavy Armed|AMF Heavy Armed]] || 28.4% || 25.05% || 22.58% || 20.11% || 10.21%
+|-
+| '''Meseta (114 to 10,209)''' || [[Enemies and Bosses#GSM05 Seeker|GSM05 Seeker]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (114 to 10,209)''' || [[Enemies and Bosses#BUG|BUG]] || 18% || 18% || 18% || 18% || 18%
+|}
+</div>
+</div></div>
+
+== See also ==
+* [[Missions on the Colony|All missions on the Colony]] and [[Mission Drops on the Colony|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

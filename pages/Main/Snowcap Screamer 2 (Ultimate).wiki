@@ -1,0 +1,452 @@
+{{Nav}}
+{{Banner|1=A mission in Granigs Peak. Creatures from level 70 to 190.|colour=moatoob}}
+''A De Rolei was accidentally unleashed during the construction of an AMF production line at Mt. Granigs, enraging the local native creatures. Suppress the creatures to save the production line and ammo''
+
+<div class="psu-facts">'''Planet:''' [[Moatoob]]<br>'''Area:''' Granigs Peak<br>'''Start:''' [[Mission Counters|Mission Packs 1 and 2]], or N. Cont. Vio Tonga<br>'''Ends in:''' Casino Voloyal<br>'''Blocks:''' 4<br>'''Creatures in one run:''' 74 to 84<br>'''Boxes:''' 46<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Boss:''' De Rol Le (played by [[Enemies and Bosses#Onmagoug|Onmagoug]])<br>'''[[Enemies and Bosses#Creatures with a weapon or a shield|Creatures with a weapon or shield]]:''' 12</div>
+
+== Ranks ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| <span class="psu-rank psu-rank-c">C</span> || 30 || 70 || 100% || 100% || 100% || 12,425 / 220 || 8,275 / 146 || 4,125 / 73
+|-
+| <span class="psu-rank psu-rank-b">B</span> || 50 || 110 || 125% || 125% || 100% || 16,350 / 282 || 10,900 / 188 || 5,450 / 94
+|-
+| <span class="psu-rank psu-rank-a">A</span> || 80 || 150 || 150% || 150% || 100% || 21,650 / 369 || 14,425 / 245 || 7,200 / 122
+|-
+| <span class="psu-rank psu-rank-s">S</span> || 120 || 175 || 200% || 200% || 100% || 25,400 / 431 || 16,925 / 287 || 8,450 / 143
+|-
+| <span class="psu-rank psu-rank-s2">S2</span> || 150 || 190 || 250% || 250% || 100% || 32,400 / 548 || 21,600 / 365 || 10,800 / 182
+|}
+</div>
+Pay is Meseta / mission points.
+
+== Creatures ==
+<div class="psu-scroll">
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Element !! Drops
+|-
+| [[File:Enemy Bil De Meran.gif|120px|link=Enemies and Bosses#Bil De Melan|alt=Bil De Melan]] || '''[[Enemies and Bosses#Bil De Melan|Bil De Melan]]'''<br><span class="psu-pl" style="color:#ff9ad5">Ambition of the Illuminus</span> || 0 to 2 || 3 ||  || [[Enemy Drops#Bil De Melan|What it drops]]
+|-
+| [[File:Enemy Bil De Vear.gif|120px|link=Enemies and Bosses#Bil De Vear|alt=Bil De Vear]] || '''[[Enemies and Bosses#Bil De Vear|Bil De Vear]]''' || 2 || 3 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Bil De Vear|What it drops]]
+|-
+| [[File:Enemy Bul Buna.gif|120px|link=Enemies and Bosses#Bul Buna|alt=Bul Buna]] || '''[[Enemies and Bosses#Bul Buna|Bul Buna]]''' || 13 || 1, 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Bul Buna|What it drops]]
+|-
+| [[File:Enemy Drua Gohra.gif|120px|link=Enemies and Bosses#Drua Gohra|alt=Drua Gohra]] || '''[[Enemies and Bosses#Drua Gohra|Drua Gohra]]''' || 2 to 4 || 2, 3 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Drua Gohra|What it drops]]
+|-
+| [[File:Enemy Jishagara.gif|120px|link=Enemies and Bosses#Jishagara|alt=Jishagara]] || '''[[Enemies and Bosses#Jishagara|Jishagara]]''' || 6 || 1 ||  || [[Enemy Drops#Jishagara|What it drops]]
+|-
+| [[File:Enemy Lapucha.gif|120px|link=Enemies and Bosses#Lapucha|alt=Lapucha]] || '''[[Enemies and Bosses#Lapucha|Lapucha]]''' || 8 || 1 ||  || [[Enemy Drops#Lapucha|What it drops]]
+|-
+| [[File:Enemy Naval.gif|120px|link=Enemies and Bosses#Naval|alt=Naval]] || '''[[Enemies and Bosses#Naval|Naval]]''' || 11 || 1 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Naval|What it drops]]
+|-
+| [[File:Enemy Vanda.gif|120px|link=Enemies and Bosses#Vanda|alt=Vanda]] || '''[[Enemies and Bosses#Vanda|Vanda]]''' || 22 to 32 || 2, 3 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Vanda|What it drops]]
+|-
+| [[File:Enemy Zoona.gif|120px|link=Enemies and Bosses#Zoona|alt=Zoona]] || '''[[Enemies and Bosses#Zoona|Zoona]]''' || 8 || 2 || <span class="psu-el psu-el-ice">Ice</span> || [[Enemy Drops#Zoona|What it drops]]
+|}
+</div>
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Melan|Bil De Melan]] || 75 || 4,000 || 975 || 280 || 189 || 283 || 2,352
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 75 || 4,000 || 975 || 280 || 189 || 283 || 2,352
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 70 || 856 || 587 || 190 || 179 || 170 || 622
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 73 || 3,920 || 955 || 254 || 166 || 185 || 2,520
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 70 || 952 || 618 || 190 || 268 || 179 || 778
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 70 || 666 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 70 || 666 || 463 || 152 || 161 || 143 || 311
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 70 || 952 || 618 || 190 || 268 || 179 || 519
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 70 || 666 || 803 || 190 || 161 || 143 || 778
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 75 || 15,800 || 845 || 350 || 264 || 198 || 11,760
+|}
+</div>
+
+=== Rank B ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Melan|Bil De Melan]] || 115 || 6,310 || 1,230 || 352 || 294 || 441 || 9,544
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 115 || 6,310 || 1,230 || 352 || 294 || 441 || 9,544
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 110 || 1,385 || 760 || 246 || 279 || 265 || 2,215
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 113 || 6,250 || 1,218 || 325 || 259 || 288 || 9,702
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 110 || 1,540 || 800 || 246 || 418 || 279 || 2,769
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 110 || 1,077 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 110 || 1,077 || 600 || 196 || 251 || 223 || 1,107
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 110 || 1,540 || 800 || 246 || 418 || 279 || 1,846
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 110 || 1,077 || 1,040 || 246 || 251 || 223 || 2,769
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 115 || 24,923 || 1,066 || 441 || 411 || 308 || 47,720
+|}
+</div>
+
+=== Rank A ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Melan|Bil De Melan]] || 155 || 9,444 || 1,534 || 439 || 409 || 613 || 36,992
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 155 || 9,444 || 1,534 || 439 || 409 || 613 || 36,992
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 150 || 2,070 || 947 || 306 || 399 || 379 || 9,900
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 153 || 9,348 || 1,518 || 403 || 364 || 405 || 39,798
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 150 || 2,301 || 997 || 306 || 598 || 399 || 12,375
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 150 || 1,609 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 150 || 1,609 || 747 || 244 || 359 || 319 || 4,950
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 150 || 2,301 || 997 || 306 || 598 || 399 || 8,250
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 150 || 1,609 || 1,296 || 306 || 359 || 319 || 12,375
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 155 || 37,303 || 1,329 || 549 || 572 || 429 || 184,960
+|}
+</div>
+
+=== Rank S ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Melan|Bil De Melan]] || 180 || 14,192 || 1,729 || 495 || 459 || 688 || 64,220
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 180 || 14,192 || 1,729 || 495 || 459 || 688 || 64,220
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 175 || 3,120 || 1,070 || 346 || 449 || 426 || 16,948
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 178 || 14,064 || 1,713 || 455 || 409 || 455 || 68,431
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 175 || 3,468 || 1,127 || 346 || 673 || 449 || 21,186
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 175 || 2,426 || 845 || 276 || 404 || 359 || 8,474
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 175 || 2,426 || 845 || 276 || 404 || 359 || 8,474
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 175 || 3,468 || 1,127 || 346 || 673 || 449 || 14,124
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 175 || 2,426 || 1,465 || 346 || 404 || 359 || 21,186
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 180 || 56,058 || 1,498 || 619 || 642 || 481 || 321,100
+|}
+</div>
+
+=== Rank S2 ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Bil De Melan|Bil De Melan]] || 195 || 18,500 || 1,803 || 518 || 496 || 744 || 229,740
+|-
+| [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 195 || 18,500 || 1,803 || 518 || 496 || 744 || 229,740
+|-
+| [[Enemies and Bosses#Bul Buna|Bul Buna]] || 190 || 4,117 || 1,129 || 366 || 481 || 456 || 34,380
+|-
+| [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 193 || 18,420 || 1,795 || 478 || 441 || 490 || 171,301
+|-
+| [[Enemies and Bosses#Jishagara|Jishagara]] || 190 || 4,575 || 1,189 || 366 || 721 || 481 || 42,975
+|-
+| [[Enemies and Bosses#Lapucha|Lapucha]] || 190 || 3,202 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Naval|Naval]] || 190 || 3,202 || 891 || 292 || 432 || 384 || 17,190
+|-
+| [[Enemies and Bosses#Vanda|Vanda]] || 190 || 4,575 || 1,189 || 366 || 721 || 481 || 28,650
+|-
+| [[Enemies and Bosses#Zoona|Zoona]] || 190 || 3,202 || 1,545 || 366 || 432 || 384 || 42,975
+|-
+| '''[[Enemies and Bosses#Onmagoug|Onmagoug]]''' (boss) || 195 || 73,075 || 1,562 || 647 || 694 || 520 || 1,148,700
+|}
+</div>
+
+== Block by block ==
+The creatures change from run to run. The chance beside a version says how often it comes on rank S2. Blocks that belong together play the same version.
+
+=== Block 1 ===
+8 boxes.
+
+# 6 [[Enemies and Bosses#Lapucha|Lapucha]] and 4 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>, then 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Jishagara|Jishagara]]
+# 3 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Lapucha|Lapucha]] and 2 [[Enemies and Bosses#Naval|Naval]] <span class="psu-el psu-el-ice">Ice</span> and 2 [[Enemies and Bosses#Jishagara|Jishagara]] and 2 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+
+=== Block 2 ===
+8 boxes.
+
+# 6 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 4 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Zoona|Zoona]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Zoona|Zoona]] <span class="psu-el psu-el-ice">Ice</span> and 3 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>, then 1 [[Enemies and Bosses#Zoona|Zoona]] <span class="psu-el psu-el-ice">Ice</span> and 1 [[Enemies and Bosses#Bul Buna|Bul Buna]] <span class="psu-el psu-el-ice">Ice</span>, then 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span>
+
+=== Block 3 ===
+16 boxes.
+
+'''Version 1''' (25%)
+# 8 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>, then 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>, then 2 [[Enemies and Bosses#Bil De Melan|Bil De Melan]]
+
+'''Version 2''' (75%)
+# 6 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 2 [[Enemies and Bosses#Drua Gohra|Drua Gohra]] <span class="psu-el psu-el-ice">Ice</span>
+# 4 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>
+# 8 [[Enemies and Bosses#Vanda|Vanda]] <span class="psu-el psu-el-ice">Ice</span>, then 2 [[Enemies and Bosses#Bil De Vear|Bil De Vear]] <span class="psu-el psu-el-ice">Ice</span>
+
+=== Block 4 ===
+14 boxes.
+
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Axes#Ank Barde|Ank Barde]]''' || Boxes || 12% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || Boxes || 12% ||  ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Magana|Arb Magana]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Lapucha|Lapucha]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || Boxes || 12% ||  ||  ||  || 
+|-
+| '''[[Whips#Vish|Vish]]''' || Boxes || 12% ||  ||  ||  || 
+|-
+| '''[[Axes#Bil De Axe|Bil De Axe]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] ||  || 4.8% || 4.8% || 4.8% || 4.8%
+|-
+| '''[[Axes#Ank Buti|Ank Buti]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Crossbows#Cubo Simba|Cubo Simba]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Grenade Launchers#Gur Hanab|Gur Hanab]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Grenade Launchers#Gur Neda|Gur Neda]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 4% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Spread Needle|Spread Needle]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Whips#Vish Diraga|Vish Diraga]]''' || Boxes ||  || 4% || 4% || 4% || 4%
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] ||  || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Shotguns#Shigga Boma|Shigga Boma]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  || 2.4% || 2.4% ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Hard|Rabol Hard]]''' || [[Enemies and Bosses#Naval|Naval]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Lebfa|Rabol Lebfa]]''' || [[Enemies and Bosses#Naval|Naval]] ||  || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Shields and Units#Aura Field|Aura Field]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Shields and Units#Freeze / Resist|Freeze / Resist]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Boards and Room Goods#Moatoob Kazla|Moatoob Kazla]]''' || Boxes || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Boards and Room Goods#Zoona|Zoona]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 1.12% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Boards and Room Goods#Bul Buna|Bul Buna]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 1.12% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Boards and Room Goods#Lapucha Figure|Lapucha Figure]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 1.12% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Boards and Room Goods#Vanda|Vanda]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 1.12% || 1.12% || 1.12% ||  || 
+|-
+| '''[[Find Items and Materials#Burn Trap EX|Burn Trap EX]]''' || Boxes || 40% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Damage Trap G|Damage Trap G]]''' || Boxes || 40% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Burn Trap G|Burn Trap G]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Confusion Trap G|Confusion Trap G]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Freeze Trap G|Freeze Trap G]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Virus Trap G|Virus Trap G]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Synthesis Boards#Pegi|[B] Pegi]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 2.4% ||  ||  ||  || 
+|-
+| '''[[Synthesis Boards#Dori|[B] Dori]]''' || [[Enemies and Bosses#Zoona|Zoona]] ||  || 1.6% || 1.6% || 1.6% || 1.6%
+|}
+</div>
+
+=== Money, medicine and materials ===
+<div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table">
+Common things.
+<div class="mw-collapsible-content">
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 62% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.6% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || Boxes || 54% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Photon Charge|Photon Charge]]''' || Boxes || 32% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 22% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.7% || 3% || 2.7% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 16% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 16% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.8% || 2.1% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Moon Atomizer X|Moon Atomizer X]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Scape Doll|Scape Doll]]''' || Boxes || 5% || 5% || 5% || 5% || 5%
+|-
+| '''[[Find Items and Materials#Mot Ebon|Mot Ebon]]''' || Boxes || 38% || 56% || 56% || 56% || 56%
+|-
+| '''[[Find Items and Materials#Ether Acid|Ether Acid]]''' || Boxes || 50% || 50% || 50% || 50% || 50%
+|-
+| '''[[Find Items and Materials#Mot Walna|Mot Walna]]''' || Boxes || 24% || 40% || 40% || 40% || 40%
+|-
+| '''[[Find Items and Materials#Mot Ash|Mot Ash]]''' || Boxes || 38% || 4% || 4% || 4% || 4%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || Boxes || 32% || 32% || 32% || 32% || 32%
+|-
+| '''[[Find Items and Materials#Di-photon|Di-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 2.1% || 2.1% || 2.1% || 2.1% || 2.1%
+|-
+| '''[[Find Items and Materials#Lambda Acid|Lambda Acid]]''' || Boxes || 30% || 30% || 30% || 30% || 30%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || Boxes || 19% || 28% || 28% || 28% || 28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.6% || 1.28% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Slaterian|Slaterian]]''' || [[Enemies and Bosses#Naval|Naval]] || 1.12% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Hot Berry|Hot Berry]]''' || Boxes || 25% || 25% || 25% || 25% || 25%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || Boxes || 12% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Omega Acid|Omega Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Trans Acid|Trans Acid]]''' || Boxes || 20% || 20% || 20% || 20% || 20%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || Boxes || 19% || 2% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Naval|Naval]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Peparian|Peparian]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]] || 1.2% || 0.96% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Metamor Acid|Metamor Acid]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Sweet Berry|Sweet Berry]]''' || Boxes || 15% || 15% || 15% || 15% || 15%
+|-
+| '''[[Find Items and Materials#Stamina Berry|Stamina Berry]]''' || Boxes || 10% || 10% || 10% || 10% || 10%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 7.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 6% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 5.6% || 5.6% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 4.5% || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 4.5% || 1.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2.24% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Vanda|Vanda]] || 2.24% || 2.24% || 2.24% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.5% || 3% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Giganite|Giganite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 2.24% || 2.56% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Teranite|Teranite]]''' || [[Enemies and Bosses#Zoona|Zoona]] || 2.24% || 2.56% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Carlian|Carlian]]''' || [[Enemies and Bosses#Naval|Naval]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Chicotite|Chicotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Lapucha|Lapucha]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 2.24% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Zepotite|Zepotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Vanda|Vanda]] ||  ||  ||  || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Gamotite|Gamotite]]''' || [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Hapotite|Hapotite]]''' || [[Enemies and Bosses#Jishagara|Jishagara]] || 1.12% || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]], [[Enemies and Bosses#Vanda|Vanda]], [[Enemies and Bosses#Zoona|Zoona]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''Meseta (750 to 6,981)''' || [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Drua Gohra|Drua Gohra]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (750 to 6,981)''' || [[Enemies and Bosses#Vanda|Vanda]] || 20% || 20% || 20% || 30% || 30%
+|-
+| '''Meseta (750 to 6,981)''' || [[Enemies and Bosses#Bul Buna|Bul Buna]], [[Enemies and Bosses#Jishagara|Jishagara]], [[Enemies and Bosses#Zoona|Zoona]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (750 to 6,981)''' || [[Enemies and Bosses#Lapucha|Lapucha]], [[Enemies and Bosses#Naval|Naval]] || 20% || 20% || 20% || 20% || 20%
+|}
+</div>
+</div></div>
+
+== See also ==
+* '''Other versions:''' [[Snowcap Screamer]], [[Snowcap Screamer (Ultimate)]], [[Snowcap Screamer 2]], [[Snowcap Screamer 3]], [[Snowcap Screamer 3 (Ultimate)]]
+* [[Missions on Moatoob|All missions on Moatoob]] and [[Mission Drops on Moatoob|their best drops]]
+{{Navbox}}
+[[Category:Missions]]

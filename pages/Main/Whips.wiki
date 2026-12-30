@@ -1,0 +1,62 @@
+{{Nav}}
+{{Banner|1=The 4 whips of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
+
+The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
+
+== All whips ==
+<div class="psu-facts">'''Held in:''' the right hand<br>'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]]<br>'''Ranks:''' <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Weapon !! Photon arts it can use !! Maker !! Rank !! Stars !! ATP !! ATP at +10 !! ACC !! PP !! PP at +10 !! You need !! Element !! Shops pay !! Get it from
+|-
+| <span id="Vish"></span>'''Vish'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Whips.png|link=|alt=Vish]]</div></div></div><div>[[File:Weapon Vish.gif|link=|alt=Vish, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]] || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 185 || 239 || 92 || 263 || 302 || 215&nbsp;ATP || <span class="psu-el psu-el-lightning">Lightning</span>&nbsp;28% || 27,999 || Shop, Board, Boxes
+|-
+| <span id="Vish_Adan"></span>'''Vish Adan'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Whips.png|link=|alt=Vish Adan]]</div></div></div><div>[[File:Weapon Vish Adan.gif|link=|alt=Vish Adan, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]] || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 244 || 298 || 171 || 294 || 333 || 323&nbsp;ATP || <span class="psu-el psu-el-dark">Dark</span>&nbsp;40% || 93,496 || Shop, Board
+|-
+| <span id="Vish_Feara"></span>'''Vish Feara'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Whips.png|link=|alt=Vish Feara]]</div></div></div><div>[[File:Weapon Vish Feara.gif|link=|alt=Vish Feara, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]] || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 257 || 311 || 194 || 302 || 341 || 368&nbsp;ATP || <span class="psu-el psu-el-light">Light</span>&nbsp;43% || 74,503 || Shop, Board
+|-
+| <span id="Vish_Diraga"></span>'''Vish Diraga'''<div class="psu-weap"><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Whips.png|link=|alt=Vish Diraga]]</div></div></div><div>[[File:Weapon Vish Diraga.gif|link=|alt=Vish Diraga, its normal attack]]</div> || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]<br>[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]] || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 12 || 278 || 332 || 217 || 310 || 349 || 401&nbsp;ATP || <span class="psu-el psu-el-fire">Fire</span>&nbsp;46% || 46,993 || Shop, Board, Boxes
+|}
+</div>
+== Photon arts for whips ==
+They fit all the weapons above. Learn one from its disk, then put it on the weapon. Attack and accuracy are percent of a normal hit, at level 1, 10, 20 and 30. Most skills gain another part at level 11 and at level 21, and each part has its own attack. A skill has no element of its own: it hits with the element of the weapon.
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Vivi Danga.gif|link=|alt=Vivi Danga in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]</div><div class="psu-card-text">7 PP<br>Throws creatures back from level 11<br>Attack 106 / 115 / 125 / 135<br>Second part, level 11 to 30: 131 / 140 / 150<br>Accuracy 32 / 41 / 53 / 65<br>[[Disk Prices|Disk]]: 25,000 Meseta, [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Visshi Grudda.gif|link=|alt=Visshi Grudda in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]</div><div class="psu-card-text">9 PP<br>Throws creatures back from level 11<br>Attack 101 / 110 / 120 / 130<br>Second part, level 11 to 30: 136 / 145 / 155<br>Accuracy 28 / 37 / 49 / 61<br>[[Disk Prices|Disk]]: 2,000 Meseta, [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Art Vivi Dezza.gif|link=|alt=Vivi Dezza in action]]</div><div class="psu-card-title">[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]]</div><div class="psu-card-text"><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span><br>First in Portable 2, also in Infinity. Never in the original game<br>13 PP<br>Attack 154 / 163 / 171 / 179<br>Accuracy 58 / 58 / 58 / 58<br>[[Disk Prices|Disk]]: 25,000 Meseta, [[Shops#Clad 6|Clad 6]]</div></div>
+</div>
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-small"
+|-
+! Skills up to !! Types that carry whips
+|-
+| Level 30 || [[Classes|Wartecher]]
+|-
+| Level 20 || [[Classes|Acrotecher]]
+|-
+| Level 10 || [[Classes|Fortetecher]]
+|}
+</div>
+== Where to get them ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Weapon !! Where it comes from !! Who can carry it
+|-
+| '''[[#Vish|Vish]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -0px">[[File:Weapons Whips.png|link=|alt=Vish]]</div></div> || '''Shops:''' [[Weapon Prices#Vish|40,000 Meseta]] at [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Vish|board Vish]], 7 [[Find Items and Materials#Zon-photon|Zon-photon]], 7 [[Find Items and Materials#Kerseline|Kerseline]], 3 [[Find Items and Materials#Slaterian|Slaterian]], 3 [[Find Items and Materials#Mot Ebon|Mot Ebon]], 5 h. The board: [[Board Prices|45,000 Meseta]] or a drop in [[Max Attack Cross I (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], B) 4.56%<br>'''Boxes:''' [[Duel with Ethan Waber]] (C) 20%, [[Snowcap Screamer]] (C) 20%, [[Snowcap Screamer 2]] (C) 20% || Wartecher, Fortetecher, Acrotecher
+|-
+| '''[[#Vish Adan|Vish Adan]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -240px">[[File:Weapons Whips.png|link=|alt=Vish Adan]]</div></div> || '''Shops:''' [[Weapon Prices#Vish Adan|480,000 Meseta]] at [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Vish Adan|board Vish Adan]], 10 [[Find Items and Materials#Megi-photon|Megi-photon]], 7 [[Find Items and Materials#Junaline|Junaline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]], 5 h. The board: [[Board Prices|80,000 Meseta]] or a drop in [[White Beast (Free)]] ([[Enemies and Bosses#Kakwane|Kakwane]], A) 2% || Acrotecher
+|-
+| '''[[#Vish Feara|Vish Feara]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -480px">[[File:Weapons Whips.png|link=|alt=Vish Feara]]</div></div> || '''Shops:''' [[Weapon Prices#Vish Feara|720,000 Meseta]] at [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Vish Feara|board Vish Feara]], 11 [[Find Items and Materials#Gra-photon|Gra-photon]], 7 [[Find Items and Materials#Merculine|Merculine]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]], 5 h. The board: [[Board Prices|100,000 Meseta]] or a drop in [[Dancing Birds (Infinity)]] ([[Enemies and Bosses#Kakwane|Kakwane]], S2) 7.2% || Acrotecher
+|-
+| '''[[#Vish Diraga|Vish Diraga]]'''<br><div class="psu-pic" style="width:240px;height:120px"><div style="margin:-0px 0 0 -720px">[[File:Weapons Whips.png|link=|alt=Vish Diraga]]</div></div> || '''Shops:''' [[Weapon Prices#Vish Diraga|1,160,000 Meseta]] at [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>'''Synthesis:''' [[Synthesis Boards#Vish Diraga|board Vish Diraga]], 12 [[Find Items and Materials#Ban-photon|Ban-photon]], 7 [[Find Items and Materials#Neptuline|Neptuline]], 7 [[Find Items and Materials#Cladorian|Cladorian]], 7 [[Find Items and Materials#Mot Walna|Mot Walna]], 5 h. The board: [[Board Prices|120,000 Meseta]]<br>'''Boxes:''' [[Duel with Ethan Waber]] (S2) 4%, [[Snowcap Screamer]] (S/S2) 4%, [[Snowcap Screamer (Ultimate)]] (B/A/S/S2) 4% || Acrotecher
+|}
+</div>
+
+How to read the chances: [[Drops#How drops work|How drops work]]. The places named are the best ones, not all of them. What each type can hold is on [[Classes#Weapons|Classes]].
+
+{{Notice|players|2=How they fight, which one you like best, and good photon arts for them. Write above or below the tables: the tables are made new with each version.}}
+{{Weapon types}}
+{{Navbox}}
+[[Category:Weapons]]
