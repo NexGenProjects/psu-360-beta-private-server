@@ -30,6 +30,16 @@ Some lobbies and missions use maps from other versions of the game. [[Tools and 
 # Clear the creatures, open the boxes, and leave through the last door. You get a rank, Meseta and mission points.
 </div>
 
+== Don't know what mission to do first? ==
+Do these three, one after the other. All of them start with creatures of level 1, and you need no level for them at rank C.
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Sendillan.gif|link=Unsafe Passage|alt=Sendillan attacks]]</div><div class="psu-card-title">1. [[Unsafe Passage]]</div><div class="psu-card-text">'''Where:''' the Linear Line Platform on Clyez City 4F.<br>A short trip through the train tunnels, with only three kinds of creatures. Watch out for the Sendillan: it charges at you.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy SEED-Vance.gif|link=Fight For Food|alt=SEED-Vance attacks]]</div><div class="psu-card-title">2. [[Fight For Food]]</div><div class="psu-card-text">'''Where:''' the Transfer Terminal. Unsafe Passage ends right there, so just go on!<br>The same creatures, but more of them, and one SEED-Vance waits at the end.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Rappy.gif|link=Mad Creatures|alt=Rappy attacks]]</div><div class="psu-card-title">3. [[Mad Creatures]]</div><div class="psu-card-text">'''Where:''' the Holtes City Flyer Base on Parum. Take the spaceport on Clyez City 4F.<br>Out into the meadow, with new creatures. In a box here you always find a [[Sabers#Fluorescent Bulb|Fluorescent Bulb]].</div></div>
+</div>
+
+'''Did it go well?''' Do them again at rank B from level 10, or look for the next one: [[Missions#Which mission fits your level?|see what fits your level]]. '''Too hard?''' Buy some Monomates, or bring a friend.
+
 == Which type should I pick? ==
 <div class="psu-grid">
 <div class="psu-card"><div style="text-align:center;line-height:0">[[File:Weapon Saber.gif|link=|alt=a Hunter swings a saber]]</div><div class="psu-card-title">Hunter</div><div class="psu-card-text">Fights up close and can take the most hits. '''The easiest start.''' [[Classes|More on types]].</div></div>
@@ -66,7 +76,7 @@ Stay at its side rather than in front of it. Every other attack like this is on 
 
 == When something goes wrong ==
 * '''Low on HP?''' Use a Monomate early, not when it is almost too late. Every item shop sells more.
-* '''Your weapon stopped shooting or your arts do nothing?''' It is out of PP. PP comes back slowly by itself, so carry a second weapon for the wait. A PP refill in the lobbies or a [[Controls and Basics#Photon chargers|photon charger]] on a mission fills it at once.
+* '''Your weapon stopped shooting or your arts do nothing?''' It is out of PP. PP comes back slowly, but only while you hold the weapon. Fight with another one until then, best with one in each hand. A PP refill in the lobbies or a [[Controls and Basics#Photon chargers|photon charger]] on a mission fills it at once.
 * '''Burning, frozen or poisoned?''' It ends by itself. [[Status Effects]] tells how to get rid of it faster.
 * '''Too hard?''' Try the mission again at rank C, the lowest one, or go with a friend.
 * '''Lost in the city?''' Write <code>/room</code> in the chat and you are back in your room. [[Finding Your Way]] has the maps.
@@ -92,13 +102,5 @@ The first city is a safe place to try your buttons. All of them are on [[Control
 Much later, at level 100, [[Clad 6]] opens. That is where the end game is.
 
 A word you do not know? Look in the [[Glossary]].
-
-== First missions ==
-These start at enemy level 1 and have no level requirement at rank C:
-* [[Unsafe Passage]], from the Linear Line Platform on Clyez City 4F
-* [[Plant Recovery]], from the same counter
-* [[Mad Creatures]], from the Holtes City Flyer Base
-
-Sort the table on [[Missions]] by enemy level to plan the next ones.
 {{Navbox}}
 [[Category:Guides]]

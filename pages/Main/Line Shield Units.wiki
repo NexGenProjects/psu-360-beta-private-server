@@ -382,7 +382,7 @@ Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
 Since version 0.6.444 the element of your line shield counts, exactly as in SEGA's game:
 * A blow of the '''same element''' hurts you less, by the shield's percent. A shield with 40% fire takes 40% off the strength of a fire blow.
 * A blow of the '''opposite element''' hurts you more, by the same percent. Fire and ice are opposites, and so are lightning and ground, and light and dark.
-* Most blows of ordinary creatures have no element. Their technics do, and so do all blows of these four bosses:
+* Most creatures have an element of their own, and since version 0.6.483 all their blows have it, too. Their cards on [[Enemies and Bosses]] tell you which. These four bosses have one as well:
 <div class="psu-scroll">
 {| class="wikitable psu-table"
 |-

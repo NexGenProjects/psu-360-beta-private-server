@@ -1,0 +1,537 @@
+{{Nav}}
+{{Banner|1=All 185 photon arts with PP, prices and shops, for people who love numbers. New here? [[Photon Arts]] explains them with pictures.}}
+
+'''Press a column's title''' to sort by it. An art's name leads to its moving picture.
+
+'''Jump to:''' [[#Skills in numbers|Skills]] • [[#Bullets in numbers|Bullets]] • [[#Technics in numbers|Technics]] • [[#Knock them off their feet|Knocking down]] • [[#Arts that give or cost health|Health]] • [[#From the PSP games|PSP games]]
+
+== Skills in numbers ==
+The weapon's name leads to all weapons of that type.
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Weapon !! PP !! Disk price !! Sold at
+|-
+| <span id="Gravity_Break"></span>'''[[Skills for Heavy and Long Weapons#Gravity Break|Gravity Break]]''' || [[Swords|Sword]] || 8 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Spinning_Break"></span>'''[[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]]''' || [[Swords|Sword]] || 7 || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Tornado_Break"></span>'''[[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]]''' || [[Swords|Sword]] || 7 || 500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Bogga_Danga"></span>'''[[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]]''' || [[Knuckles|Knuckles]] || 7 || 500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Bogga_Zubba"></span>'''[[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]]''' || [[Knuckles|Knuckles]] || 8 || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Bogga_Robado"></span>'''[[Skills for Heavy and Long Weapons#Bogga Robado|Bogga Robado]]''' || [[Knuckles|Knuckles]] || 7 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Dus_Daggas"></span>'''[[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]]''' || [[Spears|Spear]] || 6 || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dus_Majarra"></span>'''[[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]]''' || [[Spears|Spear]] || 8 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Dus_Robado"></span>'''[[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]]''' || [[Spears|Spear]] || 9 || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Spiral_Dance"></span>'''[[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]]''' || [[Double Sabers|Double saber]] || 7 || 5,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Tornado_Dance"></span>'''[[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]]''' || [[Double Sabers|Double saber]] || 12 || 18,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gravity_Dance"></span>'''[[Skills for Heavy and Long Weapons#Gravity Dance|Gravity Dance]]''' || [[Double Sabers|Double saber]] || 8 || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Anga_Redda"></span>'''[[Skills for Heavy and Long Weapons#Anga Redda|Anga Redda]]''' || [[Axes|Axe]] || 15 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Anga_Dugrega"></span>'''[[Skills for Heavy and Long Weapons#Anga Dugrega|Anga Dugrega]]''' || [[Axes|Axe]] || 20 || 5,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Anga_Jabroga"></span>'''[[Skills for Heavy and Long Weapons#Anga Jabroga|Anga Jabroga]]''' || [[Axes|Axe]] || 40 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Splendor_Crush"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Splendor Crush|Splendor Crush]]''' || [[Twin Sabers|Twin sabers]] || 7 || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Assault_Crush"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]]''' || [[Twin Sabers|Twin sabers]] || 8 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Rising_Crush"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Crush|Rising Crush]]''' || [[Twin Sabers|Twin sabers]] || 7 || 500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Moubu_Seiren-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Moubu Seiren-zan|Moubu Seiren-zan]]''' || [[Twin Daggers|Twin daggers]] || 8 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Renkai_Buyou-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renkai Buyou-zan|Renkai Buyou-zan]]''' || [[Twin Daggers|Twin daggers]] || 7 || 480 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Hishou_Jinren-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hishou Jinren-zan|Hishou Jinren-zan]]''' || [[Twin Daggers|Twin daggers]] || 8 || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Bukuu_Rensen-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Rensen-ga|Bukuu Rensen-ga]]''' || [[Twin Claws|Twin claws]] || 7 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Renzan_Seidan-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renzan Seidan-ga|Renzan Seidan-ga]]''' || [[Twin Claws|Twin claws]] || 8 || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Rensan_Senshou-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rensan Senshou-ga|Rensan Senshou-ga]]''' || [[Twin Claws|Twin claws]] || 7 || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Gravity_Strike"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]]''' || [[Sabers|Saber]] || 7 || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Spinning_Strike"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]]''' || [[Sabers|Saber]] || 8 || 15,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Rising_Strike"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]]''' || [[Sabers|Saber]] || 6 || 350 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Buten_Shuren-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Buten Shuren-zan|Buten Shuren-zan]]''' || [[Daggers|Dagger]] || 7 || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Hikai_Shuha-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hikai Shuha-zan|Hikai Shuha-zan]]''' || [[Daggers|Dagger]] || 9 || 15,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Shunbu_Shouren-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shunbu Shouren-zan|Shunbu Shouren-zan]]''' || [[Daggers|Dagger]] || 6 || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shousen_Totsuzan-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shousen Totsuzan-ga|Shousen Totsuzan-ga]]''' || [[Claws|Claw]] || 8 || 15,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Senten_Kanzan-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]]''' || [[Claws|Claw]] || 7 || 3,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Ikk_Hikk"></span>'''[[Skills for Heavy and Long Weapons#Ikk Hikk|Ikk Hikk]]''' || [[Knuckles|Knuckles]] || 9 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Absolute_Dance"></span>'''[[Skills for Heavy and Long Weapons#Absolute Dance|Absolute Dance]]''' || [[Double Sabers|Double saber]] || 9 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Cross_Hurricane"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Cross Hurricane|Cross Hurricane]]''' || [[Twin Sabers|Twin sabers]] || 10 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Renga_Chujin-shou"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renga Chujin-shou|Renga Chujin-shou]]''' || [[Twin Daggers|Twin daggers]] || 9 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Chuei_Jitotsushin"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chuei Jitotsushin|Chuei Jitotsushin]]''' || [[Twin Claws|Twin claws]] || 10 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Bukuu_Saien-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Saien-zan|Bukuu Saien-zan]]''' || [[Claws|Claw]] || 10 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Vivi_Danga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]]''' || [[Whips|Whip]] || 7 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Visshi_Grudda"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]]''' || [[Whips|Whip]] || 9 || 2,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Choutou_Kantsu-jin"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]]''' || [[Slicers|Slicer]] || 8 || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+|-
+| <span id="Chikki_Kyoren-jin"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]]''' || [[Slicers|Slicer]] || 9 || 2,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Grand_Crusher"></span>'''[[Skills for Heavy and Long Weapons#Grand Crusher|Grand Crusher]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Swords|Sword]] || 17 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Bogga_Ranpa"></span>'''[[Skills for Heavy and Long Weapons#Bogga Ranpa|Bogga Ranpa]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Knuckles|Knuckles]] || 8 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Dus_Skadd"></span>'''[[Skills for Heavy and Long Weapons#Dus Skadd|Dus Skadd]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Spears|Spear]] || 10 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Cyclone_Dance"></span>'''[[Skills for Heavy and Long Weapons#Cyclone Dance|Cyclone Dance]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Double Sabers|Double saber]] || 14 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Anga_Grudda"></span>'''[[Skills for Heavy and Long Weapons#Anga Grudda|Anga Grudda]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Axes|Axe]] || 42 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Blade_Destruction"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Blade Destruction|Blade Destruction]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Twin Sabers|Twin sabers]] || 12 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Soujin_Ranbu-sho"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Soujin Ranbu-sho|Soujin Ranbu-sho]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Twin Daggers|Twin daggers]] || 8 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Sougacho_Sekka"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Sougacho Sekka|Sougacho Sekka]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Twin Claws|Twin claws]] || 15 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Infinite_Storm"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Sabers|Saber]] || 7 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Shisoku_Tenkai-zan"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shisoku Tenkai-zan|Shisoku Tenkai-zan]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Daggers|Dagger]] || 7 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Shusou_Retsuzan-ga"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shusou Retsuzan-ga|Shusou Retsuzan-ga]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Claws|Claw]] || 8 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Vivi_Dezza"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Whips|Whip]] || 13 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Retsuzan_Souhi-jin"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Slicers|Slicer]] || 10 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Rekku_Chouhi-jin"></span>'''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Slicers|Slicer]] || 10 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|}
+</div>
+
+== Bullets in numbers ==
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Weapon !! Element !! PP !! Disk price !! Sold at
+|-
+| <span id="Burning_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-fire">Fire</span> || 5 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Frozen_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-ice">Ice</span> || 6 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Plasma_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-lightning">Lightning</span> || 6 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Grav_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Grav Shot|Grav Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-ground">Ground</span> || 5 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rising_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-light">Light</span> || 6 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dark_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Dark Shot|Dark Shot]]''' || [[Rifles|Rifle]] || <span class="psu-el psu-el-dark">Dark</span> || 6 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Banga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Banga|Barada Banga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-fire">Fire</span> || 6 || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Riga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Riga|Barada Riga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-ice">Ice</span> || 8 || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Inga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-lightning">Lightning</span> || 8 || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Diga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Diga|Barada Diga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-ground">Ground</span> || 6 || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Yoga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Yoga|Barada Yoga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-light">Light</span> || 8 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barada_Megiga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Megiga|Barada Megiga]]''' || [[Shotguns|Shotgun]] || <span class="psu-el psu-el-dark">Dark</span> || 8 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ensei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Ensei-sou|Ensei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-fire">Fire</span> || 8 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Reisei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Reisei-sou|Reisei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-ice">Ice</span> || 10 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Raisei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Raisei-sou|Raisei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-lightning">Lightning</span> || 10 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Jisei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Jisei-sou|Jisei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-ground">Ground</span> || 8 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yousei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Yousei-sou|Yousei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-light">Light</span> || 10 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Insei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Insei-sou|Insei-sou]]''' || [[Longbows|Longbow]] || <span class="psu-el psu-el-dark">Dark</span> || 10 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Burning_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-fire">Fire</span> || 12 || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Frozen_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-ice">Ice</span> || 13 || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Plasma_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-lightning">Lightning</span> || 13 || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Grav_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-ground">Ground</span> || 12 || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rising_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-light">Light</span> || 13 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dark_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]]''' || [[Laser Cannons|Laser cannon]] || <span class="psu-el psu-el-dark">Dark</span> || 13 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Burn"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Burn|Twin Burn]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-fire">Fire</span> || 5 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Freeze"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Freeze|Twin Freeze]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-ice">Ice</span> || 6 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Plasma"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Plasma|Twin Plasma]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-lightning">Lightning</span> || 6 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Grav"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Grav|Twin Grav]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-ground">Ground</span> || 5 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Rising"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Rising|Twin Rising]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-light">Light</span> || 6 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Twin_Dark"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Dark|Twin Dark]]''' || [[Twin Handguns|Twin handguns]] || <span class="psu-el psu-el-dark">Dark</span> || 6 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Burning_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Hit|Burning Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-fire">Fire</span> || 3 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Frozen_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-ice">Ice</span> || 4 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Plasma_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Hit|Plasma Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-lightning">Lightning</span> || 4 || 400 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Grav_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Hit|Grav Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-ground">Ground</span> || 3 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rising_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Hit|Rising Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-light">Light</span> || 4 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dark_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Hit|Dark Hit]]''' || [[Handguns|Handgun]] || <span class="psu-el psu-el-dark">Dark</span> || 4 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Banga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Banga|Yak Banga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-fire">Fire</span> || 4 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Riga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Riga|Yak Riga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-ice">Ice</span> || 5 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Inga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Inga|Yak Inga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-lightning">Lightning</span> || 5 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Diga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Diga|Yak Diga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-ground">Ground</span> || 4 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Yoga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Yoga|Yak Yoga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-light">Light</span> || 5 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Yak_Megiga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Megiga|Yak Megiga]]''' || [[Crossbows|Crossbow]] || <span class="psu-el psu-el-dark">Dark</span> || 5 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Burning_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Fury|Burning Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-fire">Fire</span> || 3 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Frozen_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Fury|Frozen Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-ice">Ice</span> || 4 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Plasma_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Fury|Plasma Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-lightning">Lightning</span> || 4 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Grav_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Fury|Grav Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-ground">Ground</span> || 3 || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rising_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Fury|Rising Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-light">Light</span> || 4 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dark_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Fury|Dark Fury]]''' || [[Machineguns|Machinegun]] || <span class="psu-el psu-el-dark">Dark</span> || 4 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Killer_Shot"></span>'''[[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]]''' || [[Rifles|Rifle]] || none || 6 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Barada_Chamga"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Chamga|Barada Chamga]]''' || [[Shotguns|Shotgun]] || none || 8 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Chousei-sou"></span>'''[[Bullets for Two-Handed Guns and Bows#Chousei-sou|Chousei-sou]]''' || [[Longbows|Longbow]] || none || 10 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Boma_Banga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-fire">Fire</span> || 12 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Riga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-ice">Ice</span> || 14 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Inga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-lightning">Lightning</span> || 14 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Diga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-ground">Ground</span> || 12 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Yoga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-light">Light</span> || 14 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Megiga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]]''' || [[Grenade Launchers|Grenade launcher]] || <span class="psu-el psu-el-dark">Dark</span> || 14 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Boma_Duranga"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Duranga|Boma Duranga]]''' || [[Grenade Launchers|Grenade launcher]] || none || 45 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Phantasm_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]]''' || [[Laser Cannons|Laser cannon]] || none || 13 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Twin_Penetration"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Twin Penetration|Twin Penetration]]''' || [[Twin Handguns|Twin handguns]] || none || 6 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Penetrating_Hit"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Penetrating Hit|Penetrating Hit]]''' || [[Handguns|Handgun]] || none || 4 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Yak_Zagenga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Zagenga|Yak Zagenga]]''' || [[Crossbows|Crossbow]] || none || 5 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Yak_Maga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]]''' || [[Crossbows|Crossbow]] || none || 5 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Ensei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Ensei-shiki|Ensei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-fire">Fire</span> || 4 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Reisei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Reisei-shiki|Reisei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-ice">Ice</span> || 5 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Raisei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Raisei-shiki|Raisei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-lightning">Lightning</span> || 5 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Jusei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Jusei-shiki|Jusei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-ground">Ground</span> || 4 || 7,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Yousei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yousei-shiki|Yousei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-light">Light</span> || 5 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Insei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Insei-shiki|Insei-shiki]]''' || [[Cards|Card]] || <span class="psu-el psu-el-dark">Dark</span> || 5 || 12,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+|-
+| <span id="Kyumeisei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Kyumeisei-shiki|Kyumeisei-shiki]]''' || [[Cards|Card]] || none || 5 || 25,000 || [[Shops#GRM Shop|GRM Shop]]
+|-
+| <span id="Meseta_Fury"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Meseta Fury|Meseta Fury]]''' || [[Machineguns|Machinegun]] || none || 4 ||  || Not in the shops
+|-
+| <span id="Buster_Shoot"></span>'''[[Bullets for Two-Handed Guns and Bows#Buster Shoot|Buster Shoot]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Rifles|Rifle]] || none || 11 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Buster_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Buster Prism|Buster Prism]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Laser Cannons|Laser cannon]] || none || 22 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Boma_Banga_(P2)"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Banga (P2)|Boma Banga (P2)]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Grenade Launchers|Grenade launcher]] || none || 30 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Yak_Zakkenga"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Zakkenga|Yak Zakkenga]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Crossbows|Crossbow]] || none || 6 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Long-Range_Shoot"></span>'''[[Bullets for Two-Handed Guns and Bows#Long-Range Shoot|Long-Range Shoot]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Rifles|Rifle]] || none || 6 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Barada_Longa"></span>'''[[Bullets for Two-Handed Guns and Bows#Barada Longa|Barada Longa]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Shotguns|Shotgun]] || none || 9 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Chousei-sou_(P2)"></span>'''[[Bullets for Two-Handed Guns and Bows#Chousei-sou (P2)|Chousei-sou (P2)]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Longbows|Longbow]] || none || 10 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Boma_Longa"></span>'''[[Bullets for Two-Handed Guns and Bows#Boma Longa|Boma Longa]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Grenade Launchers|Grenade launcher]] || none || 15 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Long-Range_Prism"></span>'''[[Bullets for Two-Handed Guns and Bows#Long-Range Prism|Long-Range Prism]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Laser Cannons|Laser cannon]] || none || 15 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Long-Range_Bullets"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Bullets|Long-Range Bullets]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Twin Handguns|Twin handguns]] || none || 8 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Long-Range_Shot"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Shot|Long-Range Shot]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Handguns|Handgun]] || none || 4 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Yak_Longa"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Longa|Yak Longa]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Crossbows|Crossbow]] || none || 6 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Chousei-shiki"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Chousei-shiki|Chousei-shiki]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Cards|Card]] || none || 6 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Long-Range_Fever"></span>'''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Fever|Long-Range Fever]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || [[Machineguns|Machinegun]] || none || 4 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|}
+</div>
+
+== Bullets and plain shots ==
+Since 0.6.459 the guns shoot with the numbers of Ambition of the Illuminus:
+* '''A shot without a bullet''' uses the full accuracy of your gun, so it hits much more often than before. It has no element.
+* '''A bullet's element counts.''' Dark bullets hurt creatures of light more, and the other way round. Creatures of the same element take less.
+* '''Bows go through armor:''' the target's defence does not count, but each arrow hits only one.
+* '''Grenades''' hit more targets at once, but do not fly as far.
+The numbers of every bullet are on the pages of the guns, for example [[Rifles]].
+
+== Technics in numbers ==
+How hard an attack technic hits depends on three things:
+* '''Your TP:''' yours and your weapon's, with its grinds, your units and your shield. ATP does nothing for technics.
+* '''The technic's power,''' shown below in percent of your TP. It grows with the technic's level and takes a bigger step at level 11 and 21, so it pays to keep using the same technics.
+* '''The enemy's MST,''' its defence against technics. A technic always hits: enemies can't dodge it.
+
+The element gets stronger with the technic's level too, and a weapon that holds only technics of one element adds a little more. Technics with no power in the list heal, help or weaken.
+
+'''Healing and boosts level up too''' (0.6.455): once for every player you really helped. Healing somebody who is not hurt teaches nothing. What each boost does stands on [[Technics in Action]].
+<div class="psu-scroll">
+{| class="wikitable sortable psu-table"
+|-
+! Name !! Element !! PP !! Power at level 1 / 10 / 20 / 30 !! Disk price !! Sold at
+|-
+| <span id="Foie"></span>'''[[Technics in Action#Foie|Foie]]''' || <span class="psu-el psu-el-fire">Fire</span> || 8 || 361 / 370 / 405 / 450 || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rafoie"></span>'''[[Technics in Action#Rafoie|Rafoie]]''' || <span class="psu-el psu-el-fire">Fire</span> || 14 || 411 / 420 / 460 / 510 || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Damfoie"></span>'''[[Technics in Action#Damfoie|Damfoie]]''' || <span class="psu-el psu-el-fire">Fire</span> || 6 || 271 / 280 / 300 / 330 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gifoie"></span>'''[[Technics in Action#Gifoie|Gifoie]]''' || <span class="psu-el psu-el-fire">Fire</span> || 18 || 341 / 350 / 385 / 430 || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Shifta"></span>'''[[Technics in Action#Shifta|Shifta]]''' || <span class="psu-el psu-el-fire">Fire</span> || 32 || none || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Jellen"></span>'''[[Technics in Action#Jellen|Jellen]]''' || <span class="psu-el psu-el-fire">Fire</span> || 16 || none || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Barta"></span>'''[[Technics in Action#Barta|Barta]]''' || <span class="psu-el psu-el-ice">Ice</span> || 8 || 201 / 210 / 235 / 260 || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rabarta"></span>'''[[Technics in Action#Rabarta|Rabarta]]''' || <span class="psu-el psu-el-ice">Ice</span> || 12 || 301 / 310 / 345 / 390 || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dambarta"></span>'''[[Technics in Action#Dambarta|Dambarta]]''' || <span class="psu-el psu-el-ice">Ice</span> || 8 || 371 / 380 / 410 / 440 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gibarta"></span>'''[[Technics in Action#Gibarta|Gibarta]]''' || <span class="psu-el psu-el-ice">Ice</span> || 18 || 321 / 330 / 365 / 410 || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Deband"></span>'''[[Technics in Action#Deband|Deband]]''' || <span class="psu-el psu-el-ice">Ice</span> || 32 || none || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Zalure"></span>'''[[Technics in Action#Zalure|Zalure]]''' || <span class="psu-el psu-el-ice">Ice</span> || 16 || none || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Zonde"></span>'''[[Technics in Action#Zonde|Zonde]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 8 || 211 / 220 / 245 / 270 || 1,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Razonde"></span>'''[[Technics in Action#Razonde|Razonde]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 12 || 301 / 310 / 345 / 390 || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gizonde"></span>'''[[Technics in Action#Gizonde|Gizonde]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 18 || 326 / 335 / 370 / 415 || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Noszonde"></span>'''[[Technics in Action#Noszonde|Noszonde]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 15 || 361 / 370 / 400 / 440 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Zodial"></span>'''[[Technics in Action#Zodial|Zodial]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 32 || none || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Zoldeel"></span>'''[[Technics in Action#Zoldeel|Zoldeel]]''' || <span class="psu-el psu-el-lightning">Lightning</span> || 16 || none || 1,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Diga"></span>'''[[Technics in Action#Diga|Diga]]''' || <span class="psu-el psu-el-ground">Ground</span> || 8 || 376 / 385 / 420 / 460 || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Radiga"></span>'''[[Technics in Action#Radiga|Radiga]]''' || <span class="psu-el psu-el-ground">Ground</span> || 12 || 301 / 310 / 345 / 390 || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Damdiga"></span>'''[[Technics in Action#Damdiga|Damdiga]]''' || <span class="psu-el psu-el-ground">Ground</span> || 6 || 221 / 230 / 260 / 290 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Gidiga"></span>'''[[Technics in Action#Gidiga|Gidiga]]''' || <span class="psu-el psu-el-ground">Ground</span> || 20 || 411 / 420 / 460 / 510 || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Nosdiga"></span>'''[[Technics in Action#Nosdiga|Nosdiga]]''' || <span class="psu-el psu-el-ground">Ground</span> || 10 || 311 / 320 / 335 / 360 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dizas"></span>'''[[Technics in Action#Dizas|Dizas]]''' || <span class="psu-el psu-el-ground">Ground</span> || 32 || none || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Resta"></span>'''[[Technics in Action#Resta|Resta]]''' || <span class="psu-el psu-el-light">Light</span> || 20 || none || 1,200 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Giresta"></span>'''[[Technics in Action#Giresta|Giresta]]''' || <span class="psu-el psu-el-light">Light</span> || 40 || none || 9,800 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Reverser"></span>'''[[Technics in Action#Reverser|Reverser]]''' || <span class="psu-el psu-el-light">Light</span> || 8 || none || 3,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Regrant"></span>'''[[Technics in Action#Regrant|Regrant]]''' || <span class="psu-el psu-el-light">Light</span> || 9 || 101 / 110 / 135 / 160 || 14,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Rentis"></span>'''[[Technics in Action#Rentis|Rentis]]''' || <span class="psu-el psu-el-light">Light</span> || 32 || none || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Retier"></span>'''[[Technics in Action#Retier|Retier]]''' || <span class="psu-el psu-el-light">Light</span> || 32 || none || 4,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Megid"></span>'''[[Technics in Action#Megid|Megid]]''' || <span class="psu-el psu-el-dark">Dark</span> || 16 || 281 / 290 / 320 / 350 || 450 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Ramegid"></span>'''[[Technics in Action#Ramegid|Ramegid]]''' || <span class="psu-el psu-el-dark">Dark</span> || 16 || 301 / 310 / 345 / 390 || 3,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Dammegid"></span>'''[[Technics in Action#Dammegid|Dammegid]]''' || <span class="psu-el psu-el-dark">Dark</span> || 6 || 221 / 230 / 255 / 280 || 4,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Nosmegid"></span>'''[[Technics in Action#Nosmegid|Nosmegid]]''' || <span class="psu-el psu-el-dark">Dark</span> || 15 || 351 / 360 / 390 / 430 || 8,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Megiverse"></span>'''[[Technics in Action#Megiverse|Megiverse]]''' || <span class="psu-el psu-el-dark">Dark</span> || 24 || 101 / 110 / 140 / 170 || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Megistar"></span>'''[[Technics in Action#Megistar|Megistar]]''' || <span class="psu-el psu-el-dark">Dark</span> || 32 || none || 35,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+|-
+| <span id="Sabarta"></span>'''[[Technics in Action#Sabarta|Sabarta]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-ice">Ice</span> || 21 || 66 / 93 / 122 / 155 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Sazonde"></span>'''[[Technics in Action#Sazonde|Sazonde]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-lightning">Lightning</span> || 31 || 129 / 156 / 184 / 218 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Grants"></span>'''[[Technics in Action#Grants|Grants]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || <span class="psu-el psu-el-light">Light</span> || 12 || 286 / 313 / 338 / 374 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Damgrants"></span>'''[[Technics in Action#Damgrants|Damgrants]]'''<br><span class="psu-pl" style="color:#c9a6ff">From the PSP games</span> || <span class="psu-el psu-el-light">Light</span> || 7 || 211 / 238 / 256 / 283 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Samegid"></span>'''[[Technics in Action#Samegid|Samegid]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-dark">Dark</span> || 34 || 254 / 281 / 307 / 343 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Diverse"></span>'''[[Technics in Action#Diverse|Diverse]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-ground">Ground</span> || 12 || none || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Foverse"></span>'''[[Technics in Action#Foverse|Foverse]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-fire">Fire</span> || 14 || 122 / 149 / 171 / 203 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|-
+| <span id="Nagrants"></span>'''[[Technics in Action#Nagrants|Nagrants]]'''<br><span class="psu-pl" style="color:#c9a6ff">Only in Portable 2 Infinity</span> || <span class="psu-el psu-el-light">Light</span> || 36 || 86 / 104 / 127 / 151 || 25,000 || [[Shops#Clad 6|Clad 6]]
+|}
+</div>
+
+== Knock them off their feet ==
+A strong blow does more than damage. It can knock a creature down, launch it into the air or throw it back, 12 to 14 metres as a rule. While it lies there, it can't hit you.
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! What happens !! Arts
+|-
+| '''Launches creatures and throws them back''' || [[Skills for Heavy and Long Weapons#Absolute Dance|Absolute Dance]] (level 21), [[Skills for Heavy and Long Weapons#Anga Redda|Anga Redda]] (level 21), [[Skills for Heavy and Long Weapons#Bogga Robado|Bogga Robado]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Saien-zan|Bukuu Saien-zan]] (level 11), [[Skills for Heavy and Long Weapons#Gravity Break|Gravity Break]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renga Chujin-shou|Renga Chujin-shou]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renzan Seidan-ga|Renzan Seidan-ga]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Crush|Rising Crush]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shousen Totsuzan-ga|Shousen Totsuzan-ga]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shunbu Shouren-zan|Shunbu Shouren-zan]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Splendor Crush|Splendor Crush]] (level 21)
+|-
+| '''Launches creatures into the air''' || [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Assault Crush|Assault Crush]] (level 21), [[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]], [[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]] (level 21), [[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]] (level 21), [[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]] (level 21), [[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]] (level 21), [[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]] (level 21), [[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Cross Hurricane|Cross Hurricane]] (level 21), [[Skills for Heavy and Long Weapons#Gravity Dance|Gravity Dance]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hishou Jinren-zan|Hishou Jinren-zan]], [[Technics in Action#Nosdiga|Nosdiga]], [[Technics in Action#Razonde|Razonde]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rensan Senshou-ga|Rensan Senshou-ga]]
+|-
+| '''Throws creatures back''' || [[Skills for Heavy and Long Weapons#Anga Dugrega|Anga Dugrega]], [[Skills for Heavy and Long Weapons#Anga Jabroga|Anga Jabroga]], [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]] (level 11), [[Bullets for Two-Handed Guns and Bows#Boma Duranga|Boma Duranga]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Bukuu Rensen-ga|Bukuu Rensen-ga]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Buten Shuren-zan|Buten Shuren-zan]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chuei Jitotsushin|Chuei Jitotsushin]] (level 21), [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]] (level 21), [[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]] (level 21), [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Hikai Shuha-zan|Hikai Shuha-zan]] (level 11), [[Skills for Heavy and Long Weapons#Ikk Hikk|Ikk Hikk]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Moubu Seiren-zan|Moubu Seiren-zan]] (level 21), [[Technics in Action#Radiga|Radiga]] (level 21), [[Technics in Action#Rafoie|Rafoie]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Renkai Buyou-zan|Renkai Buyou-zan]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Senten Kanzan-ga|Senten Kanzan-ga]] (level 11), [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]] (level 21), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]] (level 11), [[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]] (level 11), [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]] (level 21), [[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Visshi Grudda|Visshi Grudda]] (level 11), [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Danga|Vivi Danga]] (level 11)
+|-
+| '''Knocks creatures down''' || [[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]] (level 21), [[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]] (level 21), [[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]] (level 21), [[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]] (level 21), [[Technics in Action#Nosmegid|Nosmegid]], [[Technics in Action#Noszonde|Noszonde]], [[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]] (level 21), [[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]] (level 21), [[Technics in Action#Rabarta|Rabarta]] (level 21), [[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]] (level 21), [[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Maga|Yak Maga]]
+|}
+</div>
+* Without an art, the third blow of an [[Axes|axe]] knocks creatures down and a plain shot from a [[Grenade Launchers|grenade launcher]] throws them back. All other arts and plain attacks make a creature flinch at most.
+* A creature on the ground can't be launched again, but it can be thrown further.
+* Bosses never fall. Neither do frozen creatures, nor these big ones: [[Enemies and Bosses#Astark|Astark]], [[Enemies and Bosses#Bil De Vear|Bil De Vear]], [[Enemies and Bosses#Bora Vrima|Bora Vrima]], [[Enemies and Bosses#Brigantia|Brigantia]], [[Enemies and Bosses#Carriguine|Carriguine]], [[Enemies and Bosses#Chaos Bringer|Chaos Bringer]], [[Enemies and Bosses#Darbelan|Darbelan]], [[Enemies and Bosses#Dark Belra|Dark Belra]], [[Enemies and Bosses#Dilnazen|Dilnazen]], [[Enemies and Bosses#Gorangaran|Gorangaran]], [[Enemies and Bosses#Grinna Bete C|Grinna Bete C]], [[Enemies and Bosses#Grinna Bete S|Grinna Bete S]], [[Enemies and Bosses#Gyaranzo|Gyaranzo]], [[Enemies and Bosses#Indi Belra|Indi Belra]], [[Enemies and Bosses#Jarba|Jarba]], [[Enemies and Bosses#Kagajibari|Kagajibari]], [[Enemies and Bosses#Lutus Jigga|Lutus Jigga]], [[Enemies and Bosses#Orgdus|Orgdus]], [[Enemies and Bosses#SEED-Ardite|SEED-Ardite]], [[Enemies and Bosses#SEED-Argine|SEED-Argine]], [[Enemies and Bosses#Svaltia|Svaltia]], [[Enemies and Bosses#Svaltus|Svaltus]].
+* The level behind an art is the art's level from which it does this.
+
+== Arts that give or cost health ==
+Some arts and one weapon do something to you as well (0.6.458). The shares are at art level 1, 11 and 21.
+{| class="wikitable psu-table psu-small"
+! What !! What it does !! Share
+|-
+| [[Technics in Action#Megiverse|Megiverse]], Kyumeisei-shiki (cards) || You get back a part of the damage as HP || 20 / 25 / 30%
+|-
+| Chainsawd, a [[Swords|sword]] || The same with every swing || 25%
+|-
+| [[Technics in Action#Regrant|Regrant]], Boma Duranga (grenade launchers) || You '''lose''' a part of the damage as HP, and it can knock you out || 25 / 30 / 35%
+|-
+| Yak Zagenga (crossbows) || Hits harder the more HP you have lost || up to 30 / 35 / 40%
+|-
+| [[Technics in Action#Nosmegid|Nosmegid]] || The same || up to 35 / 40 / 45%
+|}
+
+== From the PSP games ==
+<div class="psu-scroll">
+{| class="wikitable psu-table psu-top"
+|-
+! Art !! Weapon !! Came first in !! PP
+|-
+| '''[[Skills for Heavy and Long Weapons#Grand Crusher|Grand Crusher]]''' || [[Swords|Sword]] || Portable 2 || 17
+|-
+| '''[[Skills for Heavy and Long Weapons#Bogga Ranpa|Bogga Ranpa]]''' || [[Knuckles|Knuckles]] || Portable 2 || 8
+|-
+| '''[[Skills for Heavy and Long Weapons#Dus Skadd|Dus Skadd]]''' || [[Spears|Spear]] || Portable 2 || 10
+|-
+| '''[[Skills for Heavy and Long Weapons#Cyclone Dance|Cyclone Dance]]''' || [[Double Sabers|Double saber]] || Portable 2 || 14
+|-
+| '''[[Skills for Heavy and Long Weapons#Anga Grudda|Anga Grudda]]''' || [[Axes|Axe]] || Portable 2 || 42
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Blade Destruction|Blade Destruction]]''' || [[Twin Sabers|Twin sabers]] || Portable 2 || 12
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Soujin Ranbu-sho|Soujin Ranbu-sho]]''' || [[Twin Daggers|Twin daggers]] || Portable 2 || 8
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Sougacho Sekka|Sougacho Sekka]]''' || [[Twin Claws|Twin claws]] || Portable 2 || 15
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]''' || [[Sabers|Saber]] || Portable 2 || 7
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shisoku Tenkai-zan|Shisoku Tenkai-zan]]''' || [[Daggers|Dagger]] || Portable 2 || 7
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Shusou Retsuzan-ga|Shusou Retsuzan-ga]]''' || [[Claws|Claw]] || Portable 2 || 8
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Vivi Dezza|Vivi Dezza]]''' || [[Whips|Whip]] || Portable 2 || 13
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]]''' || [[Slicers|Slicer]] || Portable 2 || 10
+|-
+| '''[[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]''' || [[Slicers|Slicer]] || Portable 2 || 10
+|-
+| '''[[Technics in Action#Foverse|Foverse]]''' || Technic || Portable 2 Infinity || 14
+|-
+| '''[[Technics in Action#Sabarta|Sabarta]]''' || Technic || Portable 2 Infinity || 21
+|-
+| '''[[Technics in Action#Sazonde|Sazonde]]''' || Technic || Portable 2 Infinity || 31
+|-
+| '''[[Technics in Action#Diverse|Diverse]]''' || Technic || Portable 2 Infinity || 12
+|-
+| '''[[Technics in Action#Grants|Grants]]''' || Technic || Portable 2 || 12
+|-
+| '''[[Technics in Action#Damgrants|Damgrants]]''' || Technic || Portable 2 || 7
+|-
+| '''[[Technics in Action#Nagrants|Nagrants]]''' || Technic || Portable 2 Infinity || 36
+|-
+| '''[[Technics in Action#Samegid|Samegid]]''' || Technic || Portable 2 Infinity || 34
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Buster Shoot|Buster Shoot]]''' || [[Rifles|Rifle]] || Portable 2 || 11
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Buster Prism|Buster Prism]]''' || [[Laser Cannons|Laser cannon]] || Portable 2 || 22
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Boma Banga (P2)|Boma Banga (P2)]]''' || [[Grenade Launchers|Grenade launcher]] || Portable 2 || 30
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Zakkenga|Yak Zakkenga]]''' || [[Crossbows|Crossbow]] || Portable 2 || 6
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Long-Range Shoot|Long-Range Shoot]]''' || [[Rifles|Rifle]] || Portable 2 || 6
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Barada Longa|Barada Longa]]''' || [[Shotguns|Shotgun]] || Portable 2 || 9
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Chousei-sou (P2)|Chousei-sou (P2)]]''' || [[Longbows|Longbow]] || Portable 2 || 10
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Boma Longa|Boma Longa]]''' || [[Grenade Launchers|Grenade launcher]] || Portable 2 || 15
+|-
+| '''[[Bullets for Two-Handed Guns and Bows#Long-Range Prism|Long-Range Prism]]''' || [[Laser Cannons|Laser cannon]] || Portable 2 || 15
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Bullets|Long-Range Bullets]]''' || [[Twin Handguns|Twin handguns]] || Portable 2 || 8
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Shot|Long-Range Shot]]''' || [[Handguns|Handgun]] || Portable 2 || 4
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Yak Longa|Yak Longa]]''' || [[Crossbows|Crossbow]] || Portable 2 || 6
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Chousei-shiki|Chousei-shiki]]''' || [[Cards|Card]] || Portable 2 || 6
+|-
+| '''[[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Fever|Long-Range Fever]]''' || [[Machineguns|Machinegun]] || Portable 2 || 4
+|}
+</div>
+
+{{Navbox}}
+[[Category:Character]]

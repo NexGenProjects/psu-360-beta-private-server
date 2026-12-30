@@ -24,6 +24,7 @@ These passed our tests, but nobody has seen them work in the real game yet:
 
 == New since version 0.6.432 ==
 These passed our tests, but nobody has seen them in the real game yet:
+* '''[[Enemies and Bosses|Creatures' own elements]]:''' does the right element hurt them clearly more, and does it feel fair when they hit you? (0.6.483)
 * '''[[Clad 6#Guns and armor with an element|Guns with an element]]:''' does the item window show it, and does a plain shot glow in its colour? (0.6.482)
 * '''[[Panther Blitz]] in a party:''' riding alone works. Do two or more riders see each other well, and are the places and the gaps to the first rider right? (0.6.479)
 * '''[[Vehicles|The faster land bike]]:''' how does it feel at 60, and does a friend's bike look smooth to you? (0.6.479)
@@ -51,8 +52,8 @@ These passed our tests, but nobody has seen them in the real game yet:
 * '''Meseta and mission points for your result:''' do you get what the result window shows? (0.6.466)
 * '''[[Finding Your Way#The planet select screen|The planet select screen]]''' at the spaceports: does it open at every gate, does the shuttle fly, and do you land where you picked? (0.6.465)
 * '''[[Line Shield Units#SUV weapons|SUV weapons]]:''' does the weapon come when a CAST presses both attack buttons with a full gauge, and can you move right after it? (0.6.461) Do Lucaim Nav, Fulyen Curtz, Lou or a fighting MAG call one by themselves? (0.6.463)
-* '''[[Photon Arts#Bullets and plain shots|Guns with the numbers of AOTI]]:''' do plain shots hit more often, and do grenades still reach far enough? (0.6.459)
-* '''[[Photon Arts#Arts that give or cost health|Arts that give or cost health]]:''' do Megiverse and the cards bring your HP up, and does Regrant take some? (0.6.458)
+* '''[[Photon Art List#Bullets and plain shots|Guns with the numbers of AOTI]]:''' do plain shots hit more often, and do grenades still reach far enough? (0.6.459)
+* '''[[Photon Art List#Arts that give or cost health|Arts that give or cost health]]:''' do Megiverse and the cards bring your HP up, and does Regrant take some? (0.6.458)
 * '''The seventh bullet of every gun,''' for example Yak Zagenga and Killer Shot, was invisible. Do you see it now? (0.6.458)
 * '''A weapon put on the ground''' keeps its grinds, element and technics now, and lies there for whoever comes later. Is it still the same after somebody picked it up? (0.6.457)
 * '''[[Technics in Action#Giresta|Giresta]] on a fallen friend:''' do they stand up, on both screens? (0.6.457)

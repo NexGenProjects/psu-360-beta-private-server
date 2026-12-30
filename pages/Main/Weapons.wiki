@@ -10,7 +10,7 @@
 
 '''Your class decides''' which weapons you can hold. Not sure which class? See [[Classes#Which class is for me?|Which class is for me?]]
 
-{{Notice|tip|2='''Always carry two weapons.''' [[Photon Arts|Photon arts]] and shots use up the weapon's PP. When one is empty, switch to the other while it fills up again by itself.}}
+{{Notice|tip|2='''Always carry a spare weapon.''' [[Photon Arts|Photon arts]] and shots use up a weapon's PP. It comes back slowly, but only while you hold the weapon. So hold one in each hand: while you fight with one, the other recovers. A PP refill in the lobbies or a [[Controls and Basics#Photon chargers|photon charger]] on a mission fills them at once.}}
 
 == Pick a type ==
 Each picture shows the normal attack. '''Press a picture''' to see all weapons of that type.

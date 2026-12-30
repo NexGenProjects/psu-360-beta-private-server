@@ -86,7 +86,7 @@ Shops, prices and drops are in the database. You can change them there, so your 
 </div>
 
 == Remove a character ==
-'''Player Account Manager''' in the <code>dev</code> folder lists the accounts of your server. It deletes one character or a whole account. It only works on the server's PC, and not while that player is in the game.
+'''Player Account Manager''' in the <code>dev</code> folder lists the accounts of your server. It shows every character's level, class levels, stats and photon arts, and what is in the bag, the storage and the MAGs. You can give items, or take away ones that shouldn't be there and put them back again. It also deletes one character or a whole account. It only works on the server's PC. Deleting a character or an account does not work while that player is in the game.
 
 == Fill the city ==
 Tick '''Simulate players''' and choose a number, up to 1,000. They come about three minutes after the server starts and do not use up your 12 places. Many of them need a strong PC, so begin with 20.

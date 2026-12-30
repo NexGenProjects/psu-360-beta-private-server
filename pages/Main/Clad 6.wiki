@@ -92,7 +92,7 @@ Since version 0.6.482, guns and line shields that drop in the (Infinity) mission
 * '''Without an elemental bullet,''' your shot has the gun's element.
 * '''With a bullet of the same element,''' both add up. This is the strongest you can have.
 * '''With a bullet of another element,''' the shot splits and has both, each at half. Against a creature that only your bullet is good against, that is weaker than an ordinary gun.
-* '''The opposite element''' hurts a creature more, the same element less. Many creatures there have none, and then no element matters. See [[Controls and Basics#Elements|Elements]].
+* '''The opposite element''' hurts a creature more, the same element less. Nearly every creature has an element of its own now (0.6.483): its card on [[Enemies and Bosses]] tells you what it is weak to.
 
 What the element of a shield does is on [[Line Shield Units#The element of your shield|this page]].
 

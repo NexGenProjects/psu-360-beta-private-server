@@ -1,497 +1,75 @@
 {{Nav}}
-{{Banner|1=All 232 missions of the multiplayer counters. Press a column's title to sort by it.}}
+{{Banner|1=There are 232 missions to play, alone or with up to five friends. Find the one that fits you.|colour=hot}}
+
+'''Jump to:''' [[#Which mission fits your level?|By level]] • [[#Pick a planet|By planet]] • [[#Fight a boss|By boss]] • [[#What the rank means|Ranks]] • [[#Good to know|Good to know]] • [[Mission List|All in one list]]
+
+{{Notice|tip|2='''Your very first mission?''' Do [[Unsafe Passage]], then [[Fight For Food]], then [[Mad Creatures]]. [[Getting Started#Don't know what mission to do first?|Here is why, and where they start]].}}
+
+== How to start one ==
+<div class="psu-steps">
+# Walk into the doorway of a '''[[Mission Counters|mission counter]]'''. Every city and every field lobby has one.
+# Pick a mission. '''Each mission's page here''' tells you at which counter it starts.
+# Pick a rank. '''C is the easiest.'''
+# In a party, the leader picks for everybody.
+</div>
+
+== Which mission fits your level? ==
+Start at the top of a card and work your way down. '''Press a name''' to see where it starts, what waits there and what it drops.
 
 <div class="psu-grid">
-{{Card|link=Missions on the Colony|title=Colony|text=52 missions: the Linear Line, the farming plant, HIVE and Rykros.|colour=colony}}
-{{Card|link=Missions on Parum|title=Parum|text=70 missions: Raffon, RELICS, trains, Paracabana Coast.|colour=parum}}
-{{Card|link=Missions on Neudaiz|title=Neudaiz|text=63 missions: Mizuraki, Agata, temples and Ohtori Castle.|colour=neudaiz}}
-{{Card|link=Missions on Moatoob|title=Moatoob|text=47 missions: Kugu Desert, Galenigare, Granigs and Il Cabo.|colour=moatoob}}
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Polty.gif|link=Enemies and Bosses#Polty|alt=Polty attacks]]</div><div class="psu-card-title">Your first days</div><div class="psu-card-text">'''Your level:''' 1 to 9<br>'''Creatures:''' level 1 to 5 on rank C<div class="psu-card-missions">[[Unsafe Passage]]<br>[[Fight For Food]]<br>[[Mad Creatures]]<br>[[Mizuraki Devastation]]<br>[[Plant Recovery]]<br>[[SEED-Form Purge]]<br>[[Creature Discomfort]]<br>[[Scarred Planet (Online)]]<br>[[The Mad Beasts (Free)]]</div></div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Vahra.gif|link=Enemies and Bosses#Vahra|alt=Vahra attacks]]</div><div class="psu-card-title">You know your way</div><div class="psu-card-text">'''Your level:''' 10 to 19<br>'''Creatures:''' level 10 to 15 on rank C<div class="psu-card-missions">[[Burning Plains]]<br>[[Castle of Monsters]]<br>[[Evacuation]]<br>[[Hill of Spores]]<br>[[Sinners' Banquet]]<br>[[Snowcap Screamer]]<br>[[Train Rescue (Free)]]<br>[[Awoken Serpent (Free)]]<br>[[Beach Bum Beast]]<div class="mw-collapsible mw-collapsed" data-expandtext="Show 8 more" data-collapsetext="Show fewer"><div class="mw-collapsible-content">[[Distant Dream]]<br>[[Moonlight Beast (Free)]] <small>(boss: Zoal Goug)</small><br>[[Plains Overlord]] <small>(boss: De Ragan)</small><br>[[Rainbow Beast (Free)]]<br>[[SEED Express (Packs)]] <small>(boss: Mother Brain)</small><br>[[Sleeping Warrior S]]<br>[[Sleeping Warriors (Free)]]<br>[[What is in the Ruins]]</div></div></div></div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Kog Nadd.gif|link=Enemies and Bosses#Kog Nadd|alt=Kog Nadd attacks]]</div><div class="psu-card-title">You can take a hit</div><div class="psu-card-text">'''Your level:''' 20 to 39<br>'''Creatures:''' level 20 to 30 on rank C<div class="psu-card-missions">[[Cargo Train Rescue]]<br>[[Citadel of Sand (Packs)]]<br>[[Dark Satellite (Free)]]<br>[[Duel with Ethan Waber]]<br>[[Flying Beast]] <small>(boss: Onmagoug)</small><br>[[Illusionary Shaft (Online)]]<br>[[Mine Defense (Free)]]<br>[[The Black Nest (Packs)]]<br>[[The Dual Sentinel (Free)]] <small>(boss: De Ragnus)</small><div class="mw-collapsible mw-collapsed" data-expandtext="Show 8 more" data-collapsetext="Show fewer"><div class="mw-collapsible-content">[[Bladed Legacy (Packs)]]<br>[[Desert Goliath (Free)]] <small>(boss: Magas Maggahna)</small><br>[[Endrum Remnants (Free)]]<br>[[Frozen Woods]]<br>[[Grove of Fanatics (Free)]] <small>(boss: Adahna Degahna)</small><br>[[The pandemonium]]<br>[[Desert Terror (Free)]] <small>(boss: Dimmagolus)</small><br>[[The Holy Ground (Free)]]</div></div></div></div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Enemy Jarba.gif|link=Enemies and Bosses#Jarba|alt=Jarba attacks]]</div><div class="psu-card-title">For veterans</div><div class="psu-card-text">'''Your level:''' 40 and up<br>'''Creatures:''' level 35 to 70 on rank C<div class="psu-card-missions">[[Annihilation]]<br>[[White Beast (Free)]]<br>[[Endrum Underground]]<br>[[Goliath in the Desert]] <small>(boss: Magas Maggahna)</small><br>[[Tunnel Infestation]]<br>[[Temple of Ice]]<br>[[Electronic Brain (Free)]] <small>(boss: Mother Brain)</small><br>[[SEED Awakened (Free)]] <small>(boss: Dulk Fakis)</small></div></div></div>
 </div>
+
+'''From level 100''' the end game opens: the (Infinity) missions of '''[[Clad 6]]''', with better drops.
+
+== Pick a planet ==
+<div class="psu-grid">
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Planet Guardians Colony.png|link=Missions on the Colony|alt=Colony]]</div><div class="psu-card-title">[[Missions on the Colony|Colony]]</div><div class="psu-card-text">52 missions: the Linear Line, the farming plant, HIVE and Rykros.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Planet Parum.png|link=Missions on Parum|alt=Parum]]</div><div class="psu-card-title">[[Missions on Parum|Parum]]</div><div class="psu-card-text">70 missions: Raffon, RELICS, trains, Paracabana Coast.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Planet Neudaiz.png|link=Missions on Neudaiz|alt=Neudaiz]]</div><div class="psu-card-title">[[Missions on Neudaiz|Neudaiz]]</div><div class="psu-card-text">63 missions: Mizuraki, Agata, temples and Ohtori Castle.</div></div>
+<div class="psu-card"><div style="text-align:center;line-height:0">[[File:Planet Moatoob.png|link=Missions on Moatoob|alt=Moatoob]]</div><div class="psu-card-title">[[Missions on Moatoob|Moatoob]]</div><div class="psu-card-text">47 missions: Kugu Desert, Galenigare, Granigs and Il Cabo.</div></div>
+</div>
+
+== Fight a boss ==
+The big ones, from the lowest level to the highest. Each card names the mission where you meet the boss at its weakest. '''Being let in doesn't mean you will win:''' come with a level close to the boss's.
+
+<div class="psu-grid">
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Onmagoug.gif|link=|alt=Onmagoug attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Onmagoug|Onmagoug]]</div><div class="psu-card-text">'''Easiest here:''' [[Demons Above]]<br>'''Level 1''' on rank C<br>Open to everybody</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy De Ragan.gif|link=|alt=De Ragan attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#De Ragan|De Ragan]]</div><div class="psu-card-text">'''Easiest here:''' [[Plains Overlord (Network)]]<br>'''Level 10''' on rank C<br>Open to everybody</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Mother Brain.gif|link=|alt=Mother Brain attacks]]</div><div class="psu-game">[[File:Game AOTI.png|92px|link=|alt=Phantasy Star Universe: Ambition of the Illuminus|Phantasy Star Universe: Ambition of the Illuminus]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Mother Brain|Mother Brain]]</div><div class="psu-card-text">'''Easiest here:''' [[SEED Express (Packs)]]<br>'''Level 15''' on rank C<br>Open to everybody</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Zoal Goug.gif|link=|alt=Zoal Goug attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Zoal Goug|Zoal Goug]]</div><div class="psu-card-text">'''Easiest here:''' [[Moonlight Beast (Free)]]<br>'''Level 15''' on rank C<br>You need level 5</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy De Ragnus.gif|link=|alt=De Ragnus attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#De Ragnus|De Ragnus]]</div><div class="psu-card-text">'''Easiest here:''' [[The Dual Sentinel (Free)]]<br>'''Level 20''' on rank C<br>You need level 10</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Adahna Degahna.gif|link=|alt=Adahna Degahna attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]</div><div class="psu-card-text">'''Easiest here:''' [[Grove of Fanatics (Free)]]<br>'''Level 25''' on rank C<br>You need level 15</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Magas Maggahna.gif|link=|alt=Magas Maggahna attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]</div><div class="psu-card-text">'''Easiest here:''' [[Desert Goliath (Free)]]<br>'''Level 25''' on rank C<br>You need level 15</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Dimmagolus.gif|link=|alt=Dimmagolus attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Dimmagolus|Dimmagolus]]</div><div class="psu-card-text">'''Easiest here:''' [[Desert Terror (Free)]]<br>'''Level 30''' on rank C<br>You need level 20</div></div>
+<div class="psu-card"><div class="psu-from"><div style="text-align:center;line-height:0">[[File:Enemy Dulk Fakis (first form).gif|link=|alt=Dulk Fakis attacks]]</div><div class="psu-game">[[File:Game PSU.png|92px|link=|alt=Phantasy Star Universe|Phantasy Star Universe]]</div></div><div class="psu-card-title">[[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]</div><div class="psu-card-text">'''Easiest here:''' [[SEED Awakened (Free)]]<br>'''Level 70''' on rank C<br>You need level 40</div></div>
+</div>
+
+== What the rank means ==
+You pick a rank before you start. '''The higher the rank, the stronger the creatures and the better the rewards.''' C is the easiest, then come B, A, S and S2. Higher ranks open when your level is high enough.
+
+At the end you also '''get''' a rank for how well you did. For an S, the best one:
+* '''Defeat every creature.'''
+* In many missions, '''nobody may go down.'''
+* In some, '''be fast enough.''' The mission's page tells you if time counts, and how much you have: [[Speed Runs]].
+
+A better result pays more, and in many missions an S gives you [[Mission Rewards#Things for an S|an extra thing every time]].
 
 == Good to know ==
-* '''Press a mission's name''' for its own page: every creature with its level, HP and strength on each rank, how many wait in which block, and everything that drops there.
-* All missions take 1 to 6 players.
-* '''Time for full points:''' finish within it if you want an S. An empty cell means that time does not count there. See [[Speed Runs]].
-* '''What a result pays''' stands on the mission's own page as Meseta / mission points, for example 9,000 / 100.
-* The planet is where the mission '''takes place'''. The counter can be somewhere else: the Mission Packs counters in Club Commune send you to all three planets.
-* Words in brackets tell versions of the same mission apart, such as (Free), (Packs) or (Ultimate). They have different levels, so check the table.
-* Many missions have more than one layout. Creatures and boxes can stand in other spots the next time.
-* The story has its own list at the GUARDIANS counter. See [[Story Missions]].
-* The end-game counter with missions of every planet is in the control room of [[Clad 6]].
+* '''Names in brackets''' are versions of the same mission with other levels: '''(Ultimate)''' is much harder, and '''(Infinity)''' is only in [[Clad 6]]. A '''2''' or '''3''' at the end is another version, too.
+* '''It's never quite the same.''' Many missions have more than one layout, so creatures and boxes can stand in other spots the next time.
+* '''The counter can be on another planet''' than the mission: the Mission Packs counters in Club Commune send you to all three.
 * Most missions still lack some doors, keys and waves of the original: see [[Known Gaps#Missions are not complete yet|Known Gaps]].
-* Missions players made are not in this table. Get them with [[Mission Explorer Online]].
-* '''Beach Bum Beast''' (Paracabana Coast), '''Snowcap Screamer''' (Granigs Peak) and '''Illusionary Shaft''' used to start in the wrong places. They play on their own maps now.
 
-== All missions ==
-<div class="psu-scroll">
-{| class="wikitable sortable psu-table"
-|-
-! Mission !! Planet !! Area !! Start at !! Ends in !! Top rank !! Enemy level (C) !! Enemy level (top) !! Time for full points !! Boss
-|-
-| [[AMF HQ Recovery (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: AMF HQ Sublevel || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 14 || 200 ||  || 
-|-
-| [[Absolute Zero]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s2">S2</span> || 60 || 140 || 12:00 || 
-|-
-| [[Absolute Zero (Packs)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 150 || 12:00 || 
-|-
-| [[Absolute Zero (Ultimate)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 75 || 175 || 12:00 || 
-|-
-| [[Ancient Invader (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Castle Ruins || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || Infinity's boss 24
-|-
-| [[Annihilation]] || <span class="psu-pl psu-pl-colony">Colony</span> || Farming Plant || Linear Line Platform || Aurorey Viewing Plaza || <span class="psu-rank psu-rank-s2">S2</span> || 35 || 115 || 09:00 || 
-|-
-| [[Awoken Serpent (Free)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Dagora City Flyer Base || Casino Voloyal || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || De Rol Le
-|-
-| [[Awoken Serpent (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 22 || 200 ||  || De Rol Le
-|-
-| [[Awoken Serpent 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Dagora City Flyer Base || Casino Voloyal || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || De Rol Le
-|-
-| [[Awoken Serpent 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Dagora City Flyer Base || Casino Voloyal || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || De Rol Le
-|-
-| [[Azure Symphony (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Training Field || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 200 ||  || 
-|-
-| [[Beach Bum Beast]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 ||  || 
-|-
-| [[Beach Bum Beast (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || 
-|-
-| [[Beach Bum Beast 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 ||  || 
-|-
-| [[Beach Bum Beast 2 (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || 
-|-
-| [[Beach Bum Beast 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 ||  || 
-|-
-| [[Beach Bum Beast 3 (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Paracabana Coast || Mission Packs 1 and 2 || Paracabana Coast || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || 
-|-
-| [[Bladed Legacy (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Il Cabo Base || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 24 || 200 ||  || 
-|-
-| [[Bladed Legacy (Packs)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Il Cabo Base || Mission Packs 1 and 2 || Granigs Mine || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 155 ||  || 
-|-
-| [[Bladed Legacy 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Il Cabo Base || Mission Packs 1 and 2 || Granigs Mine || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 155 ||  || 
-|-
-| [[Bladed Legacy 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Il Cabo Base || Mission Packs 1 and 2 || Granigs Mine || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 155 ||  || 
-|-
-| [[Burning Plains]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 90 || 09:00 || 
-|-
-| [[Burning Snow (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mountain || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 16 || 200 ||  || 
-|-
-| [[Cargo Train Rescue]] || <span class="psu-pl psu-pl-parum">Parum</span> || Aboard the cargo train || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 100 || 06:30 || 
-|-
-| [[Castle of Monsters]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Agata Islands Egam || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || Alterazgohg
-|-
-| [[Castle of Monsters (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Agata Islands Egam || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || Alterazgohg
-|-
-| [[Castle of Monsters 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Agata Islands Egam || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || Alterazgohg
-|-
-| [[Castle of Monsters 2 (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Agata Islands Egam || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || Alterazgohg
-|-
-| [[Caves of Ice (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 18 || 200 ||  || 
-|-
-| [[Citadel of Sand (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 14 || 200 ||  || 
-|-
-| [[Citadel of Sand (Packs)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Mission Packs 1 and 2 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 155 ||  || 
-|-
-| [[Citadel of Sand 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Mission Packs 1 and 2 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 155 ||  || 
-|-
-| [[Citadel of Sand 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Mission Packs 1 and 2 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 155 ||  || 
-|-
-| [[Creature Discomfort]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 85 || 01:50 || 
-|-
-| [[Crimson Beast (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 12 || 200 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Dancing Birds (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Habirao F.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 190 ||  || 
-|-
-| [[Dark Satellite (Free)]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || HIVE #3 || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Dark Satellite (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: HIVE #3 || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 21 || 195 ||  || 
-|-
-| [[Dark Satellite 2]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || HIVE #3 || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Dark Satellite 3]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || HIVE #3 || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Defend Islands]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Shikon Islands || Ohtoku City Flyer Base || Shikon Tanze Route || <span class="psu-rank psu-rank-s2">S2</span> || 30 || 110 || 12:00 || 
-|-
-| [[Demons Above]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Kego Clearing || Kugo Hot Springs || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[Demons Above (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 8 || 200 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[Desert Goliath (Free)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Abandoned Mine || Dagora City Flyer Base || W. Kugu Ajis Kugu || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Desert Goliath (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Abandoned Coal Mine || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 200 ||  || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Desert Goliath 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Abandoned Mine || Dagora City Flyer Base || W. Kugu Ajis Kugu || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Desert Goliath 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Abandoned Mine || Dagora City Flyer Base || W. Kugu Ajis Kugu || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Desert Terror (Free)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 30 || 115 ||  || [[Enemies and Bosses#Dimmagolus|Dimmagolus]]
-|-
-| [[Desert Terror (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 11 || 200 ||  || [[Enemies and Bosses#Dimmagolus|Dimmagolus]]
-|-
-| [[Desert Terror 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 30 || 115 ||  || [[Enemies and Bosses#Dimmagolus|Dimmagolus]]
-|-
-| [[Desert Terror 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 30 || 115 ||  || [[Enemies and Bosses#Dimmagolus|Dimmagolus]]
-|-
-| [[Distant Dream]] || <span class="psu-pl psu-pl-colony">Colony</span> || Virtual Space || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 ||  || 
-|-
-| [[Distant Dream (Ultimate)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Virtual Space || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 80 || 190 ||  || 
-|-
-| [[Duel in the Ruins (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 22 || 200 ||  || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[Duel with Ethan Waber]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kego Clearing || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 100 ||  || 
-|-
-| [[Electronic Brain (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || AMF Central HQ || Holtes City Linear Train Platform || Paracabana Coast || <span class="psu-rank psu-rank-b">B</span> || 65 || 125 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[Electronic Brain (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: AMF Central || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 6 || 200 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[Electronic Brain 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || AMF Central HQ || Holtes City Linear Train Platform || Paracabana Coast || <span class="psu-rank psu-rank-b">B</span> || 65 || 125 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[Electronic Brain 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || AMF Central HQ || Holtes City Linear Train Platform || Paracabana Coast || <span class="psu-rank psu-rank-b">B</span> || 65 || 125 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[Endrum Remnants (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Plant || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || 
-|-
-| [[Endrum Remnants (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Plant || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 13 || 185 ||  || 
-|-
-| [[Endrum Remnants 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Plant || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || 
-|-
-| [[Endrum Remnants 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Plant || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || 
-|-
-| [[Endrum Underground]] || <span class="psu-pl psu-pl-parum">Parum</span> || Underground Plant || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s2">S2</span> || 40 || 120 || 12:00 || 
-|-
-| [[Evacuation]] || <span class="psu-pl psu-pl-colony">Colony</span> || Linear Line Corridor || Linear Line Platform || Transfer Terminal || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 90 || 08:00 || 
-|-
-| [[Festive Brawl (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Castle || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 24 || 200 ||  || Infinity's boss 34
-|-
-| [[Fiery Fugue (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Training Field || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 200 ||  || Alterazgohg
-|-
-| [[Fiery Onslaught (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Forest || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 200 ||  || Infinity's boss 26
-|-
-| [[Fight For Food]] || <span class="psu-pl psu-pl-colony">Colony</span> || Linear Line || Transfer Terminal || Aurorey Viewing Plaza || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
-|-
-| [[Fight for Food (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Agro Plant || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 190 ||  || 
-|-
-| [[Fight for Food (Network)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Farming Plant || Linear Line Platform || Aurorey Viewing Plaza || <span class="psu-rank psu-rank-s">S</span> || 1 || 75 ||  || 
-|-
-| [[Fight for Food 2]] || <span class="psu-pl psu-pl-colony">Colony</span> || Farming Plant || Linear Line Platform || Aurorey Viewing Plaza || <span class="psu-rank psu-rank-s">S</span> || 1 || 75 ||  || 
-|-
-| [[Fight for Food 3]] || <span class="psu-pl psu-pl-colony">Colony</span> || Farming Plant || Linear Line Platform || Aurorey Viewing Plaza || <span class="psu-rank psu-rank-s">S</span> || 1 || 75 ||  || 
-|-
-| [[Flaming Horns (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Underground Tunnel || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || Bil De Golus
-|-
-| [[Flower of Flames (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || VR: Agata Islands || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 200 ||  || 
-|-
-| [[Flowery Pursuit (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Saguraki C.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 18 || 200 ||  || 
-|-
-| [[Flying Beast]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kugo Hot Springs || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[Flying Beast 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kugo Hot Springs || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[Flying Beast 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kugo Hot Springs || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[Forest of Illusion (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || ??? || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 200 ||  || Infinity's boss 26
-|-
-| [[Forgotten Castle (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Castle Ruins || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || Olga Spiritus
-|-
-| [[Frozen Flowers (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Old Hakura Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 200 ||  || 
-|-
-| [[Frozen Woods]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 105 || 13:00 || 
-|-
-| [[Frozen Woods (Packs)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 || 13:00 || 
-|-
-| [[Frozen Woods (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 80 || 180 || 13:00 || 
-|-
-| [[Galaxy's Demise (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Ark Crowley || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 21 || 200 ||  || Infinity's boss 32
-|-
-| [[Goliath in the Desert]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || East Kugu Desert || Dagora City Flyer Base || W. Kugu Ajis Kugu || <span class="psu-rank psu-rank-s2">S2</span> || 40 || 120 || 12:00 || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Grotto Tempest (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mine || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 200 ||  || Duga Dunga
-|-
-| [[Grove of Fanatics (Free)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Abandoned Temple || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|-
-| [[Grove of Fanatics (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Abandoned Temple || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 200 ||  || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|-
-| [[Grove of Fanatics (PSU)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Old Hakura Temple || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s2">S2</span> || 35 || 115 || 12:00 || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|-
-| [[Grove of Fanatics 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Abandoned Temple || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|-
-| [[Grove of Fanatics 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Abandoned Temple || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s">S</span> || 25 || 100 ||  || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|-
-| [[Hill of Spores]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Habirao F.D. || Ohtoku City Flyer Base || Habirao F.D. Village || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[Hill of Spores 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Habirao F.D. || Ohtoku City Flyer Base || Habirao F.D. Village || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[Hill of Spores 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Habirao F.D. || Ohtoku City Flyer Base || Habirao F.D. Village || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[Hurricane Subversion (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 12 || 200 ||  || Dyla Bravas
-|-
-| [[Illusionary Shaft (Online)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Illusionary Shaft || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s">S</span> || 20 || 125 ||  || 
-|-
-| [[Jungle Charger (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Crodog Rain Forest || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 180 ||  || 
-|-
-| [[Lightning Beasts (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Mellvore City || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 190 ||  || 
-|-
-| [[Like in a Dream (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Ragol || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || Olga Flow (final form)
-|-
-| [[Lonely Laboratory (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Il Cabo Base || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 190 ||  || 
-|-
-| [[Machinery Mayhem (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Freight Train || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 18 || 200 ||  || Volna Gravka
-|-
-| [[Mad Creatures]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 95 ||  || 
-|-
-| [[Mad Creatures 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 95 ||  || 
-|-
-| [[Mad Creatures Route 2 (Online)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 95 ||  || 
-|-
-| [[Max Attack Cross I (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 200 ||  || 
-|-
-| [[Max Attack Cross II (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 200 ||  || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]
-|-
-| [[Max Attack Cross III (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 200 ||  || Infinity's boss 17
-|-
-| [[Military Subway (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Metro Linear || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 180 ||  || 
-|-
-| [[Mine Defense (Free)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Mine || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Mine Defense (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Mine || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 12 || 200 ||  || 
-|-
-| [[Mine Defense 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Mine || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Mine Defense 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Mine || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || 
-|-
-| [[Mizuraki Devastation]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kego Clearing || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
-|-
-| [[Mizuraki Devastation (PSU)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kego Clearing || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 100 || 09:30 || 
-|-
-| [[Moonlight Beast (Free)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || [[Enemies and Bosses#Zoal Goug|Zoal Goug]]
-|-
-| [[Moonlight Beast (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 9 || 200 ||  || [[Enemies and Bosses#Zoal Goug|Zoal Goug]]
-|-
-| [[Moonlight Beast 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || [[Enemies and Bosses#Zoal Goug|Zoal Goug]]
-|-
-| [[Moonlight Beast 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || [[Enemies and Bosses#Zoal Goug|Zoal Goug]]
-|-
-| [[Multiped Threat (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Inhelt Laboratory || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 14 || 200 ||  || Reol Badia
-|-
-| [[Phantom Fissure (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || ??? || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 200 ||  || Infinity's boss 26
-|-
-| [[Plains Overlord]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Raffon Field Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 100 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Plains Overlord (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 6 || 200 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Plains Overlord (Network)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Plains Overlord 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Plains Overlord 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Plant Recovery]] || <span class="psu-pl psu-pl-colony">Colony</span> || Aboard a ship || Linear Line Platform || Clyez City 4F || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
-|-
-| [[Polar Rumblings (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mountain || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 24 || 200 ||  || Duga Dunga
-|-
-| [[Price of Knowledge (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || CoG Laboratory || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || [[Enemies and Bosses#Zoal Goug|Zoal Goug]]
-|-
-| [[Rainbow Beast (Free)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Rainbow Beast (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 19 || 185 ||  || 
-|-
-| [[Rainbow Beast 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Rainbow Beast 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Roar of Flames (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || VR: Denes RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 200 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[Ruler of the Plains]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 95 || 07:00 || [[Enemies and Bosses#De Ragan|De Ragan]]
-|-
-| [[SEED Awakened (Free)]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || Dallgun View Plaza || <span class="psu-rank psu-rank-b">B</span> || 70 || 130 ||  || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]
-|-
-| [[SEED Awakened (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: HIVE #3 || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 3 || 200 ||  || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]
-|-
-| [[SEED Awakened 2]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || Dallgun View Plaza || <span class="psu-rank psu-rank-b">B</span> || 70 || 130 ||  || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]
-|-
-| [[SEED Awakened 3]] || <span class="psu-pl psu-pl-colony">Colony</span> || HIVE #3 || Space Dock || Dallgun View Plaza || <span class="psu-rank psu-rank-b">B</span> || 70 || 130 ||  || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis]]
-|-
-| [[SEED Express (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Metro Linear || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 18 || 200 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express (Packs)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 160 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s">S</span> || 60 || 175 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 160 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express 2 (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s">S</span> || 60 || 175 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 160 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED Express 3 (Ultimate)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Military Metro Linear || Mission Packs 1 and 2 || AMF Central Command || <span class="psu-rank psu-rank-s">S</span> || 60 || 175 ||  || [[Enemies and Bosses#Mother Brain|Mother Brain]]
-|-
-| [[SEED-Form Purge]] || <span class="psu-pl psu-pl-colony">Colony</span> || Linear Line access corridors || GUARDIANS Counter || Guardians Colony 5 || <span class="psu-rank psu-rank-s">S</span> || 1 || 1 || 03:00 || 
-|-
-| [[Sacred Stream (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Lower Pavilion of Air || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 7 || 180 ||  || 
-|-
-| [[Sakura Blast (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Saguraki C.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 200 ||  || 
-|-
-| [[Sand March (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Training Field || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 200 ||  || De Rol Le
-|-
-| [[Scarred Planet (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-b">B</span> || 60 || 120 ||  || 
-|-
-| [[Scarred Planet (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 200 ||  || 
-|-
-| [[Scarred Planet (Online)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 150 ||  || 
-|-
-| [[Scarred Planet 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-b">B</span> || 60 || 120 ||  || 
-|-
-| [[Scarred Planet 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-b">B</span> || 60 || 120 ||  || 
-|-
-| [[Scarred Planet Route 1 (Online)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 150 ||  || 
-|-
-| [[Scarred Planet Route 3 (Online)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Old Rozenom City || Holtes City Flyer Base || Old Rozenom City || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 150 ||  || 
-|-
-| [[Seabed Echoes (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Plant || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 12 || 200 ||  || Reol Badia
-|-
-| [[Shape of Evolution (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || CoG Laboratory || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 8 || 200 ||  || 
-|-
-| [[Sinners' Banquet]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || 
-|-
-| [[Sinners' Banquet (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 80 || 175 ||  || 
-|-
-| [[Sinners' Banquet 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || 
-|-
-| [[Sinners' Banquet 2 (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 80 || 175 ||  || 
-|-
-| [[Sinners' Banquet 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || 
-|-
-| [[Sinners' Banquet 3 (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Ohtori Castle || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 80 || 175 ||  || 
-|-
-| [[Sleeping Warrior S]] || <span class="psu-pl psu-pl-parum">Parum</span> || Rozenom Relics || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s">S</span> || 15 || 65 ||  || 
-|-
-| [[Sleeping Warriors (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Sleeping Warriors (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 4 || 175 ||  || 
-|-
-| [[Sleeping Warriors 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Sleeping Warriors 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s">S</span> || 15 || 90 ||  || 
-|-
-| [[Snowcap Screamer]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || De Rol Le
-|-
-| [[Snowcap Screamer (Ultimate)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 70 || 190 ||  || De Rol Le
-|-
-| [[Snowcap Screamer 2]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || De Rol Le
-|-
-| [[Snowcap Screamer 2 (Ultimate)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 70 || 190 ||  || De Rol Le
-|-
-| [[Snowcap Screamer 3]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 10 || 150 ||  || De Rol Le
-|-
-| [[Snowcap Screamer 3 (Ultimate)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Peak || Mission Packs 1 and 2 || Casino Voloyal || <span class="psu-rank psu-rank-s2">S2</span> || 70 || 190 ||  || De Rol Le
-|-
-| [[Spore Eaters (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Habirao F.D. || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 22 || 200 ||  || 
-|-
-| [[Stolen Weapon (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 2 || 175 ||  || [[Enemies and Bosses#Magas Maggahna|Magas Maggahna]]
-|-
-| [[Temple of Ice]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Kokura Temple || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s2">S2</span> || 45 || 125 || 10:00 || 
-|-
-| [[Temple of Ice (Packs)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Kokura Temple || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 150 || 10:00 || 
-|-
-| [[Temple of Ice (Ultimate)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Kokura Temple || Mission Packs 4 and 5 || Club Commune (Clyez City 3F) || <span class="psu-rank psu-rank-s">S</span> || 80 || 180 || 10:00 || 
-|-
-| [[Terror Revisited (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Black Hole || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 18 || 200 ||  || [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]
-|-
-| [[Terror in the Desert]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || West Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s2">S2</span> || 60 || 140 || 12:00 || [[Enemies and Bosses#Dimmagolus|Dimmagolus]]
-|-
-| [[The Black Nest (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Rykros || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 23 || 200 ||  || 
-|-
-| [[The Black Nest (Packs)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 145 ||  || 
-|-
-| [[The Black Nest (Ultimate)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s">S</span> || 90 || 165 ||  || 
-|-
-| [[The Black Nest 2]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 145 ||  || 
-|-
-| [[The Black Nest 2 (Ultimate)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s">S</span> || 90 || 165 ||  || 
-|-
-| [[The Black Nest 3]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s2">S2</span> || 20 || 145 ||  || 
-|-
-| [[The Black Nest 3 (Ultimate)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Corrupted Planet Rykros || Mission Packs 1 and 2 || Rykros || <span class="psu-rank psu-rank-s">S</span> || 90 || 165 ||  || 
-|-
-| [[The Cerulean Titan (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Beach: VR Training Zone || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 5 || 200 ||  || 
-|-
-| [[The Dark God (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Rykros || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 23 || 200 ||  || 
-|-
-| [[The Dark Satellite]] || <span class="psu-pl psu-pl-colony">Colony</span> || Inside the HIVE || Space Dock || HIVE #3 || <span class="psu-rank psu-rank-s2">S2</span> || 70 || 150 || 14:00 || [[Enemies and Bosses#Dulk Fakis (first form)|Dulk Fakis (first form)]], [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]
-|-
-| [[The Demons Above]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Mizuraki C.D. || Ohtoku City Flyer Base || Kugo Hot Springs || <span class="psu-rank psu-rank-s2">S2</span> || 30 || 110 || 11:00 || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[The Dual Sentinel (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS || Holtes City Linear Train Platform || Foran Waterfall || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[The Dual Sentinel (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 8 || 200 ||  || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[The Dual Sentinel 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS || Holtes City Linear Train Platform || Foran Waterfall || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[The Dual Sentinel 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS || Holtes City Linear Train Platform || Foran Waterfall || <span class="psu-rank psu-rank-s">S</span> || 20 || 95 ||  || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[The Eastern Peril (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 17 || 200 ||  || [[Enemies and Bosses#Onmagoug|Onmagoug]]
-|-
-| [[The Holy Ground (Free)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata RELICS || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 30 || 105 ||  || 
-|-
-| [[The Holy Ground (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 24 || 200 ||  || 
-|-
-| [[The Holy Ground 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata RELICS || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 30 || 105 ||  || 
-|-
-| [[The Holy Ground 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata RELICS || Ohtoku City Flyer Base || Agata Islands Egam || <span class="psu-rank psu-rank-s">S</span> || 30 || 105 ||  || 
-|-
-| [[The Mad Beasts (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Lakeshore || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s">S</span> || 5 || 80 ||  || 
-|-
-| [[The Mad Beasts (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Lakeshore || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 11 || 200 ||  || 
-|-
-| [[The Mad Beasts (PSU)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 95 || 08:00 || 
-|-
-| [[The Mad Beasts 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Lakeshore || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s">S</span> || 5 || 80 ||  || 
-|-
-| [[The Mad Beasts 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Lakeshore || Holtes City Flyer Base || Holtes City Flyer Base || <span class="psu-rank psu-rank-s">S</span> || 5 || 80 ||  || 
-|-
-| [[The Sacred Gallery (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: Ark Crowley || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 21 || 200 ||  || 
-|-
-| [[The Shelled Giant (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || Beach: VR Training Zone || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 8 || 200 ||  || 
-|-
-| [[The Valley's Guardian (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Deep Rainforest || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 200 ||  || Dol Vaveer
-|-
-| [[The pandemonium]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Canyon || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 105 || 12:00 || 
-|-
-| [[Train Rescue (Free)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Aboard the train || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[Train Rescue (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Freight Train || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 21 || 195 ||  || 
-|-
-| [[Train Rescue 2]] || <span class="psu-pl psu-pl-parum">Parum</span> || Aboard the train || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[Train Rescue 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Aboard the train || Holtes City Linear Train Platform || Holtes City Shopping District || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || 
-|-
-| [[True Darkness (Infinity)]] || <span class="psu-pl psu-pl-colony">Colony</span> || VR: HIVE #3 || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 22 || 200 ||  || [[Enemies and Bosses#Dulk Fakis (second form)|Dulk Fakis (second form)]]
-|-
-| [[Tunnel Infestation]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || East Kugu Desert || Dagora City Flyer Base || Dagora City || <span class="psu-rank psu-rank-s2">S2</span> || 40 || 120 || 08:30 || 
-|-
-| [[Twin Demons (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed Laboratory || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 25 || 200 ||  || 
-|-
-| [[Two-Headed Sentinel]] || <span class="psu-pl psu-pl-parum">Parum</span> || Denes RELICS || Holtes City Linear Train Platform || Foran Waterfall || <span class="psu-rank psu-rank-s2">S2</span> || 55 || 135 || 12:00 || [[Enemies and Bosses#De Ragnus|De Ragnus]]
-|-
-| [[Undersea Ruins (Infinity)]] || <span class="psu-pl psu-pl-parum">Parum</span> || Seabed RELICS Site || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 175 ||  || 
-|-
-| [[Unreleased Mission]] || <span class="psu-pl psu-pl-colony">Colony</span> || Transfer Terminal || Linear Line Platform || Clyez City 4F || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
-|-
-| [[Unsafe Passage]] || <span class="psu-pl psu-pl-colony">Colony</span> || Linear Line || Linear Line Platform || Transfer Terminal || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
-|-
-| [[Valley of Carnage (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Galenigare Canyon || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 7 || 180 ||  || 
-|-
-| [[What is in the Ruins]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon RELICS || Holtes City Flyer Base || Raffon Field Base || <span class="psu-rank psu-rank-s2">S2</span> || 15 || 95 || 10:00 || 
-|-
-| [[White Beast (Free)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Pavilion of Air: Top || Ohtoku City Flyer Base || Ohtoku Shitenkaku || <span class="psu-rank psu-rank-s">S</span> || 35 || 110 ||  || Alterazgohg
-|-
-| [[White Beast (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Upper Pavilion of Air || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 16 || 200 ||  || Alterazgohg
-|-
-| [[White Beast 2]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Pavilion of Air: Top || Ohtoku City Flyer Base || Ohtoku Shitenkaku || <span class="psu-rank psu-rank-s">S</span> || 35 || 110 ||  || Alterazgohg
-|-
-| [[White Beast 3]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Pavilion of Air: Top || Ohtoku City Flyer Base || Ohtoku Shitenkaku || <span class="psu-rank psu-rank-s">S</span> || 35 || 110 ||  || Alterazgohg
-|-
-| [[Woodland Flames]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Ohtoku City Flyer Base || Ohtoku City || <span class="psu-rank psu-rank-s2">S2</span> || 50 || 130 || 15:00 || 
-|-
-| [[Woodland Raid (Infinity)]] || <span class="psu-pl psu-pl-neudaiz">Neudaiz</span> || Agata Islands || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 23 || 200 ||  || [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]
-|}
-</div>
+== Something else? ==
+* '''[[Story Missions]]:''' play the story, with Ethan and his friends at your side.
+* '''[[Panther Blitz]]:''' a race on the hoverboard.
+* '''[[Mission Explorer Online]]:''' missions that other players made.
+* '''[[Speed Runs]]:''' the clock, and how to beat it.
+
+Want to compare them all? '''[[Mission List]]''' has every mission with its area, counter, levels, time and boss.
 {{Navbox}}
 [[Category:Missions]]

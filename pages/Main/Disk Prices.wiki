@@ -1,5 +1,5 @@
 {{Nav}}
-{{Banner|1=Use a disk to learn its photon art. PP costs are on [[Photon Arts]]. The other lists are on [[Shops]].}}
+{{Banner|1=Use a disk to learn its photon art. PP costs are on [[Photon Art List]]. The other lists are on [[Shops]].}}
 
 <div class="psu-scroll">
 {| class="wikitable sortable psu-table"

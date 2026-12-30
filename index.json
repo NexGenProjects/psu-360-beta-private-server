@@ -1,6 +1,6 @@
 {
 "wiki": "https://phantasystartuniversema.miraheze.org",
-"saved": "2026-12-29",
+"saved": "2026-12-30",
 "pages": [
 {
 "title": "AMF HQ Recovery (Infinity)",
@@ -101,8 +101,8 @@
 {
 "title": "Axes",
 "file": "pages/Main/Axes.wiki",
-"saved_version": 6507,
-"changed": "2026-12-30T02:27:51Z"
+"saved_version": 6569,
+"changed": "2026-12-30T02:43:05Z"
 },
 {
 "title": "Azure Symphony (Infinity)",
@@ -179,14 +179,14 @@
 {
 "title": "Bullets for Handguns, Crossbows, Cards and Machineguns",
 "file": "pages/Main/Bullets for Handguns, Crossbows, Cards and Machineguns.wiki",
-"saved_version": 4668,
-"changed": "2026-12-27T10:00:15Z"
+"saved_version": 6571,
+"changed": "2026-12-30T02:43:05Z"
 },
 {
 "title": "Bullets for Two-Handed Guns and Bows",
 "file": "pages/Main/Bullets for Two-Handed Guns and Bows.wiki",
-"saved_version": 4670,
-"changed": "2026-12-27T10:00:15Z"
+"saved_version": 6573,
+"changed": "2026-12-30T02:43:05Z"
 },
 {
 "title": "Burning Plains",
@@ -209,8 +209,8 @@
 {
 "title": "Cards",
 "file": "pages/Main/Cards.wiki",
-"saved_version": 6509,
-"changed": "2026-12-30T02:27:52Z"
+"saved_version": 6575,
+"changed": "2026-12-30T02:43:05Z"
 },
 {
 "title": "Cargo Train Rescue",
@@ -335,8 +335,8 @@
 {
 "title": "Clad 6",
 "file": "pages/Main/Clad 6.wiki",
-"saved_version": 5637,
-"changed": "2026-12-30T01:26:44Z"
+"saved_version": 6637,
+"changed": "2026-12-30T03:36:00Z"
 },
 {
 "title": "Classes",
@@ -347,8 +347,8 @@
 {
 "title": "Claws",
 "file": "pages/Main/Claws.wiki",
-"saved_version": 6511,
-"changed": "2026-12-30T02:27:52Z"
+"saved_version": 6577,
+"changed": "2026-12-30T02:43:06Z"
 },
 {
 "title": "Clothes",
@@ -407,14 +407,14 @@
 {
 "title": "Crossbows",
 "file": "pages/Main/Crossbows.wiki",
-"saved_version": 6513,
-"changed": "2026-12-30T02:27:52Z"
+"saved_version": 6579,
+"changed": "2026-12-30T02:43:06Z"
 },
 {
 "title": "Daggers",
 "file": "pages/Main/Daggers.wiki",
-"saved_version": 6515,
-"changed": "2026-12-30T02:27:53Z"
+"saved_version": 6581,
+"changed": "2026-12-30T02:43:06Z"
 },
 {
 "title": "Dancing Birds (Infinity)",
@@ -515,8 +515,8 @@
 {
 "title": "Disk Prices",
 "file": "pages/Main/Disk Prices.wiki",
-"saved_version": 4588,
-"changed": "2026-12-27T08:43:01Z"
+"saved_version": 6583,
+"changed": "2026-12-30T02:43:07Z"
 },
 {
 "title": "Distant Dream",
@@ -539,14 +539,14 @@
 {
 "title": "Double Sabers",
 "file": "pages/Main/Double Sabers.wiki",
-"saved_version": 6517,
-"changed": "2026-12-30T02:27:53Z"
+"saved_version": 6585,
+"changed": "2026-12-30T02:43:07Z"
 },
 {
 "title": "Drops",
 "file": "pages/Main/Drops.wiki",
-"saved_version": 5073,
-"changed": "2026-12-29T22:35:21Z"
+"saved_version": 6655,
+"changed": "2026-12-30T03:42:49Z"
 },
 {
 "title": "Duel in the Ruins (Infinity)",
@@ -617,8 +617,8 @@
 {
 "title": "Enemies and Bosses",
 "file": "pages/Main/Enemies and Bosses.wiki",
-"saved_version": 6485,
-"changed": "2026-12-30T02:05:44Z"
+"saved_version": 6639,
+"changed": "2026-12-30T03:36:02Z"
 },
 {
 "title": "Enemy Drops",
@@ -629,8 +629,8 @@
 {
 "title": "Enemy Stats",
 "file": "pages/Main/Enemy Stats.wiki",
-"saved_version": 6474,
-"changed": "2026-12-30T01:48:13Z"
+"saved_version": 6641,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Evacuation",
@@ -4773,6 +4773,1038 @@
 "changed": "2026-12-25T08:06:07Z"
 },
 {
+"title": "File:Item (B) Cati-senba.png",
+"file": "pages/File/Item (B) Cati-senba.png.wiki",
+"saved_version": 6873,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Catiline.png",
+"file": "pages/File/Item (B) Catiline.png.wiki",
+"saved_version": 6875,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Dimate.png",
+"file": "pages/File/Item (B) Dimate.png.wiki",
+"saved_version": 6877,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Gi-senba.png",
+"file": "pages/File/Item (B) Gi-senba.png.wiki",
+"saved_version": 6879,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Gigaline.png",
+"file": "pages/File/Item (B) Gigaline.png.wiki",
+"saved_version": 6881,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Har-senba.png",
+"file": "pages/File/Item (B) Har-senba.png.wiki",
+"saved_version": 6883,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Hardline.png",
+"file": "pages/File/Item (B) Hardline.png.wiki",
+"saved_version": 6885,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Me-senba.png",
+"file": "pages/File/Item (B) Me-senba.png.wiki",
+"saved_version": 6887,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Megaline.png",
+"file": "pages/File/Item (B) Megaline.png.wiki",
+"saved_version": 6889,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Orpa-senba.png",
+"file": "pages/File/Item (B) Orpa-senba.png.wiki",
+"saved_version": 6891,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Orpaline.png",
+"file": "pages/File/Item (B) Orpaline.png.wiki",
+"saved_version": 6893,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Perpaline.png",
+"file": "pages/File/Item (B) Perpaline.png.wiki",
+"saved_version": 6895,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Cati.png",
+"file": "pages/File/Item (B) Rabol Cati.png.wiki",
+"saved_version": 6897,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Giga.png",
+"file": "pages/File/Item (B) Rabol Giga.png.wiki",
+"saved_version": 6899,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Hard.png",
+"file": "pages/File/Item (B) Rabol Hard.png.wiki",
+"saved_version": 6901,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Mega.png",
+"file": "pages/File/Item (B) Rabol Mega.png.wiki",
+"saved_version": 6903,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Orpad.png",
+"file": "pages/File/Item (B) Rabol Orpad.png.wiki",
+"saved_version": 6905,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Solid.png",
+"file": "pages/File/Item (B) Rabol Solid.png.wiki",
+"saved_version": 6907,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Stella.png",
+"file": "pages/File/Item (B) Rabol Stella.png.wiki",
+"saved_version": 6909,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Rabol Tero.png",
+"file": "pages/File/Item (B) Rabol Tero.png.wiki",
+"saved_version": 6911,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Sori-senba.png",
+"file": "pages/File/Item (B) Sori-senba.png.wiki",
+"saved_version": 6913,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Sta-senba.png",
+"file": "pages/File/Item (B) Sta-senba.png.wiki",
+"saved_version": 6915,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Stellaline.png",
+"file": "pages/File/Item (B) Stellaline.png.wiki",
+"saved_version": 6917,
+"changed": "2026-12-30T04:02:49Z"
+},
+{
+"title": "File:Item (B) Teroline.png",
+"file": "pages/File/Item (B) Teroline.png.wiki",
+"saved_version": 6919,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Acenaline.png",
+"file": "pages/File/Item Acenaline.png.wiki",
+"saved_version": 6921,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Altim Crim.png",
+"file": "pages/File/Item Altim Crim.png.wiki",
+"saved_version": 6923,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Aporaline.png",
+"file": "pages/File/Item Aporaline.png.wiki",
+"saved_version": 6925,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Aura Field.png",
+"file": "pages/File/Item Aura Field.png.wiki",
+"saved_version": 6927,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Baji-senba.png",
+"file": "pages/File/Item Baji-senba.png.wiki",
+"saved_version": 6929,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Ban-photon.png",
+"file": "pages/File/Item Ban-photon.png.wiki",
+"saved_version": 6931,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Black Heart.png",
+"file": "pages/File/Item Black Heart.png.wiki",
+"saved_version": 6933,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Burn Trap EX.png",
+"file": "pages/File/Item Burn Trap EX.png.wiki",
+"saved_version": 6935,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Burn Trap G.png",
+"file": "pages/File/Item Burn Trap G.png.wiki",
+"saved_version": 6937,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Carlian.png",
+"file": "pages/File/Item Carlian.png.wiki",
+"saved_version": 6939,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cati - Bullet PP Save.png",
+"file": "pages/File/Item Cati - Bullet PP Save.png.wiki",
+"saved_version": 6941,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cati - Hit.png",
+"file": "pages/File/Item Cati - Hit.png.wiki",
+"saved_version": 6943,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cati - Power.png",
+"file": "pages/File/Item Cati - Power.png.wiki",
+"saved_version": 6945,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cati - Skill PP Save.png",
+"file": "pages/File/Item Cati - Skill PP Save.png.wiki",
+"saved_version": 6947,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cati-senba.png",
+"file": "pages/File/Item Cati-senba.png.wiki",
+"saved_version": 6949,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Catiline.png",
+"file": "pages/File/Item Catiline.png.wiki",
+"saved_version": 6951,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Catilium.png",
+"file": "pages/File/Item Catilium.png.wiki",
+"saved_version": 6953,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Chicotite.png",
+"file": "pages/File/Item Chicotite.png.wiki",
+"saved_version": 6955,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cladorian.png",
+"file": "pages/File/Item Cladorian.png.wiki",
+"saved_version": 6957,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Confuse - Resist.png",
+"file": "pages/File/Item Confuse - Resist.png.wiki",
+"saved_version": 6959,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Confusion Trap G.png",
+"file": "pages/File/Item Confusion Trap G.png.wiki",
+"saved_version": 6961,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Cyral.png",
+"file": "pages/File/Item Cyral.png.wiki",
+"saved_version": 6963,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Dagger of Serafi.png",
+"file": "pages/File/Item Dagger of Serafi.png.wiki",
+"saved_version": 6672,
+"changed": "2026-12-30T03:57:54Z"
+},
+{
+"title": "File:Item Damage Trap G.png",
+"file": "pages/File/Item Damage Trap G.png.wiki",
+"saved_version": 6965,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Dark Wing.png",
+"file": "pages/File/Item Dark Wing.png.wiki",
+"saved_version": 6967,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Di-photon.png",
+"file": "pages/File/Item Di-photon.png.wiki",
+"saved_version": 6969,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Dianaline.png",
+"file": "pages/File/Item Dianaline.png.wiki",
+"saved_version": 6971,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Dimate.png",
+"file": "pages/File/Item Dimate.png.wiki",
+"saved_version": 6973,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item El-photon.png",
+"file": "pages/File/Item El-photon.png.wiki",
+"saved_version": 6975,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Electro Heart.png",
+"file": "pages/File/Item Electro Heart.png.wiki",
+"saved_version": 6977,
+"changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Ether Acid.png",
+"file": "pages/File/Item Ether Acid.png.wiki",
+"saved_version": 6979,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Freeze - Resist.png",
+"file": "pages/File/Item Freeze - Resist.png.wiki",
+"saved_version": 6981,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Freeze Trap G.png",
+"file": "pages/File/Item Freeze Trap G.png.wiki",
+"saved_version": 6983,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Gamotite.png",
+"file": "pages/File/Item Gamotite.png.wiki",
+"saved_version": 6985,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Gi-senba.png",
+"file": "pages/File/Item Gi-senba.png.wiki",
+"saved_version": 6987,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Gigaline.png",
+"file": "pages/File/Item Gigaline.png.wiki",
+"saved_version": 6989,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Giganite.png",
+"file": "pages/File/Item Giganite.png.wiki",
+"saved_version": 6991,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Gra-photon.png",
+"file": "pages/File/Item Gra-photon.png.wiki",
+"saved_version": 6993,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Grinder Base A.png",
+"file": "pages/File/Item Grinder Base A.png.wiki",
+"saved_version": 6995,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Grinder Base B.png",
+"file": "pages/File/Item Grinder Base B.png.wiki",
+"saved_version": 6997,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Grinder Base C.png",
+"file": "pages/File/Item Grinder Base C.png.wiki",
+"saved_version": 6999,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Grinder Base S.png",
+"file": "pages/File/Item Grinder Base S.png.wiki",
+"saved_version": 7001,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hapotite.png",
+"file": "pages/File/Item Hapotite.png.wiki",
+"saved_version": 7003,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Har-senba.png",
+"file": "pages/File/Item Har-senba.png.wiki",
+"saved_version": 7005,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hard - Hit Charge.png",
+"file": "pages/File/Item Hard - Hit Charge.png.wiki",
+"saved_version": 7007,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hard - Night.png",
+"file": "pages/File/Item Hard - Night.png.wiki",
+"saved_version": 7009,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hard - Power Charge.png",
+"file": "pages/File/Item Hard - Power Charge.png.wiki",
+"saved_version": 7011,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hardline.png",
+"file": "pages/File/Item Hardline.png.wiki",
+"saved_version": 7013,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Harnium.png",
+"file": "pages/File/Item Harnium.png.wiki",
+"saved_version": 7015,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Hot Berry.png",
+"file": "pages/File/Item Hot Berry.png.wiki",
+"saved_version": 7017,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Im-photon.png",
+"file": "pages/File/Item Im-photon.png.wiki",
+"saved_version": 7019,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Inverter Circuit.png",
+"file": "pages/File/Item Inverter Circuit.png.wiki",
+"saved_version": 7021,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Junaline.png",
+"file": "pages/File/Item Junaline.png.wiki",
+"saved_version": 7023,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Kerseline.png",
+"file": "pages/File/Item Kerseline.png.wiki",
+"saved_version": 7025,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Koltova Gras.png",
+"file": "pages/File/Item Koltova Gras.png.wiki",
+"saved_version": 7027,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Kubara Wood.png",
+"file": "pages/File/Item Kubara Wood.png.wiki",
+"saved_version": 7029,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Lambda Acid.png",
+"file": "pages/File/Item Lambda Acid.png.wiki",
+"saved_version": 7031,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Lumirus - Hit Charge.png",
+"file": "pages/File/Item Lumirus - Hit Charge.png.wiki",
+"saved_version": 7033,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Marseline.png",
+"file": "pages/File/Item Marseline.png.wiki",
+"saved_version": 7035,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Mega - Knight.png",
+"file": "pages/File/Item Mega - Knight.png.wiki",
+"saved_version": 7037,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Mega - Power.png",
+"file": "pages/File/Item Mega - Power.png.wiki",
+"saved_version": 7039,
+"changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Meganite.png",
+"file": "pages/File/Item Meganite.png.wiki",
+"saved_version": 7041,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Megi-photon.png",
+"file": "pages/File/Item Megi-photon.png.wiki",
+"saved_version": 7043,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Merculine.png",
+"file": "pages/File/Item Merculine.png.wiki",
+"saved_version": 7045,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Metacarbon.png",
+"file": "pages/File/Item Metacarbon.png.wiki",
+"saved_version": 7047,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Metamor Acid.png",
+"file": "pages/File/Item Metamor Acid.png.wiki",
+"saved_version": 7049,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Metapolymer.png",
+"file": "pages/File/Item Metapolymer.png.wiki",
+"saved_version": 7051,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Metaresin.png",
+"file": "pages/File/Item Metaresin.png.wiki",
+"saved_version": 7053,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Metasilica.png",
+"file": "pages/File/Item Metasilica.png.wiki",
+"saved_version": 7055,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Monomate.png",
+"file": "pages/File/Item Monomate.png.wiki",
+"saved_version": 7057,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Moon Atomizer X.png",
+"file": "pages/File/Item Moon Atomizer X.png.wiki",
+"saved_version": 7059,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Mot Ash.png",
+"file": "pages/File/Item Mot Ash.png.wiki",
+"saved_version": 7061,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Mot Ebon.png",
+"file": "pages/File/Item Mot Ebon.png.wiki",
+"saved_version": 7063,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Mot Walna.png",
+"file": "pages/File/Item Mot Walna.png.wiki",
+"saved_version": 7065,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Mot Wood.png",
+"file": "pages/File/Item Mot Wood.png.wiki",
+"saved_version": 7067,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Nanocarbon.png",
+"file": "pages/File/Item Nanocarbon.png.wiki",
+"saved_version": 7069,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Nanopolymer.png",
+"file": "pages/File/Item Nanopolymer.png.wiki",
+"saved_version": 7071,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Nanoresin.png",
+"file": "pages/File/Item Nanoresin.png.wiki",
+"saved_version": 7073,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Nanosilica.png",
+"file": "pages/File/Item Nanosilica.png.wiki",
+"saved_version": 7075,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Neptuline.png",
+"file": "pages/File/Item Neptuline.png.wiki",
+"saved_version": 7077,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Neu Ash.png",
+"file": "pages/File/Item Neu Ash.png.wiki",
+"saved_version": 7079,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Neu Ebon.png",
+"file": "pages/File/Item Neu Ebon.png.wiki",
+"saved_version": 7081,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Neu Walna.png",
+"file": "pages/File/Item Neu Walna.png.wiki",
+"saved_version": 7083,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Neu Wood.png",
+"file": "pages/File/Item Neu Wood.png.wiki",
+"saved_version": 7085,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Omega Acid.png",
+"file": "pages/File/Item Omega Acid.png.wiki",
+"saved_version": 7087,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Orpa - Hit Charge.png",
+"file": "pages/File/Item Orpa - Hit Charge.png.wiki",
+"saved_version": 7089,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Orpa - Power Charge.png",
+"file": "pages/File/Item Orpa - Power Charge.png.wiki",
+"saved_version": 7091,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Orpa - TECH PP Save.png",
+"file": "pages/File/Item Orpa - TECH PP Save.png.wiki",
+"saved_version": 7093,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Ortacarbon.png",
+"file": "pages/File/Item Ortacarbon.png.wiki",
+"saved_version": 7095,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Ortapolymer.png",
+"file": "pages/File/Item Ortapolymer.png.wiki",
+"saved_version": 7097,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Ortaresin.png",
+"file": "pages/File/Item Ortaresin.png.wiki",
+"saved_version": 7099,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Ortasilica.png",
+"file": "pages/File/Item Ortasilica.png.wiki",
+"saved_version": 7101,
+"changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Par Ash.png",
+"file": "pages/File/Item Par Ash.png.wiki",
+"saved_version": 7103,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Par Ebon.png",
+"file": "pages/File/Item Par Ebon.png.wiki",
+"saved_version": 7105,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Par Walna.png",
+"file": "pages/File/Item Par Walna.png.wiki",
+"saved_version": 7107,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Par Wood.png",
+"file": "pages/File/Item Par Wood.png.wiki",
+"saved_version": 7109,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Peparian.png",
+"file": "pages/File/Item Peparian.png.wiki",
+"saved_version": 7111,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Perpa - Hit.png",
+"file": "pages/File/Item Perpa - Hit.png.wiki",
+"saved_version": 7113,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Perpa - Power.png",
+"file": "pages/File/Item Perpa - Power.png.wiki",
+"saved_version": 7115,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Petanite.png",
+"file": "pages/File/Item Petanite.png.wiki",
+"saved_version": 7117,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Photon Charge.png",
+"file": "pages/File/Item Photon Charge.png.wiki",
+"saved_version": 7119,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Photon.png",
+"file": "pages/File/Item Photon.png.wiki",
+"saved_version": 7121,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Poison Trap G.png",
+"file": "pages/File/Item Poison Trap G.png.wiki",
+"saved_version": 7123,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Cati.png",
+"file": "pages/File/Item Rabol Cati.png.wiki",
+"saved_version": 7125,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Giga.png",
+"file": "pages/File/Item Rabol Giga.png.wiki",
+"saved_version": 7127,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Hard.png",
+"file": "pages/File/Item Rabol Hard.png.wiki",
+"saved_version": 7129,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Lebfa.png",
+"file": "pages/File/Item Rabol Lebfa.png.wiki",
+"saved_version": 7131,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Stella.png",
+"file": "pages/File/Item Rabol Stella.png.wiki",
+"saved_version": 7133,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rappy Mode.png",
+"file": "pages/File/Item Rappy Mode.png.wiki",
+"saved_version": 7135,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Ray-photon.png",
+"file": "pages/File/Item Ray-photon.png.wiki",
+"saved_version": 7137,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Scape Doll.png",
+"file": "pages/File/Item Scape Doll.png.wiki",
+"saved_version": 7139,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Secrit Cross.png",
+"file": "pages/File/Item Secrit Cross.png.wiki",
+"saved_version": 7141,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Serafi-senba.png",
+"file": "pages/File/Item Serafi-senba.png.wiki",
+"saved_version": 7143,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Shinowa Line.png",
+"file": "pages/File/Item Shinowa Line.png.wiki",
+"saved_version": 7145,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Slaterian.png",
+"file": "pages/File/Item Slaterian.png.wiki",
+"saved_version": 7147,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Sol Atomizer.png",
+"file": "pages/File/Item Sol Atomizer.png.wiki",
+"saved_version": 7149,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Soldonium.png",
+"file": "pages/File/Item Soldonium.png.wiki",
+"saved_version": 7151,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Soural.png",
+"file": "pages/File/Item Soural.png.wiki",
+"saved_version": 7153,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Speral.png",
+"file": "pages/File/Item Speral.png.wiki",
+"saved_version": 7155,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Sta-senba.png",
+"file": "pages/File/Item Sta-senba.png.wiki",
+"saved_version": 7157,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Stamina Berry.png",
+"file": "pages/File/Item Stamina Berry.png.wiki",
+"saved_version": 7159,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Star Atomizer.png",
+"file": "pages/File/Item Star Atomizer.png.wiki",
+"saved_version": 7161,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Stellaline.png",
+"file": "pages/File/Item Stellaline.png.wiki",
+"saved_version": 7163,
+"changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Stelnium.png",
+"file": "pages/File/Item Stelnium.png.wiki",
+"saved_version": 7165,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Storm Line.png",
+"file": "pages/File/Item Storm Line.png.wiki",
+"saved_version": 7167,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Stun - Resist.png",
+"file": "pages/File/Item Stun - Resist.png.wiki",
+"saved_version": 7169,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Svaltus Edge.png",
+"file": "pages/File/Item Svaltus Edge.png.wiki",
+"saved_version": 7171,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Sweet Berry.png",
+"file": "pages/File/Item Sweet Berry.png.wiki",
+"saved_version": 7173,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Te - TECH PP Save.png",
+"file": "pages/File/Item Te - TECH PP Save.png.wiki",
+"saved_version": 7175,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Teranite.png",
+"file": "pages/File/Item Teranite.png.wiki",
+"saved_version": 7177,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Tero - All Save.png",
+"file": "pages/File/Item Tero - All Save.png.wiki",
+"saved_version": 7179,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Tero - Hit.png",
+"file": "pages/File/Item Tero - Hit.png.wiki",
+"saved_version": 7181,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Tero - Rainbow.png",
+"file": "pages/File/Item Tero - Rainbow.png.wiki",
+"saved_version": 7183,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Trans Acid.png",
+"file": "pages/File/Item Trans Acid.png.wiki",
+"saved_version": 7185,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Trimate.png",
+"file": "pages/File/Item Trimate.png.wiki",
+"saved_version": 7187,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Upteline.png",
+"file": "pages/File/Item Upteline.png.wiki",
+"saved_version": 7189,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Vahra Nail.png",
+"file": "pages/File/Item Vahra Nail.png.wiki",
+"saved_version": 7191,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Vestaline.png",
+"file": "pages/File/Item Vestaline.png.wiki",
+"saved_version": 7193,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Vijerina - Hit.png",
+"file": "pages/File/Item Vijerina - Hit.png.wiki",
+"saved_version": 7195,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Vijerina - Power.png",
+"file": "pages/File/Item Vijerina - Power.png.wiki",
+"saved_version": 7197,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Virus Trap G.png",
+"file": "pages/File/Item Virus Trap G.png.wiki",
+"saved_version": 7199,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Vulcaline.png",
+"file": "pages/File/Item Vulcaline.png.wiki",
+"saved_version": 7201,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Wenceline.png",
+"file": "pages/File/Item Wenceline.png.wiki",
+"saved_version": 7203,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item White Glove.png",
+"file": "pages/File/Item White Glove.png.wiki",
+"saved_version": 7205,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Whitill Wing.png",
+"file": "pages/File/Item Whitill Wing.png.wiki",
+"saved_version": 7207,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Ydral.png",
+"file": "pages/File/Item Ydral.png.wiki",
+"saved_version": 7209,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Zepotite.png",
+"file": "pages/File/Item Zepotite.png.wiki",
+"saved_version": 7211,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Zon-photon.png",
+"file": "pages/File/Item Zon-photon.png.wiki",
+"saved_version": 7213,
+"changed": "2026-12-30T04:02:54Z"
+},
+{
 "title": "File:Lobby Agree (women).gif",
 "file": "pages/File/Lobby Agree (women).gif.wiki",
 "saved_version": 1439,
@@ -5309,68 +6341,68 @@
 {
 "title": "File:MAG Form 0.gif",
 "file": "pages/File/MAG Form 0.gif.wiki",
-"saved_version": 2175,
-"changed": "2026-12-26T19:07:50Z"
+"saved_version": 6674,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 1.gif",
 "file": "pages/File/MAG Form 1.gif.wiki",
-"saved_version": 2176,
-"changed": "2026-12-26T19:07:50Z"
+"saved_version": 6676,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 13.gif",
 "file": "pages/File/MAG Form 13.gif.wiki",
-"saved_version": 1386,
-"changed": "2026-12-26T17:52:34Z"
+"saved_version": 6678,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 14.gif",
 "file": "pages/File/MAG Form 14.gif.wiki",
-"saved_version": 1387,
-"changed": "2026-12-26T17:52:35Z"
+"saved_version": 6680,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 15.gif",
 "file": "pages/File/MAG Form 15.gif.wiki",
-"saved_version": 1388,
-"changed": "2026-12-26T17:52:36Z"
+"saved_version": 6682,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 2.gif",
 "file": "pages/File/MAG Form 2.gif.wiki",
-"saved_version": 2177,
-"changed": "2026-12-26T19:07:50Z"
+"saved_version": 6684,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 3.gif",
 "file": "pages/File/MAG Form 3.gif.wiki",
-"saved_version": 2178,
-"changed": "2026-12-26T19:07:54Z"
+"saved_version": 6686,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 4.gif",
 "file": "pages/File/MAG Form 4.gif.wiki",
-"saved_version": 2179,
-"changed": "2026-12-26T19:07:54Z"
+"saved_version": 6688,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 5.gif",
 "file": "pages/File/MAG Form 5.gif.wiki",
-"saved_version": 2180,
-"changed": "2026-12-26T19:07:54Z"
+"saved_version": 6690,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 6.gif",
 "file": "pages/File/MAG Form 6.gif.wiki",
-"saved_version": 2181,
-"changed": "2026-12-26T19:07:59Z"
+"saved_version": 6692,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Form 7.gif",
 "file": "pages/File/MAG Form 7.gif.wiki",
-"saved_version": 2182,
-"changed": "2026-12-26T19:07:59Z"
+"saved_version": 6694,
+"changed": "2026-12-30T03:57:55Z"
 },
 {
 "title": "File:MAG Weapon Coni.gif",
@@ -10787,26 +11819,26 @@
 {
 "title": "Find Boards and Room Goods",
 "file": "pages/Main/Find Boards and Room Goods.wiki",
-"saved_version": 6065,
-"changed": "2026-12-30T01:27:24Z"
+"saved_version": 7215,
+"changed": "2026-12-30T04:02:55Z"
 },
 {
 "title": "Find Items and Materials",
 "file": "pages/Main/Find Items and Materials.wiki",
-"saved_version": 6067,
-"changed": "2026-12-30T01:27:24Z"
+"saved_version": 7217,
+"changed": "2026-12-30T04:02:55Z"
 },
 {
 "title": "Find Shields and Units",
 "file": "pages/Main/Find Shields and Units.wiki",
-"saved_version": 6069,
-"changed": "2026-12-30T01:27:24Z"
+"saved_version": 7219,
+"changed": "2026-12-30T04:02:55Z"
 },
 {
 "title": "Find Weapons",
 "file": "pages/Main/Find Weapons.wiki",
-"saved_version": 6071,
-"changed": "2026-12-30T01:27:25Z"
+"saved_version": 7221,
+"changed": "2026-12-30T04:02:56Z"
 },
 {
 "title": "Finding Your Way",
@@ -10901,8 +11933,8 @@
 {
 "title": "Getting Started",
 "file": "pages/Main/Getting Started.wiki",
-"saved_version": 6099,
-"changed": "2026-12-30T01:27:43Z"
+"saved_version": 6663,
+"changed": "2026-12-30T03:47:45Z"
 },
 {
 "title": "Glossary",
@@ -10919,8 +11951,8 @@
 {
 "title": "Grenade Launchers",
 "file": "pages/Main/Grenade Launchers.wiki",
-"saved_version": 6519,
-"changed": "2026-12-30T02:27:53Z"
+"saved_version": 6589,
+"changed": "2026-12-30T02:43:07Z"
 },
 {
 "title": "Grotto Tempest (Infinity)",
@@ -10967,8 +11999,8 @@
 {
 "title": "Handguns",
 "file": "pages/Main/Handguns.wiki",
-"saved_version": 6521,
-"changed": "2026-12-30T02:27:54Z"
+"saved_version": 6591,
+"changed": "2026-12-30T02:43:08Z"
 },
 {
 "title": "Hill of Spores",
@@ -10991,8 +12023,8 @@
 {
 "title": "Hosting a Server",
 "file": "pages/Main/Hosting a Server.wiki",
-"saved_version": 5543,
-"changed": "2026-12-29T23:53:30Z"
+"saved_version": 6643,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Hurricane Subversion (Infinity)",
@@ -11021,20 +12053,20 @@
 {
 "title": "Known Gaps",
 "file": "pages/Main/Known Gaps.wiki",
-"saved_version": 6523,
-"changed": "2026-12-30T02:27:54Z"
+"saved_version": 6645,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Knuckles",
 "file": "pages/Main/Knuckles.wiki",
-"saved_version": 6525,
-"changed": "2026-12-30T02:27:54Z"
+"saved_version": 6595,
+"changed": "2026-12-30T02:43:08Z"
 },
 {
 "title": "Laser Cannons",
 "file": "pages/Main/Laser Cannons.wiki",
-"saved_version": 6527,
-"changed": "2026-12-30T02:27:55Z"
+"saved_version": 6597,
+"changed": "2026-12-30T02:43:09Z"
 },
 {
 "title": "Lightning Beasts (Infinity)",
@@ -11051,8 +12083,8 @@
 {
 "title": "Line Shield Units",
 "file": "pages/Main/Line Shield Units.wiki",
-"saved_version": 6141,
-"changed": "2026-12-30T01:27:49Z"
+"saved_version": 6647,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Lobby Actions",
@@ -11069,8 +12101,14 @@
 {
 "title": "Longbows",
 "file": "pages/Main/Longbows.wiki",
-"saved_version": 6529,
-"changed": "2026-12-30T02:27:55Z"
+"saved_version": 6599,
+"changed": "2026-12-30T02:43:09Z"
+},
+{
+"title": "MAG Forms",
+"file": "pages/Main/MAG Forms.wiki",
+"saved_version": 6698,
+"changed": "2026-12-30T03:57:56Z"
 },
 {
 "title": "MAG Weapons",
@@ -11081,14 +12119,14 @@
 {
 "title": "MAGs",
 "file": "pages/Main/MAGs.wiki",
-"saved_version": 4855,
-"changed": "2026-12-27T21:56:03Z"
+"saved_version": 6700,
+"changed": "2026-12-30T03:57:57Z"
 },
 {
 "title": "Machineguns",
 "file": "pages/Main/Machineguns.wiki",
-"saved_version": 6531,
-"changed": "2026-12-30T02:27:55Z"
+"saved_version": 6601,
+"changed": "2026-12-30T02:43:09Z"
 },
 {
 "title": "Machinery Mayhem (Infinity)",
@@ -11117,8 +12155,8 @@
 {
 "title": "Main Page",
 "file": "pages/Main/Main Page.wiki",
-"saved_version": 6159,
-"changed": "2026-12-30T01:27:51Z"
+"saved_version": 6649,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Making Your Own Missions",
@@ -11247,10 +12285,22 @@
 "changed": "2026-12-26T17:26:56Z"
 },
 {
+"title": "Mission List",
+"file": "pages/Main/Mission List.wiki",
+"saved_version": 6665,
+"changed": "2026-12-30T03:47:45Z"
+},
+{
+"title": "Mission Rewards",
+"file": "pages/Main/Mission Rewards.wiki",
+"saved_version": 6659,
+"changed": "2026-12-30T03:42:49Z"
+},
+{
 "title": "Missions",
 "file": "pages/Main/Missions.wiki",
-"saved_version": 5241,
-"changed": "2026-12-29T22:36:05Z"
+"saved_version": 6667,
+"changed": "2026-12-30T03:47:45Z"
 },
 {
 "title": "Missions on Moatoob",
@@ -11373,10 +12423,16 @@
 "changed": "2026-12-30T01:28:09Z"
 },
 {
+"title": "Photon Art List",
+"file": "pages/Main/Photon Art List.wiki",
+"saved_version": 6603,
+"changed": "2026-12-30T02:43:10Z"
+},
+{
 "title": "Photon Arts",
 "file": "pages/Main/Photon Arts.wiki",
-"saved_version": 6201,
-"changed": "2026-12-30T01:28:09Z"
+"saved_version": 6605,
+"changed": "2026-12-30T02:43:10Z"
 },
 {
 "title": "Plains Overlord",
@@ -11459,8 +12515,8 @@
 {
 "title": "Rifles",
 "file": "pages/Main/Rifles.wiki",
-"saved_version": 6533,
-"changed": "2026-12-30T02:27:56Z"
+"saved_version": 6607,
+"changed": "2026-12-30T02:43:11Z"
 },
 {
 "title": "Roar of Flames (Infinity)",
@@ -11573,8 +12629,8 @@
 {
 "title": "Sabers",
 "file": "pages/Main/Sabers.wiki",
-"saved_version": 6537,
-"changed": "2026-12-30T02:27:57Z"
+"saved_version": 6609,
+"changed": "2026-12-30T02:43:11Z"
 },
 {
 "title": "Sacred Stream (Infinity)",
@@ -11675,8 +12731,8 @@
 {
 "title": "Shotguns",
 "file": "pages/Main/Shotguns.wiki",
-"saved_version": 6539,
-"changed": "2026-12-30T02:27:57Z"
+"saved_version": 6611,
+"changed": "2026-12-30T02:43:11Z"
 },
 {
 "title": "Sinners' Banquet",
@@ -11717,14 +12773,14 @@
 {
 "title": "Skills for Heavy and Long Weapons",
 "file": "pages/Main/Skills for Heavy and Long Weapons.wiki",
-"saved_version": 3672,
-"changed": "2026-12-27T02:16:03Z"
+"saved_version": 6613,
+"changed": "2026-12-30T02:43:12Z"
 },
 {
 "title": "Skills for Sabers, Daggers, Claws, Whips and Slicers",
 "file": "pages/Main/Skills for Sabers, Daggers, Claws, Whips and Slicers.wiki",
-"saved_version": 3674,
-"changed": "2026-12-27T02:16:04Z"
+"saved_version": 6615,
+"changed": "2026-12-30T02:43:12Z"
 },
 {
 "title": "Sleeping Warrior S",
@@ -11759,8 +12815,8 @@
 {
 "title": "Slicers",
 "file": "pages/Main/Slicers.wiki",
-"saved_version": 6541,
-"changed": "2026-12-30T02:27:57Z"
+"saved_version": 6617,
+"changed": "2026-12-30T02:43:12Z"
 },
 {
 "title": "Snowcap Screamer",
@@ -11801,8 +12857,8 @@
 {
 "title": "Spears",
 "file": "pages/Main/Spears.wiki",
-"saved_version": 6543,
-"changed": "2026-12-30T02:27:58Z"
+"saved_version": 6619,
+"changed": "2026-12-30T02:43:12Z"
 },
 {
 "title": "Speed Runs",
@@ -11843,8 +12899,8 @@
 {
 "title": "Swords",
 "file": "pages/Main/Swords.wiki",
-"saved_version": 6545,
-"changed": "2026-12-30T02:27:58Z"
+"saved_version": 6621,
+"changed": "2026-12-30T02:43:13Z"
 },
 {
 "title": "Synthesis Boards",
@@ -11861,8 +12917,8 @@
 {
 "title": "Technics in Action",
 "file": "pages/Main/Technics in Action.wiki",
-"saved_version": 4684,
-"changed": "2026-12-27T10:00:17Z"
+"saved_version": 6623,
+"changed": "2026-12-30T02:43:13Z"
 },
 {
 "title": "Template:Banner",
@@ -11885,8 +12941,8 @@
 {
 "title": "Template:Navbox",
 "file": "pages/Template/Navbox.wiki",
-"saved_version": 6505,
-"changed": "2026-12-30T02:27:51Z"
+"saved_version": 6670,
+"changed": "2026-12-30T03:57:54Z"
 },
 {
 "title": "Template:Notice",
@@ -12131,8 +13187,8 @@
 {
 "title": "Tools and Extra Maps",
 "file": "pages/Main/Tools and Extra Maps.wiki",
-"saved_version": 518,
-"changed": "2026-12-25T22:16:46Z"
+"saved_version": 6651,
+"changed": "2026-12-30T03:36:03Z"
 },
 {
 "title": "Train Rescue (Free)",
@@ -12179,14 +13235,14 @@
 {
 "title": "Twin Claws",
 "file": "pages/Main/Twin Claws.wiki",
-"saved_version": 6547,
-"changed": "2026-12-30T02:27:58Z"
+"saved_version": 6625,
+"changed": "2026-12-30T02:43:13Z"
 },
 {
 "title": "Twin Daggers",
 "file": "pages/Main/Twin Daggers.wiki",
-"saved_version": 6549,
-"changed": "2026-12-30T02:27:59Z"
+"saved_version": 6627,
+"changed": "2026-12-30T02:43:14Z"
 },
 {
 "title": "Twin Demons (Infinity)",
@@ -12197,14 +13253,14 @@
 {
 "title": "Twin Handguns",
 "file": "pages/Main/Twin Handguns.wiki",
-"saved_version": 6551,
-"changed": "2026-12-30T02:27:59Z"
+"saved_version": 6629,
+"changed": "2026-12-30T02:43:14Z"
 },
 {
 "title": "Twin Sabers",
 "file": "pages/Main/Twin Sabers.wiki",
-"saved_version": 6553,
-"changed": "2026-12-30T02:28:00Z"
+"saved_version": 6631,
+"changed": "2026-12-30T02:43:15Z"
 },
 {
 "title": "Two-Headed Sentinel",
@@ -12263,8 +13319,8 @@
 {
 "title": "Weapons",
 "file": "pages/Main/Weapons.wiki",
-"saved_version": 6559,
-"changed": "2026-12-30T02:28:01Z"
+"saved_version": 6633,
+"changed": "2026-12-30T02:43:15Z"
 },
 {
 "title": "What Items Do",
@@ -12281,8 +13337,8 @@
 {
 "title": "Whips",
 "file": "pages/Main/Whips.wiki",
-"saved_version": 6561,
-"changed": "2026-12-30T02:28:01Z"
+"saved_version": 6635,
+"changed": "2026-12-30T02:43:15Z"
 },
 {
 "title": "White Beast (Free)",
@@ -16401,6 +17457,1038 @@
 "file": "files/Image.png",
 "size": 13262,
 "sha1": "a2174fdebd221d5d5dcd62db5d95856aebbe474a"
+},
+{
+"name": "Item_(B)_Cati-senba.png",
+"file": "files/Item_(B)_Cati-senba.png",
+"size": 13113,
+"sha1": "c109ae795869f217f718a379e6ac70c763415a7a"
+},
+{
+"name": "Item_(B)_Catiline.png",
+"file": "files/Item_(B)_Catiline.png",
+"size": 12067,
+"sha1": "d69ca47a6aded204a005dd297451d35dba5c712c"
+},
+{
+"name": "Item_(B)_Dimate.png",
+"file": "files/Item_(B)_Dimate.png",
+"size": 13065,
+"sha1": "f3841f682dcb34ad9268e69afe69bfffb4771ac7"
+},
+{
+"name": "Item_(B)_Gi-senba.png",
+"file": "files/Item_(B)_Gi-senba.png",
+"size": 12919,
+"sha1": "69fcaa0afa606e629700c3bd429dc7d690939b6d"
+},
+{
+"name": "Item_(B)_Gigaline.png",
+"file": "files/Item_(B)_Gigaline.png",
+"size": 11464,
+"sha1": "e032edb875c558367f0f8b2da775068759294d47"
+},
+{
+"name": "Item_(B)_Har-senba.png",
+"file": "files/Item_(B)_Har-senba.png",
+"size": 12432,
+"sha1": "fd1cab986630e79b152c6d3faeb5fdfc35835881"
+},
+{
+"name": "Item_(B)_Hardline.png",
+"file": "files/Item_(B)_Hardline.png",
+"size": 11754,
+"sha1": "1bcb3304ab267ea6b2bef7756072c2e374a1792e"
+},
+{
+"name": "Item_(B)_Me-senba.png",
+"file": "files/Item_(B)_Me-senba.png",
+"size": 12016,
+"sha1": "831bff7f739e3e612c52f8e7b2630d6109091f2e"
+},
+{
+"name": "Item_(B)_Megaline.png",
+"file": "files/Item_(B)_Megaline.png",
+"size": 11375,
+"sha1": "98966f59b8760c23889ce8546f64a000b5bbaa76"
+},
+{
+"name": "Item_(B)_Orpa-senba.png",
+"file": "files/Item_(B)_Orpa-senba.png",
+"size": 12609,
+"sha1": "82b7d0865a061abb57bfe220fe0dc575c5b70d24"
+},
+{
+"name": "Item_(B)_Orpaline.png",
+"file": "files/Item_(B)_Orpaline.png",
+"size": 12103,
+"sha1": "e3c0e000c6c3da88772658806044937cf10fdf0a"
+},
+{
+"name": "Item_(B)_Perpaline.png",
+"file": "files/Item_(B)_Perpaline.png",
+"size": 11335,
+"sha1": "e8fc83e9498a3f90a1afc067fe8714e86fa09d39"
+},
+{
+"name": "Item_(B)_Rabol_Cati.png",
+"file": "files/Item_(B)_Rabol_Cati.png",
+"size": 12994,
+"sha1": "03a8956b82e4bbb95e62c2d46548b4e0e85c2ddf"
+},
+{
+"name": "Item_(B)_Rabol_Giga.png",
+"file": "files/Item_(B)_Rabol_Giga.png",
+"size": 11785,
+"sha1": "d9a1d247b4a0cd2dcb7d7fec1761b7b2add26463"
+},
+{
+"name": "Item_(B)_Rabol_Hard.png",
+"file": "files/Item_(B)_Rabol_Hard.png",
+"size": 12300,
+"sha1": "d919629891ca156c4f4e1edc7b66e680899e5360"
+},
+{
+"name": "Item_(B)_Rabol_Mega.png",
+"file": "files/Item_(B)_Rabol_Mega.png",
+"size": 12070,
+"sha1": "8de2ba32c68cb48e60dd9d2c22db0fa441805c67"
+},
+{
+"name": "Item_(B)_Rabol_Orpad.png",
+"file": "files/Item_(B)_Rabol_Orpad.png",
+"size": 12644,
+"sha1": "8d27122bd835d0610af62cc78cce1265b8ed922b"
+},
+{
+"name": "Item_(B)_Rabol_Solid.png",
+"file": "files/Item_(B)_Rabol_Solid.png",
+"size": 12015,
+"sha1": "2cb410d15be049b160d6af40afe2bf67ed466dd7"
+},
+{
+"name": "Item_(B)_Rabol_Stella.png",
+"file": "files/Item_(B)_Rabol_Stella.png",
+"size": 12595,
+"sha1": "fc952a0fd9b524d7cfdef383f0dd0e6e3b76fa71"
+},
+{
+"name": "Item_(B)_Rabol_Tero.png",
+"file": "files/Item_(B)_Rabol_Tero.png",
+"size": 12853,
+"sha1": "010c9242be675454785a3cc1294a6f27d47a1fcc"
+},
+{
+"name": "Item_(B)_Sori-senba.png",
+"file": "files/Item_(B)_Sori-senba.png",
+"size": 13196,
+"sha1": "abd4b156a5ae0ef05dbca4cf29ee39fce0e7a964"
+},
+{
+"name": "Item_(B)_Sta-senba.png",
+"file": "files/Item_(B)_Sta-senba.png",
+"size": 12654,
+"sha1": "8414b0c8c95347e1576f5e9401a8973d7108e031"
+},
+{
+"name": "Item_(B)_Stellaline.png",
+"file": "files/Item_(B)_Stellaline.png",
+"size": 11568,
+"sha1": "fb4b730b748764b59bdae917c70d70a2fba185cf"
+},
+{
+"name": "Item_(B)_Teroline.png",
+"file": "files/Item_(B)_Teroline.png",
+"size": 11900,
+"sha1": "7faf6bba9ec92f4837f9b2b630a827d8b8856198"
+},
+{
+"name": "Item_Acenaline.png",
+"file": "files/Item_Acenaline.png",
+"size": 11060,
+"sha1": "990d1acb94efe8b9e7647a285c53ea43b904ec1d"
+},
+{
+"name": "Item_Altim_Crim.png",
+"file": "files/Item_Altim_Crim.png",
+"size": 10387,
+"sha1": "5e2681fcd366e24c9b9e353fa9cfedb9dcc6cc34"
+},
+{
+"name": "Item_Aporaline.png",
+"file": "files/Item_Aporaline.png",
+"size": 11082,
+"sha1": "53da803c9a6a5b6aba249c3db4a19906f639f492"
+},
+{
+"name": "Item_Aura_Field.png",
+"file": "files/Item_Aura_Field.png",
+"size": 13488,
+"sha1": "8a85e3af798202e91a1135476a733f26f9bccac9"
+},
+{
+"name": "Item_Baji-senba.png",
+"file": "files/Item_Baji-senba.png",
+"size": 12325,
+"sha1": "3fc7ec3c6a6e38d4e527d386f39bec51a3fe29b6"
+},
+{
+"name": "Item_Ban-photon.png",
+"file": "files/Item_Ban-photon.png",
+"size": 11618,
+"sha1": "37cbaa268863bac495be52661d63bb5938c1c0c6"
+},
+{
+"name": "Item_Black_Heart.png",
+"file": "files/Item_Black_Heart.png",
+"size": 13884,
+"sha1": "ccb44feda76cea5b2594eb54468f52ea1618d8d6"
+},
+{
+"name": "Item_Burn_Trap_EX.png",
+"file": "files/Item_Burn_Trap_EX.png",
+"size": 13880,
+"sha1": "d3c53cc8d1e3ddffe1dacb92c056eb483bb87406"
+},
+{
+"name": "Item_Burn_Trap_G.png",
+"file": "files/Item_Burn_Trap_G.png",
+"size": 13284,
+"sha1": "25a4144423b0424d44fdc50ab95caa428e2875cb"
+},
+{
+"name": "Item_Carlian.png",
+"file": "files/Item_Carlian.png",
+"size": 11180,
+"sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Cati-senba.png",
+"file": "files/Item_Cati-senba.png",
+"size": 13227,
+"sha1": "6536bd5d54319b2cac9dbd13fa75927abcea9428"
+},
+{
+"name": "Item_Cati_-_Bullet_PP_Save.png",
+"file": "files/Item_Cati_-_Bullet_PP_Save.png",
+"size": 11547,
+"sha1": "93c73883ee548091fe1341fe3d72c930fdcfe93b"
+},
+{
+"name": "Item_Cati_-_Hit.png",
+"file": "files/Item_Cati_-_Hit.png",
+"size": 11106,
+"sha1": "addf9798c73fb7e95c07f9c0e468b6c41570a6a8"
+},
+{
+"name": "Item_Cati_-_Power.png",
+"file": "files/Item_Cati_-_Power.png",
+"size": 11106,
+"sha1": "addf9798c73fb7e95c07f9c0e468b6c41570a6a8"
+},
+{
+"name": "Item_Cati_-_Skill_PP_Save.png",
+"file": "files/Item_Cati_-_Skill_PP_Save.png",
+"size": 11547,
+"sha1": "93c73883ee548091fe1341fe3d72c930fdcfe93b"
+},
+{
+"name": "Item_Catiline.png",
+"file": "files/Item_Catiline.png",
+"size": 11951,
+"sha1": "26d0aa670db7765133c9b395ea44d1c3a1ccc5ae"
+},
+{
+"name": "Item_Catilium.png",
+"file": "files/Item_Catilium.png",
+"size": 12206,
+"sha1": "7300abb499a5ad1c3a1d8bf0b982eb0f8f5e5423"
+},
+{
+"name": "Item_Chicotite.png",
+"file": "files/Item_Chicotite.png",
+"size": 11863,
+"sha1": "05201b62050f53764429c4adc99f09f509fb0f22"
+},
+{
+"name": "Item_Cladorian.png",
+"file": "files/Item_Cladorian.png",
+"size": 12206,
+"sha1": "7300abb499a5ad1c3a1d8bf0b982eb0f8f5e5423"
+},
+{
+"name": "Item_Confuse_-_Resist.png",
+"file": "files/Item_Confuse_-_Resist.png",
+"size": 11388,
+"sha1": "aebd6a3e0b3143abbafbaa94450522d3eae41dc4"
+},
+{
+"name": "Item_Confusion_Trap_G.png",
+"file": "files/Item_Confusion_Trap_G.png",
+"size": 13092,
+"sha1": "3a67f13f5b5c1fd7b03a134479e699703889acb5"
+},
+{
+"name": "Item_Cyral.png",
+"file": "files/Item_Cyral.png",
+"size": 11863,
+"sha1": "05201b62050f53764429c4adc99f09f509fb0f22"
+},
+{
+"name": "Item_Dagger_of_Serafi.png",
+"file": "files/Item_Dagger_of_Serafi.png",
+"size": 10112,
+"sha1": "a9d3687a226d79846bcb8e93f55776bdaa619e69"
+},
+{
+"name": "Item_Damage_Trap_G.png",
+"file": "files/Item_Damage_Trap_G.png",
+"size": 13550,
+"sha1": "6b8e634cab9ec22e697509afd45316492b0a840a"
+},
+{
+"name": "Item_Dark_Wing.png",
+"file": "files/Item_Dark_Wing.png",
+"size": 13973,
+"sha1": "14a0a1afeb53c42e31204599f1544987e8b8e8fb"
+},
+{
+"name": "Item_Di-photon.png",
+"file": "files/Item_Di-photon.png",
+"size": 11457,
+"sha1": "f8b6ebb7d317e0dec2dd97815729540e6b5b0456"
+},
+{
+"name": "Item_Dianaline.png",
+"file": "files/Item_Dianaline.png",
+"size": 11878,
+"sha1": "6b0e71335f0b2ab758e4491b7274fb3b28c5e137"
+},
+{
+"name": "Item_Dimate.png",
+"file": "files/Item_Dimate.png",
+"size": 13043,
+"sha1": "249a9c122f0c50e2a51da2437dc6032e7da8dfb4"
+},
+{
+"name": "Item_El-photon.png",
+"file": "files/Item_El-photon.png",
+"size": 11297,
+"sha1": "05b3ddbc85695b14d47670ca3b6bdcb90d06ed2b"
+},
+{
+"name": "Item_Electro_Heart.png",
+"file": "files/Item_Electro_Heart.png",
+"size": 13902,
+"sha1": "aee8480b063aac6272edabd57df2e78e731b03a3"
+},
+{
+"name": "Item_Ether_Acid.png",
+"file": "files/Item_Ether_Acid.png",
+"size": 11001,
+"sha1": "456d1d5aa6e562d2307b1e1948e7db47851754c1"
+},
+{
+"name": "Item_Freeze_-_Resist.png",
+"file": "files/Item_Freeze_-_Resist.png",
+"size": 11283,
+"sha1": "a479d7a3e590599929491519465686771b293f20"
+},
+{
+"name": "Item_Freeze_Trap_G.png",
+"file": "files/Item_Freeze_Trap_G.png",
+"size": 13394,
+"sha1": "603431ca47a576659d82e5ea525118da8c4c347a"
+},
+{
+"name": "Item_Gamotite.png",
+"file": "files/Item_Gamotite.png",
+"size": 11180,
+"sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Gi-senba.png",
+"file": "files/Item_Gi-senba.png",
+"size": 13092,
+"sha1": "bdfd867cc49bcf23d07b12fa8105dcea5923041b"
+},
+{
+"name": "Item_Gigaline.png",
+"file": "files/Item_Gigaline.png",
+"size": 11531,
+"sha1": "58a348f5b07c3533d22afdaef7009d6d252e7be6"
+},
+{
+"name": "Item_Giganite.png",
+"file": "files/Item_Giganite.png",
+"size": 11716,
+"sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Gra-photon.png",
+"file": "files/Item_Gra-photon.png",
+"size": 12198,
+"sha1": "6515683cec44aab1dcf9a9b64fe2d1831ab244e3"
+},
+{
+"name": "Item_Grinder_Base_A.png",
+"file": "files/Item_Grinder_Base_A.png",
+"size": 12538,
+"sha1": "d3ad57fc25e1f7b027911071ce386804e6fa3c02"
+},
+{
+"name": "Item_Grinder_Base_B.png",
+"file": "files/Item_Grinder_Base_B.png",
+"size": 12906,
+"sha1": "79800045d0252994be84b7757e8e95dfa38606fd"
+},
+{
+"name": "Item_Grinder_Base_C.png",
+"file": "files/Item_Grinder_Base_C.png",
+"size": 12182,
+"sha1": "5328faea9b56b78157ba7f1680a0262d9054c0b3"
+},
+{
+"name": "Item_Grinder_Base_S.png",
+"file": "files/Item_Grinder_Base_S.png",
+"size": 12914,
+"sha1": "d4fe068a91d5a256635f1ec6a450dd309dab4dfc"
+},
+{
+"name": "Item_Hapotite.png",
+"file": "files/Item_Hapotite.png",
+"size": 12206,
+"sha1": "7300abb499a5ad1c3a1d8bf0b982eb0f8f5e5423"
+},
+{
+"name": "Item_Har-senba.png",
+"file": "files/Item_Har-senba.png",
+"size": 12281,
+"sha1": "015ccd6634198d368ebf7803c4f5d8ecc2f1a8f1"
+},
+{
+"name": "Item_Hard_-_Hit_Charge.png",
+"file": "files/Item_Hard_-_Hit_Charge.png",
+"size": 10970,
+"sha1": "7bb65e8424334f93e18fc30db511e288cdc02330"
+},
+{
+"name": "Item_Hard_-_Night.png",
+"file": "files/Item_Hard_-_Night.png",
+"size": 10970,
+"sha1": "7bb65e8424334f93e18fc30db511e288cdc02330"
+},
+{
+"name": "Item_Hard_-_Power_Charge.png",
+"file": "files/Item_Hard_-_Power_Charge.png",
+"size": 10970,
+"sha1": "7bb65e8424334f93e18fc30db511e288cdc02330"
+},
+{
+"name": "Item_Hardline.png",
+"file": "files/Item_Hardline.png",
+"size": 11519,
+"sha1": "82858429a89616da452873f391477a3f248cd362"
+},
+{
+"name": "Item_Harnium.png",
+"file": "files/Item_Harnium.png",
+"size": 11180,
+"sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Hot_Berry.png",
+"file": "files/Item_Hot_Berry.png",
+"size": 11381,
+"sha1": "6450a0c46a606827ba7a70826f029ada7fe2f3ff"
+},
+{
+"name": "Item_Im-photon.png",
+"file": "files/Item_Im-photon.png",
+"size": 11297,
+"sha1": "05b3ddbc85695b14d47670ca3b6bdcb90d06ed2b"
+},
+{
+"name": "Item_Inverter_Circuit.png",
+"file": "files/Item_Inverter_Circuit.png",
+"size": 11349,
+"sha1": "fc90ceaba54ca15e8949e3bf583738a31801e442"
+},
+{
+"name": "Item_Junaline.png",
+"file": "files/Item_Junaline.png",
+"size": 11857,
+"sha1": "bc9e7885b4be3e65053d2499c757d2c47f239a7b"
+},
+{
+"name": "Item_Kerseline.png",
+"file": "files/Item_Kerseline.png",
+"size": 11477,
+"sha1": "a8c2efbb428760764b3e7e2d83a222f7c71106e9"
+},
+{
+"name": "Item_Koltova_Gras.png",
+"file": "files/Item_Koltova_Gras.png",
+"size": 10430,
+"sha1": "e375c5cfee10a17ec2598d3ca11e0d4f9b218ddb"
+},
+{
+"name": "Item_Kubara_Wood.png",
+"file": "files/Item_Kubara_Wood.png",
+"size": 11867,
+"sha1": "fb08c537f948a7e3368d50fe0ee8df82c99f0d87"
+},
+{
+"name": "Item_Lambda_Acid.png",
+"file": "files/Item_Lambda_Acid.png",
+"size": 11052,
+"sha1": "d5bad6dbd44101bcf1f96c4474495d1e0292d055"
+},
+{
+"name": "Item_Lumirus_-_Hit_Charge.png",
+"file": "files/Item_Lumirus_-_Hit_Charge.png",
+"size": 11306,
+"sha1": "3236f20128bab90f9b85e7325e1248e5e815fdf0"
+},
+{
+"name": "Item_Marseline.png",
+"file": "files/Item_Marseline.png",
+"size": 12045,
+"sha1": "b8aaac1487189d6806c36173a95bb0ed0f2bcac3"
+},
+{
+"name": "Item_Mega_-_Knight.png",
+"file": "files/Item_Mega_-_Knight.png",
+"size": 11110,
+"sha1": "0b7f39c2e49df23690b5874687991f14f3e9c815"
+},
+{
+"name": "Item_Mega_-_Power.png",
+"file": "files/Item_Mega_-_Power.png",
+"size": 11110,
+"sha1": "0b7f39c2e49df23690b5874687991f14f3e9c815"
+},
+{
+"name": "Item_Meganite.png",
+"file": "files/Item_Meganite.png",
+"size": 11180,
+"sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Megi-photon.png",
+"file": "files/Item_Megi-photon.png",
+"size": 12098,
+"sha1": "5922b208fe954129eff7e7854be2f7b1565a6c41"
+},
+{
+"name": "Item_Merculine.png",
+"file": "files/Item_Merculine.png",
+"size": 11923,
+"sha1": "d2d34bb4e338acfcf89a442fc3de672ec8d80da4"
+},
+{
+"name": "Item_Metacarbon.png",
+"file": "files/Item_Metacarbon.png",
+"size": 10854,
+"sha1": "d64816058bfd8427b4fe822a48fa2862519bc936"
+},
+{
+"name": "Item_Metamor_Acid.png",
+"file": "files/Item_Metamor_Acid.png",
+"size": 10970,
+"sha1": "08f5c0bc9fa8a533836f30b66418553c7a84416a"
+},
+{
+"name": "Item_Metapolymer.png",
+"file": "files/Item_Metapolymer.png",
+"size": 11102,
+"sha1": "c4ac2d256b2a843c43045fd93b85370babfd1fda"
+},
+{
+"name": "Item_Metaresin.png",
+"file": "files/Item_Metaresin.png",
+"size": 10872,
+"sha1": "f43853ed26f6569f6a77cf35ff188255aaa004cf"
+},
+{
+"name": "Item_Metasilica.png",
+"file": "files/Item_Metasilica.png",
+"size": 10093,
+"sha1": "72ab0429b2c2f39f0d978eae969d47e8740895f2"
+},
+{
+"name": "Item_Monomate.png",
+"file": "files/Item_Monomate.png",
+"size": 12740,
+"sha1": "5b80538fdedfa5629ce656d35ea434fbca56cc37"
+},
+{
+"name": "Item_Moon_Atomizer_X.png",
+"file": "files/Item_Moon_Atomizer_X.png",
+"size": 14687,
+"sha1": "0cf60ff3c081c9b704d7d89d98764c77425518c0"
+},
+{
+"name": "Item_Mot_Ash.png",
+"file": "files/Item_Mot_Ash.png",
+"size": 12410,
+"sha1": "178643fc493be39f9ab0ad3179925472abcb4ac4"
+},
+{
+"name": "Item_Mot_Ebon.png",
+"file": "files/Item_Mot_Ebon.png",
+"size": 11995,
+"sha1": "94b302976f868384b358b161eff1f1e02fd40dc5"
+},
+{
+"name": "Item_Mot_Walna.png",
+"file": "files/Item_Mot_Walna.png",
+"size": 12222,
+"sha1": "df5d0d8f1604444928f86720d36696bac67a7a8c"
+},
+{
+"name": "Item_Mot_Wood.png",
+"file": "files/Item_Mot_Wood.png",
+"size": 11439,
+"sha1": "da7353fb986b45861c2fea30a0d0019a95a25d0c"
+},
+{
+"name": "Item_Nanocarbon.png",
+"file": "files/Item_Nanocarbon.png",
+"size": 10854,
+"sha1": "d64816058bfd8427b4fe822a48fa2862519bc936"
+},
+{
+"name": "Item_Nanopolymer.png",
+"file": "files/Item_Nanopolymer.png",
+"size": 11102,
+"sha1": "c4ac2d256b2a843c43045fd93b85370babfd1fda"
+},
+{
+"name": "Item_Nanoresin.png",
+"file": "files/Item_Nanoresin.png",
+"size": 10872,
+"sha1": "f43853ed26f6569f6a77cf35ff188255aaa004cf"
+},
+{
+"name": "Item_Nanosilica.png",
+"file": "files/Item_Nanosilica.png",
+"size": 10093,
+"sha1": "72ab0429b2c2f39f0d978eae969d47e8740895f2"
+},
+{
+"name": "Item_Neptuline.png",
+"file": "files/Item_Neptuline.png",
+"size": 12009,
+"sha1": "ce44088bfca7c7c89fe480fc591dd92f3e362d43"
+},
+{
+"name": "Item_Neu_Ash.png",
+"file": "files/Item_Neu_Ash.png",
+"size": 12410,
+"sha1": "178643fc493be39f9ab0ad3179925472abcb4ac4"
+},
+{
+"name": "Item_Neu_Ebon.png",
+"file": "files/Item_Neu_Ebon.png",
+"size": 11995,
+"sha1": "94b302976f868384b358b161eff1f1e02fd40dc5"
+},
+{
+"name": "Item_Neu_Walna.png",
+"file": "files/Item_Neu_Walna.png",
+"size": 12222,
+"sha1": "df5d0d8f1604444928f86720d36696bac67a7a8c"
+},
+{
+"name": "Item_Neu_Wood.png",
+"file": "files/Item_Neu_Wood.png",
+"size": 11439,
+"sha1": "da7353fb986b45861c2fea30a0d0019a95a25d0c"
+},
+{
+"name": "Item_Omega_Acid.png",
+"file": "files/Item_Omega_Acid.png",
+"size": 12003,
+"sha1": "a3e6634c90aba94ff2eb1443242ad4c169697492"
+},
+{
+"name": "Item_Orpa_-_Hit_Charge.png",
+"file": "files/Item_Orpa_-_Hit_Charge.png",
+"size": 11315,
+"sha1": "7ab2eb37080a0276f6c0747edd512763d57476ba"
+},
+{
+"name": "Item_Orpa_-_Power_Charge.png",
+"file": "files/Item_Orpa_-_Power_Charge.png",
+"size": 11315,
+"sha1": "7ab2eb37080a0276f6c0747edd512763d57476ba"
+},
+{
+"name": "Item_Orpa_-_TECH_PP_Save.png",
+"file": "files/Item_Orpa_-_TECH_PP_Save.png",
+"size": 11433,
+"sha1": "8983469a578b862fe00cd66ae36dd75312a42409"
+},
+{
+"name": "Item_Ortacarbon.png",
+"file": "files/Item_Ortacarbon.png",
+"size": 10854,
+"sha1": "d64816058bfd8427b4fe822a48fa2862519bc936"
+},
+{
+"name": "Item_Ortapolymer.png",
+"file": "files/Item_Ortapolymer.png",
+"size": 11102,
+"sha1": "c4ac2d256b2a843c43045fd93b85370babfd1fda"
+},
+{
+"name": "Item_Ortaresin.png",
+"file": "files/Item_Ortaresin.png",
+"size": 10872,
+"sha1": "f43853ed26f6569f6a77cf35ff188255aaa004cf"
+},
+{
+"name": "Item_Ortasilica.png",
+"file": "files/Item_Ortasilica.png",
+"size": 10093,
+"sha1": "72ab0429b2c2f39f0d978eae969d47e8740895f2"
+},
+{
+"name": "Item_Par_Ash.png",
+"file": "files/Item_Par_Ash.png",
+"size": 12410,
+"sha1": "178643fc493be39f9ab0ad3179925472abcb4ac4"
+},
+{
+"name": "Item_Par_Ebon.png",
+"file": "files/Item_Par_Ebon.png",
+"size": 11995,
+"sha1": "94b302976f868384b358b161eff1f1e02fd40dc5"
+},
+{
+"name": "Item_Par_Walna.png",
+"file": "files/Item_Par_Walna.png",
+"size": 12222,
+"sha1": "df5d0d8f1604444928f86720d36696bac67a7a8c"
+},
+{
+"name": "Item_Par_Wood.png",
+"file": "files/Item_Par_Wood.png",
+"size": 11439,
+"sha1": "da7353fb986b45861c2fea30a0d0019a95a25d0c"
+},
+{
+"name": "Item_Peparian.png",
+"file": "files/Item_Peparian.png",
+"size": 11716,
+"sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Perpa_-_Hit.png",
+"file": "files/Item_Perpa_-_Hit.png",
+"size": 10581,
+"sha1": "746ff463ea3538279c739e3c53a7e98ed2fd1f80"
+},
+{
+"name": "Item_Perpa_-_Power.png",
+"file": "files/Item_Perpa_-_Power.png",
+"size": 10581,
+"sha1": "746ff463ea3538279c739e3c53a7e98ed2fd1f80"
+},
+{
+"name": "Item_Petanite.png",
+"file": "files/Item_Petanite.png",
+"size": 12206,
+"sha1": "7300abb499a5ad1c3a1d8bf0b982eb0f8f5e5423"
+},
+{
+"name": "Item_Photon.png",
+"file": "files/Item_Photon.png",
+"size": 11297,
+"sha1": "05b3ddbc85695b14d47670ca3b6bdcb90d06ed2b"
+},
+{
+"name": "Item_Photon_Charge.png",
+"file": "files/Item_Photon_Charge.png",
+"size": 12388,
+"sha1": "c7816a31c790aa2cf1decc7612fd5668eb5330d1"
+},
+{
+"name": "Item_Poison_Trap_G.png",
+"file": "files/Item_Poison_Trap_G.png",
+"size": 13070,
+"sha1": "bbe864c31522740f0fd8503624cb9c27541d26f3"
+},
+{
+"name": "Item_Rabol_Cati.png",
+"file": "files/Item_Rabol_Cati.png",
+"size": 12941,
+"sha1": "fccb9fce1d33d27cda7bfd010f513914fc80c4ab"
+},
+{
+"name": "Item_Rabol_Giga.png",
+"file": "files/Item_Rabol_Giga.png",
+"size": 11854,
+"sha1": "4f937c8592b3952e489fcf20f6c17ad12d3c1191"
+},
+{
+"name": "Item_Rabol_Hard.png",
+"file": "files/Item_Rabol_Hard.png",
+"size": 12306,
+"sha1": "cab5476c959144e94b07e0640d7e4aa2bc4413d6"
+},
+{
+"name": "Item_Rabol_Lebfa.png",
+"file": "files/Item_Rabol_Lebfa.png",
+"size": 12556,
+"sha1": "741a1b623e8019e1a829c1a612ece34ed990421d"
+},
+{
+"name": "Item_Rabol_Stella.png",
+"file": "files/Item_Rabol_Stella.png",
+"size": 12342,
+"sha1": "8eb24ecb273110e746aa0bd27ae674fa43cc803c"
+},
+{
+"name": "Item_Rappy_Mode.png",
+"file": "files/Item_Rappy_Mode.png",
+"size": 13641,
+"sha1": "e5ba56a8e72613d969e064cc1b13627b0180c7a4"
+},
+{
+"name": "Item_Ray-photon.png",
+"file": "files/Item_Ray-photon.png",
+"size": 12494,
+"sha1": "d484436b86739c889b45fc0df51b71252c433efa"
+},
+{
+"name": "Item_Scape_Doll.png",
+"file": "files/Item_Scape_Doll.png",
+"size": 12980,
+"sha1": "18a5ce979c645072374fe8e0918f2f9659659b76"
+},
+{
+"name": "Item_Secrit_Cross.png",
+"file": "files/Item_Secrit_Cross.png",
+"size": 13074,
+"sha1": "24b3cf285e9ae8b552579db215c26252ac207331"
+},
+{
+"name": "Item_Serafi-senba.png",
+"file": "files/Item_Serafi-senba.png",
+"size": 12325,
+"sha1": "3fc7ec3c6a6e38d4e527d386f39bec51a3fe29b6"
+},
+{
+"name": "Item_Shinowa_Line.png",
+"file": "files/Item_Shinowa_Line.png",
+"size": 11850,
+"sha1": "89f0a37bad9ad15f409b1dbcb0b23096b78f0610"
+},
+{
+"name": "Item_Slaterian.png",
+"file": "files/Item_Slaterian.png",
+"size": 11863,
+"sha1": "05201b62050f53764429c4adc99f09f509fb0f22"
+},
+{
+"name": "Item_Sol_Atomizer.png",
+"file": "files/Item_Sol_Atomizer.png",
+"size": 14468,
+"sha1": "5637728255b2bd292237f3694f7613ca0fbd6335"
+},
+{
+"name": "Item_Soldonium.png",
+"file": "files/Item_Soldonium.png",
+"size": 11716,
+"sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Soural.png",
+"file": "files/Item_Soural.png",
+"size": 11180,
+"sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Speral.png",
+"file": "files/Item_Speral.png",
+"size": 11716,
+"sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Sta-senba.png",
+"file": "files/Item_Sta-senba.png",
+"size": 12825,
+"sha1": "9690f7f67ba6f3663fcf79013385522854d5c335"
+},
+{
+"name": "Item_Stamina_Berry.png",
+"file": "files/Item_Stamina_Berry.png",
+"size": 11381,
+"sha1": "6450a0c46a606827ba7a70826f029ada7fe2f3ff"
+},
+{
+"name": "Item_Star_Atomizer.png",
+"file": "files/Item_Star_Atomizer.png",
+"size": 13537,
+"sha1": "2d8bb3d9daabb427e2fcfab3d710518ea727c728"
+},
+{
+"name": "Item_Stellaline.png",
+"file": "files/Item_Stellaline.png",
+"size": 11591,
+"sha1": "9e9da8e3c47f907a2bcdff10ea304996f2ebb296"
+},
+{
+"name": "Item_Stelnium.png",
+"file": "files/Item_Stelnium.png",
+"size": 11863,
+"sha1": "05201b62050f53764429c4adc99f09f509fb0f22"
+},
+{
+"name": "Item_Storm_Line.png",
+"file": "files/Item_Storm_Line.png",
+"size": 11842,
+"sha1": "0126216b4e98737520c75fce3dd9081ba040bea0"
+},
+{
+"name": "Item_Stun_-_Resist.png",
+"file": "files/Item_Stun_-_Resist.png",
+"size": 11283,
+"sha1": "a479d7a3e590599929491519465686771b293f20"
+},
+{
+"name": "Item_Svaltus_Edge.png",
+"file": "files/Item_Svaltus_Edge.png",
+"size": 10894,
+"sha1": "e35b59037ca72de805f14517793cc495d1173ec2"
+},
+{
+"name": "Item_Sweet_Berry.png",
+"file": "files/Item_Sweet_Berry.png",
+"size": 11381,
+"sha1": "6450a0c46a606827ba7a70826f029ada7fe2f3ff"
+},
+{
+"name": "Item_Te_-_TECH_PP_Save.png",
+"file": "files/Item_Te_-_TECH_PP_Save.png",
+"size": 11263,
+"sha1": "1b20b287689811aaac93369b12495ebc90a97bbc"
+},
+{
+"name": "Item_Teranite.png",
+"file": "files/Item_Teranite.png",
+"size": 11863,
+"sha1": "05201b62050f53764429c4adc99f09f509fb0f22"
+},
+{
+"name": "Item_Tero_-_All_Save.png",
+"file": "files/Item_Tero_-_All_Save.png",
+"size": 11260,
+"sha1": "553ae22580aae4ded4a685f3b32df88f27221ee0"
+},
+{
+"name": "Item_Tero_-_Hit.png",
+"file": "files/Item_Tero_-_Hit.png",
+"size": 11260,
+"sha1": "553ae22580aae4ded4a685f3b32df88f27221ee0"
+},
+{
+"name": "Item_Tero_-_Rainbow.png",
+"file": "files/Item_Tero_-_Rainbow.png",
+"size": 11355,
+"sha1": "a514be8c9d9f681a7d1554c1d9ffd4fd9013a626"
+},
+{
+"name": "Item_Trans_Acid.png",
+"file": "files/Item_Trans_Acid.png",
+"size": 10970,
+"sha1": "08f5c0bc9fa8a533836f30b66418553c7a84416a"
+},
+{
+"name": "Item_Trimate.png",
+"file": "files/Item_Trimate.png",
+"size": 13154,
+"sha1": "9452e5526543da46e9b594fc32817e3263c9efc3"
+},
+{
+"name": "Item_Upteline.png",
+"file": "files/Item_Upteline.png",
+"size": 12031,
+"sha1": "2d940bd822f4e5e075d89f0576a2e3c8624f9bb8"
+},
+{
+"name": "Item_Vahra_Nail.png",
+"file": "files/Item_Vahra_Nail.png",
+"size": 10845,
+"sha1": "2ca9430a1f0fb5ceaafaa88042a074a59023e760"
+},
+{
+"name": "Item_Vestaline.png",
+"file": "files/Item_Vestaline.png",
+"size": 11507,
+"sha1": "bf39a0e0212c076dad0bc17ccd6a09a188ba779b"
+},
+{
+"name": "Item_Vijerina_-_Hit.png",
+"file": "files/Item_Vijerina_-_Hit.png",
+"size": 11547,
+"sha1": "93c73883ee548091fe1341fe3d72c930fdcfe93b"
+},
+{
+"name": "Item_Vijerina_-_Power.png",
+"file": "files/Item_Vijerina_-_Power.png",
+"size": 11547,
+"sha1": "93c73883ee548091fe1341fe3d72c930fdcfe93b"
+},
+{
+"name": "Item_Virus_Trap_G.png",
+"file": "files/Item_Virus_Trap_G.png",
+"size": 13538,
+"sha1": "d17a4f100cf56f0ae8994aa120d2642df6f7a79c"
+},
+{
+"name": "Item_Vulcaline.png",
+"file": "files/Item_Vulcaline.png",
+"size": 11636,
+"sha1": "8fa86d0dca618e5b650e67e0db7095018b4562fc"
+},
+{
+"name": "Item_Wenceline.png",
+"file": "files/Item_Wenceline.png",
+"size": 11093,
+"sha1": "f909af3ad2a05ce40f8dc18d93cea1f13b06fac4"
+},
+{
+"name": "Item_White_Glove.png",
+"file": "files/Item_White_Glove.png",
+"size": 10845,
+"sha1": "2ca9430a1f0fb5ceaafaa88042a074a59023e760"
+},
+{
+"name": "Item_Whitill_Wing.png",
+"file": "files/Item_Whitill_Wing.png",
+"size": 13943,
+"sha1": "36c6779e032e5d6cb8210c0efbb6fb1cdb7aeb74"
+},
+{
+"name": "Item_Ydral.png",
+"file": "files/Item_Ydral.png",
+"size": 12206,
+"sha1": "7300abb499a5ad1c3a1d8bf0b982eb0f8f5e5423"
+},
+{
+"name": "Item_Zepotite.png",
+"file": "files/Item_Zepotite.png",
+"size": 11716,
+"sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Zon-photon.png",
+"file": "files/Item_Zon-photon.png",
+"size": 12063,
+"sha1": "7da2a9d0fd09cb1116c017aac557f27df2d88c42"
 },
 {
 "name": "Lobby_Agree.gif",

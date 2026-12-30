@@ -19,7 +19,7 @@ The [[Game Launcher]] lies in the game folder. All others are in the <code>dev</
 |-
 | '''Item Manager''' || Lists every item with its number and brings in items. It changes game files. || Hosts, with care
 |-
-| '''Player Account Manager''' || Deletes a character or an account: [[Hosting a Server#Remove a character|Remove a character]] || Hosts
+| '''Player Account Manager''' || Shows levels, stats and items of every character, gives and takes items, and deletes a character or an account: [[Hosting a Server#Remove a character|Remove a character]] || Hosts
 |-
 | '''Texture Dumper, Memory Profiler''' || For people who work on the project itself || Developers
 |}

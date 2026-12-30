@@ -59,6 +59,7 @@
 
 == What is new ==
 {{Notice|testing|2=The newest additions passed our tests, but not all of them have been seen in the game yet. [[Known Gaps]] says which. If something looks wrong, add it there.}}
+* '''[[Enemies and Bosses#The right element: is it worth it?|Creatures have elements of their own]]''' now. The right weapon hurts them much more, and the right shield protects you better. (0.6.483)
 * '''[[Clad 6#Guns and armor with an element|Guns and armor with an element]]''' drop in the (Infinity) missions: guns up to 50%, line shields up to 100%. (0.6.482)
 * '''[[Clad 6]] opens at level 100''' now. Until then you won't find it in any list. (0.6.481)
 * '''[[Missions|Every mission has a page of its own]]''' now: its creatures and their strength on every rank, block by block, and all that drops there, with links to each thing.
