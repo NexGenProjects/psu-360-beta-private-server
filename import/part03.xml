@@ -10612,13 +10612,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Grenade Launchers</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:44Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="37859" xml:space="preserve">{{Nav}}
+<page><title>Grenade Launchers</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:53Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="37973" xml:space="preserve">{{Nav}}
 {{Banner|1=The 14 grenade launchers of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All grenade launchers ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]], [[Bullets for Two-Handed Guns and Bows#Boma Duranga|Boma Duranga]], [[Bullets for Two-Handed Guns and Bows#Boma Banga (P2)|Boma Banga (P2)]], [[Bullets for Two-Handed Guns and Bows#Boma Longa|Boma Longa]]&lt;br&gt;'''A plain shot costs:''' 12 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Grenade Launchers.gif|120px|link=|alt=how grenade launchers are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Banga|Boma Banga]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Riga|Boma Riga]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Inga|Boma Inga]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Diga|Boma Diga]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Yoga|Boma Yoga]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Boma Megiga|Boma Megiga]], [[Bullets for Two-Handed Guns and Bows#Boma Duranga|Boma Duranga]], [[Bullets for Two-Handed Guns and Bows#Boma Banga (P2)|Boma Banga (P2)]], [[Bullets for Two-Handed Guns and Bows#Boma Longa|Boma Longa]]&lt;br&gt;'''A plain shot costs:''' 12 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -13842,13 +13842,13 @@ GRD-DS is reached with the lift. Its door leads out to Guardians Colony 5, not i
 {{Navbox}}
 [[Category:Places]]
 </text></revision></page>
-<page><title>Handguns</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:46Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="94796" xml:space="preserve">{{Nav}}
+<page><title>Handguns</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:54Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="94892" xml:space="preserve">{{Nav}}
 {{Banner|1=The 37 handguns of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All handguns ==
-&lt;div class="psu-facts"&gt;'''Held in:''' the left hand&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Hit|Burning Hit]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Hit|Plasma Hit]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Hit|Grav Hit]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Hit|Rising Hit]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Hit|Dark Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Penetrating Hit|Penetrating Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Shot|Long-Range Shot]]&lt;br&gt;'''A plain shot costs:''' 3 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Handguns.gif|120px|link=|alt=how handguns are held]]&lt;/div&gt;'''Held in:''' the left hand&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Burning Hit|Burning Hit]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Frozen Hit|Frozen Hit]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Plasma Hit|Plasma Hit]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Grav Hit|Grav Hit]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Rising Hit|Rising Hit]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Handguns, Crossbows, Cards and Machineguns#Dark Hit|Dark Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Penetrating Hit|Penetrating Hit]], [[Bullets for Handguns, Crossbows, Cards and Machineguns#Long-Range Shot|Long-Range Shot]]&lt;br&gt;'''A plain shot costs:''' 3 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -17534,7 +17534,7 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Known Gaps</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:47Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="14901" xml:space="preserve">{{Nav}}
+<page><title>Known Gaps</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:54Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="14905" xml:space="preserve">{{Nav}}
 {{Banner|1=An honest list of what is unfinished, missing or untested. If you ran into something, it may be here.|colour=moatoob}}
 
 == New and not seen in the game yet ==
@@ -17656,7 +17656,7 @@ This is being worked on, mission by mission. You do not need to report these.
 * '''Infinity Missions''' on Clad 6's counter: the list is still empty. More missions for [[Clad 6]] are coming.
 * '''Clad 6 has no shops''' yet.
 * '''Borrowed looks:''' 1 creatures of the (Infinity) missions look like another creature for now.
-* '''Weapons nobody can get:''' 1 weapons are in the game, but nothing gives them. [[Weapons]] says which.
+* '''Weapons nobody can get:''' 1 weapons are in the game, but nothing gives them. [[Weapon List]] says which.
 * '''Weapons without PP recovery:''' 86 of the newer weapons do not get their PP back by themselves, for example Vish, Hiken, the T-Mags and the R-Mags. Use a PP refill or a photon charger.
 * '''Photon chargers''' take the price of one star for every weapon. Good for you, but not meant to be.
 * '''No picture on the palette''' for whips and slicers
@@ -17683,13 +17683,13 @@ Of these five only the '''(Infinity)''' version is here, on [[Clad 6]]: Duel in 
 {{Navbox}}
 [[Category:Guides]]
 </text></revision></page>
-<page><title>Knuckles</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:48Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="58608" xml:space="preserve">{{Nav}}
+<page><title>Knuckles</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:54Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="58704" xml:space="preserve">{{Nav}}
 {{Banner|1=The 34 knuckles of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All knuckles ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]], [[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]], [[Skills for Heavy and Long Weapons#Bogga Robado|Bogga Robado]], [[Skills for Heavy and Long Weapons#Ikk Hikk|Ikk Hikk]], [[Skills for Heavy and Long Weapons#Bogga Ranpa|Bogga Ranpa]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Knuckles.gif|120px|link=|alt=how knuckles are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Bogga Danga|Bogga Danga]], [[Skills for Heavy and Long Weapons#Bogga Zubba|Bogga Zubba]], [[Skills for Heavy and Long Weapons#Bogga Robado|Bogga Robado]], [[Skills for Heavy and Long Weapons#Ikk Hikk|Ikk Hikk]], [[Skills for Heavy and Long Weapons#Bogga Ranpa|Bogga Ranpa]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -17866,13 +17866,13 @@ How to read the chances: [[Drops#How drops work|How drops work]]. The places nam
 {{Navbox}}
 [[Category:Weapons]]
 </text></revision></page>
-<page><title>Laser Cannons</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:48Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="36731" xml:space="preserve">{{Nav}}
+<page><title>Laser Cannons</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:55Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="36837" xml:space="preserve">{{Nav}}
 {{Banner|1=The 13 laser cannons of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All laser cannons ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]], [[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]], [[Bullets for Two-Handed Guns and Bows#Buster Prism|Buster Prism]], [[Bullets for Two-Handed Guns and Bows#Long-Range Prism|Long-Range Prism]]&lt;br&gt;'''A plain shot costs:''' 12 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Laser Cannons.gif|120px|link=|alt=how laser cannons are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Burning Prism|Burning Prism]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Frozen Prism|Frozen Prism]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Plasma Prism|Plasma Prism]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Grav Prism|Grav Prism]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Rising Prism|Rising Prism]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Dark Prism|Dark Prism]], [[Bullets for Two-Handed Guns and Bows#Phantasm Prism|Phantasm Prism]], [[Bullets for Two-Handed Guns and Bows#Buster Prism|Buster Prism]], [[Bullets for Two-Handed Guns and Bows#Long-Range Prism|Long-Range Prism]]&lt;br&gt;'''A plain shot costs:''' 12 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -20937,13 +20937,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Longbows</title><ns>0</ns><revision><timestamp>2026-12-30T01:27:50Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="48237" xml:space="preserve">{{Nav}}
+<page><title>Longbows</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:55Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="48333" xml:space="preserve">{{Nav}}
 {{Banner|1=The 20 longbows of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All longbows ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Ensei-sou|Ensei-sou]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Reisei-sou|Reisei-sou]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Raisei-sou|Raisei-sou]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Jisei-sou|Jisei-sou]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Yousei-sou|Yousei-sou]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Insei-sou|Insei-sou]], [[Bullets for Two-Handed Guns and Bows#Chousei-sou|Chousei-sou]], [[Bullets for Two-Handed Guns and Bows#Chousei-sou (P2)|Chousei-sou (P2)]]&lt;br&gt;'''A plain shot costs:''' 8 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Longbows.gif|120px|link=|alt=how longbows are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Ensei-sou|Ensei-sou]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Reisei-sou|Reisei-sou]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Raisei-sou|Raisei-sou]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Jisei-sou|Jisei-sou]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Yousei-sou|Yousei-sou]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Insei-sou|Insei-sou]], [[Bullets for Two-Handed Guns and Bows#Chousei-sou|Chousei-sou]], [[Bullets for Two-Handed Guns and Bows#Chousei-sou (P2)|Chousei-sou (P2)]]&lt;br&gt;'''A plain shot costs:''' 8 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-

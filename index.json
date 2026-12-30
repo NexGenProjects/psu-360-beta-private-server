@@ -101,8 +101,8 @@
 {
 "title": "Axes",
 "file": "pages/Main/Axes.wiki",
-"saved_version": 5585,
-"changed": "2026-12-30T01:26:37Z"
+"saved_version": 6507,
+"changed": "2026-12-30T02:27:51Z"
 },
 {
 "title": "Azure Symphony (Infinity)",
@@ -209,8 +209,8 @@
 {
 "title": "Cards",
 "file": "pages/Main/Cards.wiki",
-"saved_version": 5613,
-"changed": "2026-12-30T01:26:41Z"
+"saved_version": 6509,
+"changed": "2026-12-30T02:27:52Z"
 },
 {
 "title": "Cargo Train Rescue",
@@ -347,8 +347,8 @@
 {
 "title": "Claws",
 "file": "pages/Main/Claws.wiki",
-"saved_version": 5639,
-"changed": "2026-12-30T01:26:45Z"
+"saved_version": 6511,
+"changed": "2026-12-30T02:27:52Z"
 },
 {
 "title": "Clothes",
@@ -407,14 +407,14 @@
 {
 "title": "Crossbows",
 "file": "pages/Main/Crossbows.wiki",
-"saved_version": 5653,
-"changed": "2026-12-30T01:26:46Z"
+"saved_version": 6513,
+"changed": "2026-12-30T02:27:52Z"
 },
 {
 "title": "Daggers",
 "file": "pages/Main/Daggers.wiki",
-"saved_version": 5655,
-"changed": "2026-12-30T01:26:46Z"
+"saved_version": 6515,
+"changed": "2026-12-30T02:27:53Z"
 },
 {
 "title": "Dancing Birds (Infinity)",
@@ -539,8 +539,8 @@
 {
 "title": "Double Sabers",
 "file": "pages/Main/Double Sabers.wiki",
-"saved_version": 5693,
-"changed": "2026-12-30T01:27:07Z"
+"saved_version": 6517,
+"changed": "2026-12-30T02:27:53Z"
 },
 {
 "title": "Drops",
@@ -10919,8 +10919,8 @@
 {
 "title": "Grenade Launchers",
 "file": "pages/Main/Grenade Launchers.wiki",
-"saved_version": 6103,
-"changed": "2026-12-30T01:27:44Z"
+"saved_version": 6519,
+"changed": "2026-12-30T02:27:53Z"
 },
 {
 "title": "Grotto Tempest (Infinity)",
@@ -10967,8 +10967,8 @@
 {
 "title": "Handguns",
 "file": "pages/Main/Handguns.wiki",
-"saved_version": 6117,
-"changed": "2026-12-30T01:27:46Z"
+"saved_version": 6521,
+"changed": "2026-12-30T02:27:54Z"
 },
 {
 "title": "Hill of Spores",
@@ -11021,20 +11021,20 @@
 {
 "title": "Known Gaps",
 "file": "pages/Main/Known Gaps.wiki",
-"saved_version": 6131,
-"changed": "2026-12-30T01:27:47Z"
+"saved_version": 6523,
+"changed": "2026-12-30T02:27:54Z"
 },
 {
 "title": "Knuckles",
 "file": "pages/Main/Knuckles.wiki",
-"saved_version": 6133,
-"changed": "2026-12-30T01:27:48Z"
+"saved_version": 6525,
+"changed": "2026-12-30T02:27:54Z"
 },
 {
 "title": "Laser Cannons",
 "file": "pages/Main/Laser Cannons.wiki",
-"saved_version": 6135,
-"changed": "2026-12-30T01:27:48Z"
+"saved_version": 6527,
+"changed": "2026-12-30T02:27:55Z"
 },
 {
 "title": "Lightning Beasts (Infinity)",
@@ -11069,8 +11069,8 @@
 {
 "title": "Longbows",
 "file": "pages/Main/Longbows.wiki",
-"saved_version": 6145,
-"changed": "2026-12-30T01:27:50Z"
+"saved_version": 6529,
+"changed": "2026-12-30T02:27:55Z"
 },
 {
 "title": "MAG Weapons",
@@ -11087,8 +11087,8 @@
 {
 "title": "Machineguns",
 "file": "pages/Main/Machineguns.wiki",
-"saved_version": 6149,
-"changed": "2026-12-30T01:27:50Z"
+"saved_version": 6531,
+"changed": "2026-12-30T02:27:55Z"
 },
 {
 "title": "Machinery Mayhem (Infinity)",
@@ -11147,8 +11147,8 @@
 {
 "title": "MediaWiki:Common.css",
 "file": "pages/MediaWiki/Common.css",
-"saved_version": 6497,
-"changed": "2026-12-30T02:10:45Z"
+"saved_version": 6563,
+"changed": "2026-12-30T02:29:19Z"
 },
 {
 "title": "MediaWiki:Common.js",
@@ -11159,8 +11159,8 @@
 {
 "title": "MediaWiki:Mobile.css",
 "file": "pages/MediaWiki/Mobile.css",
-"saved_version": 6499,
-"changed": "2026-12-30T02:10:45Z"
+"saved_version": 6565,
+"changed": "2026-12-30T02:29:20Z"
 },
 {
 "title": "MediaWiki:Mobile.js",
@@ -11459,8 +11459,8 @@
 {
 "title": "Rifles",
 "file": "pages/Main/Rifles.wiki",
-"saved_version": 6227,
-"changed": "2026-12-30T01:28:13Z"
+"saved_version": 6533,
+"changed": "2026-12-30T02:27:56Z"
 },
 {
 "title": "Roar of Flames (Infinity)",
@@ -11471,8 +11471,8 @@
 {
 "title": "Rods",
 "file": "pages/Main/Rods.wiki",
-"saved_version": 6231,
-"changed": "2026-12-30T01:28:13Z"
+"saved_version": 6535,
+"changed": "2026-12-30T02:27:56Z"
 },
 {
 "title": "Room Goods A to H",
@@ -11573,8 +11573,8 @@
 {
 "title": "Sabers",
 "file": "pages/Main/Sabers.wiki",
-"saved_version": 6259,
-"changed": "2026-12-30T01:28:17Z"
+"saved_version": 6537,
+"changed": "2026-12-30T02:27:57Z"
 },
 {
 "title": "Sacred Stream (Infinity)",
@@ -11675,8 +11675,8 @@
 {
 "title": "Shotguns",
 "file": "pages/Main/Shotguns.wiki",
-"saved_version": 6285,
-"changed": "2026-12-30T01:28:34Z"
+"saved_version": 6539,
+"changed": "2026-12-30T02:27:57Z"
 },
 {
 "title": "Sinners' Banquet",
@@ -11759,8 +11759,8 @@
 {
 "title": "Slicers",
 "file": "pages/Main/Slicers.wiki",
-"saved_version": 6309,
-"changed": "2026-12-30T01:28:37Z"
+"saved_version": 6541,
+"changed": "2026-12-30T02:27:57Z"
 },
 {
 "title": "Snowcap Screamer",
@@ -11801,8 +11801,8 @@
 {
 "title": "Spears",
 "file": "pages/Main/Spears.wiki",
-"saved_version": 6323,
-"changed": "2026-12-30T01:28:39Z"
+"saved_version": 6543,
+"changed": "2026-12-30T02:27:58Z"
 },
 {
 "title": "Speed Runs",
@@ -11843,8 +11843,8 @@
 {
 "title": "Swords",
 "file": "pages/Main/Swords.wiki",
-"saved_version": 6331,
-"changed": "2026-12-30T01:28:40Z"
+"saved_version": 6545,
+"changed": "2026-12-30T02:27:58Z"
 },
 {
 "title": "Synthesis Boards",
@@ -11885,8 +11885,8 @@
 {
 "title": "Template:Navbox",
 "file": "pages/Template/Navbox.wiki",
-"saved_version": 6466,
-"changed": "2026-12-30T01:44:27Z"
+"saved_version": 6505,
+"changed": "2026-12-30T02:27:51Z"
 },
 {
 "title": "Template:Notice",
@@ -12179,14 +12179,14 @@
 {
 "title": "Twin Claws",
 "file": "pages/Main/Twin Claws.wiki",
-"saved_version": 6413,
-"changed": "2026-12-30T01:29:05Z"
+"saved_version": 6547,
+"changed": "2026-12-30T02:27:58Z"
 },
 {
 "title": "Twin Daggers",
 "file": "pages/Main/Twin Daggers.wiki",
-"saved_version": 6415,
-"changed": "2026-12-30T01:29:05Z"
+"saved_version": 6549,
+"changed": "2026-12-30T02:27:59Z"
 },
 {
 "title": "Twin Demons (Infinity)",
@@ -12197,14 +12197,14 @@
 {
 "title": "Twin Handguns",
 "file": "pages/Main/Twin Handguns.wiki",
-"saved_version": 6419,
-"changed": "2026-12-30T01:29:06Z"
+"saved_version": 6551,
+"changed": "2026-12-30T02:27:59Z"
 },
 {
 "title": "Twin Sabers",
 "file": "pages/Main/Twin Sabers.wiki",
-"saved_version": 6421,
-"changed": "2026-12-30T01:29:07Z"
+"saved_version": 6553,
+"changed": "2026-12-30T02:28:00Z"
 },
 {
 "title": "Two-Headed Sentinel",
@@ -12245,8 +12245,14 @@
 {
 "title": "Wands",
 "file": "pages/Main/Wands.wiki",
-"saved_version": 6431,
-"changed": "2026-12-30T01:29:08Z"
+"saved_version": 6555,
+"changed": "2026-12-30T02:28:00Z"
+},
+{
+"title": "Weapon List",
+"file": "pages/Main/Weapon List.wiki",
+"saved_version": 6557,
+"changed": "2026-12-30T02:28:01Z"
 },
 {
 "title": "Weapon Prices",
@@ -12257,8 +12263,8 @@
 {
 "title": "Weapons",
 "file": "pages/Main/Weapons.wiki",
-"saved_version": 5509,
-"changed": "2026-12-29T22:37:07Z"
+"saved_version": 6559,
+"changed": "2026-12-30T02:28:01Z"
 },
 {
 "title": "What Items Do",
@@ -12275,8 +12281,8 @@
 {
 "title": "Whips",
 "file": "pages/Main/Whips.wiki",
-"saved_version": 6435,
-"changed": "2026-12-30T01:29:09Z"
+"saved_version": 6561,
+"changed": "2026-12-30T02:28:01Z"
 },
 {
 "title": "White Beast (Free)",

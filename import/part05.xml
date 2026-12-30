@@ -5720,13 +5720,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Rifles</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:13Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="66734" xml:space="preserve">{{Nav}}
+<page><title>Rifles</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:56Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="66826" xml:space="preserve">{{Nav}}
 {{Banner|1=The 27 rifles of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All rifles ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Grav Shot|Grav Shot]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Dark Shot|Dark Shot]], [[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]], [[Bullets for Two-Handed Guns and Bows#Buster Shoot|Buster Shoot]], [[Bullets for Two-Handed Guns and Bows#Long-Range Shoot|Long-Range Shoot]]&lt;br&gt;'''A plain shot costs:''' 5 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Rifles.gif|120px|link=|alt=how rifles are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Burning Shot|Burning Shot]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Frozen Shot|Frozen Shot]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Plasma Shot|Plasma Shot]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Grav Shot|Grav Shot]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Rising Shot|Rising Shot]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Dark Shot|Dark Shot]], [[Bullets for Two-Handed Guns and Bows#Killer Shot|Killer Shot]], [[Bullets for Two-Handed Guns and Bows#Buster Shoot|Buster Shoot]], [[Bullets for Two-Handed Guns and Bows#Long-Range Shoot|Long-Range Shoot]]&lt;br&gt;'''A plain shot costs:''' 5 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -6791,13 +6791,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Rods</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:13Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="43927" xml:space="preserve">{{Nav}}
+<page><title>Rods</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:56Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="44015" xml:space="preserve">{{Nav}}
 {{Banner|1=The 24 rods of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All rods ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Used with:''' [[Photon Arts#Technics|technics]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Rods.gif|120px|link=|alt=how rods are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Used with:''' [[Photon Arts#Technics|technics]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -13904,13 +13904,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Sabers</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:17Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="73233" xml:space="preserve">{{Nav}}
+<page><title>Sabers</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:57Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="73325" xml:space="preserve">{{Nav}}
 {{Banner|1=The 41 sabers of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All sabers ==
-&lt;div class="psu-facts"&gt;'''Held in:''' the right hand&lt;br&gt;'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Sabers.gif|120px|link=|alt=how sabers are held]]&lt;/div&gt;'''Held in:''' the right hand&lt;br&gt;'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -21396,13 +21396,13 @@ Some shops have several clerks for the same kind of thing. Check each: their lis
 {{Navbox}}
 [[Category:Shops]]
 </text></revision></page>
-<page><title>Shotguns</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:34Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="53165" xml:space="preserve">{{Nav}}
+<page><title>Shotguns</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:57Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="53261" xml:space="preserve">{{Nav}}
 {{Banner|1=The 21 shotguns of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All shotguns ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Banga|Barada Banga]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Riga|Barada Riga]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Diga|Barada Diga]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Yoga|Barada Yoga]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Megiga|Barada Megiga]], [[Bullets for Two-Handed Guns and Bows#Barada Chamga|Barada Chamga]], [[Bullets for Two-Handed Guns and Bows#Barada Longa|Barada Longa]]&lt;br&gt;'''A plain shot costs:''' 6 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Shotguns.gif|120px|link=|alt=how shotguns are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Bullets:''' &lt;span class="psu-el psu-el-fire"&gt;Fire&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Banga|Barada Banga]], &lt;span class="psu-el psu-el-ice"&gt;Ice&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Riga|Barada Riga]], &lt;span class="psu-el psu-el-lightning"&gt;Lightning&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Inga|Barada Inga]], &lt;span class="psu-el psu-el-ground"&gt;Ground&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Diga|Barada Diga]], &lt;span class="psu-el psu-el-light"&gt;Light&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Yoga|Barada Yoga]], &lt;span class="psu-el psu-el-dark"&gt;Dark&lt;/span&gt;&amp;nbsp;[[Bullets for Two-Handed Guns and Bows#Barada Megiga|Barada Megiga]], [[Bullets for Two-Handed Guns and Bows#Barada Chamga|Barada Chamga]], [[Bullets for Two-Handed Guns and Bows#Barada Longa|Barada Longa]]&lt;br&gt;'''A plain shot costs:''' 6 PP&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-

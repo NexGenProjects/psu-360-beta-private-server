@@ -165,7 +165,8 @@
 .psu-box-players .psu-box-label { color: var( --psu-neudaiz ); }
 
 /* ---- fact boxes ---- */
-.psu-facts { margin: 0.4em 0; padding: 0.6em 0.9em; border: 1px solid #23457f; border-radius: 8px; background: #0d1b40; font-size: 0.94em; line-height: 1.6; }
+.psu-stance { float: right; margin: 0 0 0.4em 0.8em; }
+.psu-facts { overflow: hidden; margin: 0.4em 0; padding: 0.6em 0.9em; border: 1px solid #23457f; border-radius: 8px; background: #0d1b40; font-size: 0.94em; line-height: 1.6; }
 .psu-info { float: right; width: 18em; margin: 0 0 1em 1.4em; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
 .psu-info-title { padding: 0.55em 0.9em; background: linear-gradient( 90deg, var( --psu-accent, var( --psu-cyan ) ), #14306a 130% ); color: #06112c; font-size: 1.1em; font-weight: 800; text-align: center; }
 .psu-info-art { line-height: 0; background: #050a1c; }

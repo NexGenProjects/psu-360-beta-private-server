@@ -4,7 +4,7 @@
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All double sabers ==
-<div class="psu-facts">'''Held in:''' both hands<br>'''Photon arts:''' [[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]], [[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]], [[Skills for Heavy and Long Weapons#Gravity Dance|Gravity Dance]], [[Skills for Heavy and Long Weapons#Absolute Dance|Absolute Dance]], [[Skills for Heavy and Long Weapons#Cyclone Dance|Cyclone Dance]]<br>'''Ranks:''' <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
+<div class="psu-facts"><div class="psu-stance">[[File:Stance Double Sabers.gif|120px|link=|alt=how double sabers are held]]</div>'''Held in:''' both hands<br>'''Photon arts:''' [[Skills for Heavy and Long Weapons#Spiral Dance|Spiral Dance]], [[Skills for Heavy and Long Weapons#Tornado Dance|Tornado Dance]], [[Skills for Heavy and Long Weapons#Gravity Dance|Gravity Dance]], [[Skills for Heavy and Long Weapons#Absolute Dance|Absolute Dance]], [[Skills for Heavy and Long Weapons#Cyclone Dance|Cyclone Dance]]<br>'''Ranks:''' <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
 <div class="psu-scroll">
 {| class="wikitable sortable psu-table psu-small"
 |-

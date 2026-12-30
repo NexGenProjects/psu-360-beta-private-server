@@ -2168,13 +2168,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Slicers</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:37Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="11116" xml:space="preserve">{{Nav}}
+<page><title>Slicers</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:57Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="11210" xml:space="preserve">{{Nav}}
 {{Banner|1=The 4 slicers of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All slicers ==
-&lt;div class="psu-facts"&gt;'''Held in:''' the right hand&lt;br&gt;'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Slicers.gif|120px|link=|alt=how slicers are held]]&lt;/div&gt;'''Held in:''' the right hand&lt;br&gt;'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Choutou Kantsu-jin|Choutou Kantsu-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Chikki Kyoren-jin|Chikki Kyoren-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Retsuzan Souhi-jin|Retsuzan Souhi-jin]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rekku Chouhi-jin|Rekku Chouhi-jin]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -5100,13 +5100,13 @@ Common things.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Spears</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:39Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="55885" xml:space="preserve">{{Nav}}
+<page><title>Spears</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:58Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="55977" xml:space="preserve">{{Nav}}
 {{Banner|1=The 34 spears of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All spears ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]], [[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]], [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], [[Skills for Heavy and Long Weapons#Dus Skadd|Dus Skadd]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Spears.gif|120px|link=|alt=how spears are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Dus Daggas|Dus Daggas]], [[Skills for Heavy and Long Weapons#Dus Majarra|Dus Majarra]], [[Skills for Heavy and Long Weapons#Dus Robado|Dus Robado]], [[Skills for Heavy and Long Weapons#Dus Skadd|Dus Skadd]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -7105,13 +7105,13 @@ This is where the story ends on this server for now.
 {{Navbox}}
 [[Category:Missions]]
 </text></revision></page>
-<page><title>Swords</title><ns>0</ns><revision><timestamp>2026-12-30T01:28:40Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="62757" xml:space="preserve">{{Nav}}
+<page><title>Swords</title><ns>0</ns><revision><timestamp>2026-12-30T02:27:58Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="62849" xml:space="preserve">{{Nav}}
 {{Banner|1=The 38 swords of this server: their numbers, where to get each one and who can carry it. All types are on [[Weapons]].|colour=hot}}
 
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All swords ==
-&lt;div class="psu-facts"&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Gravity Break|Gravity Break]], [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]], [[Skills for Heavy and Long Weapons#Grand Crusher|Grand Crusher]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
+&lt;div class="psu-facts"&gt;&lt;div class="psu-stance"&gt;[[File:Stance Swords.gif|120px|link=|alt=how swords are held]]&lt;/div&gt;'''Held in:''' both hands&lt;br&gt;'''Photon arts:''' [[Skills for Heavy and Long Weapons#Gravity Break|Gravity Break]], [[Skills for Heavy and Long Weapons#Spinning Break|Spinning Break]], [[Skills for Heavy and Long Weapons#Tornado Break|Tornado Break]], [[Skills for Heavy and Long Weapons#Grand Crusher|Grand Crusher]]&lt;br&gt;'''Ranks:''' &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt;&lt;/div&gt;
 &lt;div class="psu-scroll"&gt;
 {| class="wikitable sortable psu-table psu-small"
 |-
@@ -8392,12 +8392,12 @@ Each picture shows a technic at level 21 or higher, cast with a rod; lower level
 <page><title>Template:Nav</title><ns>10</ns><revision><timestamp>2026-12-25T17:42:18Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="691" xml:space="preserve">&lt;includeonly&gt;&lt;div class="psu-nav noprint"&gt;&lt;span&gt;[[Main Page|Home]]&lt;/span&gt;&lt;span&gt;[[Getting Started]]&lt;/span&gt;&lt;span&gt;[[Finding Your Way]]&lt;/span&gt;&lt;span&gt;[[Mission Counters]]&lt;/span&gt;&lt;span&gt;[[Missions]]&lt;/span&gt;&lt;span&gt;[[Story Missions]]&lt;/span&gt;&lt;span&gt;[[Clad 6]]&lt;/span&gt;&lt;span&gt;[[Weapons]]&lt;/span&gt;&lt;span&gt;[[Shops]]&lt;/span&gt;&lt;span&gt;[[Classes]]&lt;/span&gt;&lt;span&gt;[[Drops]]&lt;/span&gt;&lt;span&gt;[[Enemies and Bosses]]&lt;/span&gt;&lt;span&gt;[[Photon Arts]]&lt;/span&gt;&lt;span&gt;[[Synthesis and Grinding]]&lt;/span&gt;&lt;span&gt;[[MAGs]]&lt;/span&gt;&lt;span&gt;[[Speed Runs]]&lt;/span&gt;&lt;span&gt;[[FAQ]]&lt;/span&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;The menu at the top of every page. Write &lt;code&gt;&lt;nowiki&gt;{{Nav}}&lt;/nowiki&gt;&lt;/code&gt; on the first line of a page.
 [[Category:Wiki templates]]&lt;/noinclude&gt;
 </text></revision></page>
-<page><title>Template:Navbox</title><ns>10</ns><revision><timestamp>2026-12-30T01:44:27Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="3017" xml:space="preserve">&lt;includeonly&gt;&lt;div class="psu-navbox noprint"&gt;&lt;div class="psu-navbox-title"&gt;Phantasy Star Universe Private Server MA&lt;/div&gt;
+<page><title>Template:Navbox</title><ns>10</ns><revision><timestamp>2026-12-30T02:27:51Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="3062" xml:space="preserve">&lt;includeonly&gt;&lt;div class="psu-navbox noprint"&gt;&lt;div class="psu-navbox-title"&gt;Phantasy Star Universe Private Server MA&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Start&lt;/b&gt;&lt;div&gt;[[Getting Started]] • [[Game Launcher]] • [[Controls and Basics]] • [[Lobby Actions]] • [[Playing Together]] • [[Hosting a Server]] • [[Troubleshooting]] • [[FAQ]] • [[Glossary]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Places&lt;/b&gt;&lt;div&gt;[[Finding Your Way]] • [[Guardians Colony]] • [[Parum]] • [[Neudaiz]] • [[Moatoob]] • [[Clad 6]] • [[Casino Voloyal]] • [[My Room]] • [[People to Meet]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Missions&lt;/b&gt;&lt;div&gt;[[Mission Counters]] • [[Story Missions]] • [[Storyline]] • [[Doors, Traps and Healing Pads]] • [[Missions|All missions]] • [[Missions on the Colony|Colony]] • [[Missions on Parum|Parum]] • [[Missions on Neudaiz|Neudaiz]] • [[Missions on Moatoob|Moatoob]] • [[Speed Runs]] • [[Panther Blitz]] • [[Vehicles]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Character&lt;/b&gt;&lt;div&gt;[[Classes]] • [[Experience and Levels]] • [[Photon Arts]] • [[MAGs]] • [[Partner Cards]] • [[Synthesis and Grinding]] • [[Synthesis Boards]]&lt;/div&gt;&lt;/div&gt;
-&lt;div class="psu-navbox-row"&gt;&lt;b&gt;Weapons&lt;/b&gt;&lt;div&gt;[[Weapons|All weapons]] • [[Sabers]] • [[Swords]] • [[Spears]] • [[Double Sabers]] • [[Axes]] • [[Knuckles]] • [[Daggers]] • [[Claws]] • [[Twin Sabers]] • [[Twin Daggers]] • [[Twin Claws]] • [[Whips]] • [[Slicers]] • [[Handguns]] • [[Twin Handguns]] • [[Machineguns]] • [[Crossbows]] • [[Cards]] • [[Rifles]] • [[Shotguns]] • [[Longbows]] • [[Grenade Launchers]] • [[Laser Cannons]] • [[Rods]] • [[Wands]] • [[MAG Weapons]]&lt;/div&gt;&lt;/div&gt;
+&lt;div class="psu-navbox-row"&gt;&lt;b&gt;Weapons&lt;/b&gt;&lt;div&gt;[[Weapons|Which one is for me?]] • [[Weapon List|All in one list]] • [[Sabers]] • [[Swords]] • [[Spears]] • [[Double Sabers]] • [[Axes]] • [[Knuckles]] • [[Daggers]] • [[Claws]] • [[Twin Sabers]] • [[Twin Daggers]] • [[Twin Claws]] • [[Whips]] • [[Slicers]] • [[Handguns]] • [[Twin Handguns]] • [[Machineguns]] • [[Crossbows]] • [[Cards]] • [[Rifles]] • [[Shotguns]] • [[Longbows]] • [[Grenade Launchers]] • [[Laser Cannons]] • [[Rods]] • [[Wands]] • [[MAG Weapons]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Shops&lt;/b&gt;&lt;div&gt;[[Shops|Where to buy]] • [[Weapon Prices|Weapons]] • [[Shield and Unit Prices|Shields and units]] • [[Item Prices|Items and materials]] • [[Disk Prices|Disks]] • [[Clothes and Parts Prices|Clothes and parts]] • [[Clothes]] • [[CAST Parts]] • [[Board Prices|Boards]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Drops&lt;/b&gt;&lt;div&gt;[[Drops|How drops work]] • [[Find Weapons]] • [[Find Shields and Units]] • [[Find Boards and Room Goods]] • [[Find Items and Materials]] • [[What Items Do]] • [[Line Shield Units]] • [[Nanoblast]] • [[Enemy Drops]] • Mission drops: [[Mission Drops on the Colony|Colony]], [[Mission Drops on Parum|Parum]], [[Mission Drops on Neudaiz|Neudaiz]], [[Mission Drops on Moatoob|Moatoob]] • [[Enemies and Bosses]] • [[Enemy Stats]] • [[Attacks to Dodge]] • [[Status Effects]]&lt;/div&gt;&lt;/div&gt;
 &lt;div class="psu-navbox-row"&gt;&lt;b&gt;Community&lt;/b&gt;&lt;div&gt;[[Making Your Own Missions]] • [[Mission Explorer Online]] • [[Tools and Extra Maps]] • [[Known Gaps]] • [[Contributing to this wiki]]&lt;/div&gt;&lt;/div&gt;

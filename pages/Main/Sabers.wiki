@@ -4,7 +4,7 @@
 The numbers are for a new weapon. '''At +10''' is after ten good grinds: read [[Synthesis and Grinding#Grinding|the odds]] first. '''You need''' is the stat your character must have. Click a column's title to sort.
 
 == All sabers ==
-<div class="psu-facts">'''Held in:''' the right hand<br>'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]<br>'''Ranks:''' <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
+<div class="psu-facts"><div class="psu-stance">[[File:Stance Sabers.gif|120px|link=|alt=how sabers are held]]</div>'''Held in:''' the right hand<br>'''Photon arts:''' [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Gravity Strike|Gravity Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Spinning Strike|Spinning Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Rising Strike|Rising Strike]], [[Skills for Sabers, Daggers, Claws, Whips and Slicers#Infinite Storm|Infinite Storm]]<br>'''Ranks:''' <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span></div>
 <div class="psu-scroll">
 {| class="wikitable sortable psu-table psu-small"
 |-
