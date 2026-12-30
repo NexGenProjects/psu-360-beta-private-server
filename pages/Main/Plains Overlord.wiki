@@ -315,7 +315,7 @@ Common things.
 </div></div>
 
 === For clearing it ===
-* <span class="psu-rank psu-rank-s">S</span>: [[Find Items and Materials#Giganite|Giganite]], [[Find Items and Materials#Par Ash|Par Ash]], Megaline, [[Find Items and Materials#Dimate|Dimate]]
+* <span class="psu-rank psu-rank-s">S</span>: [[Find Items and Materials#Giganite|Giganite]], [[Find Items and Materials#Par Ash|Par Ash]], [[Find Shields and Units#Megaline|Megaline]], [[Find Items and Materials#Dimate|Dimate]]
 * <span class="psu-rank psu-rank-a">A</span>: [[Find Items and Materials#Meganite|Meganite]], [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Giganite|Giganite]], [[Find Items and Materials#Monomate|Monomate]]
 * <span class="psu-rank psu-rank-b">B</span>: [[Find Items and Materials#Meganite|Meganite]], [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Monomate|Monomate]]
 * <span class="psu-rank psu-rank-c">C</span>: [[Find Items and Materials#Par Wood|Par Wood]], [[Find Items and Materials#Monomate|Monomate]], [[Find Items and Materials#Photon Charge|Photon Charge]]

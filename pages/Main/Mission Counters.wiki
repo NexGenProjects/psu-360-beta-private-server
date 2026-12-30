@@ -7,7 +7,7 @@
 |-
 ! Planet !! Counter !! Where it stands !! Missions !! List
 |-
-| <span class="psu-pl psu-pl-colony">Colony</span> || '''Linear Line Platform''' || Clyez City 4F || 8 || [[#Linear Line Platform|See the list]]
+| <span class="psu-pl psu-pl-colony">Colony</span> || '''Linear Line Platform''' || Clyez City 4F || 7 || [[#Linear Line Platform|See the list]]
 |-
 | <span class="psu-pl psu-pl-colony">Colony</span> || '''Space Dock''' || Clyez City 4F || 7 || [[#Space Dock|See the list]]
 |-
@@ -123,8 +123,6 @@ Every field lobby has a counter too. Some list a few missions of their own, the 
 | [[Fight for Food 2]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 15 / 40 / 50 || Aurorey Viewing Plaza
 |-
 | [[Fight for Food 3]] || Farming Plant || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> || 0 / 15 / 40 / 50 || Aurorey Viewing Plaza
-|-
-| [[Plant Recovery]] || Aboard a ship || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Clyez City 4F
 |-
 | [[Unreleased Mission]] || Transfer Terminal || <span class="psu-rank psu-rank-c">C</span> <span class="psu-rank psu-rank-b">B</span> <span class="psu-rank psu-rank-a">A</span> <span class="psu-rank psu-rank-s">S</span> <span class="psu-rank psu-rank-s2">S2</span> || 0 / 10 / 20 / 35 / 50 || Clyez City 4F
 |-

@@ -2,7 +2,9 @@
 {{Banner|1=A mission in Aboard a ship. Creatures from level 1 to 55.|colour=colony}}
 ''Clear the area.''
 
-<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Aboard a ship<br>'''Start:''' [[Mission Counters|Linear Line Platform]], or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 10<br>'''Boxes:''' 8<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
+{{Notice|tip|2='''A rare mission!''' You can't pick it at any counter. Whenever you start [[Unsafe Passage]], there is a chance of 10% that you land here instead, on the rank you picked and with your whole party. A sound and the words '''Rare mission found!''' tell you that you are lucky.}}
+
+<div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Aboard a ship<br>'''Start:''' only by luck, in [[Unsafe Passage]]<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''Creatures in one run:''' 10<br>'''Boxes:''' 8<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
 
 == Ranks ==
 <div class="psu-scroll">
@@ -118,7 +120,493 @@ Press an item to see everything about it, or a creature to see how it fights. Th
 |-
 ! Item !! From !! C !! B !! A !! S !! S2
 |-
-| '''[[Find Boards and Room Goods#Linear Line|Linear Line]]''' || Boxes || 3.85% ||  ||  ||  || 
+| '''Pit''' || [[Enemies and Bosses#Pannon|Pannon]] || 28.8% || 27.19% ||  ||  || 
+|-
+| '''Pit''' || Boxes || 3.21% || 0.27% ||  ||  || 
+|-
+| '''[[Whips#Vish|Vish]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  || 18% || 17.28% || 
+|-
+| '''[[Whips#Vish|Vish]]''' || Boxes ||  ||  || 0.33% || 0.98% || 
+|-
+| '''[[Swords#Claymaud|Claymaud]]''' || Boxes ||  || 7.3% || 7.3% ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Pannon|Pannon]] ||  ||  ||  || 7.2% || 7.13%
+|-
+| '''Pegi''' || Boxes ||  ||  ||  || 4.92% || 1.53%
+|-
+| '''[[Swords#Saud|Saud]]''' || Boxes || 6.43% ||  ||  ||  || 
+|-
+| '''[[Double Sabers#Bone Dance|Bone Dance]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Rifles#Burst|Burst]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Handguns#Raygun|Raygun]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Twin Sabers#Sharp Twins|Sharp Twins]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Twin Claws#Arza Breboa|Arza Breboa]]''' || Boxes ||  ||  || 0.33% || 4.92% || 
+|-
+| '''[[Rifles#Assasin|Assasin]]''' || Boxes ||  ||  || 0.16% || 4.92% || 
+|-
+| '''[[Handguns#Beamgun|Beamgun]]''' || Boxes ||  ||  ||  || 4.92% || 
+|-
+| '''[[Knuckles#Brebacle|Brebacle]]''' || Boxes ||  ||  || 0.66% || 4.92% || 
+|-
+| '''[[Twin Sabers#Death Dancer|Death Dancer]]''' || Boxes ||  ||  ||  || 4.92% || 0.68%
+|-
+| '''[[Double Sabers#Double Saber|Double Saber]]''' || Boxes ||  ||  ||  || 4.92% || 
+|-
+| '''[[Spears#Gungnata|Gungnata]]''' || Boxes ||  ||  || 0.99% || 4.92% || 
+|-
+| '''[[Double Sabers#Ohsobra|Ohsobra]]''' || Boxes ||  ||  || 0.99% || 4.92% || 
+|-
+| '''[[Swords#Calaud|Calaud]]''' || Boxes ||  || 4.56% || 4.56% ||  || 
+|-
+| '''[[Swords#Gigasaud|Gigasaud]]''' || Boxes || 4.02% || 0.24% ||  ||  || 
+|-
+| '''[[Whips#Vish Adan|Vish Adan]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] ||  ||  ||  ||  || 4%
+|-
+| '''[[Whips#Vish Adan|Vish Adan]]''' || Boxes ||  ||  ||  ||  || 0.95%
+|-
+| '''[[Twin Sabers#Heavy Twins|Heavy Twins]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Double Sabers#Nightwalker|Nightwalker]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Rifles#Phantom|Phantom]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Handguns#Python|Python]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Twin Daggers#Aldaga Sank|Aldaga Sank]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Twin Sabers#Dual Pallasch|Dual Pallasch]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Handguns#Lockgun|Lockgun]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Spears#Parzanata|Parzanata]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Rifles#Shooter|Shooter]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Swords#Soda Clayma|Soda Clayma]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Knuckles#Wire Gloves|Wire Gloves]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Knuckles#Wirecle|Wirecle]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Knuckles#Gudda Fest|Gudda Fest]]''' || Boxes || 3.39% || 2.1% ||  ||  || 
+|-
+| '''[[Twin Daggers#Al Daga|Al Daga]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Handguns#Handgun|Handgun]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Knuckles|Knuckles]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Neacle|Neacle]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Rifles#Rifle|Rifle]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Swords#Sodad|Sodad]]''' || Boxes || 3.21% || 0.33% ||  ||  || 
+|-
+| '''[[Spears#Spinata|Spinata]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Twin Saber|Twin Saber]]''' || Boxes || 3.21% || 0.27% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Greta|Gudda Greta]]''' || Boxes ||  ||  || 0.97% || 2.93% || 
+|-
+| '''[[Axes#Ank Pikor|Ank Pikor]]''' || Boxes ||  ||  ||  || 1.7% || 2.82%
+|-
+| '''[[Swords#Soda Gigassa|Soda Gigassa]]''' || Boxes || 2.71% || 1.74% ||  ||  || 
+|-
+| '''[[Swords#Ascaud|Ascaud]]''' || Boxes ||  || 2.54% || 2.54% || 0.6% || 
+|-
+| '''[[Twin Daggers#Aldaga Steg|Aldaga Steg]]''' || Boxes || 2.37% || 1.45% ||  ||  || 
+|-
+| '''[[Knuckles#Brass Knuckles|Brass Knuckles]]''' || Boxes || 2.37% || 1.45% ||  ||  || 
+|-
+| '''[[Twin Daggers#Aldaga Rippa|Aldaga Rippa]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Handguns#Beatgun|Beatgun]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Twin Sabers#Dual Slasher|Dual Slasher]]''' || Boxes ||  || 2.28% || 2.28% || 0.65% || 
+|-
+| '''[[Spears#Halbenata|Halbenata]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Knuckles#Rivet Gloves|Rivet Gloves]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Knuckles#Rivetacle|Rivetacle]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Swords#Soda Caliba|Soda Caliba]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Rifles#Vullseye|Vullseye]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Swords#Brekaud|Brekaud]]''' || Boxes || 2.23% || 0.51% ||  ||  || 
+|-
+| '''[[Rifles#Blackbull|Blackbull]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''Dori''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Spears#Gekitsnata|Gekitsnata]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Claws#Neiclaw|Neiclaw]]''' || Boxes ||  ||  ||  || 1.37% || 2.18%
+|-
+| '''[[Double Sabers#Raikasobra|Raikasobra]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Double Sabers#Sweet Death|Sweet Death]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Twin Sabers#Two-headed Ragnus|Two-headed Ragnus]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Handguns#Varista|Varista]]''' || Boxes ||  ||  ||  || 1.37% || 2.18%
+|-
+| '''[[Handguns#Viper|Viper]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Twin Daggers#Al Naf|Al Naf]]''' || Boxes || 2.01% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Fists|Fists]]''' || Boxes || 2.01% || 0.24% ||  ||  || 
+|-
+| '''[[Knuckles#Histacle|Histacle]]''' || Boxes || 2.01% ||  ||  ||  || 
+|-
+| '''[[Spears#Pikenata|Pikenata]]''' || Boxes || 2.01% || 0.51% ||  ||  || 
+|-
+| '''[[Handguns#Powergun|Powergun]]''' || Boxes || 2.01% || 0.3% ||  ||  || 
+|-
+| '''[[Rifles#Sniper|Sniper]]''' || Boxes || 2.01% || 0.61% ||  ||  || 
+|-
+| '''[[Twin Sabers#Twin Brand|Twin Brand]]''' || Boxes || 2.01% ||  ||  ||  || 
+|-
+| '''[[Twin Daggers#Dual Stream|Dual Stream]]''' || Boxes ||  ||  || 0.66% || 1.94% || 
+|-
+| '''[[Claws#Misaki|Misaki]]''' || Boxes ||  ||  || 0.66% || 1.94% || 
+|-
+| '''[[Claws#Giza-Misaki|Giza-Misaki]]''' || Boxes ||  ||  ||  || 1.14% || 1.88%
+|-
+| '''[[Spears#Mukuke|Mukuke]]''' || Boxes || 1.81% || 1.16% ||  ||  || 
+|-
+| '''[[Sabers#Bastara|Bastara]]''' || Boxes || 1.58% || 0.94% ||  ||  || 
+|-
+| '''[[Spears#Lance|Lance]]''' || Boxes || 1.58% || 0.94% ||  ||  || 
+|-
+| '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || Boxes || 1.58% || 1.16% || 0.4% ||  || 
+|-
+| '''[[Daggers#Rapid Stream|Rapid Stream]]''' || Boxes ||  ||  || 0.33% || 1.51% || 0.85%
+|-
+| '''[[Sabers#Murasamera|Murasamera]]''' || Boxes ||  ||  || 0.49% || 1.5% || 
+|-
+| '''[[Shotguns#Shigga Stam|Shigga Stam]]''' || Boxes ||  ||  || 0.49% || 1.47% || 
+|-
+| '''[[Wands#W'gacros|W'gacros]]''' || Boxes ||  ||  || 0.49% || 1.46% || 
+|-
+| '''[[Twin Sabers#Alseva Brada|Alseva Brada]]''' || Boxes || 1.35% || 0.88% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Godda|Gudda Godda]]''' || Boxes ||  ||  ||  || 0.8% || 1.32%
+|-
+| '''[[Twin Daggers#Aldaga Sabba|Aldaga Sabba]]''' || Boxes ||  || 1.27% || 1.27% ||  || 
+|-
+| '''[[Spears#Berdynata|Berdynata]]''' || Boxes ||  || 1.27% || 1.27% ||  || 
+|-
+| '''[[Twin Sabers#Dual Durandal|Dual Durandal]]''' || Boxes ||  || 1.27% || 1.27% ||  || 
+|-
+| '''[[Rifles#Falcon|Falcon]]''' || Boxes ||  || 1.27% || 1.27% || 0.74% || 
+|-
+| '''[[Knuckles#Gratacle|Gratacle]]''' || Boxes ||  || 1.27% || 1.27% ||  || 
+|-
+| '''[[Knuckles#Graters|Graters]]''' || Boxes ||  || 1.27% || 1.27% || 0.6% || 
+|-
+| '''[[Handguns#Railgun|Railgun]]''' || Boxes ||  || 1.27% || 1.27% || 0.74% || 
+|-
+| '''[[Swords#Soda Accas|Soda Accas]]''' || Boxes ||  || 1.27% || 1.27% || 1% || 
+|-
+| '''[[Sabers#Seva Sata|Seva Sata]]''' || Boxes || 1.19% || 0.78% ||  ||  || 
+|-
+| '''[[Axes#Ank Dedda|Ank Dedda]]''' || Boxes ||  ||  ||  ||  || 1.14%
+|-
+| '''[[Shotguns#Van Brella|Van Brella]]''' || Boxes ||  ||  ||  || 0.68% || 1.13%
+|-
+| '''[[Spears#Mukalbe|Mukalbe]]''' || Boxes ||  || 0.63% || 1.12% ||  || 
+|-
+| '''[[Handguns#Autogun|Autogun]]''' || Boxes || 1.12% ||  ||  ||  || 
+|-
+| '''[[Rifles#Blaster|Blaster]]''' || Boxes || 1.12% ||  ||  ||  || 
+|-
+| '''[[Knuckles#Brassacle|Brassacle]]''' || Boxes || 1.12% ||  ||  ||  || 
+|-
+| '''[[Spears#Lacanata|Lacanata]]''' || Boxes || 1.12% ||  ||  ||  || 
+|-
+| '''[[Swords#Soda Brekka|Soda Brekka]]''' || Boxes || 1.12% || 0.28% || 0.5% ||  || 
+|-
+| '''[[Knuckles#Gudda Waya|Gudda Waya]]''' || Boxes ||  || 0.63% || 1.09% ||  || 
+|-
+| '''[[Rods#Rod|Rod]]''' || Boxes || 1.02% || 0.66% ||  ||  || 
+|-
+| '''[[Machineguns#Magga S'bina|Magga S'bina]]''' || Boxes ||  ||  || 0.16% || 1.01% || 0.85%
+|-
+| '''[[Knuckles#Gudda Ribat|Gudda Ribat]]''' || Boxes ||  || 0.58% || 1.01% ||  || 
+|-
+| '''[[Axes#Ank Tomho|Ank Tomho]]''' || Boxes ||  ||  || 0.33% || 1% || 
+|-
+| '''[[Knuckles#Gudda Breba|Gudda Breba]]''' || Boxes ||  ||  || 0.33% || 1% || 
+|-
+| '''[[Spears#Mugungri|Mugungri]]''' || Boxes ||  ||  || 0.33% || 1% || 
+|-
+| '''[[Sabers#Derdira|Derdira]]''' || Boxes ||  || 0.58% || 0.97% ||  || 
+|-
+| '''[[Spears#Halbert|Halbert]]''' || Boxes ||  || 0.58% || 0.97% ||  || 
+|-
+| '''[[Swords#Huge Cutter|Huge Cutter]]''' || Boxes ||  ||  ||  ||  || 0.95%
+|-
+| '''[[Knuckles#Gudda Gant|Gudda Gant]]''' || Boxes ||  ||  ||  || 0.57% || 0.95%
+|-
+| '''[[Spears#Muktrand|Muktrand]]''' || Boxes ||  ||  ||  || 0.57% || 0.94%
+|-
+| '''[[Daggers#Knife|Knife]]''' || Boxes || 0.9% || 0.58% ||  ||  || 
+|-
+| '''[[Spears#Pike|Pike]]''' || Boxes || 0.9% || 0.58% ||  ||  || 
+|-
+| '''[[Shotguns#Shigga Spud|Shigga Spud]]''' || Boxes || 0.9% || 0.58% ||  ||  || 
+|-
+| '''[[Wands#W'gasta|W'gasta]]''' || Boxes || 0.9% || 0.58% ||  ||  || 
+|-
+| '''[[Knuckles#Gudda Hon|Gudda Hon]]''' || Boxes ||  ||  ||  ||  || 0.86%
+|-
+| '''[[Rifles#Holy Ray|Holy Ray]]''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''Yactdike''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''[[Twin Sabers#Alseva Palassa|Alseva Palassa]]''' || Boxes ||  || 0.47% || 0.85% ||  || 
+|-
+| '''[[Machineguns#Beam Vulcan|Beam Vulcan]]''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''[[Wands#Cometara|Cometara]]''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''[[Rods#Granarod|Granarod]]''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''[[Claws#Zaks Breba|Zaks Breba]]''' || Boxes ||  ||  ||  || 0.51% || 0.85%
+|-
+| '''[[Twin Daggers#Assino-zashi|Assino-zashi]]''' || Boxes ||  ||  || 0.27% || 0.82% || 
+|-
+| '''[[Wands#Canara|Canara]]''' || Boxes ||  ||  || 0.27% || 0.81% || 
+|-
+| '''[[Daggers#Daga Rippa|Daga Rippa]]''' || Boxes ||  ||  || 0.27% || 0.81% || 
+|-
+| '''[[Machineguns#Gatling|Gatling]]''' || Boxes ||  ||  || 0.27% || 0.81% || 
+|-
+| '''[[Machineguns#Magga Gat|Magga Gat]]''' || Boxes ||  || 0.14% || 0.53% || 0.81% || 
+|-
+| '''[[Twin Sabers#Ryo-Deran|Ryo-Deran]]''' || Boxes ||  ||  || 0.27% || 0.81% || 
+|-
+| '''[[Sabers#Seva Drada|Seva Drada]]''' || Boxes ||  || 0.43% || 0.77% ||  || 
+|-
+| '''[[Swords#Ascalon|Ascalon]]''' || Boxes ||  ||  || 0.24% || 0.74% || 
+|-
+| '''[[Machineguns#Magga Bar|Magga Bar]]''' || Boxes ||  ||  || 0.24% || 0.74% || 
+|-
+| '''[[Handguns#Rayratore|Rayratore]]''' || Boxes ||  ||  || 0.24% || 0.74% || 
+|-
+| '''[[Sabers#Seva Falsan|Seva Falsan]]''' || Boxes ||  ||  || 0.24% || 0.74% || 
+|-
+| '''[[Handguns#B'duki Magana|B'duki Magana]]''' || Boxes ||  ||  ||  || 0.41% || 0.68%
+|-
+| '''[[Crossbows#Cubo Upinde|Cubo Upinde]]''' || Boxes ||  ||  ||  || 0.41% || 0.68%
+|-
+| '''[[Wands#Prest|Prest]]''' || Boxes ||  ||  ||  || 0.41% || 0.68%
+|-
+| '''[[Swords#Chainsawd|Chainsawd]]''' || Boxes ||  ||  ||  || 0.4% || 0.66%
+|-
+| '''[[Twin Handguns#Evil Twins|Evil Twins]]''' || Boxes ||  ||  ||  || 0.4% || 0.66%
+|-
+| '''[[Grenade Launchers#Gur Napam|Gur Napam]]''' || Boxes ||  ||  ||  || 0.4% || 0.66%
+|-
+| '''[[Laser Cannons#Maser Cannon|Maser Cannon]]''' || Boxes ||  ||  ||  || 0.4% || 0.66%
+|-
+| '''[[Twin Handguns#Arb Biga|Arb Biga]]''' || Boxes ||  ||  || 0.21% || 0.65% || 
+|-
+| '''[[Handguns#B'duki Be|B'duki Be]]''' || Boxes ||  ||  || 0.21% || 0.65% || 
+|-
+| '''[[Handguns#Betatore|Betatore]]''' || Boxes ||  ||  || 0.21% || 0.65% || 
+|-
+| '''[[Wands#W'gacan|W'gacan]]''' || Boxes ||  ||  || 0.21% || 0.65% || 
+|-
+| '''[[Handguns#B'duki Re|B'duki Re]]''' || Boxes ||  ||  || 0.2% || 0.6% || 
+|-
+| '''[[Axes#Ank Zagza|Ank Zagza]]''' || Boxes ||  ||  ||  ||  || 0.57%
+|-
+| '''[[Claws#Zanshu-Misaki|Zanshu-Misaki]]''' || Boxes ||  ||  ||  ||  || 0.57%
+|-
+| '''[[Daggers#Sucker|Sucker]]''' || Boxes ||  || 0.32% || 0.56% ||  || 
+|-
+| '''[[Shotguns#Shigga Bigul|Shigga Bigul]]''' || Boxes ||  || 0.32% || 0.55% ||  || 
+|-
+| '''[[Wands#W'gasep|W'gasep]]''' || Boxes ||  || 0.32% || 0.55% ||  || 
+|-
+| '''[[Machineguns#Magga Gres|Magga Gres]]''' || Boxes || 0.4% || 0.54% || 0.49% ||  || 
+|-
+| '''[[Handguns#Ruby Bullet|Ruby Bullet]]''' || Boxes ||  ||  ||  || 0.32% || 0.53%
+|-
+| '''[[Daggers#Daga Daga|Daga Daga]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Daggers#Dagger|Dagger]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''Duke''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Machineguns#Machinegun|Machinegun]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Machineguns#Maggan|Maggan]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Dagan|Ryo-Dagan]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Sabra|Ryo-Sabra]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Wands#Wandra|Wandra]]''' || Boxes || 0.51% || 0.33% ||  ||  || 
+|-
+| '''[[Daggers#Stinger|Stinger]]''' || Boxes ||  || 0.28% || 0.5% ||  || 
+|-
+| '''[[Wands#Batnara|Batnara]]''' || Boxes ||  || 0.28% || 0.49% ||  || 
+|-
+| '''[[Daggers#Daga Steg|Daga Steg]]''' || Boxes ||  || 0.28% || 0.49% ||  || 
+|-
+| '''[[Machineguns#Greasegun|Greasegun]]''' || Boxes ||  || 0.28% || 0.49% ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || Boxes ||  || 0.28% || 0.49% ||  || 
+|-
+| '''[[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]]''' || Boxes ||  || 0.28% || 0.49% ||  || 
+|-
+| '''[[Twin Sabers#Del Jagnus|Del Jagnus]]''' || Boxes ||  ||  ||  ||  || 0.48%
+|-
+| '''[[Rods#Howrod|Howrod]]''' || Boxes ||  ||  ||  ||  || 0.48%
+|-
+| '''[[Twin Daggers#Katsuno-zashi|Katsuno-zashi]]''' || Boxes ||  ||  ||  ||  || 0.48%
+|-
+| '''[[Wands#Majimra|Majimra]]''' || Boxes ||  ||  ||  ||  || 0.48%
+|-
+| '''[[Swords#Gigush|Gigush]]''' || Boxes || 0.45% || 0.3% ||  ||  || 
+|-
+| '''[[Machineguns#Magga Aza|Magga Aza]]''' || Boxes || 0.45% || 0.3% ||  ||  || 
+|-
+| '''[[Handguns#Powertore|Powertore]]''' || Boxes || 0.45% || 0.3% ||  ||  || 
+|-
+| '''[[Sabers#Seva Brada|Seva Brada]]''' || Boxes || 0.45% || 0.3% ||  ||  || 
+|-
+| '''[[Twin Handguns#Twin Powergun|Twin Powergun]]''' || Boxes || 0.45% || 0.3% ||  ||  || 
+|-
+| '''[[Twin Claws#Vahra Claw|Vahra Claw]]''' || Boxes ||  ||  || 0.15% || 0.44% || 
+|-
+| '''[[Sabers#Blackheart|Blackheart]]''' || Boxes ||  ||  ||  ||  || 0.43%
+|-
+| '''[[Twin Handguns#Arb Had|Arb Had]]''' || Boxes || 0.41% || 0.27% ||  ||  || 
+|-
+| '''[[Handguns#B'duki Had|B'duki Had]]''' || Boxes || 0.41% || 0.27% ||  ||  || 
+|-
+| '''[[Handguns#Pistatore|Pistatore]]''' || Boxes || 0.41% || 0.27% ||  ||  || 
+|-
+| '''[[Wands#W'ganga|W'ganga]]''' || Boxes || 0.41% || 0.27% ||  ||  || 
+|-
+| '''[[Wands#Wand|Wand]]''' || Boxes || 0.41% || 0.27% ||  ||  || 
+|-
+| '''[[Twin Handguns#Arb Oga|Arb Oga]]''' || Boxes ||  || 0.22% || 0.4% ||  || 
+|-
+| '''[[Handguns#B'duki Oga|B'duki Oga]]''' || Boxes ||  || 0.22% || 0.4% ||  || 
+|-
+| '''[[Handguns#Ortotore|Ortotore]]''' || Boxes ||  || 0.22% || 0.4% ||  || 
+|-
+| '''[[Wands#W'ganba|W'ganba]]''' || Boxes ||  || 0.22% || 0.4% ||  || 
+|-
+| '''[[Crossbows#Cubo Mamba|Cubo Mamba]]''' || Boxes ||  ||  ||  ||  || 0.38%
+|-
+| '''[[Knuckles#Gudda Skela|Gudda Skela]]''' || Boxes ||  ||  ||  ||  || 0.38%
+|-
+| '''[[Spears#Mugunruk|Mugunruk]]''' || Boxes ||  ||  ||  ||  || 0.38%
+|-
+| '''[[Shotguns#Shigga Desta|Shigga Desta]]''' || Boxes ||  ||  ||  ||  || 0.38%
+|-
+| '''[[Handguns#B'duki Pam|B'duki Pam]]''' || Boxes || 0.36% || 0.24% ||  ||  || 
+|-
+| '''[[Swords#Kan Yu|Kan Yu]]''' || Boxes ||  ||  ||  ||  || 0.29%
+|-
+| '''[[Twin Daggers#Togeha-zashi|Togeha-zashi]]''' || Boxes ||  ||  ||  ||  || 0.29%
+|-
+| '''[[Twin Claws#Yamata-Misaki|Yamata-Misaki]]''' || Boxes ||  ||  ||  ||  || 0.29%
+|-
+| '''[[Twin Handguns#Twin Lockgun|Twin Lockgun]]''' || Boxes ||  || 0.16% || 0.28% ||  || 
+|-
+| '''[[Swords#Claymore|Claymore]]''' || Boxes ||  || 0.16% || 0.28% ||  || 
+|-
+| '''[[Handguns#Louktore|Louktore]]''' || Boxes ||  || 0.16% || 0.28% ||  || 
+|-
+| '''[[Machineguns#Magga Rit|Magga Rit]]''' || Boxes ||  || 0.16% || 0.28% ||  || 
+|-
+| '''[[Sabers#Seva Palassa|Seva Palassa]]''' || Boxes ||  || 0.16% || 0.28% ||  || 
+|-
+| '''[[Handguns#B'duki Roga|B'duki Roga]]''' || Boxes ||  || 0.13% || 0.23% ||  || 
+|-
+| '''[[Grenade Launchers#Gur Bazga|Gur Bazga]]''' || Boxes ||  ||  ||  ||  || 0.19%
+|-
+| '''[[Twin Handguns#Hyper Viper|Hyper Viper]]''' || Boxes ||  ||  ||  ||  || 0.19%
+|-
+| '''[[Laser Cannons#Meteor Cannon|Meteor Cannon]]''' || Boxes ||  ||  ||  ||  || 0.19%
+|-
+| '''[[Axes#Okanoh|Okanoh]]''' || Boxes ||  ||  ||  ||  || 0.15%
+|-
+| '''[[Whips#Vish Feara|Vish Feara]]''' || Boxes ||  ||  ||  ||  || 0.11%
+|-
+| '''[[Find Shields and Units#Solid Line|Solid Line]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Find Shields and Units#Sori-senba|Sori-senba]]''' || Boxes ||  ||  ||  || 3.07% || 6.29%
+|-
+| '''[[Find Shields and Units#Har-senba|Har-senba]]''' || Boxes ||  ||  ||  || 4.92% || 0.68%
+|-
+| '''[[Find Shields and Units#Hardline|Hardline]]''' || Boxes ||  ||  ||  || 4.92% || 
+|-
+| '''[[Find Shields and Units#Cati-senba|Cati-senba]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Find Shields and Units#Catiline|Catiline]]''' || Boxes ||  ||  ||  || 1.71% || 3.93%
+|-
+| '''[[Find Shields and Units#Me-senba|Me-senba]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Find Shields and Units#Megaline|Megaline]]''' || Boxes ||  || 3.65% || 3.65% ||  || 
+|-
+| '''[[Find Shields and Units#Cara-senba|Cara-senba]]''' || Boxes || 3.21% || 0.27% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Carline|Carline]]''' || Boxes || 3.21% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Gi-senba|Gi-senba]]''' || Boxes ||  || 2.28% || 2.28% || 0.65% || 
+|-
+| '''[[Find Shields and Units#Gigaline|Gigaline]]''' || Boxes ||  || 2.28% || 2.28% ||  || 
+|-
+| '''[[Find Shields and Units#Orpa-senba|Orpa-senba]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Find Shields and Units#Orpaline|Orpaline]]''' || Boxes ||  ||  ||  ||  || 2.18%
+|-
+| '''[[Find Shields and Units#Hel-senba|Hel-senba]]''' || Boxes || 2.01% || 0.33% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpaline|Perpaline]]''' || Boxes || 2.01% || 0.3% ||  ||  || 
+|-
+| '''[[Find Shields and Units#Rabol Patte|Rabol Patte]]''' || Boxes || 2.01% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Te-senba|Te-senba]]''' || Boxes ||  || 1.27% || 1.27% || 0.81% || 
+|-
+| '''[[Find Shields and Units#Teroline|Teroline]]''' || Boxes ||  || 1.27% || 1.27% || 0.74% || 
+|-
+| '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || Boxes || 1.12% || 0.22% || 0.4% ||  || 
+|-
+| '''[[Find Shields and Units#Stellaline|Stellaline]]''' || Boxes || 1.12% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Guard|Perpa / Guard]]''' || Boxes || 2.72% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Legs|Perpa / Legs]]''' || Boxes || 2.72% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Solid / Stamina|Solid / Stamina]]''' || Boxes ||  ||  ||  || 1.71% || 2.18%
+|-
+| '''[[Find Shields and Units#Perpa / Power|Perpa / Power]]''' || Boxes || 1.78% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Giga / Stamina|Giga / Stamina]]''' || Boxes ||  || 1.52% || 1.52% ||  || 
+|-
+| '''[[Find Shields and Units#Perpa / Hit|Perpa / Hit]]''' || Boxes || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Shields and Units#Blitz Buster|Blitz Buster]]''' || Boxes ||  || 1.04% || 1.04% || 1.4% || 
+|-
+| '''[[Find Shields and Units#Meteor Buster|Meteor Buster]]''' || Boxes ||  || 1.04% || 1.04% || 1.4% || 
+|-
+| '''[[Find Shields and Units#Blitz Attacker|Blitz Attacker]]''' || Boxes ||  ||  ||  ||  || 1.23%
+|-
+| '''[[Find Shields and Units#Meteor Attacker|Meteor Attacker]]''' || Boxes ||  ||  ||  ||  || 1.23%
 |}
 </div>
 
@@ -131,19 +619,13 @@ Common things.
 |-
 ! Item !! From !! C !! B !! A !! S !! S2
 |-
-| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 14% ||  ||  ||  || 
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 8.4% || 7.73% || 8.79% || 9.17% || 9.5%
 |-
-| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% ||  ||  ||  || 
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Pannon|Pannon]] || 6.96% || 6.57% || 6.87% || 7.15% || 7.29%
 |-
-| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 7% ||  ||  ||  || 
+| '''Meseta (24 to 2,682)''' || [[Enemies and Bosses#SEED-Vance|SEED-Vance]] || 28.58% || 26.29% || 29.89% || 31.19% || 32.33%
 |-
-| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 2% ||  ||  ||  || 
-|-
-| '''[[Find Items and Materials#Megi-photon|Megi-photon]]''' || Boxes || 61.6% ||  ||  ||  || 
-|-
-| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.55% ||  ||  ||  || 
-|-
-| '''Meseta (75 to 200)''' || Any creature || 10% ||  ||  ||  || 
+| '''Meseta (24 to 2,682)''' || [[Enemies and Bosses#Pannon|Pannon]] || 15.03% || 14.19% || 14.85% || 15.44% || 15.75%
 |}
 </div>
 </div></div>

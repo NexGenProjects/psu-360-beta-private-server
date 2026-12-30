@@ -175,9 +175,9 @@ DFP makes hits hurt less, EVP lets you avoid them.
 |-
 | <span id="Car_/_Legs"></span>'''Car / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +6 EVP || 100 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| <span id="Perpa_/_Guard"></span>'''Perpa / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +12 DFP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Perpa_/_Guard"></span>'''Perpa / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +12 DFP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
-| <span id="Perpa_/_Legs"></span>'''Perpa / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +12 EVP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Perpa_/_Legs"></span>'''Perpa / Legs''' || <span class="psu-rank psu-rank-c">C</span> || +12 EVP || 600 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Stella_/_Guard"></span>'''Stella / Guard''' || <span class="psu-rank psu-rank-c">C</span> || +18 DFP || 2,800 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
@@ -263,7 +263,7 @@ Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
 |-
 | <span id="Whitill_Wing"></span>'''Whitill Wing''' || <span class="psu-rank psu-rank-s">S</span> || +12 STA, you glow || [[Find Shields and Units|Dropped in missions]]
 |-
-| <span id="Giga_/_Stamina"></span>'''Giga / Stamina''' || <span class="psu-rank psu-rank-b">B</span> || +6 STA || 23,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+| <span id="Giga_/_Stamina"></span>'''Giga / Stamina''' || <span class="psu-rank psu-rank-b">B</span> || +6 STA || 23,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Black_Heart"></span>'''Black Heart''' || <span class="psu-rank psu-rank-b">B</span> || +9 STA, you glow || 45,000 Meseta: [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
@@ -271,13 +271,13 @@ Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
 |-
 | <span id="Rafal_Buster"></span>'''Rafal Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| <span id="Blitz_Buster"></span>'''Blitz Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Blitz_Buster"></span>'''Blitz Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Grom_Buster"></span>'''Grom Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | <span id="Sturm_Buster"></span>'''Sturm Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| <span id="Meteor_Buster"></span>'''Meteor Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Meteor_Buster"></span>'''Meteor Buster''' || <span class="psu-rank psu-rank-b">B</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 10,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Hard_/_Stamina"></span>'''Hard / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +8 STA || [[Enemies and Bosses#Jarba|Jarba]] (2%, from level 50)
 |-
@@ -307,7 +307,7 @@ Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
 |-
 | <span id="Hard_/_HP_Restore"></span>'''Hard / HP Restore''' || <span class="psu-rank psu-rank-a">A</span> || Gives back 10% of your HP every 4 seconds || [[Enemies and Bosses#Tengohg|Tengohg]] (0.8%, from level 75)
 |-
-| <span id="Solid_/_Stamina"></span>'''Solid / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +12 STA || Fulyen Curtz in the story of [[Story Missions|Illuminus Ambition]] (24%)
+| <span id="Solid_/_Stamina"></span>'''Solid / Stamina''' || <span class="psu-rank psu-rank-a">A</span> || +12 STA || [[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Rappy_Mode"></span>'''Rappy Mode''' || <span class="psu-rank psu-rank-a">A</span> || +6 STA, you glow || [[Find Shields and Units|Dropped in missions]]
 |-
@@ -321,11 +321,11 @@ Healing, PP, stamina and lights. STA is your protection from [[Status Effects]].
 |-
 | <span id="Rafal_Attacker"></span>'''Rafal Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 38,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| <span id="Blitz_Attacker"></span>'''Blitz Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Blitz_Attacker"></span>'''Blitz Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Grom_Attacker"></span>'''Grom Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| <span id="Meteor_Attacker"></span>'''Meteor Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| <span id="Meteor_Attacker"></span>'''Meteor Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]<br>[[Find Shields and Units|Dropped in missions]]
 |-
 | <span id="Sturm_Attacker"></span>'''Sturm Attacker''' || <span class="psu-rank psu-rank-a">A</span> || +7 STA, calls a [[#SUV weapons|SUV weapon]] || 80,000 Meseta: [[Shops#GRM Shop|GRM Shop]]
 |}
@@ -408,7 +408,7 @@ Six weapons belong to a line shield. Wear both and you are stronger. (0.6.444)
 |-
 ! Weapon !! Line shield !! Together they give
 |-
-| '''[[Spears#Mukpat|Mukpat]]''' || '''Rabol Patte''' || +26 ATA
+| '''[[Spears#Mukpat|Mukpat]]''' || '''[[Find Shields and Units#Rabol Patte|Rabol Patte]]''' || +26 ATA
 |-
 | '''[[Twin Sabers#Twin Buster|Twin Buster]]''' || '''Busterline''' || +18 ATP, +18 ATA
 |-

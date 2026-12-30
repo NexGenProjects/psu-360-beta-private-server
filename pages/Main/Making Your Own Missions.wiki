@@ -59,6 +59,14 @@ Healing pads heal since version 0.6.428, and checkpoints light up for the party 
 * The last block needs an '''End''', or nobody can finish the mission.
 * No creature groups in a block that has a boss
 
+== Hide a rare mission ==
+Now and then your mission can turn into another one: a surprise for lucky players. On the '''Mission''' tab, under '''Rare mission''', pick:
+* '''Turns into:''' the mission they get instead
+* '''Chance in percent:''' how often, for example 10
+* '''Sound''' and '''Words on the screen:''' how everybody learns about it
+
+On the rare one itself, set '''Only as a rare mission'''. Then no counter lists it, and players can only find it by luck. That is how [[Plant Recovery]] hides in [[Unsafe Passage]]. (0.6.484)
+
 == No server? ==
 Saving needs the host's database. If you play on somebody else's server, choose '''Export mission''' and send the file to the host. The host uses '''Import mission''' and saves it. Or share it with [[Mission Explorer Online]].
 

@@ -65,6 +65,8 @@ The server keeps its settings in a text file, <code>server.ini</code>, in its ow
 |-
 | <code>max_players</code> || How many players may be in at once. It starts at 12. Whoever comes after that is turned away.
 |-
+| <code>rare_mission_percent</code> || A number from <code>0</code> to <code>100</code>: how often a [[Plant Recovery|rare mission]] comes, in place of the normal chance. <code>100</code> shows it every time, <code>0</code> never. (0.6.484)
+|-
 | <code>host_any_level</code> || <code>yes</code> lets you, the host, enter [[Clad 6]] below level 100. It counts only for the game on the server's own PC. (0.6.481)
 |-
 | <code>motd</code> || The words of welcome. <code>\n</code> starts a new line.

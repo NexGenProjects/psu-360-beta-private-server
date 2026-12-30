@@ -5,7 +5,7 @@
 
 == Aboard a ship ==
 === [[Plant Recovery]] ===
-<div class="psu-facts">'''Area:''' Aboard a ship<br>'''Start:''' Linear Line Platform, or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]]</div>
+<div class="psu-facts">'''Area:''' Aboard a ship<br>'''Start:''' by luck in [[Unsafe Passage]]<br>'''Ends in:''' Clyez City 4F<br>'''Blocks:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down<br>'''Creatures:''' [[Enemies and Bosses#Pannon|Pannon]], [[Enemies and Bosses#SEED-Vance|SEED-Vance]]</div>
 <div class="psu-scroll">
 {| class="wikitable psu-table psu-small"
 |-

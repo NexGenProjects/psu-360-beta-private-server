@@ -101,8 +101,8 @@
 {
 "title": "Axes",
 "file": "pages/Main/Axes.wiki",
-"saved_version": 6569,
-"changed": "2026-12-30T02:43:05Z"
+"saved_version": 7244,
+"changed": "2026-12-30T06:41:25Z"
 },
 {
 "title": "Azure Symphony (Infinity)",
@@ -347,8 +347,8 @@
 {
 "title": "Claws",
 "file": "pages/Main/Claws.wiki",
-"saved_version": 6577,
-"changed": "2026-12-30T02:43:06Z"
+"saved_version": 7246,
+"changed": "2026-12-30T06:41:25Z"
 },
 {
 "title": "Clothes",
@@ -407,14 +407,14 @@
 {
 "title": "Crossbows",
 "file": "pages/Main/Crossbows.wiki",
-"saved_version": 6579,
-"changed": "2026-12-30T02:43:06Z"
+"saved_version": 7248,
+"changed": "2026-12-30T06:41:25Z"
 },
 {
 "title": "Daggers",
 "file": "pages/Main/Daggers.wiki",
-"saved_version": 6581,
-"changed": "2026-12-30T02:43:06Z"
+"saved_version": 7250,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "Dancing Birds (Infinity)",
@@ -539,8 +539,8 @@
 {
 "title": "Double Sabers",
 "file": "pages/Main/Double Sabers.wiki",
-"saved_version": 6585,
-"changed": "2026-12-30T02:43:07Z"
+"saved_version": 7252,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "Drops",
@@ -4959,6 +4959,18 @@
 "changed": "2026-12-30T04:02:50Z"
 },
 {
+"title": "File:Item Blitz Attacker.png",
+"file": "pages/File/Item Blitz Attacker.png.wiki",
+"saved_version": 7254,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
+"title": "File:Item Blitz Buster.png",
+"file": "pages/File/Item Blitz Buster.png.wiki",
+"saved_version": 7256,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Burn Trap EX.png",
 "file": "pages/File/Item Burn Trap EX.png.wiki",
 "saved_version": 6935,
@@ -4971,10 +4983,22 @@
 "changed": "2026-12-30T04:02:50Z"
 },
 {
+"title": "File:Item Cara-senba.png",
+"file": "pages/File/Item Cara-senba.png.wiki",
+"saved_version": 7258,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Carlian.png",
 "file": "pages/File/Item Carlian.png.wiki",
 "saved_version": 6939,
 "changed": "2026-12-30T04:02:50Z"
+},
+{
+"title": "File:Item Carline.png",
+"file": "pages/File/Item Carline.png.wiki",
+"saved_version": 7260,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Cati - Bullet PP Save.png",
@@ -5127,6 +5151,12 @@
 "changed": "2026-12-30T04:02:51Z"
 },
 {
+"title": "File:Item Giga - Stamina.png",
+"file": "pages/File/Item Giga - Stamina.png.wiki",
+"saved_version": 7262,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Gigaline.png",
 "file": "pages/File/Item Gigaline.png.wiki",
 "saved_version": 6989,
@@ -5211,6 +5241,12 @@
 "changed": "2026-12-30T04:02:51Z"
 },
 {
+"title": "File:Item Hel-senba.png",
+"file": "pages/File/Item Hel-senba.png.wiki",
+"saved_version": 7264,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Hot Berry.png",
 "file": "pages/File/Item Hot Berry.png.wiki",
 "saved_version": 7017,
@@ -5271,6 +5307,12 @@
 "changed": "2026-12-30T04:02:51Z"
 },
 {
+"title": "File:Item Me-senba.png",
+"file": "pages/File/Item Me-senba.png.wiki",
+"saved_version": 7266,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Mega - Knight.png",
 "file": "pages/File/Item Mega - Knight.png.wiki",
 "saved_version": 7037,
@@ -5281,6 +5323,12 @@
 "file": "pages/File/Item Mega - Power.png.wiki",
 "saved_version": 7039,
 "changed": "2026-12-30T04:02:51Z"
+},
+{
+"title": "File:Item Megaline.png",
+"file": "pages/File/Item Megaline.png.wiki",
+"saved_version": 7268,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Meganite.png",
@@ -5329,6 +5377,18 @@
 "file": "pages/File/Item Metasilica.png.wiki",
 "saved_version": 7055,
 "changed": "2026-12-30T04:02:52Z"
+},
+{
+"title": "File:Item Meteor Attacker.png",
+"file": "pages/File/Item Meteor Attacker.png.wiki",
+"saved_version": 7270,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
+"title": "File:Item Meteor Buster.png",
+"file": "pages/File/Item Meteor Buster.png.wiki",
+"saved_version": 7272,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Monomate.png",
@@ -5445,6 +5505,18 @@
 "changed": "2026-12-30T04:02:52Z"
 },
 {
+"title": "File:Item Orpa-senba.png",
+"file": "pages/File/Item Orpa-senba.png.wiki",
+"saved_version": 7274,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
+"title": "File:Item Orpaline.png",
+"file": "pages/File/Item Orpaline.png.wiki",
+"saved_version": 7276,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Ortacarbon.png",
 "file": "pages/File/Item Ortacarbon.png.wiki",
 "saved_version": 7095,
@@ -5499,16 +5571,34 @@
 "changed": "2026-12-30T04:02:53Z"
 },
 {
+"title": "File:Item Perpa - Guard.png",
+"file": "pages/File/Item Perpa - Guard.png.wiki",
+"saved_version": 7278,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Perpa - Hit.png",
 "file": "pages/File/Item Perpa - Hit.png.wiki",
 "saved_version": 7113,
 "changed": "2026-12-30T04:02:53Z"
 },
 {
+"title": "File:Item Perpa - Legs.png",
+"file": "pages/File/Item Perpa - Legs.png.wiki",
+"saved_version": 7280,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Perpa - Power.png",
 "file": "pages/File/Item Perpa - Power.png.wiki",
 "saved_version": 7115,
 "changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Perpaline.png",
+"file": "pages/File/Item Perpaline.png.wiki",
+"saved_version": 7282,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Petanite.png",
@@ -5557,6 +5647,12 @@
 "file": "pages/File/Item Rabol Lebfa.png.wiki",
 "saved_version": 7131,
 "changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Rabol Patte.png",
+"file": "pages/File/Item Rabol Patte.png.wiki",
+"saved_version": 7284,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Rabol Stella.png",
@@ -5617,6 +5713,24 @@
 "file": "pages/File/Item Soldonium.png.wiki",
 "saved_version": 7151,
 "changed": "2026-12-30T04:02:53Z"
+},
+{
+"title": "File:Item Solid - Stamina.png",
+"file": "pages/File/Item Solid - Stamina.png.wiki",
+"saved_version": 7286,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
+"title": "File:Item Solid Line.png",
+"file": "pages/File/Item Solid Line.png.wiki",
+"saved_version": 7288,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
+"title": "File:Item Sori-senba.png",
+"file": "pages/File/Item Sori-senba.png.wiki",
+"saved_version": 7290,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Soural.png",
@@ -5691,6 +5805,12 @@
 "changed": "2026-12-30T04:02:54Z"
 },
 {
+"title": "File:Item Te-senba.png",
+"file": "pages/File/Item Te-senba.png.wiki",
+"saved_version": 7292,
+"changed": "2026-12-30T06:41:26Z"
+},
+{
 "title": "File:Item Teranite.png",
 "file": "pages/File/Item Teranite.png.wiki",
 "saved_version": 7177,
@@ -5713,6 +5833,12 @@
 "file": "pages/File/Item Tero - Rainbow.png.wiki",
 "saved_version": 7183,
 "changed": "2026-12-30T04:02:54Z"
+},
+{
+"title": "File:Item Teroline.png",
+"file": "pages/File/Item Teroline.png.wiki",
+"saved_version": 7294,
+"changed": "2026-12-30T06:41:26Z"
 },
 {
 "title": "File:Item Trans Acid.png",
@@ -11825,20 +11951,20 @@
 {
 "title": "Find Items and Materials",
 "file": "pages/Main/Find Items and Materials.wiki",
-"saved_version": 7217,
-"changed": "2026-12-30T04:02:55Z"
+"saved_version": 7296,
+"changed": "2026-12-30T06:41:27Z"
 },
 {
 "title": "Find Shields and Units",
 "file": "pages/Main/Find Shields and Units.wiki",
-"saved_version": 7219,
-"changed": "2026-12-30T04:02:55Z"
+"saved_version": 7298,
+"changed": "2026-12-30T06:41:27Z"
 },
 {
 "title": "Find Weapons",
 "file": "pages/Main/Find Weapons.wiki",
-"saved_version": 7221,
-"changed": "2026-12-30T04:02:56Z"
+"saved_version": 7300,
+"changed": "2026-12-30T06:41:28Z"
 },
 {
 "title": "Finding Your Way",
@@ -11951,8 +12077,8 @@
 {
 "title": "Grenade Launchers",
 "file": "pages/Main/Grenade Launchers.wiki",
-"saved_version": 6589,
-"changed": "2026-12-30T02:43:07Z"
+"saved_version": 7302,
+"changed": "2026-12-30T06:41:28Z"
 },
 {
 "title": "Grotto Tempest (Infinity)",
@@ -11999,8 +12125,8 @@
 {
 "title": "Handguns",
 "file": "pages/Main/Handguns.wiki",
-"saved_version": 6591,
-"changed": "2026-12-30T02:43:08Z"
+"saved_version": 7304,
+"changed": "2026-12-30T06:41:29Z"
 },
 {
 "title": "Hill of Spores",
@@ -12023,8 +12149,8 @@
 {
 "title": "Hosting a Server",
 "file": "pages/Main/Hosting a Server.wiki",
-"saved_version": 6643,
-"changed": "2026-12-30T03:36:03Z"
+"saved_version": 7306,
+"changed": "2026-12-30T06:41:29Z"
 },
 {
 "title": "Hurricane Subversion (Infinity)",
@@ -12053,20 +12179,20 @@
 {
 "title": "Known Gaps",
 "file": "pages/Main/Known Gaps.wiki",
-"saved_version": 6645,
-"changed": "2026-12-30T03:36:03Z"
+"saved_version": 7308,
+"changed": "2026-12-30T06:41:29Z"
 },
 {
 "title": "Knuckles",
 "file": "pages/Main/Knuckles.wiki",
-"saved_version": 6595,
-"changed": "2026-12-30T02:43:08Z"
+"saved_version": 7310,
+"changed": "2026-12-30T06:41:29Z"
 },
 {
 "title": "Laser Cannons",
 "file": "pages/Main/Laser Cannons.wiki",
-"saved_version": 6597,
-"changed": "2026-12-30T02:43:09Z"
+"saved_version": 7312,
+"changed": "2026-12-30T06:41:30Z"
 },
 {
 "title": "Lightning Beasts (Infinity)",
@@ -12083,8 +12209,8 @@
 {
 "title": "Line Shield Units",
 "file": "pages/Main/Line Shield Units.wiki",
-"saved_version": 6647,
-"changed": "2026-12-30T03:36:03Z"
+"saved_version": 7314,
+"changed": "2026-12-30T06:41:30Z"
 },
 {
 "title": "Lobby Actions",
@@ -12125,8 +12251,8 @@
 {
 "title": "Machineguns",
 "file": "pages/Main/Machineguns.wiki",
-"saved_version": 6601,
-"changed": "2026-12-30T02:43:09Z"
+"saved_version": 7316,
+"changed": "2026-12-30T06:41:30Z"
 },
 {
 "title": "Machinery Mayhem (Infinity)",
@@ -12155,14 +12281,14 @@
 {
 "title": "Main Page",
 "file": "pages/Main/Main Page.wiki",
-"saved_version": 6649,
-"changed": "2026-12-30T03:36:03Z"
+"saved_version": 7318,
+"changed": "2026-12-30T06:41:30Z"
 },
 {
 "title": "Making Your Own Missions",
 "file": "pages/Main/Making Your Own Missions.wiki",
-"saved_version": 548,
-"changed": "2026-12-26T05:25:07Z"
+"saved_version": 7320,
+"changed": "2026-12-30T06:41:30Z"
 },
 {
 "title": "Max Attack Cross I (Infinity)",
@@ -12251,8 +12377,8 @@
 {
 "title": "Mission Counters",
 "file": "pages/Main/Mission Counters.wiki",
-"saved_version": 5231,
-"changed": "2026-12-29T22:35:55Z"
+"saved_version": 7322,
+"changed": "2026-12-30T06:41:31Z"
 },
 {
 "title": "Mission Drops on Moatoob",
@@ -12275,8 +12401,8 @@
 {
 "title": "Mission Drops on the Colony",
 "file": "pages/Main/Mission Drops on the Colony.wiki",
-"saved_version": 5239,
-"changed": "2026-12-29T22:35:56Z"
+"saved_version": 7324,
+"changed": "2026-12-30T06:41:31Z"
 },
 {
 "title": "Mission Explorer Online",
@@ -12287,20 +12413,20 @@
 {
 "title": "Mission List",
 "file": "pages/Main/Mission List.wiki",
-"saved_version": 6665,
-"changed": "2026-12-30T03:47:45Z"
+"saved_version": 7326,
+"changed": "2026-12-30T06:41:31Z"
 },
 {
 "title": "Mission Rewards",
 "file": "pages/Main/Mission Rewards.wiki",
-"saved_version": 6659,
-"changed": "2026-12-30T03:42:49Z"
+"saved_version": 7328,
+"changed": "2026-12-30T06:41:32Z"
 },
 {
 "title": "Missions",
 "file": "pages/Main/Missions.wiki",
-"saved_version": 6667,
-"changed": "2026-12-30T03:47:45Z"
+"saved_version": 7330,
+"changed": "2026-12-30T06:41:32Z"
 },
 {
 "title": "Missions on Moatoob",
@@ -12323,8 +12449,8 @@
 {
 "title": "Missions on the Colony",
 "file": "pages/Main/Missions on the Colony.wiki",
-"saved_version": 6183,
-"changed": "2026-12-30T01:28:07Z"
+"saved_version": 7332,
+"changed": "2026-12-30T06:41:32Z"
 },
 {
 "title": "Mizuraki Devastation",
@@ -12437,8 +12563,8 @@
 {
 "title": "Plains Overlord",
 "file": "pages/Main/Plains Overlord.wiki",
-"saved_version": 6203,
-"changed": "2026-12-30T01:28:09Z"
+"saved_version": 7334,
+"changed": "2026-12-30T06:41:32Z"
 },
 {
 "title": "Plains Overlord (Infinity)",
@@ -12467,8 +12593,8 @@
 {
 "title": "Plant Recovery",
 "file": "pages/Main/Plant Recovery.wiki",
-"saved_version": 6213,
-"changed": "2026-12-30T01:28:10Z"
+"saved_version": 7336,
+"changed": "2026-12-30T06:41:33Z"
 },
 {
 "title": "Playing Together",
@@ -12515,8 +12641,8 @@
 {
 "title": "Rifles",
 "file": "pages/Main/Rifles.wiki",
-"saved_version": 6607,
-"changed": "2026-12-30T02:43:11Z"
+"saved_version": 7338,
+"changed": "2026-12-30T06:41:33Z"
 },
 {
 "title": "Roar of Flames (Infinity)",
@@ -12527,8 +12653,8 @@
 {
 "title": "Rods",
 "file": "pages/Main/Rods.wiki",
-"saved_version": 6535,
-"changed": "2026-12-30T02:27:56Z"
+"saved_version": 7340,
+"changed": "2026-12-30T06:41:33Z"
 },
 {
 "title": "Room Goods A to H",
@@ -12629,8 +12755,8 @@
 {
 "title": "Sabers",
 "file": "pages/Main/Sabers.wiki",
-"saved_version": 6609,
-"changed": "2026-12-30T02:43:11Z"
+"saved_version": 7342,
+"changed": "2026-12-30T06:41:34Z"
 },
 {
 "title": "Sacred Stream (Infinity)",
@@ -12707,8 +12833,8 @@
 {
 "title": "Shield and Unit Prices",
 "file": "pages/Main/Shield and Unit Prices.wiki",
-"saved_version": 4742,
-"changed": "2026-12-27T14:10:01Z"
+"saved_version": 7344,
+"changed": "2026-12-30T06:41:34Z"
 },
 {
 "title": "Shigga Pakuda",
@@ -12731,8 +12857,8 @@
 {
 "title": "Shotguns",
 "file": "pages/Main/Shotguns.wiki",
-"saved_version": 6611,
-"changed": "2026-12-30T02:43:11Z"
+"saved_version": 7346,
+"changed": "2026-12-30T06:41:34Z"
 },
 {
 "title": "Sinners' Banquet",
@@ -12857,8 +12983,8 @@
 {
 "title": "Spears",
 "file": "pages/Main/Spears.wiki",
-"saved_version": 6619,
-"changed": "2026-12-30T02:43:12Z"
+"saved_version": 7348,
+"changed": "2026-12-30T06:41:35Z"
 },
 {
 "title": "Speed Runs",
@@ -12899,14 +13025,14 @@
 {
 "title": "Swords",
 "file": "pages/Main/Swords.wiki",
-"saved_version": 6621,
-"changed": "2026-12-30T02:43:13Z"
+"saved_version": 7350,
+"changed": "2026-12-30T06:41:35Z"
 },
 {
 "title": "Synthesis Boards",
 "file": "pages/Main/Synthesis Boards.wiki",
-"saved_version": 5405,
-"changed": "2026-12-29T22:36:39Z"
+"saved_version": 7352,
+"changed": "2026-12-30T06:41:45Z"
 },
 {
 "title": "Synthesis and Grinding",
@@ -13235,14 +13361,14 @@
 {
 "title": "Twin Claws",
 "file": "pages/Main/Twin Claws.wiki",
-"saved_version": 6625,
-"changed": "2026-12-30T02:43:13Z"
+"saved_version": 7354,
+"changed": "2026-12-30T06:41:45Z"
 },
 {
 "title": "Twin Daggers",
 "file": "pages/Main/Twin Daggers.wiki",
-"saved_version": 6627,
-"changed": "2026-12-30T02:43:14Z"
+"saved_version": 7356,
+"changed": "2026-12-30T06:41:45Z"
 },
 {
 "title": "Twin Demons (Infinity)",
@@ -13253,14 +13379,14 @@
 {
 "title": "Twin Handguns",
 "file": "pages/Main/Twin Handguns.wiki",
-"saved_version": 6629,
-"changed": "2026-12-30T02:43:14Z"
+"saved_version": 7358,
+"changed": "2026-12-30T06:41:46Z"
 },
 {
 "title": "Twin Sabers",
 "file": "pages/Main/Twin Sabers.wiki",
-"saved_version": 6631,
-"changed": "2026-12-30T02:43:15Z"
+"saved_version": 7360,
+"changed": "2026-12-30T06:41:46Z"
 },
 {
 "title": "Two-Headed Sentinel",
@@ -13283,8 +13409,8 @@
 {
 "title": "Unsafe Passage",
 "file": "pages/Main/Unsafe Passage.wiki",
-"saved_version": 6427,
-"changed": "2026-12-30T01:29:07Z"
+"saved_version": 7362,
+"changed": "2026-12-30T06:41:46Z"
 },
 {
 "title": "Valley of Carnage (Infinity)",
@@ -13301,14 +13427,14 @@
 {
 "title": "Wands",
 "file": "pages/Main/Wands.wiki",
-"saved_version": 6555,
-"changed": "2026-12-30T02:28:00Z"
+"saved_version": 7364,
+"changed": "2026-12-30T06:41:47Z"
 },
 {
 "title": "Weapon List",
 "file": "pages/Main/Weapon List.wiki",
-"saved_version": 6557,
-"changed": "2026-12-30T02:28:01Z"
+"saved_version": 7366,
+"changed": "2026-12-30T06:41:48Z"
 },
 {
 "title": "Weapon Prices",
@@ -13337,8 +13463,8 @@
 {
 "title": "Whips",
 "file": "pages/Main/Whips.wiki",
-"saved_version": 6635,
-"changed": "2026-12-30T02:43:15Z"
+"saved_version": 7368,
+"changed": "2026-12-30T06:41:48Z"
 },
 {
 "title": "White Beast (Free)",
@@ -17645,6 +17771,18 @@
 "sha1": "ccb44feda76cea5b2594eb54468f52ea1618d8d6"
 },
 {
+"name": "Item_Blitz_Attacker.png",
+"file": "files/Item_Blitz_Attacker.png",
+"size": 13074,
+"sha1": "24b3cf285e9ae8b552579db215c26252ac207331"
+},
+{
+"name": "Item_Blitz_Buster.png",
+"file": "files/Item_Blitz_Buster.png",
+"size": 13787,
+"sha1": "7c6b029d1721387269a204dcd48d6993f4702014"
+},
+{
 "name": "Item_Burn_Trap_EX.png",
 "file": "files/Item_Burn_Trap_EX.png",
 "size": 13880,
@@ -17657,10 +17795,22 @@
 "sha1": "25a4144423b0424d44fdc50ab95caa428e2875cb"
 },
 {
+"name": "Item_Cara-senba.png",
+"file": "files/Item_Cara-senba.png",
+"size": 11785,
+"sha1": "3131de94defe255e2fc7aa172490d416eab1ff80"
+},
+{
 "name": "Item_Carlian.png",
 "file": "files/Item_Carlian.png",
 "size": 11180,
 "sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
+},
+{
+"name": "Item_Carline.png",
+"file": "files/Item_Carline.png",
+"size": 11311,
+"sha1": "bdf55941a4d5f68f8838e017171994894b83119c"
 },
 {
 "name": "Item_Cati-senba.png",
@@ -17813,6 +17963,12 @@
 "sha1": "bdfd867cc49bcf23d07b12fa8105dcea5923041b"
 },
 {
+"name": "Item_Giga_-_Stamina.png",
+"file": "files/Item_Giga_-_Stamina.png",
+"size": 13795,
+"sha1": "d19eb9ca3f8a1168dc74d03db8d3b246e1c90324"
+},
+{
 "name": "Item_Gigaline.png",
 "file": "files/Item_Gigaline.png",
 "size": 11531,
@@ -17897,6 +18053,12 @@
 "sha1": "566a461f24940aab289a6614f6c139e41afdbe7f"
 },
 {
+"name": "Item_Hel-senba.png",
+"file": "files/Item_Hel-senba.png",
+"size": 12800,
+"sha1": "1a3dd9521d330365d082647aa2fdc1d9dfe8d8ed"
+},
+{
 "name": "Item_Hot_Berry.png",
 "file": "files/Item_Hot_Berry.png",
 "size": 11381,
@@ -17957,6 +18119,12 @@
 "sha1": "b8aaac1487189d6806c36173a95bb0ed0f2bcac3"
 },
 {
+"name": "Item_Me-senba.png",
+"file": "files/Item_Me-senba.png",
+"size": 11942,
+"sha1": "a9ba50f0329280718b3daacede6e49226dbc3dc0"
+},
+{
 "name": "Item_Mega_-_Knight.png",
 "file": "files/Item_Mega_-_Knight.png",
 "size": 11110,
@@ -17967,6 +18135,12 @@
 "file": "files/Item_Mega_-_Power.png",
 "size": 11110,
 "sha1": "0b7f39c2e49df23690b5874687991f14f3e9c815"
+},
+{
+"name": "Item_Megaline.png",
+"file": "files/Item_Megaline.png",
+"size": 11492,
+"sha1": "cf5b600a0940ed3e84cc73343499f4d48ae8058d"
 },
 {
 "name": "Item_Meganite.png",
@@ -18015,6 +18189,18 @@
 "file": "files/Item_Metasilica.png",
 "size": 10093,
 "sha1": "72ab0429b2c2f39f0d978eae969d47e8740895f2"
+},
+{
+"name": "Item_Meteor_Attacker.png",
+"file": "files/Item_Meteor_Attacker.png",
+"size": 13132,
+"sha1": "5d1e18815443b052865a2085262cf555242ca08f"
+},
+{
+"name": "Item_Meteor_Buster.png",
+"file": "files/Item_Meteor_Buster.png",
+"size": 13891,
+"sha1": "b7b95a233c31029ef30d0b8e607cb183fd290501"
 },
 {
 "name": "Item_Monomate.png",
@@ -18113,6 +18299,12 @@
 "sha1": "a3e6634c90aba94ff2eb1443242ad4c169697492"
 },
 {
+"name": "Item_Orpa-senba.png",
+"file": "files/Item_Orpa-senba.png",
+"size": 12325,
+"sha1": "3fc7ec3c6a6e38d4e527d386f39bec51a3fe29b6"
+},
+{
 "name": "Item_Orpa_-_Hit_Charge.png",
 "file": "files/Item_Orpa_-_Hit_Charge.png",
 "size": 11315,
@@ -18129,6 +18321,12 @@
 "file": "files/Item_Orpa_-_TECH_PP_Save.png",
 "size": 11433,
 "sha1": "8983469a578b862fe00cd66ae36dd75312a42409"
+},
+{
+"name": "Item_Orpaline.png",
+"file": "files/Item_Orpaline.png",
+"size": 11842,
+"sha1": "0126216b4e98737520c75fce3dd9081ba040bea0"
 },
 {
 "name": "Item_Ortacarbon.png",
@@ -18185,16 +18383,34 @@
 "sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
 },
 {
+"name": "Item_Perpa_-_Guard.png",
+"file": "files/Item_Perpa_-_Guard.png",
+"size": 10638,
+"sha1": "0a6fd25ccf16e9fccaf1a8ea16b349a0b1fd7120"
+},
+{
 "name": "Item_Perpa_-_Hit.png",
 "file": "files/Item_Perpa_-_Hit.png",
 "size": 10581,
 "sha1": "746ff463ea3538279c739e3c53a7e98ed2fd1f80"
 },
 {
+"name": "Item_Perpa_-_Legs.png",
+"file": "files/Item_Perpa_-_Legs.png",
+"size": 10638,
+"sha1": "0a6fd25ccf16e9fccaf1a8ea16b349a0b1fd7120"
+},
+{
 "name": "Item_Perpa_-_Power.png",
 "file": "files/Item_Perpa_-_Power.png",
 "size": 10581,
 "sha1": "746ff463ea3538279c739e3c53a7e98ed2fd1f80"
+},
+{
+"name": "Item_Perpaline.png",
+"file": "files/Item_Perpaline.png",
+"size": 11391,
+"sha1": "99facc5b821d115fad28aa402bdfa0f4a5d3c42a"
 },
 {
 "name": "Item_Petanite.png",
@@ -18243,6 +18459,12 @@
 "file": "files/Item_Rabol_Lebfa.png",
 "size": 12556,
 "sha1": "741a1b623e8019e1a829c1a612ece34ed990421d"
+},
+{
+"name": "Item_Rabol_Patte.png",
+"file": "files/Item_Rabol_Patte.png",
+"size": 12055,
+"sha1": "443e7df8785dc0f66ff5cc6ab02ad1f8c288f11c"
 },
 {
 "name": "Item_Rabol_Stella.png",
@@ -18303,6 +18525,24 @@
 "file": "files/Item_Soldonium.png",
 "size": 11716,
 "sha1": "91c5b1c70f25559ea592172363206fc5b1365dd7"
+},
+{
+"name": "Item_Solid_-_Stamina.png",
+"file": "files/Item_Solid_-_Stamina.png",
+"size": 13570,
+"sha1": "05b01393cf30f4d2207147f9adbb3bfe8c97551b"
+},
+{
+"name": "Item_Solid_Line.png",
+"file": "files/Item_Solid_Line.png",
+"size": 11828,
+"sha1": "0ec197e66cbca3dcbfe4596ab3ba9ff757fac50d"
+},
+{
+"name": "Item_Sori-senba.png",
+"file": "files/Item_Sori-senba.png",
+"size": 13176,
+"sha1": "254ad6d20c9155fc3d0fff4ef836e4541270c8c2"
 },
 {
 "name": "Item_Soural.png",
@@ -18371,6 +18611,12 @@
 "sha1": "6450a0c46a606827ba7a70826f029ada7fe2f3ff"
 },
 {
+"name": "Item_Te-senba.png",
+"file": "files/Item_Te-senba.png",
+"size": 13259,
+"sha1": "43b743a03ab0c3191d6e8de0f0acbd7d66152a84"
+},
+{
 "name": "Item_Te_-_TECH_PP_Save.png",
 "file": "files/Item_Te_-_TECH_PP_Save.png",
 "size": 11263,
@@ -18399,6 +18645,12 @@
 "file": "files/Item_Tero_-_Rainbow.png",
 "size": 11355,
 "sha1": "a514be8c9d9f681a7d1554c1d9ffd4fd9013a626"
+},
+{
+"name": "Item_Teroline.png",
+"file": "files/Item_Teroline.png",
+"size": 11866,
+"sha1": "b4483b9c9a4d4577246c0824ef7c67d19987c367"
 },
 {
 "name": "Item_Trans_Acid.png",

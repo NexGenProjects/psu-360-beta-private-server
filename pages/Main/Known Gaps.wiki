@@ -24,6 +24,7 @@ These passed our tests, but nobody has seen them work in the real game yet:
 
 == New since version 0.6.432 ==
 These passed our tests, but nobody has seen them in the real game yet:
+* '''[[Plant Recovery|The rare mission]]:''' do the words '''Rare mission found!''' show, does everybody in the party hear the sound, and does it feel special? (0.6.484)
 * '''[[Enemies and Bosses|Creatures' own elements]]:''' does the right element hurt them clearly more, and does it feel fair when they hit you? (0.6.483)
 * '''[[Clad 6#Guns and armor with an element|Guns with an element]]:''' does the item window show it, and does a plain shot glow in its colour? (0.6.482)
 * '''[[Panther Blitz]] in a party:''' riding alone works. Do two or more riders see each other well, and are the places and the gaps to the first rider right? (0.6.479)
@@ -124,7 +125,7 @@ This is being worked on, mission by mission. You do not need to report these.
 * '''Weapons nobody can get:''' 1 weapons are in the game, but nothing gives them. [[Weapon List]] says which.
 * '''Weapons without PP recovery:''' 86 of the newer weapons do not get their PP back by themselves, for example Vish, Hiken, the T-Mags and the R-Mags. Use a PP refill or a photon charger.
 * '''Photon chargers''' take the price of one star for every weapon. Good for you, but not meant to be.
-* '''No picture on the palette''' for whips and slicers
+* '''Whips and slicers are not finished.''' You only see the handle of a whip, not its lash, and a slicer doesn't throw its blade yet. Neither has a picture on the palette. We are working on it
 * '''Joining a friend:''' your launcher gets items, clothes and, since version 0.6.424, the files of the newest creatures from the host. SEGA's maps are not sent. With an older version a creature may not show, and a fight that waits for it cannot end.
 * '''Story extras.''' The story missions have no result pages of their own, and none of the filmed movies.
 * '''Beach Bum Beast at rank C:''' one box in the first block cannot be broken.

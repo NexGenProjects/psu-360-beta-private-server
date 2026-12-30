@@ -267,7 +267,7 @@
 |-
 | [[Plains Overlord 3]] || <span class="psu-pl psu-pl-parum">Parum</span> || Raffon Meadow || Holtes City Flyer Base || Raffon Lakeshore || <span class="psu-rank psu-rank-s">S</span> || 10 || 85 ||  || [[Enemies and Bosses#De Ragan|De Ragan]]
 |-
-| [[Plant Recovery]] || <span class="psu-pl psu-pl-colony">Colony</span> || Aboard a ship || Linear Line Platform || Clyez City 4F || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
+| [[Plant Recovery]] || <span class="psu-pl psu-pl-colony">Colony</span> || Aboard a ship || by luck in [[Unsafe Passage]] || Clyez City 4F || <span class="psu-rank psu-rank-s2">S2</span> || 1 || 55 ||  || 
 |-
 | [[Polar Rumblings (Infinity)]] || <span class="psu-pl psu-pl-moatoob">Moatoob</span> || Granigs Mountain || Clad 6 Control Room || Clad 6 || <span class="psu-rank psu-rank-s2">S2</span> || 24 || 200 ||  || Duga Dunga
 |-

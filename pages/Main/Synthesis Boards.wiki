@@ -765,25 +765,25 @@
 |-
 ! Makes !! Kind !! Materials !! Time !! Board price
 |-
-| '''Carline''' || Line shield || 1 photons of one element (your pick), 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || Drop only
+| '''[[Find Shields and Units#Carline|Carline]]''' || Line shield || 1 photons of one element (your pick), 1 [[Find Items and Materials#Acenaline|Acenaline]], 1 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || Drop only
 |-
-| '''Perpaline''' || Line shield || 3 [[Find Items and Materials#Ban-photon|Ban-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 300
+| '''[[Find Shields and Units#Perpaline|Perpaline]]''' || Line shield || 3 [[Find Items and Materials#Ban-photon|Ban-photon]], 2 [[Find Items and Materials#Wenceline|Wenceline]], 2 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 300
 |-
 | '''[[Find Shields and Units#Stellaline|Stellaline]]''' || Line shield || 5 [[Find Items and Materials#Zon-photon|Zon-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
 |-
-| '''Megaline''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
+| '''[[Find Shields and Units#Megaline|Megaline]]''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
 |-
 | '''[[Find Shields and Units#Gigaline|Gigaline]]''' || Line shield || 10 [[Find Items and Materials#Ban-photon|Ban-photon]], 3 [[Find Items and Materials#Marseline|Marseline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 8,000
 |-
-| '''Teroline''' || Line shield || 12 [[Find Items and Materials#Zon-photon|Zon-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
+| '''[[Find Shields and Units#Teroline|Teroline]]''' || Line shield || 12 [[Find Items and Materials#Zon-photon|Zon-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
 |-
 | '''[[Find Shields and Units#Sta-senba|Sta-senba]]''' || Line shield || 5 [[Find Items and Materials#Gra-photon|Gra-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
 |-
-| '''Me-senba''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
+| '''[[Find Shields and Units#Me-senba|Me-senba]]''' || Line shield || 8 photons of one element (your pick), 4 [[Find Items and Materials#Dianaline|Dianaline]], 3 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 2,500
 |-
 | '''[[Find Shields and Units#Gi-senba|Gi-senba]]''' || Line shield || 10 [[Find Items and Materials#Ray-photon|Ray-photon]], 3 [[Find Items and Materials#Marseline|Marseline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 8,000
 |-
-| '''Te-senba''' || Line shield || 12 [[Find Items and Materials#Gra-photon|Gra-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
+| '''[[Find Shields and Units#Te-senba|Te-senba]]''' || Line shield || 12 [[Find Items and Materials#Gra-photon|Gra-photon]], 2 [[Find Items and Materials#Upteline|Upteline]], 6 [[Find Items and Materials#Nanocarbon|Nanocarbon]] || 4 h || 12,000
 |-
 | '''[[Find Shields and Units#Rabol Stella|Rabol Stella]]''' || Line shield || 5 [[Find Items and Materials#Megi-photon|Megi-photon]], 3 [[Find Items and Materials#Aporaline|Aporaline]], 5 [[Find Items and Materials#Nanosilica|Nanosilica]] || 4 h || 800
 |-
@@ -801,13 +801,13 @@
 |-
 | '''[[Find Shields and Units#Catiline|Catiline]]''' || Line shield || 21 [[Find Items and Materials#Zon-photon|Zon-photon]], 14 [[Find Items and Materials#Vulcaline|Vulcaline]] or 14 [[Find Items and Materials#Junaline|Junaline]], 18 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 30,000
 |-
-| '''Orpaline''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Nanopolymer|Nanopolymer]] || 4 h || 42,000
+| '''[[Find Shields and Units#Orpaline|Orpaline]]''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Nanopolymer|Nanopolymer]] || 4 h || 42,000
 |-
-| '''Sori-senba''' || Line shield || 18 [[Find Items and Materials#Ray-photon|Ray-photon]], 12 [[Find Items and Materials#Vestaline|Vestaline]] or 12 [[Find Items and Materials#Vulcaline|Vulcaline]], 15 [[Find Items and Materials#Ortaresin|Ortaresin]] || 4 h || 21,000
+| '''[[Find Shields and Units#Sori-senba|Sori-senba]]''' || Line shield || 18 [[Find Items and Materials#Ray-photon|Ray-photon]], 12 [[Find Items and Materials#Vestaline|Vestaline]] or 12 [[Find Items and Materials#Vulcaline|Vulcaline]], 15 [[Find Items and Materials#Ortaresin|Ortaresin]] || 4 h || 21,000
 |-
 | '''[[Find Shields and Units#Cati-senba|Cati-senba]]''' || Line shield || 21 [[Find Items and Materials#Gra-photon|Gra-photon]], 14 [[Find Items and Materials#Vulcaline|Vulcaline]] or 14 [[Find Items and Materials#Junaline|Junaline]], 18 [[Find Items and Materials#Ortaresin|Ortaresin]] || 4 h || 30,000
 |-
-| '''Orpa-senba''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Ortapolymer|Ortapolymer]] || 4 h || 42,000
+| '''[[Find Shields and Units#Orpa-senba|Orpa-senba]]''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Ortapolymer|Ortapolymer]] || 4 h || 42,000
 |-
 | '''Rabol Solid''' || Line shield || 18 [[Find Items and Materials#Di-photon|Di-photon]], 12 [[Find Items and Materials#Vestaline|Vestaline]] or 12 [[Find Items and Materials#Vulcaline|Vulcaline]], 15 [[Find Items and Materials#Metaresin|Metaresin]] || 4 h || 21,000
 |-
@@ -815,7 +815,7 @@
 |-
 | '''Rabol Orpad''' || Line shield || 25 photons of one element (your pick), 16 [[Find Items and Materials#Junaline|Junaline]], 20 [[Find Items and Materials#Metapolymer|Metapolymer]] || 4 h || 42,000
 |-
-| '''Solid Line''' || Line shield || 18 photons of one element (your pick), 12 [[Find Items and Materials#Vestaline|Vestaline]], 15 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 21,000
+| '''[[Find Shields and Units#Solid Line|Solid Line]]''' || Line shield || 18 photons of one element (your pick), 12 [[Find Items and Materials#Vestaline|Vestaline]], 15 [[Find Items and Materials#Nanoresin|Nanoresin]] || 4 h || 21,000
 |}
 </div>
 

@@ -1,0 +1,1947 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" version="0.11" xml:lang="en"><siteinfo><namespaces><namespace key="0" /><namespace key="1">Talk</namespace><namespace key="2">User</namespace><namespace key="3">User talk</namespace><namespace key="4">Project</namespace><namespace key="5">Project talk</namespace><namespace key="6">File</namespace><namespace key="7">File talk</namespace><namespace key="8">MediaWiki</namespace><namespace key="9">MediaWiki talk</namespace><namespace key="10">Template</namespace><namespace key="11">Template talk</namespace><namespace key="12">Help</namespace><namespace key="13">Help talk</namespace><namespace key="14">Category</namespace><namespace key="15">Category talk</namespace><namespace key="828">Module</namespace><namespace key="829">Module talk</namespace></namespaces></siteinfo>
+<page><title>Woodland Raid (Infinity)</title><ns>0</ns><revision><timestamp>2026-12-30T01:29:10Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="43684" xml:space="preserve">{{Nav}}
+{{Banner|1=A mission in Agata Islands. Creatures from level 23 to 200.|colour=neudaiz}}
+''A radical Communion faction has occupied an old temple and is secretly continuing its activities. Enter their base and destroy their Adahna Degahna!''
+
+&lt;div class="psu-facts"&gt;'''Planet:''' [[Neudaiz]]&lt;br&gt;'''Area:''' Agata Islands&lt;br&gt;'''Start:''' [[Mission Counters|Clad 6 Control Room]]&lt;br&gt;'''Ends in:''' [[Shops#Clad 6|Clad 6]]&lt;br&gt;'''Blocks:''' 3&lt;br&gt;'''Creatures in one run:''' 47&lt;br&gt;'''Boxes:''' 28&lt;br&gt;'''Keys:''' 4&lt;br&gt;'''Boss:''' [[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]&lt;/div&gt;
+
+== Ranks ==
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable psu-table psu-small"
+|-
+! Rank !! Your level !! Creature level !! Creature HP !! Creature damage !! EXP !! An S pays !! An A pays !! A B pays
+|-
+| &lt;span class="psu-rank psu-rank-c"&gt;C&lt;/span&gt; || any || 23 || 100% || 100% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| &lt;span class="psu-rank psu-rank-b"&gt;B&lt;/span&gt; || 20 || 70 || 125% || 125% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| &lt;span class="psu-rank psu-rank-a"&gt;A&lt;/span&gt; || 60 || 120 || 150% || 150% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| &lt;span class="psu-rank psu-rank-s"&gt;S&lt;/span&gt; || 100 || 170 || 200% || 200% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|-
+| &lt;span class="psu-rank psu-rank-s2"&gt;S2&lt;/span&gt; || 150 || 200 || 250% || 250% || 100% || 0 / 30 || 0 / 25 || 0 / 20
+|}
+&lt;/div&gt;
+Pay is Meseta / mission points.
+
+== Creatures ==
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable psu-table"
+|-
+!  !! Creature !! How many !! In block !! Drops
+|-
+| [[File:Enemy Armed Ozuna.gif|120px|link=Enemies and Bosses#Armed Ozuna|alt=Armed Ozuna]] || '''[[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]''' || 13 || 2 || [[Enemy Drops#Armed Ozuna|What it drops]]
+|-
+| [[File:Enemy Bysha type-Otsu32.gif|120px|link=Enemies and Bosses#Bysha type-Otsu32|alt=Bysha type-Otsu32]] || '''[[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]''' || 7 || 2 || [[Enemy Drops#Bysha type-Otsu32|What it drops]]
+|-
+| [[File:Enemy Gohmon.gif|120px|link=Enemies and Bosses#Gohmon|alt=Gohmon]] || '''[[Enemies and Bosses#Gohmon|Gohmon]]''' || 14 || 1 || [[Enemy Drops#Gohmon|What it drops]]
+|-
+| [[File:Enemy Kamatoze.gif|120px|link=Enemies and Bosses#Kamatoze|alt=Kamatoze]] || '''[[Enemies and Bosses#Kamatoze|Kamatoze]]''' || 2 || 1 || [[Enemy Drops#Kamatoze|What it drops]]
+|-
+| [[File:Enemy Saugita.gif|120px|link=Enemies and Bosses#Sageeta|alt=Sageeta]] || '''[[Enemies and Bosses#Sageeta|Sageeta]]'''&lt;br&gt;&lt;span class="psu-pl" style="color:#ff9ad5"&gt;Ambition of the Illuminus&lt;/span&gt; || 8 || 1 || [[Enemy Drops#Sageeta|What it drops]]
+|-
+| [[File:Enemy Sinow Beat.gif|120px|link=Enemies and Bosses#Sinow Beat|alt=Sinow Beat]] || '''[[Enemies and Bosses#Sinow Beat|Sinow Beat]]'''&lt;br&gt;&lt;span class="psu-pl" style="color:#c9a6ff"&gt;Portable 2 Infinity&lt;/span&gt; || 3 || 2 || [[Enemy Drops#Sinow Beat|What it drops]]
+|}
+&lt;/div&gt;
+
+== Their strength on every rank ==
+Level, health and the other numbers as the server uses them in this mission. A creature with two numbers comes in more than one level.
+
+=== Rank C ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 23 || 318 || 218 || 70 || 75 || 71 || 78
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 23 || 354 || 230 || 70 || 60 || 67 || 97
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 23 || 318 || 218 || 70 || 75 || 71 || 78
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 23 || 1,593 || 345 || 84 || 67 || 75 || 292
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 23 || 212 || 161 || 49 || 63 || 60 || 39
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 23 || 340 || 255 || 91 || 112 || 75 || 130
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 28 || 4,760 || 406 || 200 || 160 || 160 || 5,160
+|}
+&lt;/div&gt;
+
+=== Rank B ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 70 || 1,070 || 587 || 190 || 179 || 170 || 622
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 70 || 1,190 || 618 || 190 || 143 || 161 || 778
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 70 || 1,070 || 587 || 190 || 179 || 170 || 622
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 70 || 5,355 || 927 || 228 || 161 || 179 || 2,335
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 70 || 713 || 432 || 133 || 152 || 143 || 311
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 70 || 1,143 || 686 || 247 || 268 || 179 || 1,038
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 75 || 13,000 || 970 || 435 || 395 || 395 || 5,160
+|}
+&lt;/div&gt;
+
+=== Rank A ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 120 || 1,746 || 798 || 258 || 311 || 295 || 3,663
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 120 || 1,941 || 841 || 258 || 248 || 279 || 4,579
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 120 || 1,746 || 798 || 258 || 311 || 295 || 3,663
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 120 || 8,734 || 1,261 || 309 || 279 || 311 || 13,738
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 120 || 1,164 || 588 || 180 || 264 || 248 || 1,831
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 120 || 1,866 || 934 || 335 || 466 || 311 || 6,106
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 125 || 24,600 || 1,570 || 685 || 645 || 645 || 5,160
+|}
+&lt;/div&gt;
+
+=== Rank S ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 170 || 3,048 || 1,045 || 338 || 439 || 417 || 15,192
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 170 || 3,388 || 1,101 || 338 || 351 || 395 || 18,990
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 170 || 3,048 || 1,045 || 338 || 439 || 417 || 15,192
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 170 || 15,246 || 1,651 || 405 || 395 || 439 || 56,970
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 170 || 2,032 || 770 || 236 || 373 || 351 || 7,596
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 170 || 3,256 || 1,223 || 439 || 658 || 439 || 25,320
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 175 || 44,800 || 2,170 || 935 || 895 || 895 || 5,160
+|}
+&lt;/div&gt;
+
+=== Rank S2 ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small"
+|-
+! Creature !! Level !! HP !! Attack !! Defence !! Accuracy !! Evasion !! EXP
+|-
+| [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 200 || 4,665 || 1,212 || 372 || 408 || 459 || 93,822
+|-
+| [[Enemies and Bosses#Gohmon|Gohmon]] || 200 || 4,197 || 1,151 || 372 || 511 || 485 || 75,057
+|-
+| [[Enemies and Bosses#Kamatoze|Kamatoze]] || 200 || 20,992 || 1,818 || 446 || 459 || 511 || 281,466
+|-
+| [[Enemies and Bosses#Sageeta|Sageeta]] || 200 || 2,797 || 848 || 260 || 434 || 408 || 37,528
+|-
+| [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 200 || 4,485 || 1,346 || 483 || 766 || 511 || 125,096
+|-
+| '''[[Enemies and Bosses#Adahna Degahna|Adahna Degahna]]''' (boss) || 200 || 63,500 || 2,470 || 1,060 || 1,020 || 1,020 || 5,160
+|}
+&lt;/div&gt;
+
+== Block by block ==
+=== Block 1: Sector 1 ===
+18 boxes, 3 keys.
+
+# 1 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]]
+# 1 [[Enemies and Bosses#Gohmon|Gohmon]] and 2 [[Enemies and Bosses#Sageeta|Sageeta]]
+# 3 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 5 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 2 [[Enemies and Bosses#Sageeta|Sageeta]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+# 1 [[Enemies and Bosses#Kamatoze|Kamatoze]] and 2 [[Enemies and Bosses#Gohmon|Gohmon]]
+
+=== Block 2: Sector 2 ===
+10 boxes, 1 key.
+
+# 1 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] and 4 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+# 5 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]]
+# 1 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] and 4 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] and 2 [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]]
+# 3 [[Enemies and Bosses#Sinow Beat|Sinow Beat]]
+
+=== Block 3: Final Sector ===
+'''The boss waits here.'''
+
+== What drops here ==
+Press an item to see everything about it, or a creature to see how it fights. The numbers are the chance on each rank.
+
+=== Gear, boards and room goods ===
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Rods#Tomoirod|Tomoirod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 9.45% || 10.8% || 16.2%
+|-
+| '''[[Rods#Rayharod|Rayharod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 10.12% ||  ||  ||  || 
+|-
+| '''[[Twin Sabers#Ryo-Basta|Ryo-Basta]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 9% ||  ||  ||  || 
+|-
+| '''[[Rods#Hajirod|Hajirod]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 8.1% ||  ||  || 
+|-
+| '''[[Shotguns#Madam Brella|Madam Brella]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 2.48% || 3.78% || 4.41% || 5.04% || 7.56%
+|-
+| '''[[Sabers#Crimson|Crimson]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Wands#Batnara|Batnara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Sabers#Brand|Brand]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''Pit''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Wands#Cometara|Cometara]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Sabers#Jitseen|Jitseen]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 3.6% ||  ||  || 
+|-
+| '''Pegi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 3.6% ||  ||  || 
+|-
+| '''[[Find Boards and Room Goods#Floader|Floader]]''' || Boxes || 9.62% || 9.15% || 7.88% || 9% || 13.5%
+|-
+| '''[[Synthesis Boards#Ohsobra|[B] Ohsobra]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 6% || 8.4% || 9.6% || 14.4%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 4.2% || 4.8% || 7.2%
+|-
+| '''[[Synthesis Boards#Coni|[B] Coni]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 2.8% || 3.2% || 4.8%
+|}
+&lt;/div&gt;
+
+=== Money, medicine and materials ===
+&lt;div class="mw-collapsible mw-collapsed" data-expandtext="Show the table" data-collapsetext="Hide the table"&gt;
+Common things.
+&lt;div class="mw-collapsible-content"&gt;
+&lt;div class="psu-scroll"&gt;
+{| class="wikitable sortable psu-table psu-small psu-top"
+|-
+! Item !! From !! C !! B !! A !! S !! S2
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || Boxes || 13.71% || 21.21% || 28.83% || 28.46% || 26.98%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% || 2.7% || 3% || 2.7% || 2.7%
+|-
+| '''[[Find Items and Materials#Dimate|Dimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1% || 1.8% || 2% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || Boxes || 6.85% || 10.61% || 14.41% || 14.23% || 13.49%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.6% || 1.8% || 2.1% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Trimate|Trimate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.4% || 1.2% || 1.4% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || Boxes || 12% || 8.8% || 5.6% || 5.6% || 5.6%
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 3% || 0.6% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Monomate|Monomate]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 2% || 0.4% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Star Atomizer|Star Atomizer]]''' || Boxes || 1.96% || 5.79% || 9.61% || 9.49% || 8.99%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 2.4% || 2.4% || 2.4% || 2.4% || 2.4%
+|-
+| '''[[Find Items and Materials#Sol Atomizer|Sol Atomizer]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || Boxes || 56.55% || 44.12% || 32.43% || 32.02% || 30.36%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.8% || 1.8% || 1.8% || 1.8% || 1.8%
+|-
+| '''[[Find Items and Materials#El-photon|El-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Kubara Wood|Kubara Wood]]''' || Boxes || 11.31% || 8.82% || 6.49% || 6.4% || 6.07%
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 7.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Aporaline|Aporaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 7.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Kerseline|Kerseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 5% || 1% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 6% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Junaline|Junaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 4% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Cladorian|Cladorian]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3.96% || 5.04% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#White Glove|White Glove]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3.96% || 5.04% || 5.04% || 5.04% || 5.04%
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Dianaline|Dianaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 4.5% || 4.5% || 4.5%
+|-
+| '''[[Find Items and Materials#Merculine|Merculine]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Upteline|Upteline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 3% ||  ||  || 
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 4.5% || 1.5% || 1.5% || 1.5%
+|-
+| '''[[Find Items and Materials#Vestaline|Vestaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 3% || 1% || 1% || 1%
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 4.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Wenceline|Wenceline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 3% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Soldonium|Soldonium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 3.2% || 3.2% || 3.2% || 3.2% || 3.2%
+|-
+| '''[[Find Items and Materials#Stelnium|Stelnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 1.5% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Neptuline|Neptuline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 1% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.5% || 3% || 3% || 3%
+|-
+| '''[[Find Items and Materials#Vulcaline|Vulcaline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 1% || 2% || 2% || 2%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.56% || 2.8% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 0.88% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Cyral|Cyral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 0.88% || 1.12% || 1.28% || 1.28% || 1.28%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Soural|Soural]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Sageeta|Sageeta]] || 1.76% || 2.24% || 2.56% || 2.56% || 2.56%
+|-
+| '''[[Find Items and Materials#Speral|Speral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] || 1.76% || 2.24% || 2.24% || 2.24% || 2.24%
+|-
+| '''[[Find Items and Materials#Harnium|Harnium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.76% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] || 1.6% || 1.6% || 1.6% || 1.6% || 1.6%
+|-
+| '''[[Find Items and Materials#Catilium|Catilium]]''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.5% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Marseline|Marseline]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 1% ||  ||  ||  || 
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 1.2% || 1.2% || 1.2% || 1.2% || 1.2%
+|-
+| '''[[Find Items and Materials#Ray-photon|Ray-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.8% || 0.8% || 0.8% || 0.8% || 0.8%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 0.24% || 1.2% || 0.96% || 0.96% || 0.96%
+|-
+| '''[[Find Items and Materials#Ydral|Ydral]]''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 1.12% || 1.12% || 1.12% || 1.12%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.9% || 0.9% || 0.9% || 0.9% || 0.9%
+|-
+| '''[[Find Items and Materials#Ban-photon|Ban-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.6% || 0.6% || 0.6% || 0.6% || 0.6%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Im-photon|Im-photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Kamatoze|Kamatoze]], [[Enemies and Bosses#Sageeta|Sageeta]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 0.3% || 0.3% || 0.3% || 0.3% || 0.3%
+|-
+| '''[[Find Items and Materials#Photon|Photon]]''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] || 0.2% || 0.2% || 0.2% || 0.2% || 0.2%
+|-
+| '''420 Ossoria Dress''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''420 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''430 Ossoria Dress''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''430 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''470 Ossoria Suit''' || Boxes ||  || 0.05% || 0.04% || 0.04% || 
+|-
+| '''470 Ossoria Suit''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''520 Ossoria Suit''' || Boxes ||  || 0.05% ||  || 0.04% || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''520 Ossoria Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kamui Fubi''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tuhna Mokko''' || Boxes ||  || 0.05% ||  ||  || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Tuhna Mokko''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Bonba Bonba''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Bonba Bonba''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''Esplendo Scholar''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Iroha Fubuki''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  ||  || 
+|-
+| '''Iroha Fubuki''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Rosentreim''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rosentreim''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || Boxes ||  ||  || 0.04% ||  || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Tsukino Yuzuriha''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Valgiris''' || Boxes ||  ||  || 0.04% ||  || 0.04%
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Valgiris''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''480 Ossoria Suit''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  || 0.02% || 
+|-
+| '''480 Ossoria Suit''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Fanta Custom Dress''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Gokoubaori''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Hyuga Replica''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Judgment Coat''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Sol Protector''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Sol Protector''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || Boxes ||  ||  ||  ||  || 0.04%
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.02% || 
+|-
+| '''Yomano Ribona''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''440 Ossoria Dress''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% ||  || 
+|-
+| '''440 Ossoria Dress''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Danbu Bonbu''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Danbu Bonbu''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Lanlan''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Lanlan''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Punish Jacket''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Punish Jacket''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Rosen Remnants''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Rosen Remnants''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Shizuru Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 
+|-
+| '''Tylor Replica''' || Boxes ||  ||  ||  || 0.04% || 
+|-
+| '''Tylor Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.03% ||  ||  || 0.02%
+|-
+| '''410 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.03% ||  ||  || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''450 Ossoria Dress''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.03% ||  ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Laplace Flutter''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  || 0.02% || 
+|-
+| '''Bil De Bonez''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 0.02%
+|-
+| '''Daiga Bigges''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% ||  ||  || 
+|-
+| '''Frontier Wing''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Koltovan Suit''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Kraz Replica''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Natsume Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Ursula Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.02% || 0.02% || 
+|-
+| '''Yoshino Tefura''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''490 Ossoria Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Angel Perfume''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Fanta Custom Suit''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Flor Victoria''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.02% || 
+|-
+| '''Guardians Uniform''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Happy Noel''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kaguya Hirari''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.02% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Maya Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Mikumiko Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Neo-Hyuga Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.02% || 
+|-
+| '''Pizza Hut Uniform''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% || 0.02% || 0.02% || 
+|-
+| '''Quinty Lieses''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.02% ||  ||  || 
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.02% || 0.02%
+|-
+| '''Ragis Gearadi''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.02% ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.02% ||  || 0.02%
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.02% ||  ||  || 
+|-
+| '''Rifra Biscana''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.02% || 
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.02%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.02%
+|-
+| '''440 Ossoria Set''' || Boxes ||  || 0.15% || 0.17% ||  || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''440 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Oratorio Frame''' || Boxes ||  || 0.15% ||  ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  || 0.04% ||  || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''Oratorio Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Divarius Frame''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''Divarius Frame''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% ||  ||  || 0.03%
+|-
+| '''Divine Kaiser''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Divine Kaiser''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Justice Armor''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Justice Armor''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Kai Replica''' || Boxes ||  ||  ||  || 0.1% || 
+|-
+| '''Kai Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''470 Ossoria Set''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''470 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''Rosen Schwart''' || Boxes ||  ||  || 0.09% ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  || 0.04% ||  ||  || 
+|-
+| '''Rosen Schwart''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''480 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.04% ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  ||  || 
+|-
+| '''480 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  || 0.03% || 
+|-
+| '''520 Ossoria Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  ||  || 
+|-
+| '''520 Ossoria Set''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.03% || 
+|-
+| '''Fanta Custom Suit''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Gurren Lagann Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Mikunas Set''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Neo-Magashi Replica''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Nono Schwantz''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  || 0.04% ||  || 
+|-
+| '''Nono Schwantz''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Yellowman Jersey''' || Boxes ||  ||  ||  ||  || 0.07%
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  || 0.04% ||  || 
+|-
+| '''410 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  || 0.04% ||  || 
+|-
+| '''420 Ossoria Set''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  || 0.04% ||  || 0.03% || 0.03%
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  || 0.04% ||  || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''430 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  || 0.03% || 
+|-
+| '''450 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% || 0.04% ||  || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''490 Ossoria Set''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  || 0.03% || 
+|-
+| '''Chelsea Replica''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  || 0.04% ||  || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  || 0.04% ||  || 0.03% || 
+|-
+| '''Jagras Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Alice Reaper''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Neo-Curtz Replica''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  || 0.03% || 0.03%
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  || 0.03% || 
+|-
+| '''Ogi Replica''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  || 0.03% || 
+|-
+| '''Riser Frame''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Akahara Reisou''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Castmiko Set''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Chevalier Fluge''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Colonel Sanders Suit''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Curtz Replica''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Fanta Custom Dress''' || [[Enemies and Bosses#Sageeta|Sageeta]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Hanhel Tsunagin''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Lovely Feathers''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Luka Megurine Dress''' || [[Enemies and Bosses#Sinow Beat|Sinow Beat]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Viju Skyline''' || [[Enemies and Bosses#Gohmon|Gohmon]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Yellowman Jersey''' || [[Enemies and Bosses#Armed Ozuna|Armed Ozuna]] ||  ||  ||  ||  || 0.03%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Kamatoze|Kamatoze]] || 52% || 52% || 52% || 52% || 52%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Bysha type-Otsu32|Bysha type-Otsu32]], [[Enemies and Bosses#Sageeta|Sageeta]] || 26% || 26% || 26% || 26% || 26%
+|-
+| '''Meseta (168 to 7,339)''' || [[Enemies and Bosses#Gohmon|Gohmon]], [[Enemies and Bosses#Sinow Beat|Sinow Beat]] || 20% || 20% || 20% || 20% || 20%
+|}
+&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+
+== See also ==
+* '''In the same area:''' [[Rainbow Beast (Free)]], [[Rainbow Beast (Infinity)]], [[Rainbow Beast 2]], [[Rainbow Beast 3]], [[The Eastern Peril (Infinity)]], [[Woodland Flames]]
+* [[Missions on Neudaiz|All missions on Neudaiz]] and [[Mission Drops on Neudaiz|their best drops]]
+{{Navbox}}
+[[Category:Missions]]
+</text></revision></page>
+<page><title>MediaWiki:Common.css</title><ns>8</ns><revision><timestamp>2026-12-30T02:29:19Z</timestamp><model>css</model><format>text/css</format><text bytes="19391" xml:space="preserve">/* Phantasy Star Universe Private Server MA: the wiki's look.
+   Everything of ours is named .psu-*. Panels are always dark; tables follow the reader's light or dark theme. No outside images or fonts. */
+
+:root {
+	--psu-void: #050a1c;
+	--psu-deep: #0a1533;
+	--psu-panel: #0e1d44;
+	--psu-line: #2b5fa8;
+	--psu-cyan: #56dcff;
+	--psu-orange: #ffa24a;
+	--psu-text: #e6f1ff;
+	--psu-soft: #b4c8ea;
+	--psu-colony: #56dcff;
+	--psu-parum: #ffc24d;
+	--psu-neudaiz: #5fe8b4;
+	--psu-moatoob: #ff8b66;
+}
+
+/* ---- dark panels: text and links ---- */
+.psu-hero, .psu-card, .psu-nav, .psu-box, .psu-navbox, .psu-info, .psu-facts, .psu-banner { color: var( --psu-text ); color-scheme: dark; }
+.psu-hero a, .psu-card a, .psu-nav a, .psu-box a, .psu-navbox a, .psu-info a, .psu-facts a, .psu-banner a,
+.psu-hero a:visited, .psu-card a:visited, .psu-nav a:visited, .psu-box a:visited, .psu-navbox a:visited, .psu-info a:visited, .psu-facts a:visited, .psu-banner a:visited { color: #9be8ff !important; }
+.psu-hero a.new, .psu-card a.new, .psu-nav a.new, .psu-box a.new, .psu-navbox a.new, .psu-info a.new, .psu-facts a.new { color: #ffb3a1 !important; }
+.psu-hero a:hover, .psu-card a:hover, .psu-nav a:hover, .psu-box a:hover, .psu-navbox a:hover, .psu-info a:hover, .psu-facts a:hover { color: #fff !important; }
+
+/* ---- the big banner on the Main Page ---- */
+.psu-hero {
+	position: relative;
+	overflow: hidden;
+	margin: 0 0 1.2em;
+	padding: 3.2em 2em 2.4em;
+	border: 1px solid var( --psu-line );
+	border-radius: 14px;
+	background:
+		radial-gradient( ellipse 60% 90% at 82% 8%, rgba( 86, 220, 255, 0.34 ), transparent 70% ),
+		radial-gradient( ellipse 50% 80% at 8% 105%, rgba( 255, 140, 50, 0.34 ), transparent 70% ),
+		repeating-linear-gradient( 0deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		repeating-linear-gradient( 90deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		linear-gradient( 160deg, #04081a 0%, #0b1a44 55%, #091230 100% );
+	box-shadow: inset 0 0 60px rgba( 40, 120, 255, 0.25 ), 0 6px 26px rgba( 0, 20, 70, 0.35 );
+}
+.psu-hero-kicker { position: relative; z-index: 2; color: var( --psu-orange ); font-size: 0.85em; font-weight: bold; letter-spacing: 0.22em; text-transform: uppercase; }
+.psu-hero-title {
+	position: relative; z-index: 2;
+	margin: 0.15em 0 0.2em;
+	max-width: 15em;
+	color: #fff;
+	font-size: 2.7em;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+	text-shadow: 0 0 10px rgba( 86, 220, 255, 0.9 ), 0 0 34px rgba( 40, 130, 255, 0.8 );
+}
+.psu-hero-text { position: relative; z-index: 2; max-width: 34em; font-size: 1.08em; line-height: 1.55; }
+.psu-hero-actions { position: relative; z-index: 2; margin-top: 1.3em; }
+.psu-btn { display: inline-block; margin: 0 0.5em 0.5em 0; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); box-shadow: 0 0 12px rgba( 86, 220, 255, 0.35 ); }
+.psu-btn a { display: block; padding: 0.5em 1.25em; font-weight: bold; text-decoration: none; }
+.psu-btn-hot { border-color: var( --psu-orange ); background: linear-gradient( 180deg, #ffb45f, #f0801f ); box-shadow: 0 0 16px rgba( 255, 150, 60, 0.55 ); }
+.psu-btn-hot a, .psu-btn-hot a:visited, .psu-btn-hot a:hover { color: #1a0e02 !important; }
+
+/* planets drawn with gradients only */
+.psu-orb { position: absolute; z-index: 1; border-radius: 50%; }
+.psu-orb-1 { top: 1.6em; right: 4em; width: 11em; height: 11em; background: radial-gradient( circle at 32% 30%, #d8f6ff 0%, #55b8e8 26%, #1b5aa8 58%, #06153a 100% ); box-shadow: 0 0 50px rgba( 86, 200, 255, 0.55 ); }
+.psu-orb-2 { right: 17.5em; bottom: 2.4em; width: 3.6em; height: 3.6em; background: radial-gradient( circle at 34% 30%, #ffe9c2 0%, #f0a13c 38%, #7a3408 100% ); box-shadow: 0 0 22px rgba( 255, 170, 80, 0.55 ); }
+.psu-orb-3 { right: 2.2em; bottom: 1.6em; width: 2.6em; height: 2.6em; background: radial-gradient( circle at 34% 30%, #d9ffe9 0%, #42cf98 40%, #0a4a3a 100% ); box-shadow: 0 0 20px rgba( 95, 232, 180, 0.5 ); }
+.psu-ring { position: absolute; z-index: 1; top: 5.4em; right: 0.6em; width: 18em; height: 3.6em; border: 2px solid rgba( 160, 230, 255, 0.6 ); border-radius: 50%; transform: rotate( -18deg ); }
+
+/* ---- page banner under the menu ---- */
+.psu-banner {
+	margin: 0 0 1em; padding: 1em 1.3em;
+	border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 8px;
+	background: radial-gradient( ellipse 45% 140% at 100% 0%, rgba( 86, 220, 255, 0.2 ), transparent 70% ), linear-gradient( 100deg, #0b1839, #0f2350 );
+	font-size: 1.05em; line-height: 1.5;
+}
+
+/* ---- menu at the top of every page ---- */
+.psu-nav { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0 0 1em; padding: 0.55em 0.6em; border: 1px solid var( --psu-line ); border-radius: 10px; background: linear-gradient( 180deg, #10224f, #081230 ); box-shadow: 0 0 14px rgba( 40, 130, 255, 0.22 ); }
+.psu-nav span { border-radius: 6px; background: rgba( 120, 190, 255, 0.1 ); }
+.psu-nav a, .psu-nav .selflink { display: block; padding: 0.3em 0.75em; font-size: 0.92em; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.psu-nav span:hover { background: rgba( 86, 220, 255, 0.24 ); }
+.psu-nav .selflink { border-radius: 6px; background: var( --psu-orange ); color: #1a0e02 !important; }
+
+/* ---- classes: a class and its weapons (added 2026-12-26) ---- */
+.psu-class { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; margin: 0.4em 0 0.8em; }
+.psu-class-text { flex: 1 1 20em; }
+.psu-class-bars { flex: 0 1 15em; }
+.psu-class-bars &gt; div { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px solid var( --psu-line ); padding: 0.1em 0; }
+.psu-dots { color: #ffb347; letter-spacing: 0.12em; white-space: nowrap; }
+.psu-dots i { color: rgba( 130, 150, 190, 0.35 ); font-style: normal; }
+.psu-wgrid { display: grid; grid-template-columns: repeat( auto-fill, minmax( 96px, 1fr ) ); gap: 0.6em; margin: 0.3em 0 1.1em; }
+.psu-w { border: 1px solid var( --psu-line ); border-radius: 8px; background: #0a1533; text-align: center; padding: 0 0 0.35em; overflow: hidden; line-height: 1.35; min-width: 0; color: var( --psu-soft ); }
+.psu-w img { display: block; width: 100% !important; max-width: 150px; height: auto !important; margin: 0 auto; }
+.psu-w a { color: #9be8ff !important; font-weight: 700; text-decoration: none; }
+
+/* ---- the music button (added 2026-12-26) ---- */
+#psu-music { position: fixed; right: 12px; bottom: 12px; z-index: 60; padding: 0.35em 0.8em; border: 1px solid var( --psu-line, #2f6fb8 ); border-radius: 999px; background: #0a1533; color: #9be8ff; font: 600 13px sans-serif; cursor: pointer; }
+#psu-music:hover { opacity: 1 !important; border-color: #56dcff; }
+@media print { #psu-music { display: none; } }
+
+/* ---- cards ---- */
+.psu-grid { display: grid; grid-template-columns: repeat( auto-fill, minmax( max( 11.5em, calc( ( 100% - 2.7em ) / 4 ) ), 1fr ) ); gap: 0.9em; margin: 0.8em 0 1.4em; }
+.psu-card { display: flex; flex-direction: column; border: 1px solid var( --psu-line ); border-top: 3px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 10px; background: linear-gradient( 170deg, #122654 0%, #0a1533 75% ); box-shadow: 0 2px 10px rgba( 0, 15, 60, 0.25 ); }
+/* a wide picture on a card shrinks with it (shops, added 2026-12-26) */
+.psu-card img { max-width: 100%; height: auto; }
+.psu-card { min-width: 0; overflow: hidden; }
+.psu-card:hover { border-color: var( --psu-accent, var( --psu-cyan ) ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-card-title { padding: 0.8rem 1rem 0.1rem; font-size: 1.12em; font-weight: 700; }
+.psu-card-title a { text-decoration: none; }
+/* the logo of the game a creature comes from, on its picture (added 2026-12-29) */
+.psu-from { position: relative; width: 200px; max-width: 100%; margin: 0 auto; }
+.psu-from .psu-game { position: absolute; top: 5px; right: 5px; width: 46%; max-width: 92px; line-height: 0; text-align: right; pointer-events: none; }
+.psu-from .psu-game img { width: 100%; height: auto; }
+.psu-logos { display: flex; flex-wrap: wrap; gap: 0.8em; margin: 0.6em 0 0.8em; }
+.psu-logos &gt; div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 9.5em; padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: #e8f2ff; font-size: 0.9em; line-height: 1.35; text-align: center; }
+.psu-logos br { display: none; }
+.psu-card-text { padding: 0.15rem 1rem 0.95rem; color: var( --psu-soft ); font-size: 0.94em; line-height: 1.5; }
+.psu-colony { --psu-accent: var( --psu-colony ); }
+.psu-parum { --psu-accent: var( --psu-parum ); }
+.psu-neudaiz { --psu-accent: var( --psu-neudaiz ); }
+.psu-moatoob { --psu-accent: var( --psu-moatoob ); }
+.psu-hot { --psu-accent: var( --psu-orange ); }
+
+/* ---- numbers strip ---- */
+.psu-stats { display: grid; grid-template-columns: repeat( auto-fit, minmax( 7.5em, 1fr ) ); gap: 0.7em; margin: 0 0 1.4em; }
+.psu-stat { padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: var( --psu-soft ); font-size: 0.88em; text-align: center; }
+.psu-stat b { display: block; color: var( --psu-cyan ); font-size: 1.9em; line-height: 1.2; text-shadow: 0 0 12px rgba( 86, 220, 255, 0.6 ); }
+/* the whole box leads where its words do (added 2026-12-29) */
+.psu-stat { position: relative; }
+.psu-stat a, .psu-stat a:visited { color: var( --psu-soft ); text-decoration: none; }
+.psu-stat a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+.psu-stat:hover { border-color: var( --psu-cyan ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-stat a:focus-visible::after { outline: 2px solid var( --psu-cyan ); }
+/* the letters over the creatures (added 2026-12-29) */
+.psu-letters { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.8em 0 1em; }
+.psu-letters a { min-width: 1.4em; padding: 0.3em 0.55em; border: 1px solid var( --psu-line ); border-radius: 6px; background: #0a1533; color: #9be8ff !important; font-weight: 700; text-align: center; text-decoration: none; }
+.psu-letters a:hover { border-color: var( --psu-cyan ); color: #fff !important; }
+.psu-letter { margin: 1.1em 0 0.5em; font-size: 1.5em; font-weight: 700; color: var( --psu-cyan ); }
+/* the missions in a creature's card (added 2026-12-29) */
+.psu-card-missions { margin: 0.6em 0 0; padding: 0.5em 0 0; border-top: 1px solid var( --psu-line ); }
+.psu-card-missions .mw-collapsible { overflow: visible; }
+.psu-card-missions .mw-collapsible-toggle { float: none; display: block; text-align: left; }
+/* the numbers by rank in a card: two ranks, the rest behind a button; an open card takes the whole row (added 2026-12-29) */
+.psu-ranks { width: 100%; margin: 0.5em 0 0.4em; font-size: 0.94em; }
+.psu-ranks th, .psu-ranks td { padding: 0.2em 0.5em; white-space: nowrap; }
+/* the short table on a card is a little wider than its text, so that a boss's HP fits (added 2026-12-29) */
+.psu-card-text &gt; .psu-ranks { display: table; width: calc( 100% + 1.2rem ); margin-left: -0.6rem; margin-right: -0.6rem; font-size: 0.84em; }
+.psu-card-text &gt; .psu-ranks th, .psu-card-text &gt; .psu-ranks td { padding: 0.25em 0.28em !important; }
+.psu-card table.wikitable.psu-ranks, .psu-card .psu-ranks th, .psu-card .psu-ranks td { background: #0d1c42 !important; color: #e8f2ff !important; border-color: #35508c !important; }
+.psu-card .psu-ranks th { background: #18306a !important; }
+.psu-card-text &gt; .psu-ranks .psu-rank { min-width: 0; padding-left: 0.5em; padding-right: 0.5em; }
+.psu-ranks-full { margin: 0 0 0.6em; overflow: visible; }
+.psu-ranks-full &gt; .mw-collapsible-toggle { float: none; display: block; padding: 0.4em 0.8em; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); font-weight: 700; text-align: center; cursor: pointer; }
+.psu-ranks-full &gt; .mw-collapsible-toggle::before, .psu-ranks-full &gt; .mw-collapsible-toggle::after { content: '' !important; }
+.psu-ranks-full &gt; .mw-collapsible-toggle:hover { box-shadow: 0 0 12px rgba( 86, 220, 255, 0.45 ); }
+.psu-card:has( .psu-ranks-full:not( .mw-collapsed ) ) { grid-column: 1 / -1; }
+.psu-card-text:has( .psu-ranks-full:not( .mw-collapsed ) ) &gt; .psu-ranks { display: none; }
+.mw-parser-output .psu-btn a.external { display: block; padding: 0.5em 1.25em !important; background-image: none !important; }
+
+/* ---- notice boxes ---- */
+.psu-box { margin: 0.9em 0; padding: 0.75em 1em; border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-cyan ); border-radius: 8px; background: #0d1b40; line-height: 1.5; }
+.psu-box-label { margin-right: 0.5em; color: var( --psu-cyan ); font-size: 0.82em; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; }
+.psu-box-unfinished { border-left-color: var( --psu-orange ); }
+.psu-box-unfinished .psu-box-label { color: var( --psu-orange ); }
+.psu-box-players { border-left-color: var( --psu-neudaiz ); border-style: dashed; border-left-style: solid; }
+.psu-box-players .psu-box-label { color: var( --psu-neudaiz ); }
+
+/* ---- fact boxes ---- */
+.psu-stance { float: right; margin: 0 0 0.4em 0.8em; }
+.psu-facts { overflow: hidden; margin: 0.4em 0; padding: 0.6em 0.9em; border: 1px solid #23457f; border-radius: 8px; background: #0d1b40; font-size: 0.94em; line-height: 1.6; }
+.psu-info { float: right; width: 18em; margin: 0 0 1em 1.4em; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-info-title { padding: 0.55em 0.9em; background: linear-gradient( 90deg, var( --psu-accent, var( --psu-cyan ) ), #14306a 130% ); color: #06112c; font-size: 1.1em; font-weight: 800; text-align: center; }
+.psu-info-art { line-height: 0; background: #050a1c; }
+.psu-info-art img, .psu-card-pic img { display: block; width: 100%; height: auto; }
+.psu-card-pic { line-height: 0; background: #050a1c; }
+.psu-info-row { padding: 0.4em 0.9em; border-top: 1px solid #1e3c74; line-height: 1.45; }
+.psu-info-row b { display: block; color: var( --psu-accent, var( --psu-cyan ) ); font-size: 0.85em; }
+
+/* ---- tables: they follow the reader's theme ---- */
+.psu-scroll { max-width: 100%; margin: 0.6em 0 1.2em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.psu-scroll &gt; table.psu-table { margin: 0; }
+/* a window on one cell of a picture sheet: the sheet keeps its size, also on phones, and stands on a dark plate day and night */
+.psu-pic { display: inline-block; overflow: hidden; border-radius: 6px; background: #0a1533; vertical-align: middle; line-height: 0; }
+.psu-pic &gt; div { width: max-content; }
+.psu-pic img, .psu-pic .lazy-image-placeholder { max-width: none !important; height: auto; }
+/* under a weapon's name in the big table: its picture, smaller, and its palette icon beside it */
+.psu-weap { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.psu-weap .psu-pic:first-child:not( :only-child ) { zoom: 0.58; }
+table.psu-table { border: 1px solid #2b5fa8; border-collapse: collapse; font-size: 0.93em; }
+table.psu-table &gt; * &gt; tr &gt; th { padding: 0.5em 0.8em; border: 1px solid #2b5fa8; background-color: #0f2350; color: #d9f4ff; text-align: left; vertical-align: bottom; }
+table.psu-table.sortable &gt; * &gt; tr &gt; th.headerSort { padding-right: 1.9em; }
+table.psu-table &gt; * &gt; tr &gt; td { padding: 0.4em 0.8em; border: 1px solid rgba( 70, 120, 190, 0.45 ); }
+table.psu-table &gt; tbody &gt; tr:nth-child( even ) &gt; td { background-color: rgba( 70, 140, 230, 0.09 ); }
+table.psu-table &gt; tbody &gt; tr:hover &gt; td { background-color: rgba( 86, 200, 255, 0.18 ); }
+table.psu-top &gt; * &gt; tr &gt; td { vertical-align: top; }
+table.psu-small &gt; * &gt; tr &gt; td, table.psu-small &gt; * &gt; tr &gt; th { padding: 0.25em 0.65em; }
+table.psu-matrix &gt; * &gt; tr &gt; td + td { text-align: center; }
+.psu-no { opacity: 0.6; }
+
+/* ---- small badges ---- */
+.psu-rank, .psu-pl, .psu-el { display: inline-block; padding: 0.05em 0.55em; border-radius: 5px; background: #0d1b40; font-size: 0.88em; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.psu-rank { min-width: 1.1em; border: 1px solid currentcolor; text-align: center; }
+.psu-rank-c { color: #b9c9e6; } .psu-rank-b { color: #7fe39a; } .psu-rank-a { color: #6fd3ff; } .psu-rank-s { color: #ffc24d; } .psu-rank-s2 { color: #ff9d85; }
+.psu-pl { border-left: 4px solid currentcolor; }
+.psu-pl-colony { color: #56dcff; } .psu-pl-parum { color: #ffc24d; } .psu-pl-neudaiz { color: #5fe8b4; } .psu-pl-moatoob { color: #ff9a7a; }
+.psu-el-fire { color: #ff9a7a; } .psu-el-ice { color: #8fdcff; } .psu-el-lightning { color: #ffe066; } .psu-el-ground { color: #e3b98a; } .psu-el-light { color: #fff6d0; } .psu-el-dark { color: #d3a8ff; }
+
+/* ---- lists in columns, steps ---- */
+.psu-cols { columns: 15em; column-gap: 2em; }
+.psu-steps &gt; ol { margin-left: 0; padding: 0; list-style: none; counter-reset: psu; }
+.psu-steps &gt; ol &gt; li { position: relative; margin: 0 0 0.8em; padding: 0.15em 0 0.15em 3em; min-height: 2.1em; counter-increment: psu; }
+.psu-steps &gt; ol &gt; li::before { content: counter( psu ); position: absolute; top: 0; left: 0; width: 2em; height: 2em; border-radius: 50%; background: linear-gradient( 180deg, #17408a, #0a1533 ); box-shadow: 0 0 0 2px var( --psu-cyan ), 0 0 12px rgba( 86, 220, 255, 0.5 ); color: #fff; font-weight: bold; line-height: 2em; text-align: center; }
+
+/* ---- links at the foot of every page ---- */
+.psu-navbox { clear: both; margin: 2em 0 0; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-navbox-title { padding: 0.45em 1em; background: linear-gradient( 90deg, #17408a, #0b1a44 ); font-weight: 700; text-align: center; }
+.psu-navbox-row { display: flex; gap: 0.9em; padding: 0.45em 1em; border-top: 1px solid #1e3c74; }
+.psu-navbox-row &gt; b { flex: 0 0 7.5em; color: var( --psu-orange ); }
+
+/* ---- light skin touches ---- */
+.page-Main_Page .firstHeading { display: none; }
+.mw-body h1.firstHeading { border-bottom: 0; }
+.mw-body h1.firstHeading::after { content: ''; display: block; height: 3px; margin-top: 0.25em; border-radius: 2px; background: linear-gradient( 90deg, #1f9fd6, #f0801f 45%, transparent ); }
+.skin-vector-2022 .vector-header-container { border-bottom: 2px solid #1f9fd6; box-shadow: 0 2px 14px rgba( 31, 159, 214, 0.35 ); }
+
+/* ---- phones ---- */
+@media ( max-width: 720px ) {
+	.psu-hero { padding: 1.7em 1.1em 1.3em; }
+	.psu-hero-title { font-size: 1.85em; }
+	.psu-orb-1 { top: -2.4em; right: -2.4em; width: 8em; height: 8em; opacity: 0.75; }
+	.psu-orb-2, .psu-orb-3, .psu-ring { display: none; }
+	.psu-nav { flex-wrap: nowrap; overflow-x: auto; }
+	.psu-nav span { flex: 0 0 auto; }
+	.psu-grid { grid-template-columns: 1fr; gap: 0.7em; }
+	.psu-stats { grid-template-columns: repeat( 3, 1fr ); gap: 0.5em; }
+	.psu-stat b { font-size: 1.4em; }
+	.psu-info { float: none; width: auto; margin: 0 0 1em; }
+	.psu-navbox-row { display: block; }
+	.psu-navbox-row &gt; b { display: block; }
+	table.psu-table { font-size: 0.88em; }
+}
+@media ( prefers-reduced-motion: no-preference ) {
+	.psu-card, .psu-nav span { transition: box-shadow 0.2s, border-color 0.2s, background 0.2s; }
+}
+
+/* Weapon pictures: version 0.6.421 */
+
+/* pages that change without a stop, so that the music plays on (Common.js, added 2026-12-26) */
+.psu-loading, .psu-loading a { cursor: progress; }
+.psu-swapped #vector-sticky-header { display: none; }</text></revision></page>
+<page><title>MediaWiki:Common.js</title><ns>8</ns><revision><timestamp>2026-12-28T03:00:19Z</timestamp><model>javascript</model><format>text/javascript</format><text bytes="21698" xml:space="preserve">/* Quiet background music (added 2026-12-26).
+   TO CHANGE THE SONG: edit the page MediaWiki:Music (not this one): its line "song = " takes the name of an .ogg file uploaded to this wiki, its line "volume = " a number from 0 to 100.
+   TO TURN THE MUSIC OFF OR ON for everybody: the same page, its line "music = " takes off or on (added 2026-12-27). Off: no sound, no button, and links load the usual way.
+   Without a song the tune below plays: our own, a list of notes that the browser plays itself.
+   It starts by itself as soon as the browser allows sound (most wait for the first click or key), loops, and a button in the corner turns it off for good. */
+( function () {
+	'use strict';
+	var BEAT = 60 / 66, KEY = 'psuMusic', AC = window.AudioContext || window.webkitAudioContext;
+	if ( !AC || /[?&amp;](action=(edit|submit)|veaction=)/.test( location.search ) ) { return; }
+	// chords, one a bar, 8 bars: the left hand breaks them, a faint pad holds them; numbers are MIDI notes
+	var CHORDS = [ [ 38, 57, 60, 64, 65 ], [ 34, 53, 57, 60, 65 ], [ 41, 55, 57, 60, 64 ], [ 36, 55, 59, 62, 64 ], [ 38, 57, 60, 64, 69 ], [ 31, 53, 58, 62, 65 ], [ 34, 53, 57, 62, 65 ], [ 33, 52, 55, 59, 64 ] ];
+	// the right hand: [ beat, note ]
+	var MELODY = [ [ 0, 81 ], [ 1.5, 76 ], [ 3, 77 ], [ 5, 72 ], [ 6.5, 74 ], [ 8, 79 ], [ 9.5, 76 ], [ 11, 72 ], [ 13, 74 ], [ 14.5, 71 ], [ 16, 76 ], [ 17.5, 81 ], [ 19, 84 ], [ 21, 82 ], [ 22.5, 77 ], [ 24, 81 ], [ 25.5, 77 ], [ 27, 74 ], [ 29, 76 ], [ 30.5, 71 ] ];
+	var BEATS = 32, LOOP = BEATS * BEAT;
+
+	function hz( n ) { return 440 * Math.pow( 2, ( n - 69 ) / 12 ); }
+
+	function voice( ctx, out, type, f, at, len, gain, rise, fall ) {
+		var o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = type; o.frequency.value = f;
+		g.gain.setValueAtTime( 0.0001, at );
+		g.gain.linearRampToValueAtTime( gain, at + rise );
+		g.gain.setValueAtTime( gain, Math.max( at + rise, at + len - fall ) );
+		g.gain.exponentialRampToValueAtTime( 0.0001, at + len );
+		o.connect( g ); g.connect( out ); o.start( at ); o.stop( at + len + 0.05 );
+	}
+
+	// a soft piano: a string's overtones, a quick touch, the brightness going before the tone does
+	function piano( ctx, out, n, at, gain, len ) {
+		var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), bright = Math.min( 5200, hz( n ) * 6 + 700 );
+		ctx.psuWave = ctx.psuWave || ctx.createPeriodicWave( new Float32Array( [ 0, 0, 0, 0, 0, 0, 0, 0, 0 ] ), new Float32Array( [ 0, 1, 0.46, 0.24, 0.17, 0.09, 0.07, 0.03, 0.02 ] ) );
+		o.setPeriodicWave( ctx.psuWave ); o.frequency.value = hz( n );
+		f.type = 'lowpass'; f.frequency.setValueAtTime( bright, at ); f.frequency.exponentialRampToValueAtTime( Math.max( 300, hz( n ) * 1.6 ), at + len * 0.7 );
+		g.gain.setValueAtTime( 0.0001, at ); g.gain.linearRampToValueAtTime( gain, at + 0.008 );
+		g.gain.exponentialRampToValueAtTime( gain * 0.42, at + 0.35 ); g.gain.exponentialRampToValueAtTime( 0.0001, at + len );
+		o.connect( f ); f.connect( g ); g.connect( out ); o.start( at ); o.stop( at + len + 0.05 );
+	}
+
+	// a note still to come is played; one from less than a second and a half ago rings on, softer
+	function strike( ctx, out, n, at, gain, len, from ) {
+		if ( at &gt;= from ) { piano( ctx, out, n, at, gain, len ); } else if ( from - at &lt; 1.5 ) { piano( ctx, out, n, from, gain * 0.35, len - ( from - at ) ); }
+	}
+
+	// one round of the tune, from time t0
+	function round( ctx, soft, wet, t0, from ) {
+		CHORDS.forEach( function ( c, i ) {
+			var bar = t0 + i * 4 * BEAT;
+			var end = bar + 4.6 * BEAT, on = Math.max( bar, from );
+			if ( end - on &gt; 1.8 ) {
+				c.forEach( function ( n, k ) { voice( ctx, soft, 'sine', hz( n ), on, end - on, k ? 0.022 : 0.07, on &gt; bar ? 0.15 : 1.1, 1.5 ); } );
+			}
+			[ [ 0, c[ 0 ] + 12, 0.2 ], [ 1, c[ 1 ], 0.12 ], [ 1.5, c[ 2 ], 0.11 ], [ 2, c[ 3 ], 0.12 ], [ 2.5, c[ 2 ], 0.1 ], [ 3, c[ 1 ], 0.11 ] ].forEach( function ( p ) {
+				var at = bar + p[ 0 ] * BEAT;
+				strike( ctx, wet, p[ 1 ], at, p[ 2 ], 3.2, from );
+			} );
+		} );
+		MELODY.forEach( function ( m, i ) {
+			var at = t0 + m[ 0 ] * BEAT + 0.012 * ( i % 3 );
+			strike( ctx, wet, m[ 1 ], at, i % 2 ? 0.2 : 0.24, 3.6, from );
+		} );
+	}
+
+	function build( ctx ) {
+		var master = ctx.createGain(), low = ctx.createBiquadFilter(), wet = ctx.createGain(), delay = ctx.createDelay( 2 ), back = ctx.createGain(), send = ctx.createGain();
+		low.type = 'lowpass'; low.frequency.value = 1400;
+		delay.delayTime.value = 0.75 * BEAT; back.gain.value = 0.32; send.gain.value = 0.28;
+		low.connect( master ); wet.connect( master ); wet.connect( send ); send.connect( delay ); delay.connect( back ); back.connect( delay ); delay.connect( master );
+		return { master: master, soft: low, wet: wet };
+	}
+	window.psuMusicTest = function ( seconds ) {      // for checking the level: the whole tune worked out at once, without sound
+		var O = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new O( 1, 44100 * seconds, 44100 ), b = build( ctx );
+		b.master.gain.value = 1; b.master.connect( ctx.destination );
+		for ( var t = 0; t &lt; seconds; t += LOOP ) { round( ctx, b.soft, b.wet, t, 0 ); }
+		return ctx.startRendering();
+	};
+
+	var ctx, b, next, timer, button, begun = null, carried = false;
+	// where the tune was, kept in the browser: the next page goes on as if it had never stopped, a later visit where it was left
+	function place() { try { var p = JSON.parse( localStorage.getItem( KEY + 'At' ) || 'null' ); if ( p &amp;&amp; p.song ) { p = null; } var gone = p ? ( Date.now() - p.at ) / 1000 : 1e9; carried = gone &lt; 15; return !p ? 0 : ( p.t + ( carried ? gone : 0 ) ) % LOOP; } catch ( e ) { return 0; } }
+	function keep() {
+		if ( tune &amp;&amp; !tune.paused ) { try { localStorage.setItem( KEY + 'At', JSON.stringify( { t: tune.currentTime, at: Date.now(), song: set.song } ) ); } catch ( e ) {} return; }
+		if ( begun !== null &amp;&amp; ctx.state === 'running' ) { try { localStorage.setItem( KEY + 'At', JSON.stringify( { t: ctx.currentTime - begun, at: Date.now() } ) ); } catch ( e ) {} }
+	}
+	// ---- the settings page MediaWiki:Music: read once, remembered, looked at again in the background
+	var SET = KEY + 'Set', set = { music: false, song: '', volume: 5 }, tune = null, broken = false, songTimer = null;
+	function read( text ) {
+		var o = { music: true, song: '', volume: 5 };
+		String( text || '' ).split( /\n/ ).forEach( function ( l ) {
+			var m = l.match( /^\s*(music|song|volume)\s*=\s*(.*?)\s*$/i );
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'song' ) { o.song = m[ 2 ].replace( /^\[*:?\s*(?:File|Media)\s*:\s*/i, '' ).replace( /\]+$/, '' ).trim(); }
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'music' ) { o.music = !/^(off|no|0)$/i.test( m[ 2 ] ); }
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'volume' &amp;&amp; m[ 2 ] !== '' &amp;&amp; isFinite( parseFloat( m[ 2 ] ) ) ) { o.volume = Math.max( 0, Math.min( 100, parseFloat( m[ 2 ] ) ) ); }
+		} );
+		return o;
+	}
+	function settings( then ) {
+		var had = null;
+		try { had = JSON.parse( localStorage.getItem( SET ) || 'null' ); } catch ( e ) {}
+		if ( had &amp;&amp; had.music !== true ) { had = null; }      // off, or remembered before there was a switch: silent until the page is read
+		if ( had ) { set = had; then(); }
+		$.ajax( { url: mw.util.getUrl( 'MediaWiki:Music', { action: 'raw', ctype: 'text/plain' } ), dataType: 'text', cache: true } ).then( function ( t ) { return read( t ); }, function () { return $.Deferred().resolve( had || read( 'music = off' ) ); } ).then( function ( now ) {
+			var other = !had || now.song !== set.song || now.volume !== set.volume;
+			set = now; try { localStorage.setItem( SET, JSON.stringify( now ) ); } catch ( e ) {}
+			if ( !now.music ) { quiet(); } else if ( !had ) { then(); } else if ( other ) { swap(); }
+		} );
+	}
+	function quiet() {      // the wiki's music is off
+		window.psuMusicOn = false; heard();
+		if ( tune ) { tune.pause(); tune = null; }
+		if ( ctx ) { ctx.suspend(); }
+		if ( button ) { button.remove(); button = null; }
+	}
+	function loud() { return set.volume / 100; }
+	// ---- a song from a file
+	function songUrl( n ) { return mw.util.getUrl( 'Special:Redirect/file/' + n ); }
+	function songStart() {
+		var p, me;
+		if ( !tune ) {
+			tune = me = new Audio(); tune.loop = true; tune.preload = 'auto'; tune.src = songUrl( set.song );
+			try { p = JSON.parse( localStorage.getItem( KEY + 'At' ) || 'null' ); } catch ( e ) {}
+			var was = p &amp;&amp; p.song === set.song ? p : null, near = was &amp;&amp; Date.now() - was.at &lt; 15000;
+			tune.addEventListener( 'loadedmetadata', function () { if ( was &amp;&amp; isFinite( me.duration ) ) { me.currentTime = ( was.t + ( near ? ( Date.now() - was.at ) / 1000 : 0 ) ) % me.duration; } } );
+			tune.addEventListener( 'error', function () { if ( tune !== me ) { return; } broken = true;      // an old song's late error does not count
+				 tune = null; if ( window.console ) { console.warn( 'Music: the file "' + set.song + '" cannot be played, the tune of the wiki plays instead. It must be an .ogg file uploaded to this wiki.' ); } start(); } );
+			clearInterval( songTimer ); songTimer = setInterval( keep, 1000 );
+		}
+		tune.volume = loud();
+		p = tune.play();
+		if ( p &amp;&amp; p.then ) { p.then( heard, function () {} ); }
+	}
+	function heard() { document.removeEventListener( 'pointerdown', start ); document.removeEventListener( 'keydown', start ); }
+	function swap() {      // the settings changed while a page was open
+		broken = false;
+		if ( tune ) { tune.pause(); tune = null; }
+		if ( ctx ) { b.master.gain.cancelScheduledValues( ctx.currentTime ); b.master.gain.setTargetAtTime( set.song ? 0 : loud(), ctx.currentTime, 0.3 ); }
+		start();
+	}
+	function saved() { try { return localStorage.getItem( KEY ); } catch ( e ) { return null; } }
+	function save( v ) { try { localStorage.setItem( KEY, v ); } catch ( e ) {} }
+	function playing() { return tune ? !tune.paused : !!( ctx &amp;&amp; ctx.state === 'running' &amp;&amp; !document.hidden ); }
+	function show() {
+		var off = saved() === 'off';
+		button.textContent = off ? '♪ Music off' : '♪ Music';
+		button.setAttribute( 'aria-pressed', off ? 'false' : 'true' );
+		button.style.opacity = off ? '0.55' : '0.9';
+	}
+	function ahead() { while ( next &lt; ctx.currentTime + 4 ) { round( ctx, b.soft, b.wet, next, ctx.currentTime ); next += LOOP; } }
+	function start() {
+		if ( !set.music || saved() === 'off' ) { return; }
+		if ( set.song &amp;&amp; !broken ) { songStart(); return; }
+		if ( !ctx ) {
+			ctx = new AC(); b = build( ctx ); b.master.gain.value = 0; b.master.connect( ctx.destination );
+		}
+		ctx.resume().then( function () {
+			if ( ctx.state !== 'running' || saved() === 'off' ) { return; }
+			if ( begun === null ) { begun = ctx.currentTime + 0.03 - place(); next = begun; ahead(); timer = setInterval( function () { ahead(); keep(); }, 1000 ); }
+			b.master.gain.cancelScheduledValues( ctx.currentTime ); b.master.gain.setTargetAtTime( loud(), ctx.currentTime, carried ? 0.12 : 1.2 );
+			heard();
+		}, function () {} );
+	}
+	function begin() {
+		window.psuMusicOn = true;
+		button = document.createElement( 'button' );
+		button.type = 'button'; button.id = 'psu-music'; button.title = 'Quiet background music. Click to turn it on or off; the wiki remembers it.';
+		button.addEventListener( 'pointerdown', function ( e ) { e.stopPropagation(); } );
+		button.addEventListener( 'click', function () {
+			if ( saved() === 'off' || !playing() ) { save( 'on' ); start(); } else { save( 'off' ); if ( tune ) { tune.pause(); } if ( ctx ) { b.master.gain.setTargetAtTime( 0, ctx.currentTime, 0.1 ); setTimeout( function () { if ( saved() === 'off' ) { ctx.suspend(); } }, 600 ); } }
+			show();
+		} );
+		document.body.appendChild( button ); show();
+		document.addEventListener( 'pointerdown', start ); document.addEventListener( 'keydown', start );
+		document.addEventListener( 'visibilitychange', function () { if ( tune ) { if ( document.hidden ) { keep(); tune.pause(); } else if ( saved() !== 'off' ) { start(); } } else if ( ctx ) { if ( document.hidden ) { ctx.suspend(); } else if ( set.music &amp;&amp; saved() !== 'off' ) { ctx.resume(); } } } );
+		window.addEventListener( 'pagehide', keep );
+		start();
+	}
+	$( function () { mw.loader.using( 'mediawiki.util' ).then( function () { settings( begin ); } ); } );
+	window.psuMusicPlaying = playing;
+}() );
+
+/* The music plays on from page to page (added 2026-12-26): a click on a normal link between two articles swaps the article only, so nothing around it stops. With the music off (MediaWiki:Music) every link loads the usual way.
+   Edit, talk, file, user and special pages, and anything that goes wrong here, load the usual way. */
+( function () {
+	'use strict';
+	var html = document.documentElement, ids = mw.config.get( 'wgNamespaceIds' ), here = null, turn = 0, WAIT = 8000;
+	function article() { return mw.config.get( 'wgAction' ) === 'view' &amp;&amp; mw.config.get( 'wgNamespaceNumber' ) === 0 &amp;&amp; !/[?&amp;]/.test( location.search ) &amp;&amp; !html.classList.contains( 've-active' ); }
+	function target( a ) {      // the address of an article this can show, or null
+		var u, name, ns;
+		if ( !a || !a.getAttribute( 'href' ) || a.target || a.hasAttribute( 'download' ) || a.getAttribute( 'role' ) === 'button' ) { return null; }
+		try { u = new URL( a.href, location.href ); name = decodeURIComponent( u.pathname ); } catch ( e ) { return null; }
+		if ( u.origin !== location.origin || u.search || name.indexOf( '/wiki/' ) !== 0 || name.length &lt; 7 ) { return null; }
+		ns = name.slice( 6 ).split( ':' );
+		if ( ns.length &gt; 1 &amp;&amp; ids[ ns[ 0 ].toLowerCase().replace( / /g, '_' ) ] !== undefined ) { return null; }
+		return u;
+	}
+	function show( u ) { html.classList.remove( 'psu-loading' ); location.href = u.href; }
+	function styles( doc ) {      // a page may need a style sheet this one has not: put before the wiki's own, and waited for
+		var last = document.querySelector( 'link[rel="stylesheet"][href*="modules=site.styles"]' ), waits = [];
+		doc.querySelectorAll( 'head link[rel="stylesheet"]' ).forEach( function ( l ) {
+			var h = l.getAttribute( 'href' ), n;
+			if ( Array.prototype.some.call( document.querySelectorAll( 'link[rel="stylesheet"]' ), function ( x ) { return x.getAttribute( 'href' ) === h; } ) ) { return; }
+			n = document.createElement( 'link' ); n.rel = 'stylesheet'; n.href = h;
+			waits.push( new Promise( function ( ok ) { n.onload = n.onerror = ok; setTimeout( ok, 2000 ); } ) );
+			if ( last ) { last.parentNode.insertBefore( n, last ); } else { document.head.appendChild( n ); }
+		} );
+		return Promise.all( waits );
+	}
+	function put( doc, conf, u, back ) {
+		var oldMain = document.getElementById( 'content' ), main = doc.getElementById( 'content' ), toc = doc.getElementById( 'vector-toc' ), app = document.getElementById( 'vector-appearance' ), open, box, foot, side, pinned, place;
+		open = app &amp;&amp; oldMain.contains( app ) ? app.parentNode.id : null;      // the Appearance menu can be pinned beside the article: it moves along
+		// the column beside the article holds its table of contents, on pages that have one
+		var COLUMN = '.vector-column-start', BOX = COLUMN + ' &gt; .vector-sticky-pinned-container', was = document.querySelector( BOX ), now = doc.querySelector( BOX ), column = document.querySelector( COLUMN );
+		if ( was ) { was.remove(); }
+		if ( now &amp;&amp; column ) { column.appendChild( document.importNode( now, true ) ); }
+		else if ( now ) { document.querySelector( '.mw-content-container' ).before( document.importNode( doc.querySelector( COLUMN ), true ) ); }      // a page without one has no column at all
+		main = document.importNode( main, true );
+		main.querySelectorAll( 'script' ).forEach( function ( s ) { s.remove(); } );
+		oldMain.replaceWith( main );
+		if ( open &amp;&amp; document.getElementById( open ) ) { document.getElementById( open ).appendChild( app ); }
+		// the table of contents: beside the article, or in the menu at the title, as the reader has it
+		html.classList.toggle( 'vector-toc-available', !!toc );
+		side = document.getElementById( 'vector-toc' ); box = document.getElementById( 'vector-page-titlebar-toc-unpinned-container' ); place = document.getElementById( 'vector-toc-pinned-container' );
+		pinned = html.classList.contains( 'vector-feature-toc-pinned-clientpref-1' ) &amp;&amp; window.matchMedia( '(min-width: 1120px)' ).matches;
+		if ( side &amp;&amp; box &amp;&amp; place ) { ( pinned ? place : box ).appendChild( side ); }
+		foot = document.getElementById( 'footer-info-lastmod' ); if ( foot &amp;&amp; doc.getElementById( 'footer-info-lastmod' ) ) { foot.textContent = doc.getElementById( 'footer-info-lastmod' ).textContent; }
+		document.title = doc.title;
+		Array.prototype.slice.call( document.body.classList ).forEach( function ( c ) { if ( /^(root)?page-/.test( c ) ) { document.body.classList.remove( c ); } } );
+		Array.prototype.slice.call( doc.body.classList ).forEach( function ( c ) { if ( /^(root)?page-/.test( c ) ) { document.body.classList.add( c ); } } );
+		html.classList.remove( 'vector-below-page-title', 'psu-loading' ); document.body.classList.remove( 'vector-sticky-header-visible' );
+		html.classList.add( 'psu-swapped' );      // the bar that comes down while scrolling still belongs to the first page: its edit links would lead there (Common.css hides it)
+		document.querySelectorAll( '.vector-header .vector-dropdown-checkbox:checked, #main-menu-input:checked' ).forEach( function ( c ) { c.checked = false; } );
+		mw.config.set( conf );
+		here = u.pathname;
+		if ( !back ) { history.pushState( { psu: 1, y: 0 }, '', u.href ); }
+		mw.hook( 'wikipage.content' ).fire( $( '#mw-content-text' ) );
+	}
+	function scroll( u, y ) {
+		var t = null, h;
+		if ( y === undefined &amp;&amp; u.hash.length &gt; 1 ) { try { t = document.getElementById( decodeURIComponent( u.hash.slice( 1 ) ) ); } catch ( e ) {} }
+		if ( t ) { t.scrollIntoView(); } else { window.scrollTo( 0, y || 0 ); }
+		h = document.getElementById( 'firstHeading' );
+		if ( h ) { h.setAttribute( 'tabindex', '-1' ); h.style.outline = 'none'; h.focus( { preventScroll: true } ); }      // a screen reader goes on at the new page's title
+	}
+	function load( u, y ) {
+		var mine = ++turn, late = setTimeout( function () { if ( mine === turn ) { turn++; show( u ); } }, WAIT );
+		html.classList.add( 'psu-loading' );
+		fetch( u.pathname, { credentials: 'same-origin' } ).then( function ( r ) {
+			if ( !r.ok || !/text\/html/.test( r.headers.get( 'content-type' ) || '' ) ) { throw new Error( 'answer ' + r.status ); }
+			return r.text();
+		} ).then( function ( text ) {
+			var doc = new DOMParser().parseFromString( text, 'text/html' ), m = text.match( /RLCONF\s*=\s*(\{[\s\S]*?\});\s*RLSTATE/ ), p = text.match( /RLPAGEMODULES\s*=\s*(\[[\s\S]*?\]);/ ), conf;
+			if ( !m || !doc.getElementById( 'content' ) || !doc.getElementById( 'mw-content-text' ) ) { throw new Error( 'not an article' ); }
+			conf = new Function( 'return ' + m[ 1 ] )();
+			if ( conf.wgAction !== 'view' || conf.wgNamespaceNumber !== 0 || conf.skin !== undefined &amp;&amp; conf.skin !== mw.config.get( 'skin' ) ) { throw new Error( 'not an article' ); }
+			return styles( doc ).then( function () {
+				if ( mine !== turn ) { return; }
+				clearTimeout( late );
+				put( doc, conf, u, y !== undefined );
+				scroll( u, y );
+				if ( p ) { mw.loader.load( JSON.parse( p[ 1 ] ).filter( function ( n ) { return mw.loader.getState( n ) === 'registered'; } ) ); }
+			} );
+		} ).catch( function ( e ) { clearTimeout( late ); if ( mine === turn ) { if ( window.console ) { console.log( 'page by the usual way: ' + e.message ); } show( u ); } } );
+	}
+	document.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest ? e.target.closest( 'a' ) : null, u;
+		if ( html.classList.contains( 'psu-swapped' ) &amp;&amp; a &amp;&amp; a.href &amp;&amp; /[?&amp;](action|veaction)=|#\/editor/.test( a.href ) &amp;&amp; document.getElementById( 'content' ).contains( a ) ) {
+			// editing starts on a freshly loaded page, so that it is always the page one sees
+			if ( e.button === 0 &amp;&amp; !e.ctrlKey &amp;&amp; !e.metaKey &amp;&amp; !e.shiftKey &amp;&amp; !e.altKey &amp;&amp; !/#\/editor/.test( a.href ) ) { e.preventDefault(); e.stopImmediatePropagation(); location.href = a.href; }
+			else if ( /#\/editor/.test( a.href ) ) { e.preventDefault(); e.stopImmediatePropagation(); location.href = mw.util.getUrl( null, { action: 'edit' } ); }
+		}
+	}, true );
+	document.addEventListener( 'click', function ( e ) {
+		var a, u, li;
+		document.querySelectorAll( '.psu-swapped #content .vector-dropdown-checkbox:checked' ).forEach( function ( c ) { if ( !c.parentNode.contains( e.target ) ) { c.checked = false; } } );
+		if ( e.defaultPrevented || !e.target.closest ) { return; }
+		li = html.classList.contains( 'psu-swapped' ) &amp;&amp; e.target.closest( '.vector-toc-toggle' );
+		if ( li ) { li = li.closest( '.vector-toc-list-item' ); if ( li ) { li.classList.toggle( 'vector-toc-list-item-expanded' ); } return; }
+		if ( e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ) { return; }
+		a = e.target.closest( 'a' ); u = target( a );
+		if ( !window.psuMusicOn || !u || !article() || u.pathname === location.pathname ) { return; }      // a jump within the page is the browser's own
+		e.preventDefault();
+		if ( here === null ) { here = location.pathname; }
+		history.scrollRestoration = 'manual';
+		history.replaceState( { psu: 1, y: window.scrollY }, '' );
+		load( u );
+	} );
+	window.addEventListener( 'popstate', function ( e ) {
+		if ( here === null || location.pathname === here &amp;&amp; !/[?&amp;]/.test( location.search ) ) { return; }      // a jump within the page, or the picture viewer
+		var u = new URL( location.href );
+		if ( u.search || !e.state || !e.state.psu ) { location.reload(); return; }
+		load( u, e.state.y || 0 );
+	} );
+	window.addEventListener( 'pagehide', function () { if ( here !== null ) { history.scrollRestoration = 'auto'; } } );
+}() );</text></revision></page>
+<page><title>MediaWiki:Mobile.css</title><ns>8</ns><revision><timestamp>2026-12-30T02:29:20Z</timestamp><model>css</model><format>text/css</format><text bytes="19391" xml:space="preserve">/* Phantasy Star Universe Private Server MA: the wiki's look.
+   Everything of ours is named .psu-*. Panels are always dark; tables follow the reader's light or dark theme. No outside images or fonts. */
+
+:root {
+	--psu-void: #050a1c;
+	--psu-deep: #0a1533;
+	--psu-panel: #0e1d44;
+	--psu-line: #2b5fa8;
+	--psu-cyan: #56dcff;
+	--psu-orange: #ffa24a;
+	--psu-text: #e6f1ff;
+	--psu-soft: #b4c8ea;
+	--psu-colony: #56dcff;
+	--psu-parum: #ffc24d;
+	--psu-neudaiz: #5fe8b4;
+	--psu-moatoob: #ff8b66;
+}
+
+/* ---- dark panels: text and links ---- */
+.psu-hero, .psu-card, .psu-nav, .psu-box, .psu-navbox, .psu-info, .psu-facts, .psu-banner { color: var( --psu-text ); color-scheme: dark; }
+.psu-hero a, .psu-card a, .psu-nav a, .psu-box a, .psu-navbox a, .psu-info a, .psu-facts a, .psu-banner a,
+.psu-hero a:visited, .psu-card a:visited, .psu-nav a:visited, .psu-box a:visited, .psu-navbox a:visited, .psu-info a:visited, .psu-facts a:visited, .psu-banner a:visited { color: #9be8ff !important; }
+.psu-hero a.new, .psu-card a.new, .psu-nav a.new, .psu-box a.new, .psu-navbox a.new, .psu-info a.new, .psu-facts a.new { color: #ffb3a1 !important; }
+.psu-hero a:hover, .psu-card a:hover, .psu-nav a:hover, .psu-box a:hover, .psu-navbox a:hover, .psu-info a:hover, .psu-facts a:hover { color: #fff !important; }
+
+/* ---- the big banner on the Main Page ---- */
+.psu-hero {
+	position: relative;
+	overflow: hidden;
+	margin: 0 0 1.2em;
+	padding: 3.2em 2em 2.4em;
+	border: 1px solid var( --psu-line );
+	border-radius: 14px;
+	background:
+		radial-gradient( ellipse 60% 90% at 82% 8%, rgba( 86, 220, 255, 0.34 ), transparent 70% ),
+		radial-gradient( ellipse 50% 80% at 8% 105%, rgba( 255, 140, 50, 0.34 ), transparent 70% ),
+		repeating-linear-gradient( 0deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		repeating-linear-gradient( 90deg, rgba( 120, 190, 255, 0.07 ) 0 1px, transparent 1px 34px ),
+		linear-gradient( 160deg, #04081a 0%, #0b1a44 55%, #091230 100% );
+	box-shadow: inset 0 0 60px rgba( 40, 120, 255, 0.25 ), 0 6px 26px rgba( 0, 20, 70, 0.35 );
+}
+.psu-hero-kicker { position: relative; z-index: 2; color: var( --psu-orange ); font-size: 0.85em; font-weight: bold; letter-spacing: 0.22em; text-transform: uppercase; }
+.psu-hero-title {
+	position: relative; z-index: 2;
+	margin: 0.15em 0 0.2em;
+	max-width: 15em;
+	color: #fff;
+	font-size: 2.7em;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+	text-shadow: 0 0 10px rgba( 86, 220, 255, 0.9 ), 0 0 34px rgba( 40, 130, 255, 0.8 );
+}
+.psu-hero-text { position: relative; z-index: 2; max-width: 34em; font-size: 1.08em; line-height: 1.55; }
+.psu-hero-actions { position: relative; z-index: 2; margin-top: 1.3em; }
+.psu-btn { display: inline-block; margin: 0 0.5em 0.5em 0; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); box-shadow: 0 0 12px rgba( 86, 220, 255, 0.35 ); }
+.psu-btn a { display: block; padding: 0.5em 1.25em; font-weight: bold; text-decoration: none; }
+.psu-btn-hot { border-color: var( --psu-orange ); background: linear-gradient( 180deg, #ffb45f, #f0801f ); box-shadow: 0 0 16px rgba( 255, 150, 60, 0.55 ); }
+.psu-btn-hot a, .psu-btn-hot a:visited, .psu-btn-hot a:hover { color: #1a0e02 !important; }
+
+/* planets drawn with gradients only */
+.psu-orb { position: absolute; z-index: 1; border-radius: 50%; }
+.psu-orb-1 { top: 1.6em; right: 4em; width: 11em; height: 11em; background: radial-gradient( circle at 32% 30%, #d8f6ff 0%, #55b8e8 26%, #1b5aa8 58%, #06153a 100% ); box-shadow: 0 0 50px rgba( 86, 200, 255, 0.55 ); }
+.psu-orb-2 { right: 17.5em; bottom: 2.4em; width: 3.6em; height: 3.6em; background: radial-gradient( circle at 34% 30%, #ffe9c2 0%, #f0a13c 38%, #7a3408 100% ); box-shadow: 0 0 22px rgba( 255, 170, 80, 0.55 ); }
+.psu-orb-3 { right: 2.2em; bottom: 1.6em; width: 2.6em; height: 2.6em; background: radial-gradient( circle at 34% 30%, #d9ffe9 0%, #42cf98 40%, #0a4a3a 100% ); box-shadow: 0 0 20px rgba( 95, 232, 180, 0.5 ); }
+.psu-ring { position: absolute; z-index: 1; top: 5.4em; right: 0.6em; width: 18em; height: 3.6em; border: 2px solid rgba( 160, 230, 255, 0.6 ); border-radius: 50%; transform: rotate( -18deg ); }
+
+/* ---- page banner under the menu ---- */
+.psu-banner {
+	margin: 0 0 1em; padding: 1em 1.3em;
+	border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 8px;
+	background: radial-gradient( ellipse 45% 140% at 100% 0%, rgba( 86, 220, 255, 0.2 ), transparent 70% ), linear-gradient( 100deg, #0b1839, #0f2350 );
+	font-size: 1.05em; line-height: 1.5;
+}
+
+/* ---- menu at the top of every page ---- */
+.psu-nav { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0 0 1em; padding: 0.55em 0.6em; border: 1px solid var( --psu-line ); border-radius: 10px; background: linear-gradient( 180deg, #10224f, #081230 ); box-shadow: 0 0 14px rgba( 40, 130, 255, 0.22 ); }
+.psu-nav span { border-radius: 6px; background: rgba( 120, 190, 255, 0.1 ); }
+.psu-nav a, .psu-nav .selflink { display: block; padding: 0.3em 0.75em; font-size: 0.92em; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.psu-nav span:hover { background: rgba( 86, 220, 255, 0.24 ); }
+.psu-nav .selflink { border-radius: 6px; background: var( --psu-orange ); color: #1a0e02 !important; }
+
+/* ---- classes: a class and its weapons (added 2026-12-26) ---- */
+.psu-class { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; margin: 0.4em 0 0.8em; }
+.psu-class-text { flex: 1 1 20em; }
+.psu-class-bars { flex: 0 1 15em; }
+.psu-class-bars &gt; div { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px solid var( --psu-line ); padding: 0.1em 0; }
+.psu-dots { color: #ffb347; letter-spacing: 0.12em; white-space: nowrap; }
+.psu-dots i { color: rgba( 130, 150, 190, 0.35 ); font-style: normal; }
+.psu-wgrid { display: grid; grid-template-columns: repeat( auto-fill, minmax( 96px, 1fr ) ); gap: 0.6em; margin: 0.3em 0 1.1em; }
+.psu-w { border: 1px solid var( --psu-line ); border-radius: 8px; background: #0a1533; text-align: center; padding: 0 0 0.35em; overflow: hidden; line-height: 1.35; min-width: 0; color: var( --psu-soft ); }
+.psu-w img { display: block; width: 100% !important; max-width: 150px; height: auto !important; margin: 0 auto; }
+.psu-w a { color: #9be8ff !important; font-weight: 700; text-decoration: none; }
+
+/* ---- the music button (added 2026-12-26) ---- */
+#psu-music { position: fixed; right: 12px; bottom: 12px; z-index: 60; padding: 0.35em 0.8em; border: 1px solid var( --psu-line, #2f6fb8 ); border-radius: 999px; background: #0a1533; color: #9be8ff; font: 600 13px sans-serif; cursor: pointer; }
+#psu-music:hover { opacity: 1 !important; border-color: #56dcff; }
+@media print { #psu-music { display: none; } }
+
+/* ---- cards ---- */
+.psu-grid { display: grid; grid-template-columns: repeat( auto-fill, minmax( max( 11.5em, calc( ( 100% - 2.7em ) / 4 ) ), 1fr ) ); gap: 0.9em; margin: 0.8em 0 1.4em; }
+.psu-card { display: flex; flex-direction: column; border: 1px solid var( --psu-line ); border-top: 3px solid var( --psu-accent, var( --psu-cyan ) ); border-radius: 10px; background: linear-gradient( 170deg, #122654 0%, #0a1533 75% ); box-shadow: 0 2px 10px rgba( 0, 15, 60, 0.25 ); }
+/* a wide picture on a card shrinks with it (shops, added 2026-12-26) */
+.psu-card img { max-width: 100%; height: auto; }
+.psu-card { min-width: 0; overflow: hidden; }
+.psu-card:hover { border-color: var( --psu-accent, var( --psu-cyan ) ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-card-title { padding: 0.8rem 1rem 0.1rem; font-size: 1.12em; font-weight: 700; }
+.psu-card-title a { text-decoration: none; }
+/* the logo of the game a creature comes from, on its picture (added 2026-12-29) */
+.psu-from { position: relative; width: 200px; max-width: 100%; margin: 0 auto; }
+.psu-from .psu-game { position: absolute; top: 5px; right: 5px; width: 46%; max-width: 92px; line-height: 0; text-align: right; pointer-events: none; }
+.psu-from .psu-game img { width: 100%; height: auto; }
+.psu-logos { display: flex; flex-wrap: wrap; gap: 0.8em; margin: 0.6em 0 0.8em; }
+.psu-logos &gt; div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 9.5em; padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: #e8f2ff; font-size: 0.9em; line-height: 1.35; text-align: center; }
+.psu-logos br { display: none; }
+.psu-card-text { padding: 0.15rem 1rem 0.95rem; color: var( --psu-soft ); font-size: 0.94em; line-height: 1.5; }
+.psu-colony { --psu-accent: var( --psu-colony ); }
+.psu-parum { --psu-accent: var( --psu-parum ); }
+.psu-neudaiz { --psu-accent: var( --psu-neudaiz ); }
+.psu-moatoob { --psu-accent: var( --psu-moatoob ); }
+.psu-hot { --psu-accent: var( --psu-orange ); }
+
+/* ---- numbers strip ---- */
+.psu-stats { display: grid; grid-template-columns: repeat( auto-fit, minmax( 7.5em, 1fr ) ); gap: 0.7em; margin: 0 0 1.4em; }
+.psu-stat { padding: 0.7em 0.5em; border: 1px solid var( --psu-line ); border-radius: 10px; background: #0a1533; color: var( --psu-soft ); font-size: 0.88em; text-align: center; }
+.psu-stat b { display: block; color: var( --psu-cyan ); font-size: 1.9em; line-height: 1.2; text-shadow: 0 0 12px rgba( 86, 220, 255, 0.6 ); }
+/* the whole box leads where its words do (added 2026-12-29) */
+.psu-stat { position: relative; }
+.psu-stat a, .psu-stat a:visited { color: var( --psu-soft ); text-decoration: none; }
+.psu-stat a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+.psu-stat:hover { border-color: var( --psu-cyan ); box-shadow: 0 0 18px rgba( 86, 220, 255, 0.35 ); }
+.psu-stat a:focus-visible::after { outline: 2px solid var( --psu-cyan ); }
+/* the letters over the creatures (added 2026-12-29) */
+.psu-letters { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.8em 0 1em; }
+.psu-letters a { min-width: 1.4em; padding: 0.3em 0.55em; border: 1px solid var( --psu-line ); border-radius: 6px; background: #0a1533; color: #9be8ff !important; font-weight: 700; text-align: center; text-decoration: none; }
+.psu-letters a:hover { border-color: var( --psu-cyan ); color: #fff !important; }
+.psu-letter { margin: 1.1em 0 0.5em; font-size: 1.5em; font-weight: 700; color: var( --psu-cyan ); }
+/* the missions in a creature's card (added 2026-12-29) */
+.psu-card-missions { margin: 0.6em 0 0; padding: 0.5em 0 0; border-top: 1px solid var( --psu-line ); }
+.psu-card-missions .mw-collapsible { overflow: visible; }
+.psu-card-missions .mw-collapsible-toggle { float: none; display: block; text-align: left; }
+/* the numbers by rank in a card: two ranks, the rest behind a button; an open card takes the whole row (added 2026-12-29) */
+.psu-ranks { width: 100%; margin: 0.5em 0 0.4em; font-size: 0.94em; }
+.psu-ranks th, .psu-ranks td { padding: 0.2em 0.5em; white-space: nowrap; }
+/* the short table on a card is a little wider than its text, so that a boss's HP fits (added 2026-12-29) */
+.psu-card-text &gt; .psu-ranks { display: table; width: calc( 100% + 1.2rem ); margin-left: -0.6rem; margin-right: -0.6rem; font-size: 0.84em; }
+.psu-card-text &gt; .psu-ranks th, .psu-card-text &gt; .psu-ranks td { padding: 0.25em 0.28em !important; }
+.psu-card table.wikitable.psu-ranks, .psu-card .psu-ranks th, .psu-card .psu-ranks td { background: #0d1c42 !important; color: #e8f2ff !important; border-color: #35508c !important; }
+.psu-card .psu-ranks th { background: #18306a !important; }
+.psu-card-text &gt; .psu-ranks .psu-rank { min-width: 0; padding-left: 0.5em; padding-right: 0.5em; }
+.psu-ranks-full { margin: 0 0 0.6em; overflow: visible; }
+.psu-ranks-full &gt; .mw-collapsible-toggle { float: none; display: block; padding: 0.4em 0.8em; border: 1px solid var( --psu-cyan ); border-radius: 999px; background: rgba( 10, 35, 85, 0.8 ); font-weight: 700; text-align: center; cursor: pointer; }
+.psu-ranks-full &gt; .mw-collapsible-toggle::before, .psu-ranks-full &gt; .mw-collapsible-toggle::after { content: '' !important; }
+.psu-ranks-full &gt; .mw-collapsible-toggle:hover { box-shadow: 0 0 12px rgba( 86, 220, 255, 0.45 ); }
+.psu-card:has( .psu-ranks-full:not( .mw-collapsed ) ) { grid-column: 1 / -1; }
+.psu-card-text:has( .psu-ranks-full:not( .mw-collapsed ) ) &gt; .psu-ranks { display: none; }
+.mw-parser-output .psu-btn a.external { display: block; padding: 0.5em 1.25em !important; background-image: none !important; }
+
+/* ---- notice boxes ---- */
+.psu-box { margin: 0.9em 0; padding: 0.75em 1em; border: 1px solid var( --psu-line ); border-left: 5px solid var( --psu-cyan ); border-radius: 8px; background: #0d1b40; line-height: 1.5; }
+.psu-box-label { margin-right: 0.5em; color: var( --psu-cyan ); font-size: 0.82em; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; }
+.psu-box-unfinished { border-left-color: var( --psu-orange ); }
+.psu-box-unfinished .psu-box-label { color: var( --psu-orange ); }
+.psu-box-players { border-left-color: var( --psu-neudaiz ); border-style: dashed; border-left-style: solid; }
+.psu-box-players .psu-box-label { color: var( --psu-neudaiz ); }
+
+/* ---- fact boxes ---- */
+.psu-stance { float: right; margin: 0 0 0.4em 0.8em; }
+.psu-facts { overflow: hidden; margin: 0.4em 0; padding: 0.6em 0.9em; border: 1px solid #23457f; border-radius: 8px; background: #0d1b40; font-size: 0.94em; line-height: 1.6; }
+.psu-info { float: right; width: 18em; margin: 0 0 1em 1.4em; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-info-title { padding: 0.55em 0.9em; background: linear-gradient( 90deg, var( --psu-accent, var( --psu-cyan ) ), #14306a 130% ); color: #06112c; font-size: 1.1em; font-weight: 800; text-align: center; }
+.psu-info-art { line-height: 0; background: #050a1c; }
+.psu-info-art img, .psu-card-pic img { display: block; width: 100%; height: auto; }
+.psu-card-pic { line-height: 0; background: #050a1c; }
+.psu-info-row { padding: 0.4em 0.9em; border-top: 1px solid #1e3c74; line-height: 1.45; }
+.psu-info-row b { display: block; color: var( --psu-accent, var( --psu-cyan ) ); font-size: 0.85em; }
+
+/* ---- tables: they follow the reader's theme ---- */
+.psu-scroll { max-width: 100%; margin: 0.6em 0 1.2em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.psu-scroll &gt; table.psu-table { margin: 0; }
+/* a window on one cell of a picture sheet: the sheet keeps its size, also on phones, and stands on a dark plate day and night */
+.psu-pic { display: inline-block; overflow: hidden; border-radius: 6px; background: #0a1533; vertical-align: middle; line-height: 0; }
+.psu-pic &gt; div { width: max-content; }
+.psu-pic img, .psu-pic .lazy-image-placeholder { max-width: none !important; height: auto; }
+/* under a weapon's name in the big table: its picture, smaller, and its palette icon beside it */
+.psu-weap { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.psu-weap .psu-pic:first-child:not( :only-child ) { zoom: 0.58; }
+table.psu-table { border: 1px solid #2b5fa8; border-collapse: collapse; font-size: 0.93em; }
+table.psu-table &gt; * &gt; tr &gt; th { padding: 0.5em 0.8em; border: 1px solid #2b5fa8; background-color: #0f2350; color: #d9f4ff; text-align: left; vertical-align: bottom; }
+table.psu-table.sortable &gt; * &gt; tr &gt; th.headerSort { padding-right: 1.9em; }
+table.psu-table &gt; * &gt; tr &gt; td { padding: 0.4em 0.8em; border: 1px solid rgba( 70, 120, 190, 0.45 ); }
+table.psu-table &gt; tbody &gt; tr:nth-child( even ) &gt; td { background-color: rgba( 70, 140, 230, 0.09 ); }
+table.psu-table &gt; tbody &gt; tr:hover &gt; td { background-color: rgba( 86, 200, 255, 0.18 ); }
+table.psu-top &gt; * &gt; tr &gt; td { vertical-align: top; }
+table.psu-small &gt; * &gt; tr &gt; td, table.psu-small &gt; * &gt; tr &gt; th { padding: 0.25em 0.65em; }
+table.psu-matrix &gt; * &gt; tr &gt; td + td { text-align: center; }
+.psu-no { opacity: 0.6; }
+
+/* ---- small badges ---- */
+.psu-rank, .psu-pl, .psu-el { display: inline-block; padding: 0.05em 0.55em; border-radius: 5px; background: #0d1b40; font-size: 0.88em; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.psu-rank { min-width: 1.1em; border: 1px solid currentcolor; text-align: center; }
+.psu-rank-c { color: #b9c9e6; } .psu-rank-b { color: #7fe39a; } .psu-rank-a { color: #6fd3ff; } .psu-rank-s { color: #ffc24d; } .psu-rank-s2 { color: #ff9d85; }
+.psu-pl { border-left: 4px solid currentcolor; }
+.psu-pl-colony { color: #56dcff; } .psu-pl-parum { color: #ffc24d; } .psu-pl-neudaiz { color: #5fe8b4; } .psu-pl-moatoob { color: #ff9a7a; }
+.psu-el-fire { color: #ff9a7a; } .psu-el-ice { color: #8fdcff; } .psu-el-lightning { color: #ffe066; } .psu-el-ground { color: #e3b98a; } .psu-el-light { color: #fff6d0; } .psu-el-dark { color: #d3a8ff; }
+
+/* ---- lists in columns, steps ---- */
+.psu-cols { columns: 15em; column-gap: 2em; }
+.psu-steps &gt; ol { margin-left: 0; padding: 0; list-style: none; counter-reset: psu; }
+.psu-steps &gt; ol &gt; li { position: relative; margin: 0 0 0.8em; padding: 0.15em 0 0.15em 3em; min-height: 2.1em; counter-increment: psu; }
+.psu-steps &gt; ol &gt; li::before { content: counter( psu ); position: absolute; top: 0; left: 0; width: 2em; height: 2em; border-radius: 50%; background: linear-gradient( 180deg, #17408a, #0a1533 ); box-shadow: 0 0 0 2px var( --psu-cyan ), 0 0 12px rgba( 86, 220, 255, 0.5 ); color: #fff; font-weight: bold; line-height: 2em; text-align: center; }
+
+/* ---- links at the foot of every page ---- */
+.psu-navbox { clear: both; margin: 2em 0 0; border: 1px solid var( --psu-line ); border-radius: 10px; overflow: hidden; background: #0a1533; font-size: 0.92em; }
+.psu-navbox-title { padding: 0.45em 1em; background: linear-gradient( 90deg, #17408a, #0b1a44 ); font-weight: 700; text-align: center; }
+.psu-navbox-row { display: flex; gap: 0.9em; padding: 0.45em 1em; border-top: 1px solid #1e3c74; }
+.psu-navbox-row &gt; b { flex: 0 0 7.5em; color: var( --psu-orange ); }
+
+/* ---- light skin touches ---- */
+.page-Main_Page .firstHeading { display: none; }
+.mw-body h1.firstHeading { border-bottom: 0; }
+.mw-body h1.firstHeading::after { content: ''; display: block; height: 3px; margin-top: 0.25em; border-radius: 2px; background: linear-gradient( 90deg, #1f9fd6, #f0801f 45%, transparent ); }
+.skin-vector-2022 .vector-header-container { border-bottom: 2px solid #1f9fd6; box-shadow: 0 2px 14px rgba( 31, 159, 214, 0.35 ); }
+
+/* ---- phones ---- */
+@media ( max-width: 720px ) {
+	.psu-hero { padding: 1.7em 1.1em 1.3em; }
+	.psu-hero-title { font-size: 1.85em; }
+	.psu-orb-1 { top: -2.4em; right: -2.4em; width: 8em; height: 8em; opacity: 0.75; }
+	.psu-orb-2, .psu-orb-3, .psu-ring { display: none; }
+	.psu-nav { flex-wrap: nowrap; overflow-x: auto; }
+	.psu-nav span { flex: 0 0 auto; }
+	.psu-grid { grid-template-columns: 1fr; gap: 0.7em; }
+	.psu-stats { grid-template-columns: repeat( 3, 1fr ); gap: 0.5em; }
+	.psu-stat b { font-size: 1.4em; }
+	.psu-info { float: none; width: auto; margin: 0 0 1em; }
+	.psu-navbox-row { display: block; }
+	.psu-navbox-row &gt; b { display: block; }
+	table.psu-table { font-size: 0.88em; }
+}
+@media ( prefers-reduced-motion: no-preference ) {
+	.psu-card, .psu-nav span { transition: box-shadow 0.2s, border-color 0.2s, background 0.2s; }
+}
+
+/* Weapon pictures: version 0.6.421 */
+
+/* pages that change without a stop, so that the music plays on (Common.js, added 2026-12-26) */
+.psu-loading, .psu-loading a { cursor: progress; }
+.psu-swapped #vector-sticky-header { display: none; }</text></revision></page>
+<page><title>MediaWiki:Mobile.js</title><ns>8</ns><revision><timestamp>2026-12-28T03:00:19Z</timestamp><model>javascript</model><format>text/javascript</format><text bytes="21698" xml:space="preserve">/* Quiet background music (added 2026-12-26).
+   TO CHANGE THE SONG: edit the page MediaWiki:Music (not this one): its line "song = " takes the name of an .ogg file uploaded to this wiki, its line "volume = " a number from 0 to 100.
+   TO TURN THE MUSIC OFF OR ON for everybody: the same page, its line "music = " takes off or on (added 2026-12-27). Off: no sound, no button, and links load the usual way.
+   Without a song the tune below plays: our own, a list of notes that the browser plays itself.
+   It starts by itself as soon as the browser allows sound (most wait for the first click or key), loops, and a button in the corner turns it off for good. */
+( function () {
+	'use strict';
+	var BEAT = 60 / 66, KEY = 'psuMusic', AC = window.AudioContext || window.webkitAudioContext;
+	if ( !AC || /[?&amp;](action=(edit|submit)|veaction=)/.test( location.search ) ) { return; }
+	// chords, one a bar, 8 bars: the left hand breaks them, a faint pad holds them; numbers are MIDI notes
+	var CHORDS = [ [ 38, 57, 60, 64, 65 ], [ 34, 53, 57, 60, 65 ], [ 41, 55, 57, 60, 64 ], [ 36, 55, 59, 62, 64 ], [ 38, 57, 60, 64, 69 ], [ 31, 53, 58, 62, 65 ], [ 34, 53, 57, 62, 65 ], [ 33, 52, 55, 59, 64 ] ];
+	// the right hand: [ beat, note ]
+	var MELODY = [ [ 0, 81 ], [ 1.5, 76 ], [ 3, 77 ], [ 5, 72 ], [ 6.5, 74 ], [ 8, 79 ], [ 9.5, 76 ], [ 11, 72 ], [ 13, 74 ], [ 14.5, 71 ], [ 16, 76 ], [ 17.5, 81 ], [ 19, 84 ], [ 21, 82 ], [ 22.5, 77 ], [ 24, 81 ], [ 25.5, 77 ], [ 27, 74 ], [ 29, 76 ], [ 30.5, 71 ] ];
+	var BEATS = 32, LOOP = BEATS * BEAT;
+
+	function hz( n ) { return 440 * Math.pow( 2, ( n - 69 ) / 12 ); }
+
+	function voice( ctx, out, type, f, at, len, gain, rise, fall ) {
+		var o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = type; o.frequency.value = f;
+		g.gain.setValueAtTime( 0.0001, at );
+		g.gain.linearRampToValueAtTime( gain, at + rise );
+		g.gain.setValueAtTime( gain, Math.max( at + rise, at + len - fall ) );
+		g.gain.exponentialRampToValueAtTime( 0.0001, at + len );
+		o.connect( g ); g.connect( out ); o.start( at ); o.stop( at + len + 0.05 );
+	}
+
+	// a soft piano: a string's overtones, a quick touch, the brightness going before the tone does
+	function piano( ctx, out, n, at, gain, len ) {
+		var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), bright = Math.min( 5200, hz( n ) * 6 + 700 );
+		ctx.psuWave = ctx.psuWave || ctx.createPeriodicWave( new Float32Array( [ 0, 0, 0, 0, 0, 0, 0, 0, 0 ] ), new Float32Array( [ 0, 1, 0.46, 0.24, 0.17, 0.09, 0.07, 0.03, 0.02 ] ) );
+		o.setPeriodicWave( ctx.psuWave ); o.frequency.value = hz( n );
+		f.type = 'lowpass'; f.frequency.setValueAtTime( bright, at ); f.frequency.exponentialRampToValueAtTime( Math.max( 300, hz( n ) * 1.6 ), at + len * 0.7 );
+		g.gain.setValueAtTime( 0.0001, at ); g.gain.linearRampToValueAtTime( gain, at + 0.008 );
+		g.gain.exponentialRampToValueAtTime( gain * 0.42, at + 0.35 ); g.gain.exponentialRampToValueAtTime( 0.0001, at + len );
+		o.connect( f ); f.connect( g ); g.connect( out ); o.start( at ); o.stop( at + len + 0.05 );
+	}
+
+	// a note still to come is played; one from less than a second and a half ago rings on, softer
+	function strike( ctx, out, n, at, gain, len, from ) {
+		if ( at &gt;= from ) { piano( ctx, out, n, at, gain, len ); } else if ( from - at &lt; 1.5 ) { piano( ctx, out, n, from, gain * 0.35, len - ( from - at ) ); }
+	}
+
+	// one round of the tune, from time t0
+	function round( ctx, soft, wet, t0, from ) {
+		CHORDS.forEach( function ( c, i ) {
+			var bar = t0 + i * 4 * BEAT;
+			var end = bar + 4.6 * BEAT, on = Math.max( bar, from );
+			if ( end - on &gt; 1.8 ) {
+				c.forEach( function ( n, k ) { voice( ctx, soft, 'sine', hz( n ), on, end - on, k ? 0.022 : 0.07, on &gt; bar ? 0.15 : 1.1, 1.5 ); } );
+			}
+			[ [ 0, c[ 0 ] + 12, 0.2 ], [ 1, c[ 1 ], 0.12 ], [ 1.5, c[ 2 ], 0.11 ], [ 2, c[ 3 ], 0.12 ], [ 2.5, c[ 2 ], 0.1 ], [ 3, c[ 1 ], 0.11 ] ].forEach( function ( p ) {
+				var at = bar + p[ 0 ] * BEAT;
+				strike( ctx, wet, p[ 1 ], at, p[ 2 ], 3.2, from );
+			} );
+		} );
+		MELODY.forEach( function ( m, i ) {
+			var at = t0 + m[ 0 ] * BEAT + 0.012 * ( i % 3 );
+			strike( ctx, wet, m[ 1 ], at, i % 2 ? 0.2 : 0.24, 3.6, from );
+		} );
+	}
+
+	function build( ctx ) {
+		var master = ctx.createGain(), low = ctx.createBiquadFilter(), wet = ctx.createGain(), delay = ctx.createDelay( 2 ), back = ctx.createGain(), send = ctx.createGain();
+		low.type = 'lowpass'; low.frequency.value = 1400;
+		delay.delayTime.value = 0.75 * BEAT; back.gain.value = 0.32; send.gain.value = 0.28;
+		low.connect( master ); wet.connect( master ); wet.connect( send ); send.connect( delay ); delay.connect( back ); back.connect( delay ); delay.connect( master );
+		return { master: master, soft: low, wet: wet };
+	}
+	window.psuMusicTest = function ( seconds ) {      // for checking the level: the whole tune worked out at once, without sound
+		var O = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new O( 1, 44100 * seconds, 44100 ), b = build( ctx );
+		b.master.gain.value = 1; b.master.connect( ctx.destination );
+		for ( var t = 0; t &lt; seconds; t += LOOP ) { round( ctx, b.soft, b.wet, t, 0 ); }
+		return ctx.startRendering();
+	};
+
+	var ctx, b, next, timer, button, begun = null, carried = false;
+	// where the tune was, kept in the browser: the next page goes on as if it had never stopped, a later visit where it was left
+	function place() { try { var p = JSON.parse( localStorage.getItem( KEY + 'At' ) || 'null' ); if ( p &amp;&amp; p.song ) { p = null; } var gone = p ? ( Date.now() - p.at ) / 1000 : 1e9; carried = gone &lt; 15; return !p ? 0 : ( p.t + ( carried ? gone : 0 ) ) % LOOP; } catch ( e ) { return 0; } }
+	function keep() {
+		if ( tune &amp;&amp; !tune.paused ) { try { localStorage.setItem( KEY + 'At', JSON.stringify( { t: tune.currentTime, at: Date.now(), song: set.song } ) ); } catch ( e ) {} return; }
+		if ( begun !== null &amp;&amp; ctx.state === 'running' ) { try { localStorage.setItem( KEY + 'At', JSON.stringify( { t: ctx.currentTime - begun, at: Date.now() } ) ); } catch ( e ) {} }
+	}
+	// ---- the settings page MediaWiki:Music: read once, remembered, looked at again in the background
+	var SET = KEY + 'Set', set = { music: false, song: '', volume: 5 }, tune = null, broken = false, songTimer = null;
+	function read( text ) {
+		var o = { music: true, song: '', volume: 5 };
+		String( text || '' ).split( /\n/ ).forEach( function ( l ) {
+			var m = l.match( /^\s*(music|song|volume)\s*=\s*(.*?)\s*$/i );
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'song' ) { o.song = m[ 2 ].replace( /^\[*:?\s*(?:File|Media)\s*:\s*/i, '' ).replace( /\]+$/, '' ).trim(); }
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'music' ) { o.music = !/^(off|no|0)$/i.test( m[ 2 ] ); }
+			if ( m &amp;&amp; m[ 1 ].toLowerCase() === 'volume' &amp;&amp; m[ 2 ] !== '' &amp;&amp; isFinite( parseFloat( m[ 2 ] ) ) ) { o.volume = Math.max( 0, Math.min( 100, parseFloat( m[ 2 ] ) ) ); }
+		} );
+		return o;
+	}
+	function settings( then ) {
+		var had = null;
+		try { had = JSON.parse( localStorage.getItem( SET ) || 'null' ); } catch ( e ) {}
+		if ( had &amp;&amp; had.music !== true ) { had = null; }      // off, or remembered before there was a switch: silent until the page is read
+		if ( had ) { set = had; then(); }
+		$.ajax( { url: mw.util.getUrl( 'MediaWiki:Music', { action: 'raw', ctype: 'text/plain' } ), dataType: 'text', cache: true } ).then( function ( t ) { return read( t ); }, function () { return $.Deferred().resolve( had || read( 'music = off' ) ); } ).then( function ( now ) {
+			var other = !had || now.song !== set.song || now.volume !== set.volume;
+			set = now; try { localStorage.setItem( SET, JSON.stringify( now ) ); } catch ( e ) {}
+			if ( !now.music ) { quiet(); } else if ( !had ) { then(); } else if ( other ) { swap(); }
+		} );
+	}
+	function quiet() {      // the wiki's music is off
+		window.psuMusicOn = false; heard();
+		if ( tune ) { tune.pause(); tune = null; }
+		if ( ctx ) { ctx.suspend(); }
+		if ( button ) { button.remove(); button = null; }
+	}
+	function loud() { return set.volume / 100; }
+	// ---- a song from a file
+	function songUrl( n ) { return mw.util.getUrl( 'Special:Redirect/file/' + n ); }
+	function songStart() {
+		var p, me;
+		if ( !tune ) {
+			tune = me = new Audio(); tune.loop = true; tune.preload = 'auto'; tune.src = songUrl( set.song );
+			try { p = JSON.parse( localStorage.getItem( KEY + 'At' ) || 'null' ); } catch ( e ) {}
+			var was = p &amp;&amp; p.song === set.song ? p : null, near = was &amp;&amp; Date.now() - was.at &lt; 15000;
+			tune.addEventListener( 'loadedmetadata', function () { if ( was &amp;&amp; isFinite( me.duration ) ) { me.currentTime = ( was.t + ( near ? ( Date.now() - was.at ) / 1000 : 0 ) ) % me.duration; } } );
+			tune.addEventListener( 'error', function () { if ( tune !== me ) { return; } broken = true;      // an old song's late error does not count
+				 tune = null; if ( window.console ) { console.warn( 'Music: the file "' + set.song + '" cannot be played, the tune of the wiki plays instead. It must be an .ogg file uploaded to this wiki.' ); } start(); } );
+			clearInterval( songTimer ); songTimer = setInterval( keep, 1000 );
+		}
+		tune.volume = loud();
+		p = tune.play();
+		if ( p &amp;&amp; p.then ) { p.then( heard, function () {} ); }
+	}
+	function heard() { document.removeEventListener( 'pointerdown', start ); document.removeEventListener( 'keydown', start ); }
+	function swap() {      // the settings changed while a page was open
+		broken = false;
+		if ( tune ) { tune.pause(); tune = null; }
+		if ( ctx ) { b.master.gain.cancelScheduledValues( ctx.currentTime ); b.master.gain.setTargetAtTime( set.song ? 0 : loud(), ctx.currentTime, 0.3 ); }
+		start();
+	}
+	function saved() { try { return localStorage.getItem( KEY ); } catch ( e ) { return null; } }
+	function save( v ) { try { localStorage.setItem( KEY, v ); } catch ( e ) {} }
+	function playing() { return tune ? !tune.paused : !!( ctx &amp;&amp; ctx.state === 'running' &amp;&amp; !document.hidden ); }
+	function show() {
+		var off = saved() === 'off';
+		button.textContent = off ? '♪ Music off' : '♪ Music';
+		button.setAttribute( 'aria-pressed', off ? 'false' : 'true' );
+		button.style.opacity = off ? '0.55' : '0.9';
+	}
+	function ahead() { while ( next &lt; ctx.currentTime + 4 ) { round( ctx, b.soft, b.wet, next, ctx.currentTime ); next += LOOP; } }
+	function start() {
+		if ( !set.music || saved() === 'off' ) { return; }
+		if ( set.song &amp;&amp; !broken ) { songStart(); return; }
+		if ( !ctx ) {
+			ctx = new AC(); b = build( ctx ); b.master.gain.value = 0; b.master.connect( ctx.destination );
+		}
+		ctx.resume().then( function () {
+			if ( ctx.state !== 'running' || saved() === 'off' ) { return; }
+			if ( begun === null ) { begun = ctx.currentTime + 0.03 - place(); next = begun; ahead(); timer = setInterval( function () { ahead(); keep(); }, 1000 ); }
+			b.master.gain.cancelScheduledValues( ctx.currentTime ); b.master.gain.setTargetAtTime( loud(), ctx.currentTime, carried ? 0.12 : 1.2 );
+			heard();
+		}, function () {} );
+	}
+	function begin() {
+		window.psuMusicOn = true;
+		button = document.createElement( 'button' );
+		button.type = 'button'; button.id = 'psu-music'; button.title = 'Quiet background music. Click to turn it on or off; the wiki remembers it.';
+		button.addEventListener( 'pointerdown', function ( e ) { e.stopPropagation(); } );
+		button.addEventListener( 'click', function () {
+			if ( saved() === 'off' || !playing() ) { save( 'on' ); start(); } else { save( 'off' ); if ( tune ) { tune.pause(); } if ( ctx ) { b.master.gain.setTargetAtTime( 0, ctx.currentTime, 0.1 ); setTimeout( function () { if ( saved() === 'off' ) { ctx.suspend(); } }, 600 ); } }
+			show();
+		} );
+		document.body.appendChild( button ); show();
+		document.addEventListener( 'pointerdown', start ); document.addEventListener( 'keydown', start );
+		document.addEventListener( 'visibilitychange', function () { if ( tune ) { if ( document.hidden ) { keep(); tune.pause(); } else if ( saved() !== 'off' ) { start(); } } else if ( ctx ) { if ( document.hidden ) { ctx.suspend(); } else if ( set.music &amp;&amp; saved() !== 'off' ) { ctx.resume(); } } } );
+		window.addEventListener( 'pagehide', keep );
+		start();
+	}
+	$( function () { mw.loader.using( 'mediawiki.util' ).then( function () { settings( begin ); } ); } );
+	window.psuMusicPlaying = playing;
+}() );
+
+/* The music plays on from page to page (added 2026-12-26): a click on a normal link between two articles swaps the article only, so nothing around it stops. With the music off (MediaWiki:Music) every link loads the usual way.
+   Edit, talk, file, user and special pages, and anything that goes wrong here, load the usual way. */
+( function () {
+	'use strict';
+	var html = document.documentElement, ids = mw.config.get( 'wgNamespaceIds' ), here = null, turn = 0, WAIT = 8000;
+	function article() { return mw.config.get( 'wgAction' ) === 'view' &amp;&amp; mw.config.get( 'wgNamespaceNumber' ) === 0 &amp;&amp; !/[?&amp;]/.test( location.search ) &amp;&amp; !html.classList.contains( 've-active' ); }
+	function target( a ) {      // the address of an article this can show, or null
+		var u, name, ns;
+		if ( !a || !a.getAttribute( 'href' ) || a.target || a.hasAttribute( 'download' ) || a.getAttribute( 'role' ) === 'button' ) { return null; }
+		try { u = new URL( a.href, location.href ); name = decodeURIComponent( u.pathname ); } catch ( e ) { return null; }
+		if ( u.origin !== location.origin || u.search || name.indexOf( '/wiki/' ) !== 0 || name.length &lt; 7 ) { return null; }
+		ns = name.slice( 6 ).split( ':' );
+		if ( ns.length &gt; 1 &amp;&amp; ids[ ns[ 0 ].toLowerCase().replace( / /g, '_' ) ] !== undefined ) { return null; }
+		return u;
+	}
+	function show( u ) { html.classList.remove( 'psu-loading' ); location.href = u.href; }
+	function styles( doc ) {      // a page may need a style sheet this one has not: put before the wiki's own, and waited for
+		var last = document.querySelector( 'link[rel="stylesheet"][href*="modules=site.styles"]' ), waits = [];
+		doc.querySelectorAll( 'head link[rel="stylesheet"]' ).forEach( function ( l ) {
+			var h = l.getAttribute( 'href' ), n;
+			if ( Array.prototype.some.call( document.querySelectorAll( 'link[rel="stylesheet"]' ), function ( x ) { return x.getAttribute( 'href' ) === h; } ) ) { return; }
+			n = document.createElement( 'link' ); n.rel = 'stylesheet'; n.href = h;
+			waits.push( new Promise( function ( ok ) { n.onload = n.onerror = ok; setTimeout( ok, 2000 ); } ) );
+			if ( last ) { last.parentNode.insertBefore( n, last ); } else { document.head.appendChild( n ); }
+		} );
+		return Promise.all( waits );
+	}
+	function put( doc, conf, u, back ) {
+		var oldMain = document.getElementById( 'content' ), main = doc.getElementById( 'content' ), toc = doc.getElementById( 'vector-toc' ), app = document.getElementById( 'vector-appearance' ), open, box, foot, side, pinned, place;
+		open = app &amp;&amp; oldMain.contains( app ) ? app.parentNode.id : null;      // the Appearance menu can be pinned beside the article: it moves along
+		// the column beside the article holds its table of contents, on pages that have one
+		var COLUMN = '.vector-column-start', BOX = COLUMN + ' &gt; .vector-sticky-pinned-container', was = document.querySelector( BOX ), now = doc.querySelector( BOX ), column = document.querySelector( COLUMN );
+		if ( was ) { was.remove(); }
+		if ( now &amp;&amp; column ) { column.appendChild( document.importNode( now, true ) ); }
+		else if ( now ) { document.querySelector( '.mw-content-container' ).before( document.importNode( doc.querySelector( COLUMN ), true ) ); }      // a page without one has no column at all
+		main = document.importNode( main, true );
+		main.querySelectorAll( 'script' ).forEach( function ( s ) { s.remove(); } );
+		oldMain.replaceWith( main );
+		if ( open &amp;&amp; document.getElementById( open ) ) { document.getElementById( open ).appendChild( app ); }
+		// the table of contents: beside the article, or in the menu at the title, as the reader has it
+		html.classList.toggle( 'vector-toc-available', !!toc );
+		side = document.getElementById( 'vector-toc' ); box = document.getElementById( 'vector-page-titlebar-toc-unpinned-container' ); place = document.getElementById( 'vector-toc-pinned-container' );
+		pinned = html.classList.contains( 'vector-feature-toc-pinned-clientpref-1' ) &amp;&amp; window.matchMedia( '(min-width: 1120px)' ).matches;
+		if ( side &amp;&amp; box &amp;&amp; place ) { ( pinned ? place : box ).appendChild( side ); }
+		foot = document.getElementById( 'footer-info-lastmod' ); if ( foot &amp;&amp; doc.getElementById( 'footer-info-lastmod' ) ) { foot.textContent = doc.getElementById( 'footer-info-lastmod' ).textContent; }
+		document.title = doc.title;
+		Array.prototype.slice.call( document.body.classList ).forEach( function ( c ) { if ( /^(root)?page-/.test( c ) ) { document.body.classList.remove( c ); } } );
+		Array.prototype.slice.call( doc.body.classList ).forEach( function ( c ) { if ( /^(root)?page-/.test( c ) ) { document.body.classList.add( c ); } } );
+		html.classList.remove( 'vector-below-page-title', 'psu-loading' ); document.body.classList.remove( 'vector-sticky-header-visible' );
+		html.classList.add( 'psu-swapped' );      // the bar that comes down while scrolling still belongs to the first page: its edit links would lead there (Common.css hides it)
+		document.querySelectorAll( '.vector-header .vector-dropdown-checkbox:checked, #main-menu-input:checked' ).forEach( function ( c ) { c.checked = false; } );
+		mw.config.set( conf );
+		here = u.pathname;
+		if ( !back ) { history.pushState( { psu: 1, y: 0 }, '', u.href ); }
+		mw.hook( 'wikipage.content' ).fire( $( '#mw-content-text' ) );
+	}
+	function scroll( u, y ) {
+		var t = null, h;
+		if ( y === undefined &amp;&amp; u.hash.length &gt; 1 ) { try { t = document.getElementById( decodeURIComponent( u.hash.slice( 1 ) ) ); } catch ( e ) {} }
+		if ( t ) { t.scrollIntoView(); } else { window.scrollTo( 0, y || 0 ); }
+		h = document.getElementById( 'firstHeading' );
+		if ( h ) { h.setAttribute( 'tabindex', '-1' ); h.style.outline = 'none'; h.focus( { preventScroll: true } ); }      // a screen reader goes on at the new page's title
+	}
+	function load( u, y ) {
+		var mine = ++turn, late = setTimeout( function () { if ( mine === turn ) { turn++; show( u ); } }, WAIT );
+		html.classList.add( 'psu-loading' );
+		fetch( u.pathname, { credentials: 'same-origin' } ).then( function ( r ) {
+			if ( !r.ok || !/text\/html/.test( r.headers.get( 'content-type' ) || '' ) ) { throw new Error( 'answer ' + r.status ); }
+			return r.text();
+		} ).then( function ( text ) {
+			var doc = new DOMParser().parseFromString( text, 'text/html' ), m = text.match( /RLCONF\s*=\s*(\{[\s\S]*?\});\s*RLSTATE/ ), p = text.match( /RLPAGEMODULES\s*=\s*(\[[\s\S]*?\]);/ ), conf;
+			if ( !m || !doc.getElementById( 'content' ) || !doc.getElementById( 'mw-content-text' ) ) { throw new Error( 'not an article' ); }
+			conf = new Function( 'return ' + m[ 1 ] )();
+			if ( conf.wgAction !== 'view' || conf.wgNamespaceNumber !== 0 || conf.skin !== undefined &amp;&amp; conf.skin !== mw.config.get( 'skin' ) ) { throw new Error( 'not an article' ); }
+			return styles( doc ).then( function () {
+				if ( mine !== turn ) { return; }
+				clearTimeout( late );
+				put( doc, conf, u, y !== undefined );
+				scroll( u, y );
+				if ( p ) { mw.loader.load( JSON.parse( p[ 1 ] ).filter( function ( n ) { return mw.loader.getState( n ) === 'registered'; } ) ); }
+			} );
+		} ).catch( function ( e ) { clearTimeout( late ); if ( mine === turn ) { if ( window.console ) { console.log( 'page by the usual way: ' + e.message ); } show( u ); } } );
+	}
+	document.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest ? e.target.closest( 'a' ) : null, u;
+		if ( html.classList.contains( 'psu-swapped' ) &amp;&amp; a &amp;&amp; a.href &amp;&amp; /[?&amp;](action|veaction)=|#\/editor/.test( a.href ) &amp;&amp; document.getElementById( 'content' ).contains( a ) ) {
+			// editing starts on a freshly loaded page, so that it is always the page one sees
+			if ( e.button === 0 &amp;&amp; !e.ctrlKey &amp;&amp; !e.metaKey &amp;&amp; !e.shiftKey &amp;&amp; !e.altKey &amp;&amp; !/#\/editor/.test( a.href ) ) { e.preventDefault(); e.stopImmediatePropagation(); location.href = a.href; }
+			else if ( /#\/editor/.test( a.href ) ) { e.preventDefault(); e.stopImmediatePropagation(); location.href = mw.util.getUrl( null, { action: 'edit' } ); }
+		}
+	}, true );
+	document.addEventListener( 'click', function ( e ) {
+		var a, u, li;
+		document.querySelectorAll( '.psu-swapped #content .vector-dropdown-checkbox:checked' ).forEach( function ( c ) { if ( !c.parentNode.contains( e.target ) ) { c.checked = false; } } );
+		if ( e.defaultPrevented || !e.target.closest ) { return; }
+		li = html.classList.contains( 'psu-swapped' ) &amp;&amp; e.target.closest( '.vector-toc-toggle' );
+		if ( li ) { li = li.closest( '.vector-toc-list-item' ); if ( li ) { li.classList.toggle( 'vector-toc-list-item-expanded' ); } return; }
+		if ( e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ) { return; }
+		a = e.target.closest( 'a' ); u = target( a );
+		if ( !window.psuMusicOn || !u || !article() || u.pathname === location.pathname ) { return; }      // a jump within the page is the browser's own
+		e.preventDefault();
+		if ( here === null ) { here = location.pathname; }
+		history.scrollRestoration = 'manual';
+		history.replaceState( { psu: 1, y: window.scrollY }, '' );
+		load( u );
+	} );
+	window.addEventListener( 'popstate', function ( e ) {
+		if ( here === null || location.pathname === here &amp;&amp; !/[?&amp;]/.test( location.search ) ) { return; }      // a jump within the page, or the picture viewer
+		var u = new URL( location.href );
+		if ( u.search || !e.state || !e.state.psu ) { location.reload(); return; }
+		load( u, e.state.y || 0 );
+	} );
+	window.addEventListener( 'pagehide', function () { if ( here !== null ) { history.scrollRestoration = 'auto'; } } );
+}() );</text></revision></page>
+<page><title>MediaWiki:Music</title><ns>8</ns><revision><timestamp>2026-12-28T03:23:50Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="637" xml:space="preserve">music = off
+song =
+volume = 5
+
+HOW TO TURN THE MUSIC ON OR OFF
+Write "music = on" or "music = off" above and save. Off means no sound and no music button for anybody.
+
+HOW TO CHANGE THE MUSIC
+1. Upload your song on Special:Upload. It must be an .ogg file (the wiki takes no mp3 and no midi).
+2. Write its name behind "song =" above, for example: song = My Song.ogg
+3. "volume" is a number from 0 to 100. 5 is very quiet, 10 is quiet.
+4. Save. Visitors hear the new song on the next page they open.
+Leave "song =" empty and the wiki plays its own piano tune from notes.
+Please use only music you are allowed to share: this wiki is public.</text></revision></page>
+<page><title>MediaWiki:Sidebar</title><ns>8</ns><revision><timestamp>2026-12-27T16:15:55Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text bytes="1459" xml:space="preserve">* Start here
+** mainpage|mainpage-description
+** Getting Started|Getting Started
+** Game Launcher|Game Launcher
+** Controls and Basics|Controls and Basics
+** Troubleshooting|Troubleshooting
+** FAQ|FAQ
+** Glossary|Glossary
+* The world
+** Finding Your Way|Finding Your Way
+** Mission Counters|Mission Counters
+** Missions|Missions
+** Story Missions|Story Missions
+** Storyline|Storyline
+** Doors, Traps and Healing Pads|Traps and doors
+** Clad 6|Clad 6
+** Casino Voloyal|Casino Voloyal
+** Shops|Shops
+** People to Meet|People to Meet
+* Your character
+** Classes|Classes
+** Nanoblast|Nanoblast
+** Experience and Levels|Experience and Levels
+** Photon Arts|Photon Arts
+** Synthesis and Grinding|Synthesis and Grinding
+** MAGs|MAGs
+** Partner Cards|Partner Cards
+** My Room|My Room
+* Hunting
+** Weapons|Weapons
+** Drops|Drops
+** Enemies and Bosses|Enemies and Bosses
+** Attacks to Dodge|Attacks to Dodge
+** What Items Do|What Items Do
+** Line Shield Units|Line Shield Units
+** Status Effects|Status Effects
+** Speed Runs|Speed Runs
+* Community
+** Playing Together|Playing Together
+** Hosting a Server|Hosting a Server
+** Making Your Own Missions|Making Your Own Missions
+** Mission Explorer Online|Mission Explorer Online
+** Tools and Extra Maps|Tools and Extra Maps
+** Known Gaps|Known Gaps
+** https://github.com/NexGenProjects/psu-360-beta-private-server|Our GitHub
+** Contributing to this wiki|Contributing
+** recentchanges-url|recentchanges
+* SEARCH
+* TOOLBOX
+</text></revision></page>
+</mediawiki>

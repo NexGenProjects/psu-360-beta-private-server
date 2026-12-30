@@ -19,11 +19,11 @@
 |-
 | [[Axes#Aksuc|Aksuc]] || Axes || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 376 ATP || Board
 |-
-| [[Twin Daggers#Al Daga|Al Daga]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 24 ATP || Shop
+| [[Twin Daggers#Al Daga|Al Daga]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 24 ATP || Shop, Boxes
 |-
 | [[Twin Daggers#Al Dagac|Al Dagac]] || Twin Daggers || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 51 ATP || Board
 |-
-| [[Twin Daggers#Al Naf|Al Naf]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 50 ATP || Shop
+| [[Twin Daggers#Al Naf|Al Naf]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 50 ATP || Shop, Boxes
 |-
 | [[Twin Sabers#Al Sevac|Al Sevac]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 183 ATP || Board
 |-
@@ -31,17 +31,17 @@
 |-
 | [[Twin Daggers#Aldaga Cresa|Aldaga Cresa]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 97 ATP || Board
 |-
-| [[Twin Daggers#Aldaga Rippa|Aldaga Rippa]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 125 ATP || Shop, Board, Creatures
+| [[Twin Daggers#Aldaga Rippa|Aldaga Rippa]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 125 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Twin Daggers#Aldaga Sabba|Aldaga Sabba]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 148 ATP || Shop, Board
+| [[Twin Daggers#Aldaga Sabba|Aldaga Sabba]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 148 ATP || Shop, Board, Boxes
 |-
-| [[Twin Daggers#Aldaga Sank|Aldaga Sank]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 101 ATP || Shop
+| [[Twin Daggers#Aldaga Sank|Aldaga Sank]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 101 ATP || Shop, Boxes
 |-
-| [[Twin Daggers#Aldaga Steg|Aldaga Steg]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 75 ATP || Shop, Creatures
+| [[Twin Daggers#Aldaga Steg|Aldaga Steg]] || Twin Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 75 ATP || Shop, Boxes, Creatures
 |-
 | [[Twin Sabers#Alseva Bata|Alseva Bata]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 115 ATP || Shop, Board
 |-
-| [[Twin Sabers#Alseva Brada|Alseva Brada]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 76 ATP || Shop
+| [[Twin Sabers#Alseva Brada|Alseva Brada]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 76 ATP || Shop, Boxes
 |-
 | [[Twin Sabers#Alseva Cresa|Alseva Cresa]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 151 ATP || Board
 |-
@@ -49,7 +49,7 @@
 |-
 | [[Twin Sabers#Alseva Falsan|Alseva Falsan]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 231 ATP || Shop, Board
 |-
-| [[Twin Sabers#Alseva Palassa|Alseva Palassa]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 156 ATP || Shop, Board
+| [[Twin Sabers#Alseva Palassa|Alseva Palassa]] || Twin Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 156 ATP || Shop, Board, Boxes
 |-
 | [[Longbows#Alteri|Alteri]] || Longbows || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 98 ATP || Shop
 |-
@@ -63,15 +63,15 @@
 |-
 | [[Axes#Ank Butic|Ank Butic]] || Axes || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 478 ATP || Creatures, Board
 |-
-| [[Axes#Ank Dedda|Ank Dedda]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,347 ATP || Creatures, Board
+| [[Axes#Ank Dedda|Ank Dedda]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,347 ATP || Creatures, Board, Boxes
 |-
 | [[Axes#Ank Deddac|Ank Deddac]] || Axes || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 430 ATP || Creatures, Board
 |-
-| [[Axes#Ank Pikor|Ank Pikor]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 1,062 ATP || Shop, Creatures
+| [[Axes#Ank Pikor|Ank Pikor]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 1,062 ATP || Shop, Boxes, Creatures
 |-
-| [[Axes#Ank Tomho|Ank Tomho]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 834 ATP || Shop, Board
+| [[Axes#Ank Tomho|Ank Tomho]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 834 ATP || Shop, Board, Boxes
 |-
-| [[Axes#Ank Zagza|Ank Zagza]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 1,400 ATP || Creatures, Board
+| [[Axes#Ank Zagza|Ank Zagza]] || Axes || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 1,400 ATP || Creatures, Board, Boxes
 |-
 | [[Axes#Ank Zagzac|Ank Zagzac]] || Axes || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 452 ATP || Creatures, Board
 |-
@@ -81,13 +81,13 @@
 |-
 | [[Twin Handguns#Arb Biga|Arb Biga]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 200 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Twin Handguns#Arb Had|Arb Had]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 38 ATP || Shop, Start
+| [[Twin Handguns#Arb Had|Arb Had]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 38 ATP || Shop, Start, Boxes
 |-
 | [[Twin Handguns#Arb Hadoc|Arb Hadoc]] || Twin Handguns || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 191 ATP || Creatures
 |-
 | [[Twin Handguns#Arb Magana|Arb Magana]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 254 ATP || Shop, Boxes, Creatures
 |-
-| [[Twin Handguns#Arb Oga|Arb Oga]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 120 ATP || Shop, Board, Creatures, Story
+| [[Twin Handguns#Arb Oga|Arb Oga]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 120 ATP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Twin Handguns#Arb Pam|Arb Pam]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 80 ATP || Shop
 |-
@@ -95,7 +95,7 @@
 |-
 | [[Twin Handguns#Arb Roga|Arb Roga]] || Twin Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 161 ATP || Shop, Board
 |-
-| [[Twin Claws#Arza Breboa|Arza Breboa]] || Twin Claws || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 403 ATP || Shop, Board
+| [[Twin Claws#Arza Breboa|Arza Breboa]] || Twin Claws || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 403 ATP || Shop, Board, Boxes
 |-
 | [[Daggers#Asami-zashi|Asami-zashi]] || Daggers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 171 ATP || Shop, Board, Creatures
 |-
@@ -103,41 +103,41 @@
 |-
 | [[Swords#Ascalon|Ascalon]] || Swords || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 500 ATP || Shop, Board, Boxes
 |-
-| [[Swords#Ascaud|Ascaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 450 ATP || Shop, Board
+| [[Swords#Ascaud|Ascaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 450 ATP || Shop, Board, Boxes
 |-
-| [[Rifles#Assasin|Assasin]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 620 ATP || Shop, Board, Creatures
+| [[Rifles#Assasin|Assasin]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 620 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Rifles#Assassic|Assassic]] || Rifles || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 629 ATP || Creatures
 |-
-| [[Twin Daggers#Assino-zashi|Assino-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 102 ATP || Shop, Board, Creatures, Story
+| [[Twin Daggers#Assino-zashi|Assino-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 102 ATP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Slicers#Asura-hiken|Asura-hiken]] || Slicers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 552 ATP || Shop, Board, Boxes
 |-
-| [[Handguns#Autogun|Autogun]] || Handguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 98 ATP || Shop, Board, Creatures, Story
+| [[Handguns#Autogun|Autogun]] || Handguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 98 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Handguns#B'duki Be|B'duki Be]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 181 ATP || Shop, Board, Creatures
+| [[Handguns#B'duki Be|B'duki Be]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 181 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Handguns#B'duki Had|B'duki Had]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 34 ATP || Shop, Start, Creatures, Story
+| [[Handguns#B'duki Had|B'duki Had]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 34 ATP || Shop, Start, Boxes, Creatures, Story
 |-
 | [[Handguns#B'duki Hadoc|B'duki Hadoc]] || Handguns || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 172 ATP || Creatures
 |-
-| [[Handguns#B'duki Magana|B'duki Magana]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 7 || 132 ATP || Shop, Board, Creatures
+| [[Handguns#B'duki Magana|B'duki Magana]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 7 || 132 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Handguns#B'duki Oga|B'duki Oga]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 108 ATP || Shop, Board, Creatures, Story
+| [[Handguns#B'duki Oga|B'duki Oga]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 108 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Handguns#B'duki Pam|B'duki Pam]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 71 ATP || Shop
+| [[Handguns#B'duki Pam|B'duki Pam]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 71 ATP || Shop, Boxes
 |-
-| [[Handguns#B'duki Re|B'duki Re]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 217 ATP || Shop, Board
+| [[Handguns#B'duki Re|B'duki Re]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 217 ATP || Shop, Board, Boxes
 |-
-| [[Handguns#B'duki Roga|B'duki Roga]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 146 ATP || Shop, Board
+| [[Handguns#B'duki Roga|B'duki Roga]] || Handguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 146 ATP || Shop, Board, Boxes
 |-
 | [[Wands#Bajura|Bajura]] || Wands || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 567 TP || Creatures, Board
 |-
 | [[Wands#Bajurac|Bajurac]] || Wands || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 401 TP || Creatures, Board
 |-
-| [[Sabers#Bastara|Bastara]] || Sabers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 171 ATP || Shop, Creatures, Story
+| [[Sabers#Bastara|Bastara]] || Sabers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 171 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Wands#Batnara|Batnara]] || Wands || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 171 TP || Shop, Board, Creatures, Story
+| [[Wands#Batnara|Batnara]] || Wands || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 171 TP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Twin Handguns#Battlestopper|Battlestopper]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 12 || 364 ATP || Creatures, Board
 |-
@@ -151,11 +151,11 @@
 |-
 | [[Handguns#Beamguc|Beamguc]] || Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 232 ATP || Creatures
 |-
-| [[Handguns#Beamgun|Beamgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 132 ATP || Shop, Board
+| [[Handguns#Beamgun|Beamgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 132 ATP || Shop, Board, Boxes
 |-
-| [[Handguns#Beatgun|Beatgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 164 ATP || Shop, Board
+| [[Handguns#Beatgun|Beatgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 164 ATP || Shop, Board, Boxes
 |-
-| [[Spears#Berdynata|Berdynata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 423 ATP || Shop, Board
+| [[Spears#Berdynata|Berdynata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 423 ATP || Shop, Board, Boxes
 |-
 | [[Spears#Berdys|Berdys]] || Spears || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 469 ATP || Shop, Board
 |-
@@ -165,17 +165,17 @@
 |-
 | [[Handguns#Bimtore|Bimtore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 7 || 132 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Rifles#Blackbull|Blackbull]] || Rifles || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 799 ATP || Shop, Creatures
+| [[Rifles#Blackbull|Blackbull]] || Rifles || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 799 ATP || Shop, Boxes, Creatures
 |-
 | [[Rifles#Blackbullic|Blackbullic]] || Rifles || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 721 ATP || Creatures
 |-
-| [[Sabers#Blackheart|Blackheart]] || Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 601 ATP || Shop
+| [[Sabers#Blackheart|Blackheart]] || Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 601 ATP || Shop, Boxes
 |-
 | [[Sabers#Blackheartic|Blackheartic]] || Sabers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 545 ATP || Creatures, Board
 |-
 | [[Grenade Launchers#Blanc Grenade|Blanc Grenade]] || Grenade Launchers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 1,050 ATP || Shop, Board
 |-
-| [[Rifles#Blaster|Blaster]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 266 ATP || Shop, Board, Creatures, Story
+| [[Rifles#Blaster|Blaster]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 266 ATP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Double Sabers#Bone Dance|Bone Dance]] || Double Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 222 ATP || Shop, Boxes
 |-
@@ -187,15 +187,15 @@
 |-
 | [[Sabers#Branera|Branera]] || Sabers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 113 ATP || Shop
 |-
-| [[Knuckles#Brass Knuckles|Brass Knuckles]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 136 ATP || Shop
+| [[Knuckles#Brass Knuckles|Brass Knuckles]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 136 ATP || Shop, Boxes
 |-
-| [[Knuckles#Brassacle|Brassacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 123 ATP || Shop
+| [[Knuckles#Brassacle|Brassacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 123 ATP || Shop, Boxes
 |-
 | [[Swords#Breaker|Breaker]] || Swords || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 250 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Knuckles#Brebacle|Brebacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 316 ATP || Shop, Board, Creatures
+| [[Knuckles#Brebacle|Brebacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 316 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Swords#Brekaud|Brekaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 225 ATP || Shop, Board, Creatures
+| [[Swords#Brekaud|Brekaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 225 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Sabers#Buccaneer|Buccaneer]] || Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 544 ATP || Board, Creatures
 |-
@@ -205,19 +205,19 @@
 |-
 | [[Twin Handguns#Bulletmastric|Bulletmastric]] || Twin Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 258 ATP || Creatures
 |-
-| [[Rifles#Burst|Burst]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 700 ATP || Board
+| [[Rifles#Burst|Burst]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 700 ATP || Board, Boxes
 |-
 | [[Rifles#Burzaihoh|Burzaihoh]] || Rifles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 399 ATP || Shop, Board
 |-
 | [[Sabers#Buster|Buster]] || Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 190 ATP || Shop
 |-
-| [[Swords#Calaud|Calaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 376 ATP || Shop, Board
+| [[Swords#Calaud|Calaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 376 ATP || Shop, Board, Boxes
 |-
 | [[Swords#Calibur|Calibur]] || Swords || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 418 ATP || Shop, Boxes, Creatures, Story
 |-
 | [[Swords#Caliburn|Caliburn]] || Swords || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 717 ATP || Board, Creatures
 |-
-| [[Wands#Canara|Canara]] || Wands || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 285 TP || Shop, Creatures, Story
+| [[Wands#Canara|Canara]] || Wands || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 285 TP || Shop, Boxes, Creatures, Story
 |-
 | [[Cards#Card Fante|Card Fante]] || Cards || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 224 ATP || Shop, Board
 |-
@@ -227,11 +227,11 @@
 |-
 | [[Rods#Chao Staff|Chao Staff]] || Rods || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 563 TP || Creatures
 |-
-| [[Swords#Claymaud|Claymaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 302 ATP || Shop, Board, Creatures
+| [[Swords#Claymaud|Claymaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 302 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Swords#Claymore|Claymore]] || Swords || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 336 ATP || Shop, Board
+| [[Swords#Claymore|Claymore]] || Swords || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 336 ATP || Shop, Board, Boxes
 |-
-| [[Wands#Cometara|Cometara]] || Wands || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 398 TP || Shop, Board, Creatures
+| [[Wands#Cometara|Cometara]] || Wands || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 398 TP || Shop, Board, Boxes, Creatures
 |-
 | [[Wands#Cometarac|Cometarac]] || Wands || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 318 TP || Board
 |-
@@ -261,7 +261,7 @@
 |-
 | [[Crossbows#Cubo Dunga|Cubo Dunga]] || Crossbows || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 209 ATP || Shop, Board
 |-
-| [[Crossbows#Cubo Mamba|Cubo Mamba]] || Crossbows || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 376 ATP || Shop, Creatures
+| [[Crossbows#Cubo Mamba|Cubo Mamba]] || Crossbows || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 376 ATP || Shop, Boxes, Creatures
 |-
 | [[Crossbows#Cubo Musrana|Cubo Musrana]] || Crossbows || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 377 ATP || Creatures, Board
 |-
@@ -281,19 +281,19 @@
 |-
 | [[Daggers#Daga Cresa|Daga Cresa]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 191 ATP || Board
 |-
-| [[Daggers#Daga Daga|Daga Daga]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 44 ATP || Shop
+| [[Daggers#Daga Daga|Daga Daga]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 44 ATP || Shop, Boxes
 |-
 | [[Daggers#Daga Dagac|Daga Dagac]] || Daggers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 75 ATP || Board
 |-
 | [[Daggers#Daga Naf|Daga Naf]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 91 ATP || Shop
 |-
-| [[Daggers#Daga Rippa|Daga Rippa]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 229 ATP || Shop, Board
+| [[Daggers#Daga Rippa|Daga Rippa]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 229 ATP || Shop, Board, Boxes
 |-
 | [[Daggers#Daga Sababba|Daga Sababba]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 275 ATP || Shop, Board
 |-
 | [[Daggers#Daga Sank|Daga Sank]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 185 ATP || Shop
 |-
-| [[Daggers#Daga Steg|Daga Steg]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 137 ATP || Shop
+| [[Daggers#Daga Steg|Daga Steg]] || Daggers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 137 ATP || Shop, Boxes
 |-
 | [[Daggers#Dagan-zashi|Dagan-zashi]] || Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 36 ATP || Shop
 |-
@@ -301,7 +301,7 @@
 |-
 | [[Daggers#Daggac|Daggac]] || Daggers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 79 ATP || Board
 |-
-| [[Daggers#Dagger|Dagger]] || Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 40 ATP || Shop
+| [[Daggers#Dagger|Dagger]] || Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 40 ATP || Shop, Boxes
 |-
 | [[Twin Daggers#Dagger of Serafi|Dagger of Serafi]] || Twin Daggers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 205 ATP || Creatures
 |-
@@ -331,7 +331,7 @@
 |-
 | [[Laser Cannons#Degahna Cannon|Degahna Cannon]] || Laser Cannons || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 1,233 ATP || Creatures
 |-
-| [[Twin Sabers#Del Jagnus|Del Jagnus]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 249 ATP || Board
+| [[Twin Sabers#Del Jagnus|Del Jagnus]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 249 ATP || Board, Boxes
 |-
 | [[Sabers#Deljabaner|Deljabaner]] || Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 455 ATP || Board
 |-
@@ -341,7 +341,7 @@
 |-
 | [[Daggers#Deraga-zashic|Deraga-zashic]] || Daggers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 132 ATP || Creatures, Board
 |-
-| [[Sabers#Derdira|Derdira]] || Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 285 ATP || Shop, Board
+| [[Sabers#Derdira|Derdira]] || Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 285 ATP || Shop, Board, Boxes
 |-
 | [[Daggers#Deva-zashi|Deva-zashi]] || Daggers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 339 ATP || Shop, Creatures
 |-
@@ -363,13 +363,13 @@
 |-
 | [[Twin Sabers#Dual Durandal|Dual Durandal]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 208 ATP || Shop, Boxes, Creatures
 |-
-| [[Twin Sabers#Dual Pallasch|Dual Pallasch]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 140 ATP || Shop, Board
+| [[Twin Sabers#Dual Pallasch|Dual Pallasch]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 140 ATP || Shop, Board, Boxes
 |-
 | [[Twin Handguns#Dual Railgun|Dual Railgun]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 217 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Twin Sabers#Dual Slasher|Dual Slasher]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 174 ATP || Shop, Board, Creatures
+| [[Twin Sabers#Dual Slasher|Dual Slasher]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 174 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Twin Daggers#Dual Stream|Dual Stream]] || Twin Daggers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 172 ATP || Board
+| [[Twin Daggers#Dual Stream|Dual Stream]] || Twin Daggers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 172 ATP || Board, Boxes
 |-
 | [[MAG Weapons#Duke|Duke]] || MAG Weapons || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 30 ATP || Board
 |-
@@ -381,7 +381,7 @@
 |-
 | [[MAG Weapons#Elsral|Elsral]] || MAG Weapons || GRM || <span class="psu-rank psu-rank-s">S</span> || 12 || 330 ATP || nowhere yet
 |-
-| [[Twin Handguns#Evil Twins|Evil Twins]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 286 ATP || Board
+| [[Twin Handguns#Evil Twins|Evil Twins]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 286 ATP || Board, Boxes
 |-
 | [[Sabers#Falchion|Falchion]] || Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 379 ATP || Shop, Boxes
 |-
@@ -389,11 +389,11 @@
 |-
 | [[Claws#Falclaw|Falclaw]] || Claws || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 805 ATP || Creatures
 |-
-| [[Rifles#Falcon|Falcon]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 531 ATP || Shop, Creatures
+| [[Rifles#Falcon|Falcon]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 531 ATP || Shop, Boxes, Creatures
 |-
 | [[Rifles#Falgohoh|Falgohoh]] || Rifles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 476 ATP || Shop, Board
 |-
-| [[Knuckles#Fists|Fists]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 90 ATP || Shop, Board
+| [[Knuckles#Fists|Fists]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 90 ATP || Shop, Board, Boxes
 |-
 | [[Sabers#Fluorescent Bulb|Fluorescent Bulb]] || Sabers || Kubara || <span class="psu-rank psu-rank-c">C</span> || 3 || 190 ATP || Board, Boxes
 |-
@@ -411,17 +411,17 @@
 |-
 | [[Rods#Gaozoran Rod|Gaozoran Rod]] || Rods || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 743 TP || Creatures, Board
 |-
-| [[Machineguns#Gatling|Gatling]] || Machineguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 37 ATP || Shop, Board, Creatures, Story
+| [[Machineguns#Gatling|Gatling]] || Machineguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 37 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Spears#Gekitsnata|Gekitsnata]] || Spears || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 622 ATP || Shop, Board, Creatures
+| [[Spears#Gekitsnata|Gekitsnata]] || Spears || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 622 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Machineguns#Germinus Gun|Germinus Gun]] || Machineguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 12 || 89 ATP || Boxes, Creatures
 |-
-| [[Swords#Gigasaud|Gigasaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 149 ATP || Shop
+| [[Swords#Gigasaud|Gigasaud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 149 ATP || Shop, Boxes
 |-
 | [[Swords#Gigush|Gigush]] || Swords || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 166 ATP || Shop, Board, Boxes
 |-
-| [[Claws#Giza-Misaki|Giza-Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 596 ATP || Shop
+| [[Claws#Giza-Misaki|Giza-Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 596 ATP || Shop, Boxes
 |-
 | [[Twin Daggers#Gizaha-zashi|Gizaha-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 184 ATP || Shop, Creatures
 |-
@@ -429,7 +429,7 @@
 |-
 | [[Wands#Granahodora|Granahodora]] || Wands || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 567 TP || Creatures, Board
 |-
-| [[Rods#Granarod|Granarod]] || Rods || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 462 TP || Shop, Board, Creatures
+| [[Rods#Granarod|Granarod]] || Rods || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 462 TP || Shop, Board, Boxes, Creatures
 |-
 | [[Rods#Granarodoc|Granarodoc]] || Rods || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 406 TP || Board
 |-
@@ -437,27 +437,27 @@
 |-
 | [[Twin Sabers#Grand Cross|Grand Cross]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 330 ATP || Creatures, Board
 |-
-| [[Knuckles#Gratacle|Gratacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 245 ATP || Shop, Board
+| [[Knuckles#Gratacle|Gratacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 245 ATP || Shop, Board, Boxes
 |-
-| [[Knuckles#Graters|Graters]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 272 ATP || Shop, Board
+| [[Knuckles#Graters|Graters]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 272 ATP || Shop, Board, Boxes
 |-
-| [[Machineguns#Greasegun|Greasegun]] || Machineguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 22 ATP || Shop, Board, Creatures, Story
+| [[Machineguns#Greasegun|Greasegun]] || Machineguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 22 ATP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Knuckles#Gudda Brana|Gudda Brana]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 150 ATP || Shop, Board, Creatures, Story
 |-
-| [[Knuckles#Gudda Breba|Gudda Breba]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 273 ATP || Shop, Board, Creatures
+| [[Knuckles#Gudda Breba|Gudda Breba]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 273 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Knuckles#Gudda Brebac|Gudda Brebac]] || Knuckles || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 284 ATP || Board
 |-
-| [[Knuckles#Gudda Fest|Gudda Fest]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 99 ATP || Shop
+| [[Knuckles#Gudda Fest|Gudda Fest]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 99 ATP || Shop, Boxes
 |-
-| [[Knuckles#Gudda Gant|Gudda Gant]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 9 || 428 ATP || Board, Creatures
+| [[Knuckles#Gudda Gant|Gudda Gant]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 9 || 428 ATP || Board, Creatures, Boxes
 |-
-| [[Knuckles#Gudda Godda|Gudda Godda]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 8 || 394 ATP || Board
+| [[Knuckles#Gudda Godda|Gudda Godda]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 8 || 394 ATP || Board, Boxes
 |-
-| [[Knuckles#Gudda Greta|Gudda Greta]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 299 ATP || Shop, Creatures
+| [[Knuckles#Gudda Greta|Gudda Greta]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 299 ATP || Shop, Boxes, Creatures
 |-
-| [[Knuckles#Gudda Hon|Gudda Hon]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 474 ATP || Creatures, Board
+| [[Knuckles#Gudda Hon|Gudda Hon]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 474 ATP || Creatures, Board, Boxes
 |-
 | [[Knuckles#Gudda Honc|Gudda Honc]] || Knuckles || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 342 ATP || Creatures, Board
 |-
@@ -469,23 +469,23 @@
 |-
 | [[Knuckles#Gudda Nukel|Gudda Nukel]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 47 ATP || Shop
 |-
-| [[Knuckles#Gudda Ribat|Gudda Ribat]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 250 ATP || Shop, Board, Creatures, Story
+| [[Knuckles#Gudda Ribat|Gudda Ribat]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 250 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Knuckles#Gudda Skela|Gudda Skela]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 452 ATP || Shop, Creatures
+| [[Knuckles#Gudda Skela|Gudda Skela]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 452 ATP || Shop, Boxes, Creatures
 |-
 | [[Knuckles#Gudda Skelac|Gudda Skelac]] || Knuckles || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 326 ATP || Creatures, Board
 |-
-| [[Knuckles#Gudda Waya|Gudda Waya]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 201 ATP || Shop
+| [[Knuckles#Gudda Waya|Gudda Waya]] || Knuckles || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 201 ATP || Shop, Boxes
 |-
 | [[Twin Handguns#Guld & Milla|Guld & Milla]] || Twin Handguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 339 ATP || Creatures
 |-
-| [[Spears#Gungnata|Gungnata]] || Spears || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 470 ATP || Shop, Board, Creatures
+| [[Spears#Gungnata|Gungnata]] || Spears || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 470 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Grenade Launchers#Gur Astec|Gur Astec]] || Grenade Launchers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 564 ATP || Creatures
 |-
 | [[Grenade Launchers#Gur Asted|Gur Asted]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 1,508 ATP || Creatures, Board
 |-
-| [[Grenade Launchers#Gur Bazga|Gur Bazga]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,435 ATP || Creatures, Board
+| [[Grenade Launchers#Gur Bazga|Gur Bazga]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,435 ATP || Creatures, Board, Boxes
 |-
 | [[Grenade Launchers#Gur Bazgac|Gur Bazgac]] || Grenade Launchers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 536 ATP || Creatures
 |-
@@ -495,7 +495,7 @@
 |-
 | [[Grenade Launchers#Gur Missal|Gur Missal]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 1,057 ATP || Shop, Creatures
 |-
-| [[Grenade Launchers#Gur Napam|Gur Napam]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 954 ATP || Shop
+| [[Grenade Launchers#Gur Napam|Gur Napam]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 954 ATP || Shop, Boxes
 |-
 | [[Grenade Launchers#Gur Neda|Gur Neda]] || Grenade Launchers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 812 ATP || Shop, Board, Creatures
 |-
@@ -509,9 +509,9 @@
 |-
 | [[Rods#Halarodoc|Halarodoc]] || Rods || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 465 TP || Creatures, Board
 |-
-| [[Spears#Halbenata|Halbenata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 353 ATP || Shop, Creatures, Story
+| [[Spears#Halbenata|Halbenata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 353 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Spears#Halbert|Halbert]] || Spears || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 392 ATP || Shop, Board
+| [[Spears#Halbert|Halbert]] || Spears || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 392 ATP || Shop, Board, Boxes
 |-
 | [[Daggers#Halp Serafi|Halp Serafi]] || Daggers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 356 ATP || Creatures, Board
 |-
@@ -533,7 +533,7 @@
 |-
 | [[Sabers#Harisen Battle Fan|Harisen Battle Fan]] || Sabers || Kubara || <span class="psu-rank psu-rank-c">C</span> || 3 || 190 ATP || Board, Boxes
 |-
-| [[Twin Sabers#Heavy Twins|Heavy Twins]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 298 ATP || Shop, Creatures
+| [[Twin Sabers#Heavy Twins|Heavy Twins]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 298 ATP || Shop, Boxes, Creatures
 |-
 | [[Longbows#Hikauri|Hikauri]] || Longbows || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 614 ATP || Shop
 |-
@@ -543,21 +543,21 @@
 |-
 | [[Longbows#Hirokteric|Hirokteric]] || Longbows || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 643 ATP || Creatures
 |-
-| [[Knuckles#Histacle|Histacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 81 ATP || Shop
+| [[Knuckles#Histacle|Histacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 81 ATP || Shop, Boxes
 |-
-| [[Rifles#Holy Ray|Holy Ray]] || Rifles || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 820 ATP || Creatures
+| [[Rifles#Holy Ray|Holy Ray]] || Rifles || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 820 ATP || Boxes, Creatures
 |-
 | [[Cards#Hoshi-kikami|Hoshi-kikami]] || Cards || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 251 ATP || Creatures, Board
 |-
 | [[Cards#Hoshi-kikamic|Hoshi-kikamic]] || Cards || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 188 ATP || Creatures
 |-
-| [[Rods#Howrod|Howrod]] || Rods || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 568 TP || Board, Creatures
+| [[Rods#Howrod|Howrod]] || Rods || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 568 TP || Board, Creatures, Boxes
 |-
-| [[Swords#Huge Cutter|Huge Cutter]] || Swords || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 754 ATP || Creatures, Board
+| [[Swords#Huge Cutter|Huge Cutter]] || Swords || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 754 ATP || Creatures, Board, Boxes
 |-
 | [[Swords#Hugecuttuc|Hugecuttuc]] || Swords || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 678 ATP || Creatures, Board
 |-
-| [[Twin Handguns#Hyper Viper|Hyper Viper]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 329 ATP || Creatures, Board
+| [[Twin Handguns#Hyper Viper|Hyper Viper]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 329 ATP || Creatures, Board, Boxes
 |-
 | [[Twin Handguns#Hyper Vipric|Hyper Vipric]] || Twin Handguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 295 ATP || Creatures
 |-
@@ -569,11 +569,11 @@
 |-
 | [[Swords#Jogiri|Jogiri]] || Swords || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 660 ATP || Board
 |-
-| [[Swords#Kan Yu|Kan Yu]] || Swords || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 790 ATP || Creatures, Board
+| [[Swords#Kan Yu|Kan Yu]] || Swords || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 790 ATP || Creatures, Board, Boxes
 |-
 | [[Swords#Kan Yuc|Kan Yuc]] || Swords || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 711 ATP || Creatures, Board
 |-
-| [[Twin Daggers#Katsuno-zashi|Katsuno-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 174 ATP || Board, Creatures
+| [[Twin Daggers#Katsuno-zashi|Katsuno-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 174 ATP || Board, Creatures, Boxes
 |-
 | [[Cards#Kaza-kikami|Kaza-kikami]] || Cards || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 272 ATP || Shop
 |-
@@ -593,7 +593,7 @@
 |-
 | [[Daggers#Knife|Knife]] || Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 83 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Knuckles#Knuckles|Knuckles]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 43 ATP || Shop, Board, Creatures
+| [[Knuckles#Knuckles|Knuckles]] || Knuckles || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 43 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Longbows#Kohibumiteri|Kohibumiteri]] || Longbows || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 643 ATP || Creatures, Board
 |-
@@ -601,9 +601,9 @@
 |-
 | [[Laser Cannons#Kouhakanoh|Kouhakanoh]] || Laser Cannons || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 7 || 581 ATP || Shop, Board
 |-
-| [[Spears#Lacanata|Lacanata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 212 ATP || Shop, Creatures, Story
+| [[Spears#Lacanata|Lacanata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 212 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Spears#Lance|Lance]] || Spears || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 234 ATP || Shop
+| [[Spears#Lance|Lance]] || Spears || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 234 ATP || Shop, Boxes
 |-
 | [[Laser Cannons#Laser Cannoc|Laser Cannoc]] || Laser Cannons || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 851 ATP || Creatures
 |-
@@ -613,7 +613,7 @@
 |-
 | [[Wands#Lidra|Lidra]] || Wands || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 8 || 448 TP || Board
 |-
-| [[Handguns#Lockgun|Lockgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 131 ATP || Shop, Board
+| [[Handguns#Lockgun|Lockgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 131 ATP || Shop, Board, Boxes
 |-
 | [[Longbows#Longbow|Longbow]] || Longbows || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 115 ATP || Board
 |-
@@ -625,31 +625,31 @@
 |-
 | [[Machineguns#Machineguc|Machineguc]] || Machineguns || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 39 ATP || Creatures
 |-
-| [[Machineguns#Machinegun|Machinegun]] || Machineguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 7 ATP || Shop
+| [[Machineguns#Machinegun|Machinegun]] || Machineguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 7 ATP || Shop, Boxes
 |-
 | [[Shotguns#Madam Brella|Madam Brella]] || Shotguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 170 ATP || Boxes, Creatures
 |-
-| [[Machineguns#Magga Aza|Magga Aza]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 16 ATP || Shop
+| [[Machineguns#Magga Aza|Magga Aza]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 16 ATP || Shop, Boxes
 |-
-| [[Machineguns#Magga Bar|Magga Bar]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 49 ATP || Shop, Board
+| [[Machineguns#Magga Bar|Magga Bar]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 49 ATP || Shop, Board, Boxes
 |-
-| [[Machineguns#Magga Gat|Magga Gat]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 40 ATP || Shop, Board
+| [[Machineguns#Magga Gat|Magga Gat]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 40 ATP || Shop, Board, Boxes
 |-
 | [[Machineguns#Magga Gres|Magga Gres]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 25 ATP || Shop, Board, Boxes
 |-
-| [[Machineguns#Magga Rit|Magga Rit]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 33 ATP || Shop, Board
+| [[Machineguns#Magga Rit|Magga Rit]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 33 ATP || Shop, Board, Boxes
 |-
-| [[Machineguns#Magga S'bina|Magga S'bina]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 52 ATP || Shop, Board, Creatures
+| [[Machineguns#Magga S'bina|Magga S'bina]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 52 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Machineguns#Maggac|Maggac]] || Machineguns || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 38 ATP || Creatures
 |-
-| [[Machineguns#Maggan|Maggan]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 8 ATP || Shop
+| [[Machineguns#Maggan|Maggan]] || Machineguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 8 ATP || Shop, Boxes
 |-
 | [[Wands#Magical Wand|Magical Wand]] || Wands || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 518 TP || Board
 |-
-| [[Wands#Majimra|Majimra]] || Wands || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 488 TP || Board, Creatures
+| [[Wands#Majimra|Majimra]] || Wands || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 488 TP || Board, Creatures, Boxes
 |-
-| [[Laser Cannons#Maser Cannon|Maser Cannon]] || Laser Cannons || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 723 ATP || Shop, Board
+| [[Laser Cannons#Maser Cannon|Maser Cannon]] || Laser Cannons || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 723 ATP || Shop, Board, Boxes
 |-
 | [[Axes#Matohonoh|Matohonoh]] || Axes || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 876 ATP || Board
 |-
@@ -659,7 +659,7 @@
 |-
 | [[Laser Cannons#Meteor Cannoc|Meteor Cannoc]] || Laser Cannons || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 975 ATP || Creatures
 |-
-| [[Laser Cannons#Meteor Cannon|Meteor Cannon]] || Laser Cannons || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,303 ATP || Creatures, Board
+| [[Laser Cannons#Meteor Cannon|Meteor Cannon]] || Laser Cannons || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,303 ATP || Creatures, Board, Boxes
 |-
 | [[Twin Claws#Mijin-Misaki|Mijin-Misaki]] || Twin Claws || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 193 ATP || Shop, Creatures
 |-
@@ -667,7 +667,7 @@
 |-
 | [[Cards#Mira-kikami|Mira-kikami]] || Cards || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 204 ATP || Shop, Creatures
 |-
-| [[Claws#Misaki|Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 266 ATP || Shop, Board
+| [[Claws#Misaki|Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 266 ATP || Shop, Board, Boxes
 |-
 | [[Claws#Misakic|Misakic]] || Claws || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 364 ATP || Board
 |-
@@ -677,15 +677,15 @@
 |-
 | [[Spears#Mugunburgac|Mugunburgac]] || Spears || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 617 ATP || Creatures, Board
 |-
-| [[Spears#Mugungri|Mugungri]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 604 ATP || Shop, Board, Creatures
+| [[Spears#Mugungri|Mugungri]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 604 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Spears#Mugungric|Mugungric]] || Spears || Kubara || <span class="psu-rank psu-rank-a">A</span> || 8 || 488 ATP || Board
 |-
-| [[Spears#Mugunruk|Mugunruk]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 780 ATP || Creatures, Board
+| [[Spears#Mugunruk|Mugunruk]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 780 ATP || Creatures, Board, Boxes
 |-
 | [[Spears#Mugunrukuc|Mugunrukuc]] || Spears || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 558 ATP || Creatures, Board
 |-
-| [[Spears#Mukalbe|Mukalbe]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 348 ATP || Shop, Board
+| [[Spears#Mukalbe|Mukalbe]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 348 ATP || Shop, Board, Boxes
 |-
 | [[Spears#Mukarad|Mukarad]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 517 ATP || Shop
 |-
@@ -701,11 +701,11 @@
 |-
 | [[Spears#Muktengek|Muktengek]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 817 ATP || Creatures, Board
 |-
-| [[Spears#Muktrand|Muktrand]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 9 || 778 ATP || Shop, Board, Creatures
+| [[Spears#Muktrand|Muktrand]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 9 || 778 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Spears#Mukuke|Mukuke]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 172 ATP || Shop
+| [[Spears#Mukuke|Mukuke]] || Spears || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 172 ATP || Shop, Boxes
 |-
-| [[Sabers#Murasamera|Murasamera]] || Sabers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 500 ATP || Shop, Board, Creatures
+| [[Sabers#Murasamera|Murasamera]] || Sabers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 500 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Machineguns#Muzzlefever|Muzzlefever]] || Machineguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 68 ATP || Shop, Boxes, Creatures
 |-
@@ -717,7 +717,7 @@
 |-
 | [[Longbows#Nasuyoteric|Nasuyoteric]] || Longbows || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 711 ATP || Creatures
 |-
-| [[Knuckles#Neacle|Neacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 39 ATP || Shop
+| [[Knuckles#Neacle|Neacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 39 ATP || Shop, Boxes
 |-
 | [[Knuckles#Neacluc|Neacluc]] || Knuckles || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 207 ATP || Board
 |-
@@ -725,7 +725,7 @@
 |-
 | [[Laser Cannons#Needle Cannon|Needle Cannon]] || Laser Cannons || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 1,370 ATP || Creatures, Board
 |-
-| [[Claws#Neiclaw|Neiclaw]] || Claws || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 521 ATP || Creatures
+| [[Claws#Neiclaw|Neiclaw]] || Claws || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 521 ATP || Boxes, Creatures
 |-
 | [[Double Sabers#Nightwalker|Nightwalker]] || Double Sabers || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 265 ATP || Shop, Boxes, Creatures
 |-
@@ -739,7 +739,7 @@
 |-
 | [[Double Sabers#Ohsobra|Ohsobra]] || Double Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 7 || 178 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Axes#Okanoh|Okanoh]] || Axes || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,159 ATP || Board
+| [[Axes#Okanoh|Okanoh]] || Axes || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,159 ATP || Board, Boxes
 |-
 | [[Rods#Okarod|Okarod]] || Rods || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 12 || 658 TP || Shop, Creatures
 |-
@@ -753,15 +753,15 @@
 |-
 | [[Spears#Partizan|Partizan]] || Spears || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 315 ATP || Shop
 |-
-| [[Spears#Parzanata|Parzanata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 284 ATP || Shop
+| [[Spears#Parzanata|Parzanata]] || Spears || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 284 ATP || Shop, Boxes
 |-
 | [[MAG Weapons#Pegi|Pegi]] || MAG Weapons || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 358 TP || Shop, Board
 |-
-| [[Rifles#Phantom|Phantom]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 763 ATP || Board, Creatures
+| [[Rifles#Phantom|Phantom]] || Rifles || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 763 ATP || Board, Creatures, Boxes
 |-
-| [[Spears#Pike|Pike]] || Spears || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 156 ATP || Shop, Board, Creatures
+| [[Spears#Pike|Pike]] || Spears || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 156 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Spears#Pikenata|Pikenata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 140 ATP || Shop
+| [[Spears#Pikenata|Pikenata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 140 ATP || Shop, Boxes
 |-
 | [[Handguns#Pistatore|Pistatore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 28 ATP || Shop, Start, Boxes
 |-
@@ -769,17 +769,17 @@
 |-
 | [[MAG Weapons#Pit|Pit]] || MAG Weapons || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 51 TP || Shop, Board
 |-
-| [[Handguns#Powergun|Powergun]] || Handguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 65 ATP || Shop, Creatures, Story
+| [[Handguns#Powergun|Powergun]] || Handguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 65 ATP || Shop, Boxes, Creatures, Story
 |-
-| [[Handguns#Powertore|Powertore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 58 ATP || Shop
+| [[Handguns#Powertore|Powertore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 58 ATP || Shop, Boxes
 |-
-| [[Wands#Prest|Prest]] || Wands || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 413 TP || Shop, Board, Creatures, Story
+| [[Wands#Prest|Prest]] || Wands || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 413 TP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Rods#Psycho Wand|Psycho Wand]] || Rods || Kubara || <span class="psu-rank psu-rank-s">S</span> ||  || 220 TP || Creatures
 |-
 | [[Rods#Pumpkinhead|Pumpkinhead]] || Rods || Kubara || <span class="psu-rank psu-rank-c">C</span> || 3 || 144 TP || Board
 |-
-| [[Handguns#Python|Python]] || Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 281 ATP || Board, Creatures
+| [[Handguns#Python|Python]] || Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 9 || 281 ATP || Board, Creatures, Boxes
 |-
 | [[Rods#Rabbitwand|Rabbitwand]] || Rods || Kubara || <span class="psu-rank psu-rank-b">B</span> || 4 || 95 TP || Creatures
 |-
@@ -793,11 +793,11 @@
 |-
 | [[Double Sabers#Raikasobra|Raikasobra]] || Double Sabers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 290 ATP || Board, Boxes, Creatures
 |-
-| [[Handguns#Railgun|Railgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 196 ATP || Shop, Creatures
+| [[Handguns#Railgun|Railgun]] || Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 196 ATP || Shop, Boxes, Creatures
 |-
 | [[Twin Claws#Ran-Misaki|Ran-Misaki]] || Twin Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 349 ATP || Shop
 |-
-| [[Daggers#Rapid Stream|Rapid Stream]] || Daggers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 292 ATP || Board, Creatures
+| [[Daggers#Rapid Stream|Rapid Stream]] || Daggers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 292 ATP || Board, Boxes, Creatures
 |-
 | [[Sabers#Rapier|Rapier]] || Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 500 ATP || Shop, Creatures
 |-
@@ -807,11 +807,11 @@
 |-
 | [[Rifles#Rattlesnake|Rattlesnake]] || Rifles || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 842 ATP || Creatures, Board
 |-
-| [[Handguns#Raygun|Raygun]] || Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 258 ATP || Board
+| [[Handguns#Raygun|Raygun]] || Handguns || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 258 ATP || Board, Boxes
 |-
 | [[Rods#Rayharod|Rayharod]] || Rods || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 198 TP || Shop, Start, Board, Creatures, Story
 |-
-| [[Handguns#Rayratore|Rayratore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 176 ATP || Shop, Board
+| [[Handguns#Rayratore|Rayratore]] || Handguns || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 176 ATP || Shop, Board, Boxes
 |-
 | [[Handguns#Real Hand Gun|Real Hand Gun]] || Handguns || Kubara || <span class="psu-rank psu-rank-b">B</span> || 4 || 132 ATP || Board
 |-
@@ -819,7 +819,7 @@
 |-
 | [[Machineguns#Repeater|Repeater]] || Machineguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 30 ATP || Shop, Board, Boxes
 |-
-| [[Rifles#Rifle|Rifle]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 85 ATP || Shop
+| [[Rifles#Rifle|Rifle]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 85 ATP || Shop, Boxes
 |-
 | [[Rifles#Riflic|Riflic]] || Rifles || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 478 ATP || Creatures
 |-
@@ -833,13 +833,13 @@
 |-
 | [[Daggers#Ripper|Ripper]] || Daggers || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 209 ATP || Shop, Board
 |-
-| [[Knuckles#Rivet Gloves|Rivet Gloves]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 227 ATP || Shop, Board
+| [[Knuckles#Rivet Gloves|Rivet Gloves]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 227 ATP || Shop, Board, Boxes
 |-
-| [[Knuckles#Rivetacle|Rivetacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 205 ATP || Shop, Board
+| [[Knuckles#Rivetacle|Rivetacle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 205 ATP || Shop, Board, Boxes
 |-
 | [[Grenade Launchers#Robopitch Grenade|Robopitch Grenade]] || Grenade Launchers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,302 ATP || Creatures
 |-
-| [[Rods#Rod|Rod]] || Rods || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 70 TP || Board
+| [[Rods#Rod|Rod]] || Rods || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 70 TP || Board, Boxes
 |-
 | [[Rods#Rod (Yohmei)|Rod (Yohmei)]] || Rods || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 63 TP || Shop
 |-
@@ -847,7 +847,7 @@
 |-
 | [[Longbows#Roksari|Roksari]] || Longbows || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 8 || 808 ATP || Board
 |-
-| [[Handguns#Ruby Bullet|Ruby Bullet]] || Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 317 ATP || Creatures
+| [[Handguns#Ruby Bullet|Ruby Bullet]] || Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 317 ATP || Boxes, Creatures
 |-
 | [[Rods#Rutsularod|Rutsularod]] || Rods || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 621 TP || Boxes
 |-
@@ -865,9 +865,9 @@
 |-
 | [[Twin Daggers#Ryo-Dagac|Ryo-Dagac]] || Twin Daggers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 33 ATP || Board
 |-
-| [[Twin Daggers#Ryo-Dagan|Ryo-Dagan]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 19 ATP || Shop
+| [[Twin Daggers#Ryo-Dagan|Ryo-Dagan]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 19 ATP || Shop, Boxes
 |-
-| [[Twin Sabers#Ryo-Deran|Ryo-Deran]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 155 ATP || Shop, Board
+| [[Twin Sabers#Ryo-Deran|Ryo-Deran]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 5 || 155 ATP || Shop, Board, Boxes
 |-
 | [[Twin Handguns#Ryo-Louktore|Ryo-Louktore]] || Twin Handguns || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 132 ATP || Shop
 |-
@@ -891,7 +891,7 @@
 |-
 | [[Twin Sabers#Ryo-Sabed|Ryo-Sabed]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 202 ATP || Shop, Board
 |-
-| [[Twin Sabers#Ryo-Sabra|Ryo-Sabra]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 29 ATP || Shop
+| [[Twin Sabers#Ryo-Sabra|Ryo-Sabra]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 29 ATP || Shop, Boxes
 |-
 | [[Twin Sabers#Ryo-Sabrac|Ryo-Sabrac]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 183 ATP || Board
 |-
@@ -899,7 +899,7 @@
 |-
 | [[Twin Sabers#Ryo-Slasha|Ryo-Slasha]] || Twin Sabers || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 6 || 187 ATP || Shop, Board
 |-
-| [[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 61 ATP || Shop, Board, Creatures, Story
+| [[Twin Daggers#Ryo-Stizashi|Ryo-Stizashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 61 ATP || Shop, Board, Boxes, Creatures, Story
 |-
 | [[Laser Cannons#Ryusaikanoh|Ryusaikanoh]] || Laser Cannons || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 1,302 ATP || Shop, Board
 |-
@@ -919,7 +919,7 @@
 |-
 | [[Slicers#Sanzu-hiken|Sanzu-hiken]] || Slicers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 510 ATP || Shop, Board, Creatures
 |-
-| [[Swords#Saud|Saud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 71 ATP || Shop
+| [[Swords#Saud|Saud]] || Swords || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 71 ATP || Shop, Boxes
 |-
 | [[Swords#Saudoc|Saudoc]] || Swords || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 449 ATP || Board
 |-
@@ -927,23 +927,23 @@
 |-
 | [[Wands#Septara|Septara]] || Wands || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 229 TP || Shop
 |-
-| [[Sabers#Seva Brada|Seva Brada]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 169 ATP || Shop
+| [[Sabers#Seva Brada|Seva Brada]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 169 ATP || Shop, Boxes
 |-
 | [[Sabers#Seva Cresa|Seva Cresa]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 325 ATP || Board
 |-
-| [[Sabers#Seva Drada|Seva Drada]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 348 ATP || Shop, Board, Creatures
+| [[Sabers#Seva Drada|Seva Drada]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 348 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Sabers#Seva Falsan|Seva Falsan]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 334 ATP || Shop, Board
+| [[Sabers#Seva Falsan|Seva Falsan]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 334 ATP || Shop, Board, Boxes
 |-
-| [[Sabers#Seva Palassa|Seva Palassa]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 342 ATP || Shop
+| [[Sabers#Seva Palassa|Seva Palassa]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 342 ATP || Shop, Boxes
 |-
-| [[Sabers#Seva Sata|Seva Sata]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 209 ATP || Shop, Creatures, Story
+| [[Sabers#Seva Sata|Seva Sata]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 209 ATP || Shop, Boxes, Creatures, Story
 |-
 | [[Sabers#Sevara|Sevara]] || Sabers || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 67 ATP || Shop, Start, Creatures, Story
 |-
 | [[Sabers#Sevarac|Sevarac]] || Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 334 ATP || Board
 |-
-| [[Twin Sabers#Sharp Twins|Sharp Twins]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 274 ATP || Board
+| [[Twin Sabers#Sharp Twins|Sharp Twins]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-a">A</span> || 8 || 274 ATP || Board, Boxes
 |-
 | [[MAG Weapons#Shato|Shato]] || MAG Weapons || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 410 TP || Creatures
 |-
@@ -975,7 +975,7 @@
 |-
 | [[Shotguns#Shigga Damud|Shigga Damud]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 17 ATP || Shop
 |-
-| [[Shotguns#Shigga Desta|Shigga Desta]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 165 ATP || Shop, Creatures
+| [[Shotguns#Shigga Desta|Shigga Desta]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 165 ATP || Shop, Boxes, Creatures
 |-
 | [[Shotguns#Shigga Destac|Shigga Destac]] || Shotguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 62 ATP || Creatures
 |-
@@ -983,7 +983,7 @@
 |-
 | [[Shotguns#Shigga Pakudac|Shigga Pakudac]] || Shotguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 12 || 72 ATP || Creatures
 |-
-| [[Shotguns#Shigga Spud|Shigga Spud]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 36 ATP || Shop
+| [[Shotguns#Shigga Spud|Shigga Spud]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 36 ATP || Shop, Boxes
 |-
 | [[Shotguns#Shigga Stam|Shigga Stam]] || Shotguns || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 109 ATP || Shop, Board, Boxes
 |-
@@ -999,7 +999,7 @@
 |-
 | [[Daggers#Shiratsuno-zashi|Shiratsuno-zashi]] || Daggers || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 9 || 323 ATP || Board, Creatures
 |-
-| [[Rifles#Shooter|Shooter]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 357 ATP || Shop, Creatures
+| [[Rifles#Shooter|Shooter]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 357 ATP || Shop, Boxes, Creatures
 |-
 | [[Slicers#Shura-hiken|Shura-hiken]] || Slicers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 10 || 485 ATP || Shop, Board, Boxes
 |-
@@ -1007,21 +1007,21 @@
 |-
 | [[Rifles#Snihoh|Snihoh]] || Rifles || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 2 || 159 ATP || Shop
 |-
-| [[Rifles#Sniper|Sniper]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 176 ATP || Shop, Board, Creatures
+| [[Rifles#Sniper|Sniper]] || Rifles || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 176 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Swords#Soda Accas|Soda Accas]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 550 ATP || Shop, Board
+| [[Swords#Soda Accas|Soda Accas]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 550 ATP || Shop, Board, Boxes
 |-
-| [[Swords#Soda Brekka|Soda Brekka]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 275 ATP || Shop, Creatures
+| [[Swords#Soda Brekka|Soda Brekka]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 275 ATP || Shop, Boxes, Creatures
 |-
-| [[Swords#Soda Caliba|Soda Caliba]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 460 ATP || Shop, Board
+| [[Swords#Soda Caliba|Soda Caliba]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 460 ATP || Shop, Board, Boxes
 |-
-| [[Swords#Soda Clayma|Soda Clayma]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 370 ATP || Shop, Board
+| [[Swords#Soda Clayma|Soda Clayma]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 370 ATP || Shop, Board, Boxes
 |-
 | [[Swords#Soda Crea|Soda Crea]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 351 ATP || Board
 |-
-| [[Swords#Soda Gigassa|Soda Gigassa]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 183 ATP || Shop
+| [[Swords#Soda Gigassa|Soda Gigassa]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 183 ATP || Shop, Boxes
 |-
-| [[Swords#Sodad|Sodad]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 88 ATP || Shop
+| [[Swords#Sodad|Sodad]] || Swords || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 88 ATP || Shop, Boxes
 |-
 | [[Swords#Sodadoc|Sodadoc]] || Swords || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 489 ATP || Board
 |-
@@ -1033,7 +1033,7 @@
 |-
 | [[Spears#Spearc|Spearc]] || Spears || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 384 ATP || Board
 |-
-| [[Spears#Spinata|Spinata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 67 ATP || Shop
+| [[Spears#Spinata|Spinata]] || Spears || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 67 ATP || Shop, Boxes
 |-
 | [[Spears#Spinatac|Spinatac]] || Spears || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 355 ATP || Board
 |-
@@ -1045,19 +1045,19 @@
 |-
 | [[Daggers#Stina-zashi|Stina-zashi]] || Daggers || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 3 || 112 ATP || Shop, Board, Creatures, Story
 |-
-| [[Daggers#Stinger|Stinger]] || Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 125 ATP || Shop
+| [[Daggers#Stinger|Stinger]] || Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 125 ATP || Shop, Boxes
 |-
 | [[Handguns#Storm|Storm]] || Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 11 || 311 ATP || Creatures, Board
 |-
 | [[Handguns#Stormic|Stormic]] || Handguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 279 ATP || Creatures
 |-
-| [[Daggers#Sucker|Sucker]] || Daggers || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 167 ATP || Shop
+| [[Daggers#Sucker|Sucker]] || Daggers || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 167 ATP || Shop, Boxes
 |-
 | [[Daggers#Survivor|Survivor]] || Daggers || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 249 ATP || Shop, Board
 |-
 | [[Swords#Svaltus Sword|Svaltus Sword]] || Swords || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 753 ATP || Board, Reward
 |-
-| [[Double Sabers#Sweet Death|Sweet Death]] || Double Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 400 ATP || Creatures, Board
+| [[Double Sabers#Sweet Death|Sweet Death]] || Double Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 400 ATP || Creatures, Board, Boxes
 |-
 | [[Double Sabers#Sweet Deathic|Sweet Deathic]] || Double Sabers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 300 ATP || Creatures, Board
 |-
@@ -1079,7 +1079,7 @@
 |-
 | [[Twin Sabers#Tiga De Ragan|Tiga De Ragan]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-s">S</span> || 12 || 143 ATP || Boxes
 |-
-| [[Twin Daggers#Togeha-zashi|Togeha-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 194 ATP || Creatures, Board
+| [[Twin Daggers#Togeha-zashi|Togeha-zashi]] || Twin Daggers || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 194 ATP || Creatures, Board, Boxes
 |-
 | [[Twin Daggers#Togeha-zashic|Togeha-zashic]] || Twin Daggers || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 58 ATP || Creatures, Board
 |-
@@ -1093,9 +1093,9 @@
 |-
 | [[Twin Sabers#Twin Bouquets|Twin Bouquets]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 5 || 157 ATP || Board
 |-
-| [[Twin Sabers#Twin Brand|Twin Brand]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 69 ATP || Shop, Board, Creatures
+| [[Twin Sabers#Twin Brand|Twin Brand]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 69 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Twin Sabers#Twin Buster|Twin Buster]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 104 ATP || Shop, Creatures
+| [[Twin Sabers#Twin Buster|Twin Buster]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 3 || 104 ATP || Shop, Boxes, Creatures
 |-
 | [[Twin Daggers#Twin Crea Dagger|Twin Crea Dagger]] || Twin Daggers || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 97 ATP || Board
 |-
@@ -1117,7 +1117,7 @@
 |-
 | [[Twin Daggers#Twin Knife|Twin Knife]] || Twin Daggers || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 45 ATP || Shop, Board, Creatures, Story
 |-
-| [[Twin Handguns#Twin Lockgun|Twin Lockgun]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 147 ATP || Shop, Board
+| [[Twin Handguns#Twin Lockgun|Twin Lockgun]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 147 ATP || Shop, Board, Boxes
 |-
 | [[Twin Handguns#Twin Powergun|Twin Powergun]] || Twin Handguns || GRM || <span class="psu-rank psu-rank-c">C</span> || 2 || 72 ATP || Shop, Board, Boxes, Creatures, Story
 |-
@@ -1125,7 +1125,7 @@
 |-
 | [[Twin Daggers#Twin Ripper|Twin Ripper]] || Twin Daggers || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 114 ATP || Shop, Board
 |-
-| [[Twin Sabers#Twin Saber|Twin Saber]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 33 ATP || Shop
+| [[Twin Sabers#Twin Saber|Twin Saber]] || Twin Sabers || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 33 ATP || Shop, Boxes
 |-
 | [[Twin Sabers#Twin Sabic|Twin Sabic]] || Twin Sabers || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 188 ATP || Board
 |-
@@ -1151,63 +1151,63 @@
 |-
 | [[Wands#Uranusarac|Uranusarac]] || Wands || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 364 TP || Creatures, Board
 |-
-| [[Twin Claws#Vahra Claw|Vahra Claw]] || Twin Claws || Kubara || <span class="psu-rank psu-rank-b">B</span> || 4 || 173 ATP || Board
+| [[Twin Claws#Vahra Claw|Vahra Claw]] || Twin Claws || Kubara || <span class="psu-rank psu-rank-b">B</span> || 4 || 173 ATP || Board, Boxes
 |-
 | [[Shotguns#Van Brella|Van Brella]] || Shotguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 9 || 136 ATP || Boxes, Creatures
 |-
-| [[Handguns#Varista|Varista]] || Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 7 || 342 ATP || Creatures
+| [[Handguns#Varista|Varista]] || Handguns || Kubara || <span class="psu-rank psu-rank-a">A</span> || 7 || 342 ATP || Boxes, Creatures
 |-
-| [[Handguns#Viper|Viper]] || Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 296 ATP || Shop, Creatures
+| [[Handguns#Viper|Viper]] || Handguns || GRM || <span class="psu-rank psu-rank-s">S</span> || 10 || 296 ATP || Shop, Boxes, Creatures
 |-
 | [[Handguns#Vipric|Vipric]] || Handguns || Kubara || <span class="psu-rank psu-rank-s">S</span> || 10 || 266 ATP || Creatures
 |-
-| [[Whips#Vish|Vish]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 185 ATP || Shop, Board, Boxes
+| [[Whips#Vish|Vish]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 185 ATP || Shop, Board, Boxes, Creatures
 |-
-| [[Whips#Vish Adan|Vish Adan]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 244 ATP || Shop, Board
+| [[Whips#Vish Adan|Vish Adan]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 10 || 244 ATP || Shop, Board, Boxes, Creatures
 |-
 | [[Whips#Vish Diraga|Vish Diraga]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 12 || 278 ATP || Shop, Board, Boxes
 |-
-| [[Whips#Vish Feara|Vish Feara]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 257 ATP || Shop, Board
+| [[Whips#Vish Feara|Vish Feara]] || Whips || TENORA WORKS || <span class="psu-rank psu-rank-s">S</span> || 11 || 257 ATP || Shop, Board, Boxes
 |-
 | [[Machineguns#Vulcan|Vulcan]] || Machineguns || GRM || <span class="psu-rank psu-rank-b">B</span> || 6 || 44 ATP || Shop, Board, Boxes
 |-
-| [[Rifles#Vullseye|Vullseye]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 444 ATP || Shop, Board, Creatures, Story
+| [[Rifles#Vullseye|Vullseye]] || Rifles || GRM || <span class="psu-rank psu-rank-b">B</span> || 5 || 444 ATP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Wands#W'gacan|W'gacan]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 348 TP || Shop, Board, Creatures, Story
+| [[Wands#W'gacan|W'gacan]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 5 || 348 TP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Wands#W'gacros|W'gacros]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 417 TP || Shop, Board
+| [[Wands#W'gacros|W'gacros]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 6 || 417 TP || Shop, Board, Boxes
 |-
-| [[Wands#W'ganba|W'ganba]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 209 TP || Shop, Board, Creatures, Story
+| [[Wands#W'ganba|W'ganba]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 3 || 209 TP || Shop, Board, Boxes, Creatures, Story
 |-
-| [[Wands#W'ganga|W'ganga]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 66 TP || Shop
+| [[Wands#W'ganga|W'ganga]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 1 || 66 TP || Shop, Boxes
 |-
-| [[Wands#W'gasep|W'gasep]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 124 TP || Shop, Board
+| [[Wands#W'gasep|W'gasep]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-b">B</span> || 4 || 124 TP || Shop, Board, Boxes
 |-
-| [[Wands#W'gasta|W'gasta]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 138 TP || Shop
+| [[Wands#W'gasta|W'gasta]] || Wands || TENORA WORKS || <span class="psu-rank psu-rank-c">C</span> || 2 || 138 TP || Shop, Boxes
 |-
-| [[Wands#Wand|Wand]] || Wands || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 60 TP || Shop
+| [[Wands#Wand|Wand]] || Wands || GRM || <span class="psu-rank psu-rank-c">C</span> || 1 || 60 TP || Shop, Boxes
 |-
 | [[Wands#Wandoc|Wandoc]] || Wands || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 241 TP || Board
 |-
-| [[Wands#Wandra|Wandra]] || Wands || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 54 TP || Shop
+| [[Wands#Wandra|Wandra]] || Wands || Yohmei || <span class="psu-rank psu-rank-c">C</span> || 1 || 54 TP || Shop, Boxes
 |-
 | [[Wands#Wandrac|Wandrac]] || Wands || Kubara || <span class="psu-rank psu-rank-b">B</span> || 6 || 230 TP || Board
 |-
-| [[Knuckles#Wire Gloves|Wire Gloves]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 183 ATP || Shop, Board
+| [[Knuckles#Wire Gloves|Wire Gloves]] || Knuckles || GRM || <span class="psu-rank psu-rank-b">B</span> || 4 || 183 ATP || Shop, Board, Boxes
 |-
-| [[Knuckles#Wirecle|Wirecle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 166 ATP || Shop, Board
+| [[Knuckles#Wirecle|Wirecle]] || Knuckles || Yohmei || <span class="psu-rank psu-rank-b">B</span> || 4 || 166 ATP || Shop, Board, Boxes
 |-
 | [[MAG Weapons#Yactdike|Yactdike]] || MAG Weapons || GRM || <span class="psu-rank psu-rank-a">A</span> || 7 || 219 ATP || Board
 |-
-| [[Twin Claws#Yamata-Misaki|Yamata-Misaki]] || Twin Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 367 ATP || Creatures, Board
+| [[Twin Claws#Yamata-Misaki|Yamata-Misaki]] || Twin Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 367 ATP || Creatures, Board, Boxes
 |-
 | [[Twin Claws#Yamata-Misakic|Yamata-Misakic]] || Twin Claws || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 261 ATP || Creatures, Board
 |-
 | [[Crossbows#Yurasogi|Yurasogi]] || Crossbows || Yohmei || <span class="psu-rank psu-rank-a">A</span> || 7 || 243 ATP || Shop, Board, Creatures
 |-
-| [[Claws#Zaks Breba|Zaks Breba]] || Claws || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 487 ATP || Shop, Board
+| [[Claws#Zaks Breba|Zaks Breba]] || Claws || TENORA WORKS || <span class="psu-rank psu-rank-a">A</span> || 7 || 487 ATP || Shop, Board, Boxes
 |-
-| [[Claws#Zanshu-Misaki|Zanshu-Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 625 ATP || Creatures, Board
+| [[Claws#Zanshu-Misaki|Zanshu-Misaki]] || Claws || Yohmei || <span class="psu-rank psu-rank-s">S</span> || 11 || 625 ATP || Creatures, Board, Boxes
 |-
 | [[Claws#Zanshu-Misakic|Zanshu-Misakic]] || Claws || Kubara || <span class="psu-rank psu-rank-s">S</span> || 11 || 437 ATP || Creatures, Board
 |}
@@ -1286,11 +1286,11 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Axes#Aksuc|Aksuc]]''' || [[Axes]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Twin Daggers#Al Daga|Al Daga]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Twin Daggers#Al Daga|Al Daga]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Twin Daggers#Al Dagac|Al Dagac]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Twin Daggers#Al Naf|Al Naf]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Twin Daggers#Al Naf|Al Naf]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Twin Sabers#Al Sevac|Al Sevac]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1298,17 +1298,17 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Daggers#Aldaga Cresa|Aldaga Cresa]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
-| '''[[Twin Daggers#Aldaga Sabba|Aldaga Sabba]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Twin Daggers#Aldaga Sabba|Aldaga Sabba]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Twin Daggers#Aldaga Sank|Aldaga Sank]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop
+| '''[[Twin Daggers#Aldaga Sank|Aldaga Sank]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Boxes
 |-
-| '''[[Twin Sabers#Alseva Brada|Alseva Brada]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Twin Sabers#Alseva Brada|Alseva Brada]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Twin Sabers#Alseva Cresa|Alseva Cresa]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
 | '''[[Twin Sabers#Alseva Falsan|Alseva Falsan]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
-| '''[[Twin Sabers#Alseva Palassa|Alseva Palassa]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Twin Sabers#Alseva Palassa|Alseva Palassa]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Longbows#Alteri|Alteri]]''' || [[Longbows]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
 |-
@@ -1318,11 +1318,11 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Axes#Ank Butic|Ank Butic]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures, Board
 |-
-| '''[[Axes#Ank Dedda|Ank Dedda]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Axes#Ank Dedda|Ank Dedda]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Axes#Ank Deddac|Ank Deddac]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Axes#Ank Zagza|Ank Zagza]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Axes#Ank Zagza|Ank Zagza]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Axes#Ank Zagzac|Ank Zagzac]]''' || [[Axes]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
@@ -1340,17 +1340,17 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Daggers#Asami-zashic|Asami-zashic]]''' || [[Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Swords#Ascaud|Ascaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Swords#Ascaud|Ascaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
 | '''[[Rifles#Assassic|Assassic]]''' || [[Rifles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Creatures
 |-
 | '''[[Handguns#B'duki Hadoc|B'duki Hadoc]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Creatures
 |-
-| '''[[Handguns#B'duki Pam|B'duki Pam]]''' || [[Handguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Handguns#B'duki Pam|B'duki Pam]]''' || [[Handguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
-| '''[[Handguns#B'duki Re|B'duki Re]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Handguns#B'duki Re|B'duki Re]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Handguns#B'duki Roga|B'duki Roga]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Handguns#B'duki Roga|B'duki Roga]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Wands#Bajura|Bajura]]''' || [[Wands]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures, Board
 |-
@@ -1364,9 +1364,9 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Handguns#Beamguc|Beamguc]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Creatures
 |-
-| '''[[Handguns#Beatgun|Beatgun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Handguns#Beatgun|Beatgun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
-| '''[[Spears#Berdynata|Berdynata]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Spears#Berdynata|Berdynata]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
 | '''[[Spears#Berdys|Berdys]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
@@ -1380,9 +1380,9 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Sabers#Branera|Branera]]''' || [[Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
 |-
-| '''[[Knuckles#Brass Knuckles|Brass Knuckles]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop
+| '''[[Knuckles#Brass Knuckles|Brass Knuckles]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop, Boxes
 |-
-| '''[[Knuckles#Brassacle|Brassacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop
+| '''[[Knuckles#Brassacle|Brassacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop, Boxes
 |-
 | '''[[Sabers#Buccaneer|Buccaneer]]''' || [[Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
 |-
@@ -1390,17 +1390,17 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Handguns#Bulletmastric|Bulletmastric]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Creatures
 |-
-| '''[[Rifles#Burst|Burst]]''' || [[Rifles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
+| '''[[Rifles#Burst|Burst]]''' || [[Rifles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board, Boxes
 |-
 | '''[[Rifles#Burzaihoh|Burzaihoh]]''' || [[Rifles]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
 |-
 | '''[[Sabers#Buster|Buster]]''' || [[Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop
 |-
-| '''[[Swords#Calaud|Calaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Swords#Calaud|Calaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
 | '''[[Swords#Caliburn|Caliburn]]''' || [[Swords]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
 |-
-| '''[[Swords#Claymore|Claymore]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Swords#Claymore|Claymore]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Wands#Cometarac|Cometarac]]''' || [[Wands]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1432,7 +1432,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Daggers#Daga Cresa|Daga Cresa]]''' || [[Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
-| '''[[Daggers#Daga Daga|Daga Daga]]''' || [[Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Daggers#Daga Daga|Daga Daga]]''' || [[Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Daggers#Daga Dagac|Daga Dagac]]''' || [[Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1464,7 +1464,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Machineguns#Deathraic|Deathraic]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures
 |-
-| '''[[Twin Sabers#Del Jagnus|Del Jagnus]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
+| '''[[Twin Sabers#Del Jagnus|Del Jagnus]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board, Boxes
 |-
 | '''[[Sabers#Deljabaner|Deljabaner]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1472,7 +1472,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Daggers#Deraga-zashic|Deraga-zashic]]''' || [[Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures, Board
 |-
-| '''[[Sabers#Derdira|Derdira]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Sabers#Derdira|Derdira]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
 | '''[[Daggers#Deva-zashic|Deva-zashic]]''' || [[Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
@@ -1486,15 +1486,15 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Handguns#Dual Beatgun|Dual Beatgun]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
 |-
-| '''[[Twin Sabers#Dual Pallasch|Dual Pallasch]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Twin Sabers#Dual Pallasch|Dual Pallasch]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
-| '''[[Twin Handguns#Evil Twins|Evil Twins]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
+| '''[[Twin Handguns#Evil Twins|Evil Twins]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board, Boxes
 |-
 | '''[[Sabers#Falchiora|Falchiora]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
 | '''[[Rifles#Falgohoh|Falgohoh]]''' || [[Rifles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
-| '''[[Knuckles#Fists|Fists]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Board
+| '''[[Knuckles#Fists|Fists]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Board, Boxes
 |-
 | '''[[Sabers#Frying Pan|Frying Pan]]''' || [[Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
@@ -1506,7 +1506,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Rods#Gaozoran Rod|Gaozoran Rod]]''' || [[Rods]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Swords#Gigasaud|Gigasaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Swords#Gigasaud|Gigasaud]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Twin Daggers#Gizaha-zashic|Gizaha-zashic]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
@@ -1516,19 +1516,19 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Sabers#Grand Cross|Grand Cross]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Knuckles#Gratacle|Gratacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Knuckles#Gratacle|Gratacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Knuckles#Graters|Graters]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Knuckles#Graters|Graters]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
 | '''[[Knuckles#Gudda Brebac|Gudda Brebac]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Knuckles#Gudda Fest|Gudda Fest]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Knuckles#Gudda Fest|Gudda Fest]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
-| '''[[Knuckles#Gudda Gant|Gudda Gant]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Knuckles#Gudda Gant|Gudda Gant]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
-| '''[[Knuckles#Gudda Godda|Gudda Godda]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
+| '''[[Knuckles#Gudda Godda|Gudda Godda]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board, Boxes
 |-
-| '''[[Knuckles#Gudda Hon|Gudda Hon]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Knuckles#Gudda Hon|Gudda Hon]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Knuckles#Gudda Honc|Gudda Honc]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
@@ -1546,7 +1546,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Grenade Launchers#Gur Asted|Gur Asted]]''' || [[Grenade Launchers]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Grenade Launchers#Gur Bazga|Gur Bazga]]''' || [[Grenade Launchers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Grenade Launchers#Gur Bazga|Gur Bazga]]''' || [[Grenade Launchers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Grenade Launchers#Gur Bazgac|Gur Bazgac]]''' || [[Grenade Launchers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
@@ -1558,7 +1558,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Rods#Halarodoc|Halarodoc]]''' || [[Rods]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Spears#Halbert|Halbert]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Spears#Halbert|Halbert]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
 | '''[[Daggers#Halp Serafi|Halp Serafi]]''' || [[Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
@@ -1576,19 +1576,19 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Longbows#Hirokteric|Hirokteric]]''' || [[Longbows]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
-| '''[[Knuckles#Histacle|Histacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Knuckles#Histacle|Histacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Cards#Hoshi-kikami|Hoshi-kikami]]''' || [[Cards]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
 | '''[[Cards#Hoshi-kikamic|Hoshi-kikamic]]''' || [[Cards]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures
 |-
-| '''[[Rods#Howrod|Howrod]]''' || [[Rods]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Rods#Howrod|Howrod]]''' || [[Rods]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
-| '''[[Swords#Huge Cutter|Huge Cutter]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Swords#Huge Cutter|Huge Cutter]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Swords#Hugecuttuc|Hugecuttuc]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Twin Handguns#Hyper Viper|Hyper Viper]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Twin Handguns#Hyper Viper|Hyper Viper]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Twin Handguns#Hyper Vipric|Hyper Vipric]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
@@ -1598,11 +1598,11 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Swords#Jogiri|Jogiri]]''' || [[Swords]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Swords#Kan Yu|Kan Yu]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Swords#Kan Yu|Kan Yu]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Swords#Kan Yuc|Kan Yuc]]''' || [[Swords]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Twin Daggers#Katsuno-zashi|Katsuno-zashi]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Twin Daggers#Katsuno-zashi|Katsuno-zashi]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
 | '''[[Cards#Kaza-kikamic|Kaza-kikamic]]''' || [[Cards]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures
 |-
@@ -1618,7 +1618,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Longbows#Kohibumiteri|Kohibumiteri]]''' || [[Longbows]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Spears#Lance|Lance]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop
+| '''[[Spears#Lance|Lance]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop, Boxes
 |-
 | '''[[Laser Cannons#Laser Cannoc|Laser Cannoc]]''' || [[Laser Cannons]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Creatures
 |-
@@ -1626,35 +1626,35 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Wands#Lidra|Lidra]]''' || [[Wands]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Handguns#Lockgun|Lockgun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Handguns#Lockgun|Lockgun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Laser Cannons#Love Infernoc|Love Infernoc]]''' || [[Laser Cannons]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures
 |-
 | '''[[Machineguns#Machineguc|Machineguc]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Creatures
 |-
-| '''[[Machineguns#Machinegun|Machinegun]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Machineguns#Machinegun|Machinegun]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
-| '''[[Machineguns#Magga Aza|Magga Aza]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Machineguns#Magga Aza|Magga Aza]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
-| '''[[Machineguns#Magga Bar|Magga Bar]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Machineguns#Magga Bar|Magga Bar]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Machineguns#Magga Gat|Magga Gat]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Machineguns#Magga Gat|Magga Gat]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
-| '''[[Machineguns#Magga Rit|Magga Rit]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Machineguns#Magga Rit|Magga Rit]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Machineguns#Maggac|Maggac]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Creatures
 |-
-| '''[[Machineguns#Maggan|Maggan]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Machineguns#Maggan|Maggan]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Wands#Magical Wand|Magical Wand]]''' || [[Wands]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board
 |-
-| '''[[Wands#Majimra|Majimra]]''' || [[Wands]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Wands#Majimra|Majimra]]''' || [[Wands]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
 | '''[[Rods#Mayrod|Mayrod]]''' || [[Rods]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
 | '''[[Laser Cannons#Meteor Cannoc|Meteor Cannoc]]''' || [[Laser Cannons]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
-| '''[[Laser Cannons#Meteor Cannon|Meteor Cannon]]''' || [[Laser Cannons]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Laser Cannons#Meteor Cannon|Meteor Cannon]]''' || [[Laser Cannons]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Daggers#Mimimi-zashi|Mimimi-zashi]]''' || [[Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1666,11 +1666,11 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Spears#Mugungric|Mugungric]]''' || [[Spears]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Spears#Mugunruk|Mugunruk]]''' || [[Spears]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Spears#Mugunruk|Mugunruk]]''' || [[Spears]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Spears#Mugunrukuc|Mugunrukuc]]''' || [[Spears]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
-| '''[[Spears#Mukalbe|Mukalbe]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Spears#Mukalbe|Mukalbe]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Spears#Mukfet|Mukfet]]''' || [[Spears]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1680,7 +1680,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Spears#Muktengek|Muktengek]]''' || [[Spears]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Spears#Mukuke|Mukuke]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Spears#Mukuke|Mukuke]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Machineguns#Muzzlefevic|Muzzlefevic]]''' || [[Machineguns]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
@@ -1688,7 +1688,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Longbows#Nasuyoteric|Nasuyoteric]]''' || [[Longbows]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures
 |-
-| '''[[Knuckles#Neacle|Neacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Knuckles#Neacle|Neacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Knuckles#Neacluc|Neacluc]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1708,17 +1708,17 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Spears#Partizan|Partizan]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop
 |-
-| '''[[Rifles#Phantom|Phantom]]''' || [[Rifles]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Rifles#Phantom|Phantom]]''' || [[Rifles]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
-| '''[[Spears#Pikenata|Pikenata]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Spears#Pikenata|Pikenata]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Handguns#Pistatorec|Pistatorec]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Creatures
 |-
-| '''[[Handguns#Powertore|Powertore]]''' || [[Handguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Handguns#Powertore|Powertore]]''' || [[Handguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Rods#Pumpkinhead|Pumpkinhead]]''' || [[Rods]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Board
 |-
-| '''[[Handguns#Python|Python]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures
+| '''[[Handguns#Python|Python]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 9 || Board, Creatures, Boxes
 |-
 | '''[[Double Sabers#Ragan-Ragac|Ragan-Ragac]]''' || [[Double Sabers]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures, Board
 |-
@@ -1730,9 +1730,9 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Rifles#Rattlesnake|Rattlesnake]]''' || [[Rifles]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Handguns#Raygun|Raygun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
+| '''[[Handguns#Raygun|Raygun]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board, Boxes
 |-
-| '''[[Handguns#Rayratore|Rayratore]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Handguns#Rayratore|Rayratore]]''' || [[Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
 | '''[[Handguns#Real Hand Gun G|Real Hand Gun G]]''' || [[Handguns]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1744,9 +1744,9 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Daggers#Ripper|Ripper]]''' || [[Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
 |-
-| '''[[Knuckles#Rivet Gloves|Rivet Gloves]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Knuckles#Rivet Gloves|Rivet Gloves]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
-| '''[[Knuckles#Rivetacle|Rivetacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Knuckles#Rivetacle|Rivetacle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
 | '''[[Rods#Rod (Yohmei)|Rod (Yohmei)]]''' || [[Rods]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
 |-
@@ -1762,9 +1762,9 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Daggers#Ryo-Dagac|Ryo-Dagac]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Twin Daggers#Ryo-Dagan|Ryo-Dagan]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Twin Daggers#Ryo-Dagan|Ryo-Dagan]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
-| '''[[Twin Sabers#Ryo-Deran|Ryo-Deran]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
+| '''[[Twin Sabers#Ryo-Deran|Ryo-Deran]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board, Boxes
 |-
 | '''[[Twin Claws#Ryo-Misakic|Ryo-Misakic]]''' || [[Twin Claws]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1778,7 +1778,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Handguns#Ryo-Rayratore|Ryo-Rayratore]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
-| '''[[Twin Sabers#Ryo-Sabra|Ryo-Sabra]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Twin Sabers#Ryo-Sabra|Ryo-Sabra]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Twin Sabers#Ryo-Sabrac|Ryo-Sabrac]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1790,21 +1790,21 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Rifles#Saiyuhoh|Saiyuhoh]]''' || [[Rifles]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
 |-
-| '''[[Swords#Saud|Saud]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Swords#Saud|Saud]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Swords#Saudoc|Saudoc]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Sabers#Seva Brada|Seva Brada]]''' || [[Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Sabers#Seva Brada|Seva Brada]]''' || [[Sabers]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Sabers#Seva Cresa|Seva Cresa]]''' || [[Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
-| '''[[Sabers#Seva Falsan|Seva Falsan]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Sabers#Seva Falsan|Seva Falsan]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Sabers#Seva Palassa|Seva Palassa]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop
+| '''[[Sabers#Seva Palassa|Seva Palassa]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Boxes
 |-
 | '''[[Sabers#Sevarac|Sevarac]]''' || [[Sabers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Twin Sabers#Sharp Twins|Sharp Twins]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
+| '''[[Twin Sabers#Sharp Twins|Sharp Twins]]''' || [[Twin Sabers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board, Boxes
 |-
 | '''[[Cards#Shi-kikami|Shi-kikami]]''' || [[Cards]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
@@ -1832,7 +1832,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Shotguns#Shigga Pakudac|Shigga Pakudac]]''' || [[Shotguns]] || <span class="psu-rank psu-rank-s">S</span> || 12 || Creatures
 |-
-| '''[[Shotguns#Shigga Spud|Shigga Spud]]''' || [[Shotguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Shotguns#Shigga Spud|Shigga Spud]]''' || [[Shotguns]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Twin Daggers#Shintsuki-zashic|Shintsuki-zashic]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
@@ -1844,13 +1844,13 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Rifles#Snihoh|Snihoh]]''' || [[Rifles]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
 |-
-| '''[[Swords#Soda Accas|Soda Accas]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Swords#Soda Accas|Soda Accas]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Swords#Soda Clayma|Soda Clayma]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Swords#Soda Clayma|Soda Clayma]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Swords#Soda Crea|Soda Crea]]''' || [[Swords]] || <span class="psu-rank psu-rank-a">A</span> || 7 || Board
 |-
-| '''[[Swords#Soda Gigassa|Soda Gigassa]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Swords#Soda Gigassa|Soda Gigassa]]''' || [[Swords]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
 | '''[[Swords#Sodadoc|Sodadoc]]''' || [[Swords]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
@@ -1860,23 +1860,23 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Spears#Spearc|Spearc]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Spears#Spinata|Spinata]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Spears#Spinata|Spinata]]''' || [[Spears]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Spears#Spinatac|Spinatac]]''' || [[Spears]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
 | '''[[Wands#Starra|Starra]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
 |-
-| '''[[Daggers#Stinger|Stinger]]''' || [[Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop
+| '''[[Daggers#Stinger|Stinger]]''' || [[Daggers]] || <span class="psu-rank psu-rank-c">C</span> || 3 || Shop, Boxes
 |-
 | '''[[Handguns#Storm|Storm]]''' || [[Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
 | '''[[Handguns#Stormic|Stormic]]''' || [[Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures
 |-
-| '''[[Daggers#Sucker|Sucker]]''' || [[Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop
+| '''[[Daggers#Sucker|Sucker]]''' || [[Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Boxes
 |-
 | '''[[Daggers#Survivor|Survivor]]''' || [[Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
 |-
-| '''[[Double Sabers#Sweet Death|Sweet Death]]''' || [[Double Sabers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
+| '''[[Double Sabers#Sweet Death|Sweet Death]]''' || [[Double Sabers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board, Boxes
 |-
 | '''[[Double Sabers#Sweet Deathic|Sweet Deathic]]''' || [[Double Sabers]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures, Board
 |-
@@ -1890,7 +1890,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Wands#Tesbrac|Tesbrac]]''' || [[Wands]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Twin Daggers#Togeha-zashi|Togeha-zashi]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Twin Daggers#Togeha-zashi|Togeha-zashi]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Twin Daggers#Togeha-zashic|Togeha-zashic]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
@@ -1910,7 +1910,7 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Twin Claws#Twin Kitty Claw|Twin Kitty Claw]]''' || [[Twin Claws]] || <span class="psu-rank psu-rank-a">A</span> || 8 || Board
 |-
-| '''[[Twin Handguns#Twin Lockgun|Twin Lockgun]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Twin Handguns#Twin Lockgun|Twin Lockgun]]''' || [[Twin Handguns]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
 | '''[[Twin Daggers#Twin Ripper|Twin Ripper]]''' || [[Twin Daggers]] || <span class="psu-rank psu-rank-b">B</span> || 5 || Shop, Board
 |-
@@ -1934,31 +1934,31 @@ The 340 weapons that SEGA left unused, and where they come from now. Their story
 |-
 | '''[[Handguns#Vipric|Vipric]]''' || [[Handguns]] || <span class="psu-rank psu-rank-s">S</span> || 10 || Creatures
 |-
-| '''[[Wands#W'gacros|W'gacros]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board
+| '''[[Wands#W'gacros|W'gacros]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Shop, Board, Boxes
 |-
-| '''[[Wands#W'ganga|W'ganga]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Wands#W'ganga|W'ganga]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
-| '''[[Wands#W'gasep|W'gasep]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Wands#W'gasep|W'gasep]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
-| '''[[Wands#W'gasta|W'gasta]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop
+| '''[[Wands#W'gasta|W'gasta]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 2 || Shop, Boxes
 |-
-| '''[[Wands#Wand|Wand]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Wands#Wand|Wand]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Wands#Wandoc|Wandoc]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Wands#Wandra|Wandra]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop
+| '''[[Wands#Wandra|Wandra]]''' || [[Wands]] || <span class="psu-rank psu-rank-c">C</span> || 1 || Shop, Boxes
 |-
 | '''[[Wands#Wandrac|Wandrac]]''' || [[Wands]] || <span class="psu-rank psu-rank-b">B</span> || 6 || Board
 |-
-| '''[[Knuckles#Wire Gloves|Wire Gloves]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Knuckles#Wire Gloves|Wire Gloves]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
-| '''[[Knuckles#Wirecle|Wirecle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board
+| '''[[Knuckles#Wirecle|Wirecle]]''' || [[Knuckles]] || <span class="psu-rank psu-rank-b">B</span> || 4 || Shop, Board, Boxes
 |-
-| '''[[Twin Claws#Yamata-Misaki|Yamata-Misaki]]''' || [[Twin Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Twin Claws#Yamata-Misaki|Yamata-Misaki]]''' || [[Twin Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Twin Claws#Yamata-Misakic|Yamata-Misakic]]''' || [[Twin Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |-
-| '''[[Claws#Zanshu-Misaki|Zanshu-Misaki]]''' || [[Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
+| '''[[Claws#Zanshu-Misaki|Zanshu-Misaki]]''' || [[Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board, Boxes
 |-
 | '''[[Claws#Zanshu-Misakic|Zanshu-Misakic]]''' || [[Claws]] || <span class="psu-rank psu-rank-s">S</span> || 11 || Creatures, Board
 |}

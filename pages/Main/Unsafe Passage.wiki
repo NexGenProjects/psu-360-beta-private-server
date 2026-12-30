@@ -2,6 +2,8 @@
 {{Banner|1=A mission in Linear Line. Creatures from level 1 to 55.|colour=colony}}
 ''Clear the Linear Line.''
 
+{{Notice|tip|2='''Something rare hides here.''' With a chance of 10% this mission turns into '''[[Plant Recovery]]''', which you can't pick anywhere. It drops much better things, so it is worth coming back.}}
+
 <div class="psu-facts">'''Planet:''' [[Guardians Colony]]<br>'''Area:''' Linear Line<br>'''Start:''' [[Mission Counters|Linear Line Platform]], or GRD-DS, Aurorey Viewing Plaza<br>'''Ends in:''' Transfer Terminal<br>'''Blocks:''' 3<br>'''Creatures in one run:''' 47<br>'''Boxes:''' 18<br>'''Keys:''' 2<br>'''[[Speed Runs|Time]]:''' time does not count, only the creatures and that nobody goes down</div>
 
 == Ranks ==

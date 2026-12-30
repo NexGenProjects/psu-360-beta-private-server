@@ -7,15 +7,15 @@
 |-
 ! Item !! Kind !! Price (Meseta) !! Sold at
 |-
-| Carline || Line shield || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Carline|Carline]] || Line shield || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Synthesis Room|Synthesis Room]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Lightline || Line shield || 300 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Brandline || Line shield || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Hel-senba || Line shield || 2,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+| [[Find Shields and Units#Hel-senba|Hel-senba]] || Line shield || 2,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Perpaline || Line shield || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Perpaline|Perpaline]] || Line shield || 2,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Rabol Perpa || Line shield || 2,500 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
@@ -31,9 +31,9 @@
 |-
 | [[Find Shields and Units#Stellaline|Stellaline]] || Line shield || 5,500 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Me-senba || Line shield || 18,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+| [[Find Shields and Units#Me-senba|Me-senba]] || Line shield || 18,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Megaline || Line shield || 18,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Megaline|Megaline]] || Line shield || 18,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Rabol Mega || Line shield || 18,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
@@ -49,7 +49,7 @@
 |-
 | [[Find Shields and Units#Rabol Giga|Rabol Giga]] || Line shield || 38,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Rabol Patte || Line shield || 38,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Rabol Patte|Rabol Patte]] || Line shield || 38,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Hoza-senba || Line shield || 45,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
@@ -59,9 +59,9 @@
 |-
 | Rabol Tero || Line shield || 45,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Te-senba || Line shield || 45,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
+| [[Find Shields and Units#Te-senba|Te-senba]] || Line shield || 45,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Teroline || Line shield || 45,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Teroline|Teroline]] || Line shield || 45,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | [[Find Shields and Units#Har-senba|Har-senba]] || Line shield || 80,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
@@ -71,7 +71,7 @@
 |-
 | Rabol Solid || Line shield || 160,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
 |-
-| Sori-senba || Line shield || 160,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+| [[Find Shields and Units#Sori-senba|Sori-senba]] || Line shield || 160,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
 | [[Find Shields and Units#Cati-senba|Cati-senba]] || Line shield || 240,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
@@ -79,9 +79,9 @@
 |-
 | [[Find Shields and Units#Rabol Cati|Rabol Cati]] || Line shield || 240,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
 |-
-| Orpa-senba || Line shield || 520,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
+| [[Find Shields and Units#Orpa-senba|Orpa-senba]] || Line shield || 520,000 || [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Orpaline || Line shield || 520,000 || [[Shops#GRM Shop|GRM Shop]]
+| [[Find Shields and Units#Orpaline|Orpaline]] || Line shield || 520,000 || [[Shops#GRM Shop|GRM Shop]]
 |-
 | Rabol Orpad || Line shield || 520,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
 |}
@@ -102,9 +102,9 @@ What each one does: [[Line Shield Units]].
 |-
 | Car / Power || Unit || 200 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Perpa / Guard || Unit || 600 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Perpa / Guard|Perpa / Guard]] || Unit || 600 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Perpa / Legs || Unit || 600 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Perpa / Legs|Perpa / Legs]] || Unit || 600 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Cara / Force || Unit || 1,500 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
@@ -132,7 +132,7 @@ What each one does: [[Line Shield Units]].
 |-
 | Me / Quick || Unit || 8,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Blitz Buster || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Blitz Buster|Blitz Buster]] || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Grom Buster || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
@@ -140,7 +140,7 @@ What each one does: [[Line Shield Units]].
 |-
 | Me / HP Restore || Unit || 10,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Meteor Buster || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Meteor Buster|Meteor Buster]] || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Rafal Buster || Unit || 10,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
@@ -164,7 +164,7 @@ What each one does: [[Line Shield Units]].
 |-
 | [[Find Shields and Units#Electro Heart|Electro Heart]] || Unit || 23,000 || [[Shops#Weapon Shop|Weapon Shop]], [[Shops#Yohmei Shop|Yohmei Shop]]
 |-
-| Giga / Stamina || Unit || 23,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
+| [[Find Shields and Units#Giga / Stamina|Giga / Stamina]] || Unit || 23,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
 |-
 | Giga / Guard S || Unit || 25,000 || [[Shops#TENORA WORKS Shop|TENORA WORKS Shop]]
 |-
@@ -220,11 +220,11 @@ What each one does: [[Line Shield Units]].
 |-
 | Tero / HP Restore || Unit || 60,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Blitz Attacker || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Blitz Attacker|Blitz Attacker]] || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Grom Attacker || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
-| Meteor Attacker || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
+| [[Find Shields and Units#Meteor Attacker|Meteor Attacker]] || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]], [[Shops#Weapon Shop|Weapon Shop]]
 |-
 | Sturm Attacker || Unit || 80,000 || [[Shops#GRM Shop|GRM Shop]]
 |-
